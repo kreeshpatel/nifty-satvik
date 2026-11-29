@@ -2,7 +2,7 @@
 
 Written from SPEC.md only. Does not import nq/ and did not read the engine, its replay or its tests.
 
-Usage:  python replica.py [--lookback-start YYYY-MM-DD | --full-history]
+Usage:  python replica.py [--rev 1|2] [--lookback-start YYYY-MM-DD | --full-history]
 Default lookback start is 2022-12-01 (a few sessions before 2023-01-02 so first rows have last_close).
 """
 from __future__ import annotations
@@ -35,6 +35,19 @@ WORD_ORDER = [
 ]
 PRIORITY = {"BONUS": 0, "SPLIT": 0, "DEMERGER": 1, "SCHEME": 1, "RIGHTS": 2, "OTHER": 3, "DIVIDEND": 4}
 
+# Revision 2 (owner hold filter): parsing steps 3 and 5, priority list and rule 2 changed.
+WORD_ORDER_V2 = [
+    ("demerger", "DEMERGER"),
+    ("rights", "RIGHTS"),
+    ("scheme", "SCHEME"), ("arangement", "SCHEME"), ("arrangement", "SCHEME"), ("amalgamation", "SCHEME"),
+    ("capital reduction", "CAPITAL_REDUCTION"),
+    ("consolidation", "CONSOLIDATION"),
+    ("buy back", "NONE"), ("buyback", "NONE"),
+]
+PRIORITY_V2 = {"BONUS": 0, "SPLIT": 0, "DEMERGER": 1, "SCHEME": 1, "CONSOLIDATION": 1, "CAPITAL_REDUCTION": 1,
+               "RIGHTS": 2, "DIVIDEND": 4, "NONE": 9}
+REV = 1
+
 
 def parse_subject(subject: str) -> dict:
     s = re.sub(r"\s+", " ", subject).lower()
@@ -48,13 +61,13 @@ def parse_subject(subject: str) -> dict:
         x, y = float(m.group(1)), float(m.group(2))
         if x > 0 and y < x:
             return {"kind": "SPLIT", "factor": y / x, "ratio": f"FV {m.group(1)}->{m.group(2)}", "cash": None}
-    for word, kind in WORD_ORDER:
+    for word, kind in (WORD_ORDER_V2 if REV == 2 else WORD_ORDER):
         if word in s:
             return {"kind": kind, "factor": None, "ratio": None, "cash": None}
     m = RE_DIV.search(s)
     if m:
         return {"kind": "DIVIDEND", "factor": None, "ratio": None, "cash": float(m.group(1))}
-    return {"kind": "OTHER", "factor": None, "ratio": None, "cash": None}
+    return {"kind": "NONE" if REV == 2 else "OTHER", "factor": None, "ratio": None, "cash": None}
 
 
 def load_announcements() -> dict:
@@ -79,7 +92,8 @@ def load_announcements() -> dict:
             chosen = {"kind": distinct[0]["kind"], "factor": f,
                       "ratio": "*".join(p["ratio"] for p in distinct), "cash": None, "n_combined": len(distinct)}
         else:
-            chosen = min(parsed, key=lambda p: PRIORITY[p["kind"]])  # min() keeps first on ties
+            pri = PRIORITY_V2 if REV == 2 else PRIORITY
+            chosen = min(parsed, key=lambda p: pri[p["kind"]])  # min() keeps first on ties
         out[(sym, ex)] = chosen
     return out
 
@@ -111,6 +125,11 @@ def classify(ann: dict | None, g: float | None):
         if abs(g / ann["factor"] - 1) <= 0.20:
             return ("AUTO_APPLY", ann["factor"])
         return ("HOLD", None)
+    if REV == 2:
+        if k in ("DEMERGER", "SCHEME", "RIGHTS", "CONSOLIDATION", "CAPITAL_REDUCTION"):
+            return ("HOLD", None)
+        if k == "NONE":
+            return None
     if k in ("DEMERGER", "SCHEME"):
         return ("HOLD", None)
     if k in ("RIGHTS", "OTHER"):
@@ -149,8 +168,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--lookback-start", default="2022-12-01")
     ap.add_argument("--full-history", action="store_true")
-    ap.add_argument("--out", default=str(HERE / "replica_decisions.csv"))
+    ap.add_argument("--rev", type=int, default=1, choices=[1, 2])
+    ap.add_argument("--out", default=None)
     args = ap.parse_args()
+    global REV
+    REV = args.rev
+    if args.out is None:
+        args.out = str(HERE / ("replica_decisions_v2.csv" if REV == 2 else "replica_decisions.csv"))
     lb = None if args.full_history else pd.Timestamp(args.lookback_start)
     out, anns, win = run(lb)
     csv = out[["symbol", "date", "classification", "rule", "factor"]].copy()

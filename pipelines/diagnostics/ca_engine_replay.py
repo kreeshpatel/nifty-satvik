@@ -119,6 +119,53 @@ def run(lo: str, hi: str) -> dict:
                             "false_positive_by_announced_kind": pd.Series([ann_any.get((d.symbol, pd.Timestamp(d.date)), "none") for d in fp]).value_counts().to_dict(),
                             "false_positive_list": [f"{d.symbol} {d.date} {d.classification} {d.ratio} f={d.factor:.4f}" for d in fp][:200],
                             "rules": pd.Series([d.rule for d in ex]).value_counts().to_dict()}
+    # (3) GENUINE_MOVE back-test (owner rule 2026-11-29; ADDED after the first look at the replay)
+    # Historical holds = the live engine's trigger: a session whose open or close is >= 15% below the previous
+    # close (run_bhanushali_weekly_rank.CA_HOLD_DROP). The rule releases a hold when the vendor moved > 15%, the
+    # vendor and exchange closes agree within 1%, and no share-count-changing event is announced within 10
+    # sessions. ASSUMPTION: no point-in-time vendor history exists for 2019-26 (today's vendor series is
+    # back-adjusted), so the vendor close is taken as the exchange close; the agreement test then always passes
+    # and the back-test measures the announcement leg. "Turned out to be a real corporate action" is checked
+    # against two INDEPENDENT lists: a share-count event in the truth file within +-30 sessions (3x the rule's
+    # window), and the repo's demerger register.
+    sessions_by_sym = {sym: list(g["date"]) for sym, g in ef.groupby("symbol")}
+    share = {}
+    for r in ann[ann["kind"].isin(E.SHARE_COUNT_KINDS)].itertuples(index=False):
+        share.setdefault(r.symbol, set()).add(pd.Timestamp(r.ex_date))
+    reg = pd.read_csv(ROOT / "data" / "corporate_actions_demerger_register.csv", comment="#")
+    reg_k = {(str(a).strip(), pd.Timestamp(b)) for a, b in zip(reg["ticker"], reg["ex_date"])}
+
+    def near(sym, day, n):
+        ds = share.get(sym)
+        if not ds:
+            return False
+        sess = sessions_by_sym.get(sym) or []
+        i = sess.index(day)
+        lo_, hi_ = sess[max(0, i - n)], sess[min(len(sess) - 1, i + n)]
+        return any(lo_ <= x <= hi_ for x in ds)
+
+    drops = ef[(ef["date"] >= pd.Timestamp(lo)) & ((ef[["open", "close"]].min(axis=1) / ef["last_close"]) <= 1 - 0.15)]
+    released, kept, real = [], [], []
+    for r in drops.itertuples(index=False):
+        d = pd.Timestamp(r.date)
+        if abs(r.close / r.last_close - 1) > E.MOVE_FLAG and not near(r.symbol, d, E.SHARE_EVENT_SESSIONS):
+            released.append(r)
+            sess = sessions_by_sym[r.symbol]
+            i = sess.index(d)
+            window = set(sess[max(0, i - 30): i + 31])
+            if near(r.symbol, d, 30) or any((r.symbol, x) in reg_k for x in window):
+                real.append(f"{r.symbol} {d.date()} close {r.close / r.last_close - 1:+.1%}")
+        else:
+            kept.append(r)
+    out["genuine_move"] = {"historical_hold_days": int(len(drops)), "released": len(released), "kept_held": len(kept),
+                           "released_that_were_real_corporate_actions": len(real), "real_list": real[:100],
+                           "kept_reason": "open-only drop (close within 15%) or a share-count event within 10 sessions"}
+
+    # (4) the hold list after the hold filter (FULL reading)
+    holds = [d for d in full if d.rule == "HOLD"]
+    out["hold_list"] = {"n": len(holds), "by_classification": pd.Series([d.classification for d in holds]).value_counts().to_dict(),
+                        "by_year": pd.Series([d.date[:4] for d in holds]).value_counts().sort_index().to_dict(),
+                        "sample": [f"{d.symbol} {d.date} {d.classification}: {(d.sources or {}).get('announcement')}" for d in holds][:40]}
     return out
 
 

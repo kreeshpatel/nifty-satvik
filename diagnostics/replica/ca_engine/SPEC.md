@@ -1,5 +1,7 @@
 # Blind-replica spec: corporate-action classification, replay 2023-01-01..2024-12-31
 
+**Revision 2 (2026-11-29, owner hold filter):** parsing steps 3 and 5, the priority list and rule 2 changed. Write `replica_decisions_v2.csv` (keep the first run's `replica_decisions.csv`).
+
 Do NOT read `nq/data/ca_engine.py`, `pipelines/diagnostics/ca_engine_replay.py`, `tests/test_ca_engine.py` or any
 file under `diagnostics/research/explore/` dated 2026-11-29. Implement from this text only. Write `replica.py`,
 `replica_decisions.csv` and `RESULT.md` in this folder (`C:/ns-ca/diagnostics/replica/ca_engine/`).
@@ -23,16 +25,17 @@ last_close > 0 and open > 0. **g = open / last_close** (raw prices; NSE does not
    dot) and a number X, then later `to`, `rs`/`re` and a number Y, with Y < X: kind SPLIT, factor Y/X,
    ratio "FV X->Y".
 3. Otherwise, first match in this order of words: demerger → DEMERGER; rights → RIGHTS; scheme, arangement,
-   arrangement, amalgamation → SCHEME; capital reduction, consolidation, buy back, buyback → OTHER.
+   arrangement, amalgamation → SCHEME; capital reduction → CAPITAL_REDUCTION; consolidation → CONSOLIDATION;
+   buy back, buyback → NONE.
 4. Otherwise `div` or `dividend`, then a `rs`/`re` amount: kind DIVIDEND, cash = the amount.
-5. Otherwise OTHER.
+5. Otherwise NONE (AGM, EGM, interest, redemption and anything unrecognised never create an event).
 
 ## Announcements per (symbol, ex-date)
 Drop exact duplicate (symbol, ex-date, subject) rows. Then, per (symbol, ex-date):
 - if two BONUS/SPLIT rows with different ratios fall on the same day, combine them: factor = product of the two,
   kind = the first one seen (in file order);
-- otherwise keep the most consequential row by priority BONUS = SPLIT (0) < DEMERGER = SCHEME (1) < RIGHTS (2) <
-  OTHER (3) < DIVIDEND (4); ties keep the first seen.
+- otherwise keep the most consequential row by priority BONUS = SPLIT (0) < DEMERGER = SCHEME = CONSOLIDATION =
+  CAPITAL_REDUCTION (1) < RIGHTS (2) < DIVIDEND (4) < NONE (9); ties keep the first seen.
 
 ## Which rows to classify
 Exchange rows with date in 2023-01-01..2024-12-31 where |g - 1| > 0.15 OR an announcement exists for that
@@ -45,13 +48,13 @@ With the day's announcement `a` (if any):
    - g missing → PENDING ("no exchange prices yet");
    - |g / factor - 1| <= 0.20 → AUTO_APPLY, factor = the announced factor;
    - otherwise → HOLD ("inconsistent").
-2. a is DEMERGER or SCHEME → HOLD. a is RIGHTS or OTHER → HOLD only if |g - 1| > 0.02, else no decision.
+2. a is DEMERGER, SCHEME, RIGHTS, CONSOLIDATION or CAPITAL_REDUCTION → HOLD (always). a is NONE → no decision.
 3. a is DIVIDEND → DIVIDEND (cash = amount).
 4. No announcement: no decision (a large gap with a reachable announcement source and nothing announced is a
    genuine price move).
 
 ## Output
-`replica_decisions.csv`: symbol, date (YYYY-MM-DD), classification (BONUS/SPLIT/DEMERGER/SCHEME/RIGHTS/OTHER/
-DIVIDEND), rule (AUTO_APPLY/HOLD/DIVIDEND/PENDING), factor (6 decimals, blank if none). One row per decision, sorted by
+`replica_decisions.csv`: symbol, date (YYYY-MM-DD), classification (BONUS/SPLIT/DEMERGER/SCHEME/RIGHTS/
+CONSOLIDATION/CAPITAL_REDUCTION/DIVIDEND), rule (AUTO_APPLY/HOLD/DIVIDEND/PENDING), factor (6 decimals, blank if none). One row per decision, sorted by
 date then symbol. In RESULT.md report the counts by rule and by classification, and list any ambiguity in this
 spec and the reading you took.

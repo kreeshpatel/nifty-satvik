@@ -186,6 +186,11 @@ def backfill(start: str, end: str, session=None) -> dict:
         except SourceBlocked as e:
             blocked = str(e)
             break
+        # A missing file for a recent day may just not be published yet: remember "no_file" only for days at
+        # least 3 calendar days old, so a re-run fetches it later (the 2026-11-30 TECHM ex-date was nearly
+        # skipped for good by a run made the day before).
+        if kind == "no_file" and ts >= pd.Timestamp.today().normalize() - pd.Timedelta(days=3):
+            continue
         days[k] = kind
         n[kind if kind in n else "stale_or_empty"] = n.get(kind if kind in n else "stale_or_empty", 0) + 1
         if df is not None:

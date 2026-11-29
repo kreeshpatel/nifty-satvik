@@ -88,3 +88,63 @@ Notes:
     non-events instead, HOLD would fall to about 113.
 
 I have not seen the original engine's numbers, so the side-by-side comparison is for the caller to do.
+
+## Revision 2 (owner hold filter)
+
+Built from the revised `SPEC.md` only, under the same do-not-read list. Run `python replica.py --rev 2` to
+produce `replica_decisions_v2.csv` (3119 rows). The revision 1 path is still in the code: `python replica.py`
+regenerates a `replica_decisions.csv` byte-identical to the first run. Data, window and lookback are unchanged.
+
+### Counts (v2)
+
+By rule: DIVIDEND 2810 · AUTO_APPLY 202 · HOLD 102 · PENDING 5 · total 3119
+
+By classification: DIVIDEND 2810 · SPLIT 112 · BONUS 95 · RIGHTS 79 · DEMERGER 22 · SCHEME 1 ·
+CONSOLIDATION 0 · CAPITAL_REDUCTION 0
+
+| classification | AUTO_APPLY | DIVIDEND | HOLD | PENDING |
+|---|---|---|---|---|
+| BONUS | 93 | 0 | 0 | 2 |
+| SPLIT | 109 | 0 | 0 | 3 |
+| DEMERGER | 0 | 0 | 22 | 0 |
+| SCHEME | 0 | 0 | 1 | 0 |
+| RIGHTS | 0 | 0 | 79 | 0 |
+| DIVIDEND | 0 | 2810 | 0 | 0 |
+
+### What changed from v1, row by row (outer join on symbol, date)
+
+| v1 | v2 | rows | why |
+|---|---|---|---|
+| OTHER HOLD | (no decision) | 264 | AGM, EGM and buyback subjects are now NONE |
+| OTHER HOLD | DIVIDEND | 21 | a separate AGM/EGM row used to outrank the dividend (OTHER 3 < DIVIDEND 4); NONE (9) now ranks below DIVIDEND |
+| (no decision) | DIVIDEND | 189 | same masking as the row above, on days with |g - 1| <= 0.02 |
+| (no decision) | RIGHTS HOLD | 21 | RIGHTS now always HOLDs; these days had |g - 1| <= 0.02 |
+| unchanged | unchanged | 2885 | BONUS, SPLIT, DEMERGER, SCHEME and DIVIDEND rows keep identical rules and factors |
+
+So v1 hid 210 dividend days behind a same-day AGM/EGM row. Revision 2 removes this as a side effect of moving
+NONE to the bottom of the priority list.
+
+The v1 float-boundary row (SHREERAMA 2024-08-29, OTHER, |g - 1| = 0.02 exactly in decimal) is now NONE, so it no
+longer produces a decision. Revision 2 has no float-sensitive boundary left: only the 0.15 and 0.20 tests remain,
+and no row sits near either.
+
+### New ambiguities in Revision 2
+
+1. **CAPITAL_REDUCTION and CONSOLIDATION with no exchange row.** Only BONUS/SPLIT get a missing-g decision. Both
+   capital reductions in the window have no row on the ex-date: MELSTAR 2024-08-16 (BZ trades on 08-12 and 08-19
+   only) and EASTSILK 2024-11-22 (absent). Both therefore produce nothing, and the CAPITAL_REDUCTION count is 0.
+   I read the spec literally. If missing-g rows for these kinds were meant to HOLD or PENDING, add 2 HOLDs.
+   There is no consolidation in the window. The only one in the file is VERTOZ 2025-06-25.
+2. **The rule 5 parenthetical against step 4.** The parenthetical says "AGM, EGM, interest, redemption ... never
+   create an event", but step 4 comes first. So "Annual General Meeting/Dividend - Rs N" is a DIVIDEND (1057 such
+   v2 rows). I applied the steps in their stated order and treated the parenthetical as describing step 5 only. If
+   it were read as a veto on any subject containing those words, these dividends would disappear. No v2 dividend
+   row's subject mentions interest or redemption: unit-trust distributions are not in EQ/BE/BZ.
+3. **Consolidation is classed by keyword with no factor.** A consolidation such as "From Re 1 To Rs 10" is a
+   reverse split with a computable factor of 10. The spec gives it HOLD and does not parse it, and I followed
+   that. No such row falls in the window.
+4. **The RIGHTS/OTHER threshold is gone.** RIGHTS now HOLDs even at g = 1. I took "always" literally, which adds
+   21 rows.
+5. **v1 ambiguities that still apply:** 1 (the strict `bonus A:B` reading; "Bonus Ncrps 1:116" is now NONE, and a
+   loose reading would add +1 BONUS PENDING), 3, 4, 5, 6, 7, 9, 10 and 11. Ambiguity 2 (the 0.02 float edge) and
+   12 (AGM/EGM handling) are resolved by the revision.

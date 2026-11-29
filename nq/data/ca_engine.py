@@ -59,7 +59,8 @@ GAP_TOL = 0.20           # announced ratio F is consistent with the exchange gap
                          # events whose ex-date open sat 11-19% from the adjusted base. NSE's widest daily price
                          # band is 20%, so a genuine ex-date move can reach 20%; the tolerance is that band.
 STD_TOL = 0.03           # PROVISIONAL: the exchange gap is within this of exactly one standard ratio
-MOVE_FLAG = 0.15         # an exchange gap beyond this needs an explanation
+MOVE_FLAG = 0.15         # an exchange gap (or vendor move) beyond this needs an explanation
+SHARE_EVENT_SESSIONS = 10  # GENUINE_MOVE: no share-count-changing event announced within this many sessions
 VENDOR_GAP = 0.15        # vendor close-to-close move that needs an explanation
 VENDOR_DIFF = 0.01       # vendor vs exchange close disagreement
 RELEASE_SESSIONS = 5     # vendor must agree within VENDOR_DIFF this many sessions to leave quarantine
@@ -111,14 +112,16 @@ def parse_announcement(subject: str) -> dict:
             return {"kind": "SPLIT", "factor": split_factor(x, y), "ratio": f"FV {x:g}->{y:g}", "cash": None}
     low = s.lower()
     for word, kind in (("demerger", "DEMERGER"), ("rights", "RIGHTS"), ("scheme", "SCHEME"), ("arangement", "SCHEME"),
-                       ("arrangement", "SCHEME"), ("amalgamation", "SCHEME"), ("capital reduction", "OTHER"),
-                       ("consolidation", "OTHER"), ("buy back", "OTHER"), ("buyback", "OTHER")):
+                       ("arrangement", "SCHEME"), ("amalgamation", "SCHEME"), ("capital reduction", "CAPITAL_REDUCTION"),
+                       ("consolidation", "CONSOLIDATION"), ("buy back", "NONE"), ("buyback", "NONE")):
         if word in low:
             return {"kind": kind, "factor": None, "ratio": None, "cash": None}
     m = _DIV.search(s)
     if m:
         return {"kind": "DIVIDEND", "factor": None, "ratio": None, "cash": float(m.group(1))}
-    return {"kind": "OTHER", "factor": None, "ratio": None, "cash": None}
+    # HOLD FILTER (owner 2026-11-29): only purposes that change the share count or the price create an event.
+    # AGM, EGM, buyback, interest / redemption and anything else unrecognised never do.
+    return {"kind": "NONE", "factor": None, "ratio": None, "cash": None}
 
 
 def announcements_frame(rows: list[dict]) -> pd.DataFrame:
@@ -166,7 +169,7 @@ def _fmt(f):
 def classify(symbol: str, date, f: float | None, ann: dict | None, *, ann_reachable: bool,
              vendor_close: float | None = None, exchange_close: float | None = None,
              vendor_move: float | None = None, last_close: float | None = None,
-             ann2: dict | None = None, provisional: bool = True) -> Decision | None:
+             ann2: dict | None = None, provisional: bool = True, share_event_near: bool = False) -> Decision | None:
     """One (symbol, date). f = the exchange's raw ex-date gap (open / previous close). None = nothing to resolve."""
     d = str(pd.Timestamp(date).date())
     src = {"exchange_gap": None if f is None else round(float(f), 6), "announcement": ann.get("subject") if ann else None,
@@ -191,10 +194,9 @@ def classify(symbol: str, date, f: float | None, ann: dict | None, *, ann_reacha
                         "announced ratio inconsistent with the exchange gap",
                         f"{symbol} {d}: announced {a['subject']!r} (factor {a['factor']:.4f}) but the exchange opened at "
                         f"{f:.4f} x the previous close (implied move {100 * resid:+.1f}%). Which is right?")
-    if a and a["kind"] in ("DEMERGER", "SCHEME", "RIGHTS", "OTHER"):
-        if a["kind"] in ("DEMERGER", "SCHEME") or (f is not None and abs(f - 1) > 0.02):
-            return Decision(symbol, d, a["kind"], "HOLD", f, None, None, src, "non-standard corporate action",
-                            f"{symbol} {d}: {a['subject']!r}, exchange gap {_fmt(f)}. How should the position be treated?")
+    if a and a["kind"] in ("DEMERGER", "SCHEME", "RIGHTS", "CONSOLIDATION", "CAPITAL_REDUCTION"):
+        return Decision(symbol, d, a["kind"], "HOLD", f, None, None, src, "share-count-changing corporate action",
+                        f"{symbol} {d}: {a['subject']!r}, exchange gap {_fmt(f)}. How should the position be treated?")
     if a and a["kind"] == "DIVIDEND":
         return Decision(symbol, d, "DIVIDEND", "DIVIDEND", f, None, a["cash"], src,
                         "cash dividend: credit per share, no price adjustment")
@@ -202,13 +204,21 @@ def classify(symbol: str, date, f: float | None, ann: dict | None, *, ann_reacha
         return Decision(symbol, d, "VENDOR_ERROR", "VENDOR_ERROR", f, None, None, src,
                         f"vendor close disagrees with the exchange by {100 * (vendor_close / exchange_close - 1):+.1f}% "
                         "with no bonus or split announced for this date")
+    # GENUINE_MOVE (owner rule 2026-11-29): a vendor gap > 15% where the vendor and exchange closes agree within 1%
+    # and no share-count-changing event is announced within 10 sessions is a genuine price move; the engine's
+    # corporate-action hold is released automatically (logged).
+    if (vendor_move is not None and abs(vendor_move) > MOVE_FLAG and vendor_close is not None and exchange_close
+            and abs(vendor_close / exchange_close - 1) <= VENDOR_DIFF and ann_reachable and not share_event_near):
+        return Decision(symbol, d, "GENUINE_MOVE", "GENUINE_MOVE", f, None, None, src,
+                        f"vendor moved {100 * vendor_move:+.1f}% with the exchange (closes agree within 1%) and no "
+                        "share-count-changing event within 10 sessions: hold released")
     if big_gap and not ann_reachable:
         std = match_standard(f)
         if std and provisional:
             return Decision(symbol, d, std[0], "PROVISIONAL", std[2], std[1], None, src,
                             "single source: the exchange gap matches a standard ratio and no announcement source "
                             "was reachable; re-confirm next scan")
-        return Decision(symbol, d, std[0] if std else "OTHER", "HOLD", f, std[1] if std else None, None, src,
+        return Decision(symbol, d, std[0] if std else "UNEXPLAINED", "HOLD", f, std[1] if std else None, None, src,
                         "unexplained exchange gap, sources unreachable",
                         f"{symbol} {d}: the exchange opened at {f:.4f} x the previous close, "
                         + (f"matching {std[0]} {std[1]} (PROVISIONAL is off)" if std else "matching no standard ratio")
@@ -279,7 +289,9 @@ def load_config(path: Path = CONFIG) -> dict:
     return cfg
 
 
-_PRIORITY = {"BONUS": 0, "SPLIT": 0, "DEMERGER": 1, "SCHEME": 1, "RIGHTS": 2, "OTHER": 3, "DIVIDEND": 4}
+SHARE_COUNT_KINDS = ("BONUS", "SPLIT", "RIGHTS", "DEMERGER", "SCHEME", "CONSOLIDATION", "CAPITAL_REDUCTION")
+_PRIORITY = {"BONUS": 0, "SPLIT": 0, "DEMERGER": 1, "SCHEME": 1, "CONSOLIDATION": 1, "CAPITAL_REDUCTION": 1,
+             "RIGHTS": 2, "DIVIDEND": 4, "NONE": 9}
 
 
 def _keyed(a: pd.DataFrame | None, names: set) -> dict:
@@ -330,6 +342,24 @@ def decide(names, bhav: pd.DataFrame, ann: pd.DataFrame | None, *, ann_reachable
 
     vendor = vendor or {}
     keys = set(by_key) | set(by_key2)
+    share_dates: dict = {}
+    for kk, v in list(by_key.items()) + list(by_key2.items()):
+        if v["kind"] in SHARE_COUNT_KINDS:
+            share_dates.setdefault(kk[0], set()).add(kk[1])
+    sym_sessions = {sym: list(g["date"]) for sym, g in exchange_factors(bhav[bhav["symbol"].isin(names)]).groupby("symbol")} \
+        if share_dates else {}
+
+    def _share_near(sym, day, n=SHARE_EVENT_SESSIONS):
+        ds = share_dates.get(sym)
+        if not ds:
+            return False
+        sess = sym_sessions.get(sym) or []
+        if day in sess:
+            i = sess.index(day)
+            lo, hi = sess[max(0, i - n)], sess[min(len(sess) - 1, i + n)]
+        else:
+            lo, hi = day - pd.Timedelta(days=15), day + pd.Timedelta(days=15)
+        return any(lo <= x <= hi for x in ds)
     mask = (ef["f"] - 1).abs() > MOVE_FLAG
     mask |= pd.Series([(s, d) in keys for s, d in zip(ef["symbol"], ef["date"])], index=ef.index)
     mask |= ef["symbol"].isin(set(vendor))
@@ -345,7 +375,7 @@ def decide(names, bhav: pd.DataFrame, ann: pd.DataFrame | None, *, ann_reachable
             prev = vs[vs.index < k[1]]
             vm = vc / float(prev.iloc[-1]) - 1 if len(prev) else None
         dec = classify(r.symbol, r.date, float(r.f), an, ann2=an2, ann_reachable=ann_reachable, vendor_close=vc,
-                       provisional=provisional,
+                       provisional=provisional, share_event_near=_share_near(r.symbol, k[1]),
                        exchange_close=float(r.close) * (_div_scale(r.symbol, k[1]) if vc is not None else 1.0),
                        vendor_move=vm, last_close=float(r.last_close))
         if dec:
@@ -398,11 +428,12 @@ def provisional_reverts(events: list[dict], ann: pd.DataFrame, *, ann_reachable:
 
 
 def summary_line(decisions: list[Decision], mode: str) -> str:
-    n = {r: sum(d.rule == r for d in decisions) for r in ("AUTO_APPLY", "PROVISIONAL", "HOLD", "VENDOR_ERROR", "DIVIDEND", "PENDING")}
+    n = {r: sum(d.rule == r for d in decisions) for r in ("AUTO_APPLY", "PROVISIONAL", "HOLD", "VENDOR_ERROR", "DIVIDEND",
+                                                          "PENDING", "GENUINE_MOVE")}
     verb = "would be " if mode == "shadow" else ""
     return (f"corporate actions ({mode}): {n['AUTO_APPLY']} {verb}auto-applied, {n['PROVISIONAL']} {verb}provisional, "
             f"{n['HOLD']} held (owner), {n['VENDOR_ERROR']} vendor errors {verb}quarantined, {n['DIVIDEND']} dividends, "
-            f"{n['PENDING']} announced and pending")
+            f"{n['PENDING']} announced and pending, {n['GENUINE_MOVE']} genuine moves released")
 
 
 # ------------------------------------------------------------------------------------------- audit
@@ -564,6 +595,8 @@ def run_scan(*, names, vendor_ohlcv: dict, positions: dict, scan_as_of, results_
         decisions += provisional_reverts(read_events(results_dir / EVENTS.name), both, ann_reachable=reachable)
         append_events(decisions, mode=cfg["mode"], scan_as_of=out["scan_as_of"], positions=positions,
                       path=results_dir / EVENTS.name)
+        for d in decisions:
+            d.sources["held"] = d.symbol in (positions or {})
         out["decisions"] = [asdict(d) for d in decisions]
         out["owner_questions"] = [d.owner_question for d in decisions if d.owner_question]
         out["summary"] = summary_line(decisions, cfg["mode"])

@@ -97,11 +97,34 @@ def test_vendor_error_quarantine_and_release():
     assert E.vendor_release(pd.concat([agree, pd.Series([1781.0], index=[longer.index[-1]])]), longer, b.date[0])
 
 
-def test_genuine_crash_is_not_a_vendor_error():
-    """APLAPOLLO 2026-11-23: vendor and exchange both fell 21%, f = 1. Nothing to resolve."""
+def test_genuine_crash_is_released_as_genuine_move_not_a_vendor_error():
+    """APLAPOLLO 2026-11-23: vendor and exchange both fell 21%, no share-count event -> GENUINE_MOVE, hold released."""
     b = _bhav("A", [2147.9, 2121.6, 1670.0, 1476.0])
     vendor = b.set_index("date")["close"]
-    assert E.decide(["A"], b, None, ann_reachable=True, vendor={"A": vendor}) == []
+    ds = E.decide(["A"], b, None, ann_reachable=True, vendor={"A": vendor})
+    assert [(d.date, d.rule) for d in ds] == [(str(b.date[2].date()), "GENUINE_MOVE")]
+    assert all(d.rule != "VENDOR_ERROR" for d in ds)
+
+
+def test_genuine_move_is_not_released_near_a_share_count_event():
+    b = _bhav("A", [2147.9, 2121.6, 1670.0, 1476.0, 1480.0, 1490.0])
+    vendor = b.set_index("date")["close"]
+    ann = _ann("A", b.date[5], "Rights 1:7 @ Premium Rs 95 Per Share")      # 3 sessions after the fall
+    ds = E.decide(["A"], b, ann, ann_reachable=True, vendor={"A": vendor})
+    assert all(d.rule != "GENUINE_MOVE" for d in ds)
+    assert any(d.rule == "HOLD" and d.classification == "RIGHTS" for d in ds)
+    assert all(d.rule != "GENUINE_MOVE" for d in E.decide(["A"], b, None, ann_reachable=False, vendor={"A": vendor}))
+
+
+def test_hold_filter_meetings_buybacks_and_interest_never_create_an_event():
+    for subj in ("Annual General Meeting", "Extra Ordinary General Meeting", "Buy Back", "Interest Payment",
+                 "Redemption Of NCD"):
+        assert E.parse_announcement(subj)["kind"] == "NONE", subj
+        b = _bhav("M", [100, 102, 95, 96])
+        assert E.decide(["M"], b, _ann("M", b.date[2], subj), ann_reachable=True) == [], subj
+    assert E.parse_announcement("Capital Reduction")["kind"] == "CAPITAL_REDUCTION"
+    assert E.parse_announcement("Consolidation Of Shares")["kind"] == "CONSOLIDATION"
+    assert E.parse_announcement("Annual General Meeting/Dividend - Rs 3 Per Share")["kind"] == "DIVIDEND"
 
 
 def test_provisional_apply_then_revert():
@@ -171,7 +194,7 @@ def test_summary_line():
     ds = [E.Decision("A", "2026-11-30", "BONUS", "AUTO_APPLY"), E.Decision("T", "2026-11-19", "VENDOR_ERROR", "VENDOR_ERROR")]
     assert E.summary_line(ds, "shadow") == ("corporate actions (shadow): 1 would be auto-applied, 0 would be provisional, "
                                              "0 held (owner), 1 vendor errors would be quarantined, 0 dividends, "
-                                             "0 announced and pending")
+                                             "0 announced and pending, 0 genuine moves released")
 
 
 # ---------------------------------------------------------------------------------------- scan wiring
@@ -220,18 +243,21 @@ def test_cron_pass_never_aborts_and_runs_after_the_paper_book(monkeypatch, tmp_p
     assert main_src.index('hist_df.to_csv(sd / "portfolio_history_weekly.csv"') < main_src.index("run_ca_engine_pass(")
 
 
-def test_health_line_is_amber_in_shadow_and_red_for_a_hold_in_auto(tmp_path):
+def test_alert_levels_red_only_for_held_hold_or_held_vendor_error(tmp_path):
     _scripts()
     import scan_health as H
-    rec = {"mode": "shadow", "summary": "corporate actions (shadow): ...", "reachability": {"bhavcopy": "ok"},
-           "decisions": [{"symbol": "T", "date": "2026-11-17", "rule": "VENDOR_ERROR", "note": "x"},
-                         {"symbol": "D", "date": "2026-11-20", "rule": "HOLD", "owner_question": "D: demerger?"}]}
     p = tmp_path / "ca_shadow.json"
-    p.write_text(json.dumps(rec))
-    assert H.check_ca_engine(p).status == H.AMBER
-    p.write_text(json.dumps(dict(rec, mode="auto")))
-    r = H.check_ca_engine(p)
+
+    def level(decisions):
+        p.write_text(json.dumps({"mode": "shadow", "summary": "s", "reachability": {}, "decisions": decisions}))
+        return H.check_ca_engine(p)
+    unheld = [{"symbol": "T", "date": "2026-11-17", "rule": "VENDOR_ERROR", "note": "x", "sources": {"held": False}},
+              {"symbol": "D", "date": "2026-11-20", "rule": "HOLD", "owner_question": "D: demerger?", "sources": {"held": False}}]
+    assert level(unheld).status == H.AMBER
+    r = level([dict(unheld[1], sources={"held": True})])
     assert r.status == H.RED and any("demerger" in f.message for f in r.findings)
+    assert level([dict(unheld[0], sources={"held": True})]).status == H.RED
+    assert level([{"symbol": "A", "date": "2026-11-23", "rule": "GENUINE_MOVE", "sources": {"held": True}}]).status == H.GREEN
     assert H.check_ca_engine(tmp_path / "absent.json").status == H.AMBER
 
 
@@ -244,3 +270,15 @@ def test_ca_outputs_are_whitelisted_and_committed():
     adds = W.declared_add_paths()["cron-bhanushali-scanner.yml"]
     for f in ("results/ca_events.jsonl", "results/ca_shadow.json"):
         assert f in adds and not W._is_ignored(f)
+
+
+def test_bhavcopy_does_not_remember_a_missing_file_for_a_recent_day(tmp_path, monkeypatch):
+    from nq.data import bhavcopy as BC
+    monkeypatch.setattr(BC, "STORE", tmp_path / "b.parquet")
+    monkeypatch.setattr(BC, "DAYS", tmp_path / "days.json")
+    monkeypatch.setattr(BC, "fetch_day", lambda p, d: ("no_file", None))
+    today = pd.Timestamp.today().normalize()
+    BC.backfill(str((today - pd.Timedelta(days=20)).date()), str(today.date()))
+    days = json.loads((tmp_path / "days.json").read_text())
+    assert all(pd.Timestamp(k) < today - pd.Timedelta(days=3) for k in days)
+    assert days                                           # older weekdays are still remembered

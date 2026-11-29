@@ -300,8 +300,8 @@ def check_ca_engine(path: Path | None = None) -> CheckResult:
     """The corporate-action engine's line (nq/data/ca_engine.py, results/ca_shadow.json).
 
     One line every scan: "corporate actions: N auto-applied, M provisional, K held (owner), J vendor errors
-    quarantined". In SHADOW mode (the shipped default) nothing is applied, so its findings are AMBER: they say
-    what the engine WOULD have done and ask the owner the question for each HOLD. In AUTO mode a HOLD is RED."""
+    quarantined". Findings are AMBER, except a HOLD or a VENDOR_ERROR on a HELD name, which is RED in any mode
+    (owner 2026-11-29)."""
     name = "ca-engine"
     desc = "corporate actions recognised and resolved"
     p = path or ROOT / "results" / "ca_shadow.json"
@@ -314,17 +314,24 @@ def check_ca_engine(path: Path | None = None) -> CheckResult:
         f = Finding(f"check-crashed:{name}", AMBER, f"could not read {p.name}: {exc}")
         return CheckResult(name, desc, AMBER, False, None, [f], note="corporate actions: record unreadable")
     mode = rec.get("mode", "shadow")
-    hold_sev = RED if mode == "auto" else AMBER
+    # ALERT LEVELS (owner 2026-11-29): every finding is AMBER except a HOLD on a held name (it needs the owner)
+    # and a VENDOR_ERROR on a held name, which are RED in any mode.
     fs: list[Finding] = []
     if rec.get("error"):
         fs.append(Finding(f"{name}:error", AMBER, f"corporate-action engine: {rec['error']}"))
     for d in rec.get("decisions") or []:
-        if d.get("rule") == "HOLD":
-            fs.append(Finding(f"{name}:hold:{d.get('symbol')}|{d.get('date')}", hold_sev,
+        held = bool((d.get("sources") or {}).get("held"))
+        rule = d.get("rule")
+        if rule == "HOLD":
+            fs.append(Finding(f"{name}:hold:{d.get('symbol')}|{d.get('date')}", RED if held else AMBER,
                               d.get("owner_question") or f"{d.get('symbol')} {d.get('date')}: held for the owner"))
-        elif d.get("rule") in ("VENDOR_ERROR", "PROVISIONAL", "REVERT"):
-            fs.append(Finding(f"{name}:{d['rule'].lower()}:{d.get('symbol')}|{d.get('date')}", AMBER,
-                              f"{d.get('symbol')} {d.get('date')}: {d['rule']} ({mode}) - {d.get('note')}"))
+        elif rule == "VENDOR_ERROR":
+            fs.append(Finding(f"{name}:vendor_error:{d.get('symbol')}|{d.get('date')}", RED if held else AMBER,
+                              f"{d.get('symbol')} {d.get('date')}: VENDOR_ERROR ({mode}){' on a HELD name' if held else ''}"
+                              f" - {d.get('note')}"))
+        elif rule in ("PROVISIONAL", "REVERT"):
+            fs.append(Finding(f"{name}:{rule.lower()}:{d.get('symbol')}|{d.get('date')}", AMBER,
+                              f"{d.get('symbol')} {d.get('date')}: {rule} ({mode}) - {d.get('note')}"))
     reach = rec.get("reachability") or {}
     note = f"{rec.get('summary')} | sources: " + ", ".join(f"{k} {v}" for k, v in reach.items())
     print(note)
