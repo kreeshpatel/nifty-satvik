@@ -38,7 +38,7 @@ on them.
 | # | data need | verdict | coverage of PIT N500 (2019 → 2024) | point-in-time lag (median / p95) |
 |---|---|---|---|---|
 | 1 | Sector / industry, PIT | **PARTIAL** | 72% → 90% (static labels) | none: today's label applied to every date |
-| 2a | Quarterly results with true filing timestamp (NSE results API + XBRL) | **GO** (listing measured; XBRL line items sampled, not bulk-parsed) | 93% → 95% | 42 d / 92 d after quarter end, timestamp to the second |
+| 2a | Quarterly results with true filing timestamp (NSE results API + XBRL) | **see Phase 0** (superseded 2026-11-29, §2a note; was GO: listing measured, XBRL line items sampled, not bulk-parsed) | 93% → 95% | 42 d / 92 d after quarter end, timestamp to the second |
 | 2b | Annual fundamentals in the repo (`fundamentals_pit_*.pkl`) | **PARTIAL** | 76% → 88% | 90 d / 90 d, a **synthetic** period end + 90 days |
 | 2c | Board-meeting calendar (`_earnings_raw.parquet`) | **GO** (dates only) | 94% → 97% | 41 d / 62 d after quarter end |
 | 3 | Index rebalances: N500, Midcap 150, Midcap150 Momentum 50 | **PARTIAL** | announcements from 2017 (N500, Midcap 150) and from Dec 2022 (Momentum 50) | announced 17 / 42 d before effect (N500); 24 / 31 d (Momentum 50) |
@@ -81,6 +81,11 @@ runs from 2017-09-15 to 2026-06-29, and finding 0011 used it.
 ## 2. Quarterly results with announcement timestamps — GO for timing; line items need an XBRL pull
 
 ### a) NSE `corporates-financial-results` API — GO
+
+> **Superseded 2026-11-29:** the event-level timing (broadcast timestamp to first tradable session) is built in the
+> Phase 0 event panel (`data/events_results.parquet`, `nq/data/fundamentals_q.py::first_tradable_session`, built by
+> `pipelines/build/build_phase0_panels.py events`, PR #218). The 2026-11-18 amendment (joint first-tradable table,
+> verdict criteria) was not applied to this report; 0128 stays closed on differentiation.
 
 **Coverage.**
 - 65,133 filings, broadcast between 2019-01-11 and 2024-06-30.
