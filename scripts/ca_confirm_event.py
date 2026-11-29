@@ -69,7 +69,9 @@ def main(argv=None) -> int:
         checks["vendor_split_feed"] = {k.strftime("%Y-%m-%d"): float(v) for k, v in sp.tail(3).items()}
     except Exception as exc:  # noqa: BLE001
         checks["vendor_split_feed"] = f"{type(exc).__name__}: {exc}"
-    confirmed = checks["exchange_gap"]["ok"] and (checks["nse_listing"]["ok"] or checks["exchange_bc_file"]["ok"])
+    # Owner 2026-11-29: ALL THREE must pass - the exchange gap, the NSE listing and the exchange CA record (bc file).
+    confirmed = checks["exchange_gap"]["ok"] and checks["nse_listing"]["ok"] and checks["exchange_bc_file"]["ok"]
+    print(f"CHECKS gap={checks['exchange_gap']['ok']} listing={checks['nse_listing']['ok']} bc_file={checks['exchange_bc_file']['ok']}")
     print(json.dumps(checks, indent=1, default=str))
     if not confirmed:
         print("NOT CONFIRMED: leave the hold in place and report.")
