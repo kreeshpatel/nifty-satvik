@@ -105,3 +105,67 @@ export function matchesFilter(r, view) {
   if (view === 'window') return r.state === STATE.WINDOW_OPEN;
   return true;
 }
+
+// ── Research design (2026-11-29): this week's calls, status chips, the two record panels ─────────────
+
+/** Today's date in India (YYYY-MM-DD): the window's sessions are NSE dates. */
+export const todayIST = (now = new Date()) =>
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+
+/**
+ * NSE sessions left in the buy window, today included (the record lists the window's sessions from the NSE
+ * calendar, so holidays are already out). null when the record does not list them.
+ */
+export function sessionsLeft(r, today = todayIST()) {
+  if (!Array.isArray(r.window_sessions)) return null;
+  return r.window_sessions.filter((d) => d >= today).length;
+}
+
+/** This week's calls: every WINDOW_OPEN row, by symbol. */
+export const thisWeek = (rows) => (rows || []).filter((r) => r.state === STATE.WINDOW_OPEN)
+  .sort((a, b) => String(a.ticker).localeCompare(String(b.ticker)));
+
+export const CHIP_TIP = {
+  ca: 'Frozen for a corporate-action review (a bonus, split or demerger the price feed may not have adjusted). Left out of every average until it is resolved.',
+  quarantine: 'This week the price feed for this name failed our data checks. No new entry is taken from it until the data heals.',
+  exit: 'The ₹10L book closed this trade, but its exit could not be matched in the archives. It is kept without an exit rather than guessed.',
+  not_filled: {
+    outside_band: 'No session in the buy window opened inside the band.',
+    no_chase_breached: 'Every in-band open was more than 20% above the 44-week average (the no-chase rule).',
+    seats_full: 'The book had no free capital in the buy window.',
+    guard_refused: 'An open qualified, but a guard refused the fill (index membership, a data quarantine, or a restated week).',
+    unknown: 'The records do not settle why this call was not filled.',
+  },
+};
+
+/**
+ * Status chips for a row: [{ key, label, tip, tone }]. "Exit not recorded" appears only when the ₹10L
+ * fields are present (owner view).
+ */
+export function statusChips(r) {
+  const out = [];
+  if (r.state === STATE.NOT_FILLED) {
+    const reason = r.not_filled_reason || 'unknown';
+    out.push({ key: 'nf', label: `Not filled: ${(REASON_LABEL[reason] || REASON_LABEL.unknown).toLowerCase()}`,
+      tip: r.not_filled_detail || CHIP_TIP.not_filled[reason] || CHIP_TIP.not_filled.unknown, tone: '' });
+  }
+  if (r.corporate_action_pending) out.push({ key: 'ca', label: 'Corporate action pending', tip: CHIP_TIP.ca, tone: 'warn' });
+  if (r.vendor_data_quarantined) out.push({ key: 'q', label: 'Vendor data quarantined', tip: CHIP_TIP.quarantine, tone: 'warn' });
+  if (r.book_10l_exit_unrecorded || unrecordedExits(r).length) out.push({ key: 'x', label: 'Exit not recorded', tip: CHIP_TIP.exit, tone: 'warn' });
+  return out;
+}
+
+/**
+ * "Call record" panel: every card acted on inside the band. Average return over filled calls (as the
+ * headline), win rate over closed calls with a return (price return > 0).
+ */
+export function callRecordStats(rows) {
+  const s = summarize(rows);
+  const closed = (rows || []).filter((r) => r.state === STATE.EXITED && hasReturn(r))
+    .map((r) => num(r.price_return_pct)).filter((v) => v != null);
+  return {
+    calls: s.filled, avgReturn: s.avgPrice, open: s.open, closed: s.exited, nAveraged: s.nAveraged,
+    winRate: closed.length ? (closed.filter((v) => v > 0).length / closed.length) * 100 : null,
+    wins: closed.filter((v) => v > 0).length, nClosedScored: closed.length,
+  };
+}

@@ -165,9 +165,8 @@
 .d7 small { font-size: 12px; color: var(--ink-3); font-family: var(--mono); }
 @media (max-width: 640px) {
   .d7-tools { width: 100%; } .d7-tools .seg { flex-shrink: 0; } .d7-find { flex: 1; width: auto; min-width: 0; }
-  .d7-panel:has(#calls-h) :is(th, td):nth-child(2), .d7-panel:has(#calls-h) :is(th, td):nth-child(3),
-  .d7-panel:has(#calls-h) :is(th, td):nth-child(5), .d7-panel:has(#calls-h) :is(th, td):nth-child(7),
-  .d7-panel:has(#calls-h) :is(th, td):nth-child(9) { display: none; }
+  /* class-based, not nth-child: the ₹10L column is owner-only and a not-filled row merges its return cells */
+  .d7-panel:has(#calls-h) .m-hide { display: none; }
 }
 
 /* Company page (v7) */
@@ -235,3 +234,28 @@ html:root body .ns-page .ns-dot { display: none; }
   .tw-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tw-stats > div:nth-child(3) { border-left: 0; } .tw-stats > div:nth-child(n+3) { border-top: 1px solid var(--line); }
 }
+
+/* ── Research design (2026-11-29): this week, record panels, chips, definitions ── */
+.d7-books { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.d7-books > .d7-panel:only-child { grid-column: 1 / -1; }
+.d7-kv-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; padding: 0; }
+.d7-kv-4 > div { display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; border-top: 0; border-left: 1px solid var(--line); }
+.d7-kv-4 > div:first-child { border-left: 0; }
+.d7-kv-4 dt { font-size: 12px; color: var(--ink-3); }
+.d7-kv-4 dd { font-size: 20px; font-weight: 500; }
+.d7-h3 { display: flex; align-items: baseline; gap: 8px; margin: 0; padding: 12px 16px 8px; font-size: 14px; font-weight: 600; border-top: 1px solid var(--line); }
+.d7-bench .d7-empty { padding: 8px 16px 16px; }
+.d7-chips { white-space: normal; }
+.d7-chips > * + * { margin-left: 4px; }
+.d7-chip { position: relative; display: inline-flex; align-items: center; height: 20px; padding: 0 8px; margin: 2px 0;
+  border: 1px solid var(--n4); border-radius: var(--r1); font-size: 12px; color: var(--ink-2); cursor: help; white-space: nowrap; }
+.d7-chip.warn { color: var(--acc); border-color: color-mix(in srgb, var(--acc) 45%, transparent); }
+.d7-chip:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
+.d7-chip[data-tip]:hover::after, .d7-chip[data-tip]:focus::after {
+  content: attr(data-tip); position: absolute; z-index: 20; right: 0; bottom: calc(100% + 6px); width: 280px; white-space: normal;
+  padding: 8px 12px; background: var(--n3); border: 1px solid var(--n4); border-radius: var(--r2); color: var(--ink); font-size: 12px; line-height: 1.4; }
+.d7-defs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 24px; margin: 24px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); font-size: 12px; }
+.d7-defs dt { color: var(--ink); font-weight: 600; }
+.d7-defs dd { margin: 2px 0 0; color: var(--ink-3); }
+@media (max-width: 900px) { .d7-books { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .d7-kv-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .d7-kv-4 > div:nth-child(3) { border-left: 0; } .d7-chip[data-tip]:hover::after, .d7-chip[data-tip]:focus::after { width: 220px; } }
