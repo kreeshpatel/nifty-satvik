@@ -402,3 +402,42 @@ def test_the_cron_writes_trigger_and_fill_for_a_weekly_close_stop():
     assert opn["engine_stop"] == 92.0 and opn["exit_fill_date"] is None and opn["exit_trigger_basis"] is None
     tgt = CR._stop_record(engine_stop=92.0, reason="targets", exit_date="2026-11-16", exit_px=116.0, dates=dates)
     assert tgt["exit_trigger_basis"] == "intraday_limit" and tgt["exit_trigger_date"] == "2026-11-16"
+
+
+# ------------------------------------------------- owner 2026-11-28: a missing stop is RED, never an abort
+def test_a_forward_row_missing_the_engine_stop_shows_red_in_the_health_report(tmp_path):
+    import scan_health as H
+    led = tmp_path / "attribution_ledger.csv"
+    pd.concat([_row(engine_stop=None, engine_stop_source=None),
+               _row(trade_id="Y:2026-11-21", ticker="Y")]).to_csv(led, index=False)
+    r = H.check_stop_record(led)
+    assert r.status == H.RED and [f.key for f in r.findings] == ["stop-record:X:2026-11-21"]
+    green = H.CheckResult("other", "other", H.GREEN, True, 0, [])
+    res = H.run_all([("other", lambda: green), ("stop-record", lambda: H.check_stop_record(led))])
+    assert [x.name for x in res] == ["other", "stop-record"]   # every check ran; nothing skipped
+    assert H.overall(res) == H.RED
+
+
+def test_a_recorded_stop_is_green_and_a_missing_ledger_is_amber_not_a_crash(tmp_path):
+    import scan_health as H
+    led = tmp_path / "attribution_ledger.csv"
+    _row().to_csv(led, index=False)
+    assert H.check_stop_record(led).status == H.GREEN
+    assert H.check_stop_record(tmp_path / "absent.csv").status == H.AMBER
+
+
+def test_a_failing_stop_record_never_aborts_the_scan(tmp_path):
+    """The record is written after signals/history and before analytics/portfolio: it must not raise."""
+    import run_bhanushali_cron as CR
+
+    def boom():
+        raise KeyError("stop0")
+    out = tmp_path / CR.STOP_RECORD_FILE
+    assert CR.write_stop_record(out, boom) is False          # no exception escapes
+    assert out.read_text(encoding="utf-8").strip() == "[]"   # an empty record -> scan health shows the rows RED
+    assert CR.write_stop_record(out, lambda: [{"ticker": "X"}]) is True
+    src = Path(CR.__file__).read_text(encoding="utf-8")
+    main_src = src[src.index("def main("):]
+    assert "write_stop_record(sd / STOP_RECORD_FILE" in main_src
+    assert main_src.index("signals_history_weekly.json\").write_text") < main_src.index("write_stop_record(")
+    assert main_src.index("write_stop_record(") < main_src.index("paper_portfolio_weekly.json\").write_text")

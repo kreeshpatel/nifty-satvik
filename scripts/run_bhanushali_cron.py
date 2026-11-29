@@ -384,6 +384,23 @@ def stop_record_rows(P, out, ledger, generated_at: str) -> list[dict]:
     return rows
 
 
+def write_stop_record(path: Path, build) -> bool:
+    """Write the forward stop record; NEVER abort the scan over it (owner 2026-11-28).
+
+    The record is observation only. If building it raises, an empty list is written and a warning printed, so
+    signals, history, analytics and the paper book still publish; every forward row then lacks a RECORDED engine
+    stop, which scripts/scan_health.py reports RED after the week is committed."""
+    try:
+        rows = build()
+        ok = True
+    except Exception as exc:  # noqa: BLE001 - a reporting record must not withhold the live book
+        print(f"::warning::stop record FAILED ({type(exc).__name__}: {exc}) - empty record written; "
+              "scan health will show the forward rows RED", flush=True)
+        rows, ok = [], False
+    path.write_text(json.dumps(rows, indent=2, default=str), encoding="utf-8")
+    return ok
+
+
 def _record_stop(entry: float, week_low: float) -> float:
     """The stop the RECORD will actually use for a fill at ``entry`` — constitution D5 parity.
 
@@ -1618,8 +1635,7 @@ def main(argv=None) -> int:
                   f"entry {_d['entry']} stop {_d['stop']} ({_d['stop_distance_pct']}% apart)", flush=True)
     (sd / "signals_today_weekly.json").write_text(json.dumps(envelope, indent=2, default=str), encoding="utf-8")
     (sd / "signals_history_weekly.json").write_text(json.dumps(sig_hist, indent=2, default=str), encoding="utf-8")
-    (sd / STOP_RECORD_FILE).write_text(json.dumps(stop_record_rows(P, out_all, led_all, generated_at), indent=2,
-                                                  default=str), encoding="utf-8")
+    write_stop_record(sd / STOP_RECORD_FILE, lambda: stop_record_rows(P, out_all, led_all, generated_at))
     (sd / "signal_analytics_weekly.json").write_text(json.dumps(analytics, indent=2, default=str), encoding="utf-8")
     (sd / "paper_portfolio_weekly.json").write_text(json.dumps(portfolio, indent=2, default=str), encoding="utf-8")
     hist_df.to_csv(sd / "portfolio_history_weekly.csv", index=False)

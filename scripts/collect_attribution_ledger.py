@@ -390,6 +390,18 @@ def build() -> pd.DataFrame:
     return df.sort_values(["signal_date", "ticker"]).reset_index(drop=True) if len(df) else df
 
 
+def missing_engine_stops(df: pd.DataFrame) -> list[str]:
+    """trade_ids of entered forward rows first seen on/after STOP_RECORD_FROM whose engine stop is not RECORDED.
+
+    Shared by holes() (--validate) and scripts/scan_health.py (the weekly health report shows these RED)."""
+    if "as_of_snapshot" not in df or "engine_stop_source" not in df:
+        return []
+    new = df[(df["as_of_snapshot"].astype(str) >= STOP_RECORD_FROM)
+             & (df.get("state", pd.Series("open", index=df.index)) != "not_entered")]
+    bad = new[(new["engine_stop_source"] != "recorded") | new["engine_stop"].isna()]
+    return sorted(bad["trade_id"].astype(str))
+
+
 def holes(df: pd.DataFrame) -> list[str]:
     """Defects only — things that mean a row cannot be read. `--validate` exits non-zero on these.
 
@@ -413,13 +425,10 @@ def holes(df: pd.DataFrame) -> list[str]:
             out.append(f"{n} entered trade(s) with no outcome in the history")
     # FORWARD STOP RECORD: a trade first seen on or after STOP_RECORD_FROM must carry the engine stop the scan
     # wrote. An inferred or missing one is a defect there, not a fallback.
-    if "as_of_snapshot" in df and "engine_stop_source" in df:
-        new = df[(df["as_of_snapshot"].astype(str) >= STOP_RECORD_FROM)
-                 & (df.get("state", pd.Series("open", index=df.index)) != "not_entered")]
-        bad = new[(new["engine_stop_source"] != "recorded") | new["engine_stop"].isna()]
-        if len(bad):
-            out.append(f"{len(bad)} forward row(s) first seen on/after {STOP_RECORD_FROM} without a RECORDED engine "
-                       f"stop ({', '.join(sorted(bad['trade_id'].astype(str)))}) - the scan must write it")
+    bad = missing_engine_stops(df)
+    if bad:
+        out.append(f"{len(bad)} forward row(s) first seen on/after {STOP_RECORD_FROM} without a RECORDED engine "
+                   f"stop ({', '.join(bad)}) - the scan must write it")
     if len(closed):
         n = int(closed["r_multiple"].isna().sum())
         if n:
