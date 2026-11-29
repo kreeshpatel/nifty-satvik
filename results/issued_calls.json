@@ -71,6 +71,16 @@
     "n_closed": 22,
     "ready_closed": 40,
     "too_early": true,
+    "loss_overshoot": {
+      "designed_r": -1.0,
+      "n_losses": 21,
+      "avg_loss_r": -1.451,
+      "overshoot_r": 0.451,
+      "n_stop_exits": 18,
+      "avg_stop_exit_r": -1.556,
+      "stop_gap_cost_r": 0.556,
+      "finding": "0105: intraday stops were tested and cut the edge"
+    },
     "open_partials_unrecorded": 10,
     "ca_pending_excluded": 2,
     "bootstrap": {

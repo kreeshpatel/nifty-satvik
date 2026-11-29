@@ -92,3 +92,13 @@ def test_equity_curve_steps_at_exits_and_marks_open_calls():
 def test_committed_record_headline_matches_its_rows():
     rec = json.loads((ROOT / "results" / "issued_calls.json").read_text(encoding="utf-8"))
     assert rec["risk_summary"] == CM.risk_summary(rec["rows"])
+
+
+def test_loss_overshoot_is_measured_from_the_closed_losses():
+    closed = [dict(r_now=-1.5, exit_reason="stop"), dict(r_now=-1.1, exit_reason="stop"),
+              dict(r_now=-0.8, exit_reason="sma_break"), dict(r_now=0.5, exit_reason="stop_part")]
+    o = CM.loss_overshoot(closed)
+    assert o["n_losses"] == 3 and o["avg_loss_r"] == round((-1.5 - 1.1 - 0.8) / 3, 3)
+    assert o["overshoot_r"] == round(-1.0 - o["avg_loss_r"], 3)
+    assert o["n_stop_exits"] == 2 and o["avg_stop_exit_r"] == -1.3 and o["stop_gap_cost_r"] == 0.3
+    assert CM.loss_overshoot([])["overshoot_r"] is None

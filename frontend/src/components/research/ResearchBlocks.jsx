@@ -94,6 +94,18 @@ export function RiskStats({ label, closed, all, pnl, rod, excessClosed, excessAl
   );
 }
 
+/** "average loss −1.45R vs designed −1R …" — every number from the record's loss_overshoot block. */
+export function LossOvershoot({ o }) {
+  if (!o || o.avg_loss_r == null) return null;
+  const gap = o.stop_gap_cost_r;
+  return (
+    <p className="d7-note" data-testid="loss-overshoot">
+      Average loss <b className="down">{rfmt(o.avg_loss_r)}</b> vs designed {rfmt(o.designed_r)} (n {o.n_losses}): the weekly-close stop fills at
+      Monday’s open (gap cost about {n(o.overshoot_r).toFixed(2)}R per loss{gap != null && o.n_stop_exits ? `; ${n(gap).toFixed(2)}R on the ${o.n_stop_exits} pure stop exits` : ''}). Intraday stops were tested and cut the edge (finding 0105).
+    </p>
+  );
+}
+
 export function CallRecordPanel({ risk, loading }) {
   const r = risk || {};
   return (
@@ -104,6 +116,7 @@ export function CallRecordPanel({ risk, loading }) {
           excessClosed={r.avg_excess_closed_pct} excessAll={r.avg_excess_all_pct} nExcessClosed={r.n_excess_closed} nExcessAll={r.n_excess_all}
           nClosed={r.n_closed} ready={r.ready_closed} tooEarly={r.too_early} />
       )}
+      {!loading && <LossOvershoot o={r.loss_overshoot} />}
       {!loading && r.open_partials_unrecorded > 0 && <p className="d7-note">{r.open_partials_unrecorded} open calls are marked without partial exits (the ledger does not record them for open trades).</p>}
     </section>
   );

@@ -157,6 +157,21 @@ def scored(rows):
     return [r for r in rows if r.get("state") in ("FILLED", "EXITED") and not r.get("corporate_action_pending")]
 
 
+def loss_overshoot(closed: list[dict]) -> dict:
+    """How far losing calls overshoot the designed -1R. The engine's stop is checked on the weekly close and
+    fills at Monday's open, so a loss carries the weekend gap. Measured over every closed loss and over the
+    pure stop exits (exit_reason 'stop'), whose designed loss is exactly -1R."""
+    losses = [float(r["r_now"]) for r in closed if r.get("r_now") is not None and float(r["r_now"]) <= 0]
+    stops = [float(r["r_now"]) for r in closed if r.get("exit_reason") == "stop" and r.get("r_now") is not None]
+    avg = lambda v: round(sum(v) / len(v), 3) if v else None  # noqa: E731
+    al, ast = avg(losses), avg(stops)
+    return {"designed_r": -1.0, "n_losses": len(losses), "avg_loss_r": al,
+            "overshoot_r": round(-1.0 - al, 3) if al is not None else None,
+            "n_stop_exits": len(stops), "avg_stop_exit_r": ast,
+            "stop_gap_cost_r": round(-1.0 - ast, 3) if ast is not None else None,
+            "finding": "0105: intraday stops were tested and cut the edge"}
+
+
 def risk_summary(rows: list[dict]) -> dict:
     sc = scored(rows)
     closed = [r for r in sc if r["state"] == "EXITED"]
@@ -174,6 +189,7 @@ def risk_summary(rows: list[dict]) -> dict:
         "n_excess_closed": sum(r.get("excess_return_pct") is not None for r in closed),
         "n_excess_all": sum(r.get("excess_return_pct") is not None for r in sc),
         "n_closed": n_closed, "ready_closed": READY_CLOSED, "too_early": n_closed < READY_CLOSED,
+        "loss_overshoot": loss_overshoot(closed),
         "open_partials_unrecorded": sum(bool(r.get("r_partials_unrecorded")) for r in sc if r["state"] == "FILLED"),
         "ca_pending_excluded": sum(bool(r.get("corporate_action_pending")) for r in rows),
         "bootstrap": {"resamples": BOOT_N, "seed": BOOT_SEED, "interval": BOOT_CI, "method": "percentile, mean R"},

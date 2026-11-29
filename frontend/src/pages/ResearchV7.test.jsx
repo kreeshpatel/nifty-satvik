@@ -36,6 +36,9 @@ test('the committed record renders and its headline equals the JSON', () => {
   expect(screen.getByTestId('exp-closed').textContent).toContain(R(rs.closed.expectancy_r));
   expect(screen.getByTestId('exp-all').textContent).toContain(R(rs.all.expectancy_r));
   expect(screen.getByTestId('win-pf').textContent).toContain(`${rs.all.win_rate_pct.toFixed(0)}% · ${rs.all.profit_factor.toFixed(2)}`);
+  const lo = rs.loss_overshoot;
+  expect(screen.getByTestId('loss-overshoot').textContent).toContain(`Average loss ${R(lo.avg_loss_r)} vs designed −1.00R (n ${lo.n_losses})`);
+  expect(screen.getByTestId('loss-overshoot').textContent).toContain(`gap cost about ${lo.overshoot_r.toFixed(2)}R per loss; ${lo.stop_gap_cost_r.toFixed(2)}R on the ${lo.n_stop_exits} pure stop exits`);
   expect(screen.getByTestId('too-early').textContent).toContain(`Too early to judge: ${rs.n_closed} of 40 closed calls.`);
   expect(screen.getByTestId('too-early').textContent).toContain('Closed calls skew to losers early: stops exit fast, winners run.');
   // this week's calls: every WINDOW_OPEN row
