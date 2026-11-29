@@ -158,17 +158,5 @@
     "n_fills_matched": 0,
     "fills_source": null,
     "note": "the scan has no read access to the app's fills yet (repository secret LIFECYCLE_FILLS_DB_URL not set)"
-  },
-  "notes": [
-    {
-      "date": "2026-11-29",
-      "strategy": "live_swing",
-      "kind": "corrected_nav_note",
-      "note": "₹10L book NAV corrected for vendor TECHM error (2026-11-19..27) and GRAPHITE vendor-price entry: corrected cum return -8.64% (B, TECHM re-marked) / -8.75% (C, B and without GRAPHITE) vs recorded -18.57%; max DD (weekly record method) 12.65% / 12.65% vs recorded 21.90%, current DD 12.37% / 12.47% vs 21.90%; band percentile 5th-25th at the 26w horizon for B and C (recorded: below 5th); status AMBER for B and C (recorded RED, provisional week 22 of 26); recorded status unchanged pending owner",
-      "source": "results/brain/position_log.csv.gz and results/portfolio_history_weekly.csv, scored with pipelines/lifecycle/core.py classify/return_percentile against forward/bands/live_swing_bands_2026-11-13.json",
-      "proxy": "TECHM exchange price 2026-11-19..27 proxied by vendor mark x 2 (vendor applied the 1:1 bonus, ex 2026-11-30, early); cross-checked: 2 x 873.10 = 1746.2 equals the engine's 11-20 archive mark; NSE bhavcopy unreachable from this environment",
-      "recorded_status_changed": false,
-      "report": "measure/10l-corrected-nav (scratch REPORT.md)"
-    }
-  ]
+  }
 }
