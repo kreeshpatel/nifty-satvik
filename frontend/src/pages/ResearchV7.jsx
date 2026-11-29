@@ -19,7 +19,7 @@ import { Link } from 'react-router-dom';
 import useIssuedCalls from '@/hooks/queries/useIssuedCalls';
 import Spark from '@/components/charts/Spark';
 import { DISCLAIMER } from '@/lib/signalCopy';
-import { STATE, FILTERS, outcome, returnCell, summarize, sortRows, matchesFilter, hasReturn, bookLabel } from '@/lib/issuedCalls';
+import { STATE, FILTERS, outcome, returnCell, summarize, sortRows, matchesFilter, hasReturn, bookLabel, unrecordedExits } from '@/lib/issuedCalls';
 import '@/styles/dashboard-v5.css';
 
 const MINUS = '−';
@@ -57,7 +57,11 @@ function Row({ r, latestWeek }) {
       <th scope="row"><Link to={`/stock/${encodeURIComponent(r.ticker)}`}>{r.ticker}</Link>{r.issued_date === latestWeek && <span className="d7-flag">New</span>}</th>
       <td className="d7-muted" data-num>{dmy(r.issued_date)}</td>
       <td className="d7-muted" data-num>{filled ? dmy(r.entry_date) : r.state === STATE.WINDOW_OPEN ? <span className="d7-qty">until {dmy(r.buy_window_end)}</span> : '—'}</td>
-      <td className="d7-muted">{filled ? bookLabel(r.book_10l_held) : '—'}</td>
+      <td className="d7-muted">{filled || r.book_10l_held ? bookLabel(r.book_10l_held) : '—'}
+        {unrecordedExits(r).map((t) => (
+          <span key={t.trade_id} className="d7-qty" title={t.mismatch || undefined}>Exit not recorded{(r.book_10l || []).length > 1 ? ` (${dmy(t.entry_date)} fill)` : ''}</span>
+        ))}
+      </td>
       <td className="r" data-num>{filled ? fmt(r.fill_price) : <span className="d7-qty">{fmt(r.band_low)}–{fmt(r.band_high)}</span>}</td>
       <td className="r" data-num>{filled ? <>{fmt(last)}<span className="d7-qty">{isOpen ? 'latest close' : dmy(r.exit_date)}</span></> : '—'}</td>
       <td className="r d7-muted" data-num>{filled ? (r.sessions ?? '—') : '—'}</td>

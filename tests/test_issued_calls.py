@@ -177,3 +177,15 @@ def test_committed_record_is_consistent():
     assert all(r["not_filled_reason"] in IC.REASONS for r in rows if r["state"] == "NOT_FILLED")
     assert all(r["price_return_pct"] is None for r in rows if r["state"] in ("NOT_FILLED", "WINDOW_OPEN"))
     assert rec["summary"] == IC.summarize(rows)
+
+
+def test_book_10l_join_flags_unrecorded_exits_and_counts_a_not_filled_call_as_taken():
+    trades = {"B:2026-11-17": {"trade_id": "B:2026-11-17", "ticker": "B", "entry_date": "2026-11-17", "entry": 100.0,
+                               "exit_price": None, "exit_reason": "exit_unknown: archived fill matches no ledger row"},
+              "A:2026-11-16": {"trade_id": "A:2026-11-16", "ticker": "A", "entry_date": "2026-11-16", "entry": 100.0,
+                               "exit_price": 95.0, "exit_reason": "stop"}}
+    rows = _rows(book_10l=set(), paper_trades=trades)
+    assert rows["B"]["state"] == "NOT_FILLED" and rows["B"]["book_10l_held"] is True
+    assert rows["B"]["book_10l_exit_unrecorded"] is True and rows["B"]["book_10l"][0]["exit_recorded"] is False
+    assert rows["A"]["book_10l_exit_unrecorded"] is False
+    assert rows["C"]["book_10l_held"] is False and rows["C"]["book_10l"] is None

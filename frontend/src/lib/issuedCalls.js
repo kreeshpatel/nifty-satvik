@@ -34,6 +34,12 @@ const num = (v) => (v == null || v === '' || Number.isNaN(Number(v)) ? null : Nu
 /** "In ₹10L book" cell: Yes / No, or — when the record does not say. */
 export const bookLabel = (v) => (v === true ? 'Yes' : v === false ? 'No' : '—');
 
+/**
+ * The ₹10L closed trades for this call whose exit is not on record (results/paper_trades_10l.jsonl keeps them
+ * with exit = null rather than dropping or guessing). The page says "Exit not recorded" for each.
+ */
+export const unrecordedExits = (r) => (r.book_10l || []).filter((t) => !t.exit_recorded);
+
 export const isFilled = (r) => r.state === STATE.FILLED || r.state === STATE.EXITED;
 
 /** Whether the row's return may be shown and averaged. */

@@ -6,7 +6,8 @@
   "definitions": {
     "issued_date": "the Friday the call was published (the card's signal_date)",
     "entry_date": "the call record's fill (the uncapped signal ledger: every card acted on inside the band)",
-    "book_10l_held": "whether the Rs 10L paper book also held the call (its daily position log)",
+    "book_10l_held": "whether the Rs 10L paper book also took the call (its position log or its closed-trade record)",
+    "book_10l": "the Rs 10L closed trade for this call from results/paper_trades_10l.jsonl; exit_recorded false = 'Exit not recorded'",
     "price_return_pct": "(exit or last price) / fill price - 1",
     "total_return_pct": "price return + cash dividends per share with ex-date in (entry, exit-or-as_of], / fill price",
     "sessions": "NSE sessions from entry to exit (or as_of), both inclusive",
@@ -64,6 +65,8 @@
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -101,7 +104,9 @@
       "sessions": 16,
       "corporate_action_pending": false,
       "ca_hold": null,
-      "book_10l_held": false,
+      "book_10l_held": true,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -139,7 +144,22 @@
       "sessions": null,
       "corporate_action_pending": false,
       "ca_hold": null,
-      "book_10l_held": null,
+      "book_10l_held": true,
+      "book_10l": [
+        {
+          "trade_id": "HEG:2026-07-28",
+          "entry_date": "2026-07-28",
+          "entry": 653.0,
+          "exit_date": null,
+          "exit_price": null,
+          "exit_reason": "exit_unknown: archived fill matches no ledger row",
+          "r_multiple": null,
+          "provenance": "inferred",
+          "mismatch": "the ledger filled HEG on 2026-07-27 @ 650.0 (a day apart; the capped book filled later @ 653.0), and that ledger trade was dropped by a rebuild after 2026-09-25",
+          "exit_recorded": false
+        }
+      ],
+      "book_10l_exit_unrecorded": true,
       "state_history": [
         {
           "state": "NOT_FILLED",
@@ -178,6 +198,8 @@
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -216,6 +238,8 @@
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "FILLED",
@@ -253,7 +277,9 @@
       "sessions": null,
       "corporate_action_pending": false,
       "ca_hold": null,
-      "book_10l_held": null,
+      "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "NOT_FILLED",
@@ -292,6 +318,8 @@
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -330,6 +358,8 @@
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "FILLED",
@@ -367,7 +397,9 @@
       "sessions": null,
       "corporate_action_pending": false,
       "ca_hold": null,
-      "book_10l_held": null,
+      "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "NOT_FILLED",
@@ -406,6 +438,8 @@
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -443,7 +477,9 @@
       "sessions": null,
       "corporate_action_pending": false,
       "ca_hold": null,
-      "book_10l_held": null,
+      "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "NOT_FILLED",
@@ -482,6 +518,8 @@
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "FILLED",
@@ -520,6 +558,8 @@
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -558,6 +598,8 @@
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "FILLED",
@@ -603,6 +645,8 @@
         "why": "close -21.3% vs the prior close with no registered corporate action \u2014 frozen for review: register the event, or record the move as genuine"
       },
       "book_10l_held": true,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "FILLED",
@@ -641,6 +685,8 @@
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -679,6 +725,8 @@
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -717,6 +765,8 @@
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": true,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "FILLED",
@@ -755,6 +805,8 @@
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -793,6 +845,8 @@
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -831,6 +885,8 @@
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -869,6 +925,8 @@
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -907,6 +965,8 @@
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -945,6 +1005,8 @@
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -983,6 +1045,8 @@
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -1021,6 +1085,8 @@
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -1058,7 +1124,34 @@
       "sessions": 10,
       "corporate_action_pending": false,
       "ca_hold": null,
-      "book_10l_held": false,
+      "book_10l_held": true,
+      "book_10l": [
+        {
+          "trade_id": "CHOLAFIN:2026-09-14",
+          "entry_date": "2026-09-14",
+          "entry": 1845.9,
+          "exit_date": null,
+          "exit_price": null,
+          "exit_reason": "exit_unknown: archived fill matches no ledger row",
+          "r_multiple": null,
+          "provenance": "inferred",
+          "mismatch": "2026-09-14 is not an NSE session (a closed-market bar, later purged); the ledger fills CHOLAFIN on 2026-09-15 @ 1834.8, not 2026-09-14 @ 1845.9",
+          "exit_recorded": false
+        },
+        {
+          "trade_id": "CHOLAFIN:2026-09-15",
+          "entry_date": "2026-09-15",
+          "entry": 1834.8,
+          "exit_date": "2026-09-28",
+          "exit_price": 1655.0,
+          "exit_reason": "stop",
+          "r_multiple": -4.53,
+          "provenance": "inferred",
+          "mismatch": null,
+          "exit_recorded": true
+        }
+      ],
+      "book_10l_exit_unrecorded": true,
       "state_history": [
         {
           "state": "EXITED",
@@ -1097,6 +1190,8 @@
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "FILLED",
@@ -1135,6 +1230,8 @@
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -1172,7 +1269,9 @@
       "sessions": null,
       "corporate_action_pending": false,
       "ca_hold": null,
-      "book_10l_held": null,
+      "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "NOT_FILLED",
@@ -1211,6 +1310,21 @@
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": true,
+      "book_10l": [
+        {
+          "trade_id": "POWERINDIA:2026-09-21",
+          "entry_date": "2026-09-21",
+          "entry": 32480.0,
+          "exit_date": "2026-10-19",
+          "exit_price": 28990.0,
+          "exit_reason": "stop",
+          "r_multiple": -1.23,
+          "provenance": "inferred",
+          "mismatch": null,
+          "exit_recorded": true
+        }
+      ],
+      "book_10l_exit_unrecorded": false,
       "state_history": [
         {
           "state": "EXITED",
@@ -1249,6 +1363,8 @@
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -1287,6 +1403,21 @@
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": true,
+      "book_10l": [
+        {
+          "trade_id": "OBEROIRLTY:2026-09-28",
+          "entry_date": "2026-09-28",
+          "entry": 1854.9,
+          "exit_date": null,
+          "exit_price": null,
+          "exit_reason": "exit_unknown: archived fill matches no ledger row",
+          "r_multiple": null,
+          "provenance": "inferred",
+          "mismatch": "same fill date, but the ledger's price is 1852.62 vs 1854.9 archived (the series was re-based after the fill)",
+          "exit_recorded": false
+        }
+      ],
+      "book_10l_exit_unrecorded": true,
       "state_history": [
         {
           "state": "EXITED",
@@ -1325,6 +1456,8 @@
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "FILLED",
@@ -1363,6 +1496,8 @@
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "FILLED",
@@ -1401,6 +1536,8 @@
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -1446,6 +1583,8 @@
         "why": "open -50.7% vs the prior close with no registered corporate action \u2014 frozen for review: register the event, or record the move as genuine"
       },
       "book_10l_held": true,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "FILLED",
@@ -1484,6 +1623,8 @@
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "FILLED",
@@ -1522,6 +1663,8 @@
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "FILLED",
@@ -1559,7 +1702,9 @@
       "sessions": null,
       "corporate_action_pending": false,
       "ca_hold": null,
-      "book_10l_held": null,
+      "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "NOT_FILLED",
@@ -1597,7 +1742,9 @@
       "sessions": null,
       "corporate_action_pending": false,
       "ca_hold": null,
-      "book_10l_held": null,
+      "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "NOT_FILLED",
@@ -1635,7 +1782,9 @@
       "sessions": null,
       "corporate_action_pending": false,
       "ca_hold": null,
-      "book_10l_held": null,
+      "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "NOT_FILLED",
@@ -1674,6 +1823,8 @@
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "FILLED",
@@ -1712,6 +1863,8 @@
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "FILLED",
@@ -1750,6 +1903,8 @@
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "FILLED",
@@ -1788,6 +1943,8 @@
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "FILLED",
@@ -1826,6 +1983,8 @@
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "FILLED",
@@ -1863,7 +2022,9 @@
       "sessions": null,
       "corporate_action_pending": false,
       "ca_hold": null,
-      "book_10l_held": null,
+      "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "WINDOW_OPEN",
@@ -1901,7 +2062,9 @@
       "sessions": null,
       "corporate_action_pending": false,
       "ca_hold": null,
-      "book_10l_held": null,
+      "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "WINDOW_OPEN",
@@ -1939,7 +2102,9 @@
       "sessions": null,
       "corporate_action_pending": false,
       "ca_hold": null,
-      "book_10l_held": null,
+      "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "WINDOW_OPEN",
@@ -1977,7 +2142,9 @@
       "sessions": null,
       "corporate_action_pending": false,
       "ca_hold": null,
-      "book_10l_held": null,
+      "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
       "state_history": [
         {
           "state": "WINDOW_OPEN",

@@ -1,4 +1,13 @@
-import { outcome, returnCell, summarize, sortRows, matchesFilter, hasReturn, bookLabel } from './issuedCalls';
+import { outcome, returnCell, summarize, sortRows, matchesFilter, hasReturn, bookLabel, unrecordedExits } from './issuedCalls';
+
+test('a ₹10L trade with no exit on record is surfaced, never dropped', () => {
+  const r = { book_10l_held: true, book_10l: [
+    { trade_id: 'X:2026-09-14', entry_date: '2026-09-14', exit_recorded: false, exit_price: null },
+    { trade_id: 'X:2026-09-15', entry_date: '2026-09-15', exit_recorded: true, exit_price: 95 },
+  ] };
+  expect(unrecordedExits(r).map((t) => t.trade_id)).toEqual(['X:2026-09-14']);
+  expect(unrecordedExits({})).toEqual([]);
+});
 
 test('In ₹10L book reads yes / no / unknown', () => {
   expect(bookLabel(true)).toBe('Yes');

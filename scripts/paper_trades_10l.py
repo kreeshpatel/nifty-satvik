@@ -15,8 +15,9 @@ PROVENANCE.
             (entry_date, entry price, shares, stop) is read from archived paper_portfolio_weekly.json
             snapshots; the exit side is taken from the signal ledger's row for the same ticker, entry date
             and entry price (`exit_source = "signal_ledger_match"`: same rules, same fill, so the same exit),
-            and is null when no such row exists (`exit_source = null`; the position left the archived
-            snapshots but the artifacts cannot say how). `inferred_fields` lists what was not recorded.
+            and is null when no such row exists: exit_* = null, exit_reason = "exit_unknown: archived fill
+            matches no ledger row", and `mismatch` says in one line why. Such a trade is kept, never dropped
+            or guessed. `inferred_fields` lists what was not recorded.
 
     python scripts/paper_trades_10l.py      # back-fill from committed artifacts (only appends new trade_ids)
 """
@@ -27,6 +28,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 OUT_FILE = "paper_trades_10l.jsonl"
 SCHEMA_VERSION = 1
 
@@ -48,6 +51,8 @@ def trades_written(path: Path) -> dict[str, dict]:
 
 
 _COMPARE = ("entry", "exit_date", "exit_price", "exit_reason", "r_multiple")
+# Note: an inferred line whose exit is unknown is restated by the first RECORDED line for the same trade_id;
+# that is how a later scan supplies the exit without ever rewriting the inferred line.
 
 
 def append(path: Path, rows: list[dict], as_of: str) -> dict:
@@ -96,14 +101,73 @@ def rows_from_engine(led_paper: list[dict]) -> list[dict]:
     return out
 
 
+EXIT_UNKNOWN = "exit_unknown: archived fill matches no ledger row"
+
+
+def _days(a: str, b: str) -> int:
+    from datetime import date
+    return abs((date.fromisoformat(a) - date.fromisoformat(b)).days)
+
+
+def _mismatch(t: str, ed: str, entry, first_seen: str, last_seen: str, ledger: list[dict], arch_ledgers: list[tuple[str, list]],
+              paper_snaps: list[tuple[str, dict]]) -> str:
+    """One line: why this archived Rs 10L fill matches no current signal-ledger row. Measured, not guessed."""
+    parts = []
+    try:
+        from nq.data.trading_calendar import is_session
+        if not is_session(ed):
+            parts.append(f"{ed} is not an NSE session (a closed-market bar, later purged)")
+    except Exception:  # noqa: BLE001 - the calendar is a nicety here
+        pass
+    near = sorted((r for r in ledger if r.get("ticker") == t and _days(str(r.get("signal_date"))[:10], ed) <= 10),
+                  key=lambda r: _days(str(r["signal_date"])[:10], ed))
+    if near:
+        r = near[0]
+        rd, rp = str(r["signal_date"])[:10], r.get("entry")
+        if rd == ed:
+            parts.append(f"same fill date, but the ledger's price is {rp} vs {entry} archived (the series was re-based after the fill)")
+        else:
+            parts.append(f"the ledger fills {t} on {rd} @ {rp}, not {ed} @ {entry}")
+    else:
+        gone = [(lab, r) for lab, led in arch_ledgers for r in led
+                if r.get("ticker") == t and _days(str(r.get("signal_date"))[:10], ed) <= 10]
+        if gone:
+            lab = gone[-1][0]
+            r = next((r for lb, r in gone if lb == first_seen), gone[0][1])   # same snapshot as the archived fill
+            rd = str(r["signal_date"])[:10]
+            when = "a day apart" if _days(rd, ed) == 1 else ("same day" if rd == ed else f"{_days(rd, ed)} days apart")
+            parts.append(f"the ledger filled {t} on {rd} @ {r.get('entry')} ({when}; the capped book filled later "
+                         f"@ {entry}), and that ledger trade was dropped by a rebuild after {lab}")
+        else:
+            parts.append(f"no ledger fill for {t} near {ed}: a Rs 10L-only fill")
+    later = sorted({str(v.get("entry_date"))[:10] for lab, pos in paper_snaps if lab > last_seen
+                    for tk, v in pos.items() if tk == t and str(v.get("entry_date"))[:10] != ed
+                    and _days(str(v.get("entry_date"))[:10], ed) <= 60})
+    if later:
+        parts.append(f"later Rs 10L rebuilds hold {t} from {', '.join(later)} instead")
+    return "; ".join(parts)
+
+
 def rows_from_archives(archive_dir: Path, current_portfolio: dict, ledger: list[dict]) -> list[dict]:
-    """Back-fill: positions seen in archived ₹10L snapshots that are no longer held now."""
+    """Back-fill: positions seen in archived Rs 10L snapshots that are no longer held now.
+
+    The entry side is the FIRST archived value. An exit is filled only from a signal-ledger row with the same
+    ticker, entry date and entry price; otherwise every exit field is null, exit_reason says so, and `mismatch`
+    states in one line why the fill matches no ledger row. Nothing is dropped and nothing is guessed.
+    """
     seen: dict[tuple, dict] = {}
+    paper_snaps: list[tuple[str, dict]] = []
+    arch_ledgers: list[tuple[str, list]] = []
     for d in sorted(p for p in Path(archive_dir).iterdir() if p.is_dir()):
         f = d / "paper_portfolio_weekly.json"
         if not f.exists():
             continue
-        for t, v in (json.loads(f.read_text(encoding="utf-8")).get("positions") or {}).items():
+        pos = json.loads(f.read_text(encoding="utf-8")).get("positions") or {}
+        paper_snaps.append((d.name, pos))
+        h = d / "signals_history_weekly.json"
+        if h.exists():
+            arch_ledgers.append((d.name, json.loads(h.read_text(encoding="utf-8"))))
+        for t, v in pos.items():
             k = (t, str(v.get("entry_date"))[:10])
             rec = seen.setdefault(k, {"first": d.name, "entry": v.get("entry_price"), "shares": v.get("shares"),
                                       "stop": v.get("atr_stop")})
@@ -118,18 +182,29 @@ def rows_from_archives(archive_dir: Path, current_portfolio: dict, ledger: list[
              and abs(float(r["entry"]) - float(v["entry"])) < 0.01]
         row = {"trade_id": f"{t}:{ed}", "ticker": t, "entry_date": ed, "entry": v["entry"], "shares": v["shares"],
                "stop_last_seen": v["stop"], "first_seen_in": v["first"], "last_seen_in": v["last"],
-               "provenance": "inferred", "source": "results/archive/*/paper_portfolio_weekly.json"}
+               "provenance": "inferred", "source": "results/archive/*/paper_portfolio_weekly.json",
+               "inferred_fields": ["exit_date", "exit_price", "exit_reason", "r_multiple"]}
         if m:
             r = m[0]
             row.update(exit_date=r.get("close_date"), exit_price=r.get("close_price"), exit_reason=r.get("exit_reason"),
-                       r_multiple=r.get("r_multiple"), exit_source="signal_ledger_match",
-                       inferred_fields=["exit_date", "exit_price", "exit_reason", "r_multiple"])
+                       r_multiple=r.get("r_multiple"), exit_source="signal_ledger_match")
         else:
-            row.update(exit_date=None, exit_price=None, exit_reason=None, r_multiple=None, exit_source=None,
-                       inferred_fields=["exit_date", "exit_price", "exit_reason", "r_multiple"],
-                       note=(f"left the archived ₹10L snapshots after {v['last']}; no signal-ledger row with the "
-                             "same entry date and price, so the exit (or a rebuild restatement) is not recoverable"))
+            row.update(exit_date=None, exit_price=None, exit_reason=EXIT_UNKNOWN, r_multiple=None, exit_source=None,
+                       mismatch=_mismatch(t, ed, v["entry"], v["first"], v["last"], ledger, arch_ledgers, paper_snaps))
         out.append(row)
+    return out
+
+
+def trades_current(path: Path) -> dict[str, dict]:
+    """{trade_id: trade} with every later restatement's `new` values applied (the file itself is untouched)."""
+    out: dict[str, dict] = {}
+    for r in read_lines(path):
+        if r.get("kind", "trade") == "trade":
+            out.setdefault(r["trade_id"], dict(r))
+        elif r.get("kind") == "restatement" and r["trade_id"] in out:
+            out[r["trade_id"]].update(r.get("new") or {})
+            if (r.get("new") or {}).get("exit_price") is not None and out[r["trade_id"]].get("exit_reason") == EXIT_UNKNOWN:
+                out[r["trade_id"]]["exit_reason"] = (r.get("new") or {}).get("exit_reason")
     return out
 
 

@@ -1672,8 +1672,8 @@ def main(argv=None) -> int:
     (sd / "signals_today_weekly.json").write_text(json.dumps(envelope, indent=2, default=str), encoding="utf-8")
     (sd / "signals_history_weekly.json").write_text(json.dumps(sig_hist, indent=2, default=str), encoding="utf-8")
     write_stop_record(sd / STOP_RECORD_FILE, lambda: stop_record_rows(P, out_all, led_all, generated_at))
+    write_paper_trades(sd, led_paper, generated_at)            # first: the issued-calls record joins it
     write_issued_calls(sd, envelope, sig_hist, generated_at, P, plog)
-    write_paper_trades(sd, led_paper, generated_at)
     (sd / "signal_analytics_weekly.json").write_text(json.dumps(analytics, indent=2, default=str), encoding="utf-8")
     (sd / "paper_portfolio_weekly.json").write_text(json.dumps(portfolio, indent=2, default=str), encoding="utf-8")
     hist_df.to_csv(sd / "portfolio_history_weekly.csv", index=False)

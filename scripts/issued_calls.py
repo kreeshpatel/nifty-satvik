@@ -60,7 +60,7 @@ ISSUED_FIELDS = ("ticker", "issued_date", "buy_window_start", "buy_window_end", 
                  "card_entry", "stop", "target", "crs_rank", "ext_pct_over_sma44", "first_seen_in")
 OUTCOME_FIELDS = ("state", "not_filled_reason", "not_filled_detail", "entry_date", "fill_price", "exit_date", "exit_price",
                   "exit_reason", "last_price", "price_return_pct", "dividends_ps", "total_return_pct",
-                  "r_multiple", "sessions", "corporate_action_pending", "ca_hold", "book_10l_held")
+                  "r_multiple", "sessions", "corporate_action_pending", "ca_hold", "book_10l_held", "book_10l", "book_10l_exit_unrecorded")
 
 
 # ── inputs ────────────────────────────────────────────────────────────────────────────────────────────
@@ -191,7 +191,8 @@ def build_rows(snapshots: list[tuple[str, dict]], ledger: list[dict], as_of: str
                opens: dict[str, list[tuple[str, float]]] | None = None,
                dividends: dict[str, list[tuple[str, float]]] | None = None,
                ca_pending: dict[str, dict] | None = None,
-               book_10l: set[tuple[str, str]] | None = None) -> list[dict]:
+               book_10l: set[tuple[str, str]] | None = None,
+               paper_trades: dict[str, dict] | None = None) -> list[dict]:
     """One row per issued card. Pure: every input is passed in.
 
     snapshots  [(label, envelope)] in chronological order (archives, then the scan's own envelope)
@@ -201,6 +202,8 @@ def build_rows(snapshots: list[tuple[str, dict]], ledger: list[dict], as_of: str
     dividends  {ticker: [(ex_date, rupees)]}
     ca_pending {ticker: ca_hold} for held names frozen by the engine's corporate-action hold
     book_10l   {(ticker, entry_date)} the ₹10L capital book held (None => not reported)
+    paper_trades {trade_id: trade} from results/paper_trades_10l.jsonl (current values), joined by ticker and an
+               entry date in (issued_date, buy_window_end]; a trade whose exit is unknown is shown as such
     """
     opens, dividends, ca_pending = opens or {}, dividends or {}, ca_pending or {}
     rows = []
@@ -249,11 +252,30 @@ def build_rows(snapshots: list[tuple[str, dict]], ledger: list[dict], as_of: str
             if not closed and card["ticker"] in ca_pending:
                 row["corporate_action_pending"] = True
                 row["ca_hold"] = ca_pending[card["ticker"]]
-            if book_10l is not None:
-                row["book_10l_held"] = (card["ticker"], ed) in book_10l
+        _join_book_10l(row, book_10l, paper_trades)
         rows.append(row)
     rows.sort(key=lambda r: (r["issued_date"], r["ticker"]))
     return rows
+
+
+def _join_book_10l(row: dict, book_10l, paper_trades) -> None:
+    """Did the ₹10L book take this call? From its position log and its closed-trade record (either suffices).
+
+    `book_10l` lists EVERY ₹10L closed trade whose entry date falls in (issued_date, buy_window_end], oldest first,
+    each with exit_recorded; `book_10l_exit_unrecorded` is true when any of them has no exit on record.
+    """
+    t, lo, hi = row["ticker"], row["issued_date"], row["buy_window_end"]
+    trades = sorted((v for v in (paper_trades or {}).values()
+                     if v.get("ticker") == t and lo < str(v.get("entry_date")) <= hi), key=lambda v: v["entry_date"])
+    if trades:
+        row["book_10l"] = [dict({k: v.get(k) for k in ("trade_id", "entry_date", "entry", "exit_date", "exit_price",
+                                                       "exit_reason", "r_multiple", "provenance", "mismatch")},
+                                exit_recorded=v.get("exit_price") is not None) for v in trades]
+        row["book_10l_exit_unrecorded"] = any(not x["exit_recorded"] for x in row["book_10l"])
+    if book_10l is None and paper_trades is None:
+        return
+    in_log = any(tk == t and lo < d <= hi for tk, d in (book_10l or ()))
+    row["book_10l_held"] = bool(in_log or trades)
 
 
 def merge_append_only(prior: list[dict], new: list[dict], as_of: str) -> list[dict]:
@@ -328,7 +350,8 @@ def build_record(snapshots, ledger, as_of, prior_rows=None, **kw) -> dict:
         "definitions": {
             "issued_date": "the Friday the call was published (the card's signal_date)",
             "entry_date": "the call record's fill (the uncapped signal ledger: every card acted on inside the band)",
-            "book_10l_held": "whether the Rs 10L paper book also held the call (its daily position log)",
+            "book_10l_held": "whether the Rs 10L paper book also took the call (its position log or its closed-trade record)",
+            "book_10l": "the Rs 10L closed trade for this call from results/paper_trades_10l.jsonl; exit_recorded false = 'Exit not recorded'",
             "price_return_pct": "(exit or last price) / fill price - 1",
             "total_return_pct": "price return + cash dividends per share with ex-date in (entry, exit-or-as_of], / fill price",
             "sessions": "NSE sessions from entry to exit (or as_of), both inclusive",
@@ -372,7 +395,7 @@ def write_from_scan(sd: Path, envelope: dict, sig_hist: list, generated_at: str,
         book = book_10l_entries(pd.DataFrame(plog, columns=["date", "tkr", "entry"]))
     prior = read_prior(Path(sd) / OUT_FILE)
     rec = build_record(snaps, sig_hist, generated_at, prior, opens=opens, dividends=load_dividends(),
-                       ca_pending=_ca_pending(envelope), book_10l=book)
+                       ca_pending=_ca_pending(envelope), book_10l=book, paper_trades=_paper_trades(sd))
     write_record(Path(sd) / OUT_FILE, rec)
     return rec
 
@@ -407,6 +430,12 @@ def _book_10l_from_position_log(path: Path) -> set[tuple[str, str]] | None:
     return book_10l_entries(pd.read_csv(path))
 
 
+def _paper_trades(sd: Path) -> dict[str, dict] | None:
+    from paper_trades_10l import OUT_FILE as PT_FILE, trades_current
+    f = Path(sd) / PT_FILE
+    return trades_current(f) if f.exists() else None
+
+
 def _yf_opens(tickers: list[str], start: str, end: str) -> dict[str, list[tuple[str, float]]]:
     """Daily opens from the same vendor the cron uses (nq.data.ohlcv.download_ohlcv). Network."""
     if not tickers:
@@ -439,7 +468,8 @@ def main(argv=None) -> int:
         opens = _yf_opens(need, lo, str((pd.Timestamp(hi) + pd.Timedelta(days=1)).date()))
     rec = build_record(snaps, ledger, as_of, read_prior(sd / OUT_FILE), opens=opens, dividends=load_dividends(),
                        ca_pending=_ca_pending(current),
-                       book_10l=_book_10l_from_position_log(sd / "brain" / "position_log.csv.gz"))
+                       book_10l=_book_10l_from_position_log(sd / "brain" / "position_log.csv.gz"),
+                       paper_trades=_paper_trades(sd))
     write_record(sd / OUT_FILE, rec)
     s = rec["summary"]
     print(f"issued calls -> {sd / OUT_FILE}: issued {s['issued']} | filled {s['filled']} "

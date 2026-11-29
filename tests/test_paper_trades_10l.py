@@ -75,3 +75,32 @@ def test_committed_file_is_well_formed():
     trades = [r for r in lines if r.get("kind") == "trade"]
     assert trades and len({r["trade_id"] for r in trades}) == len(trades)
     assert all(r["provenance"] in ("recorded", "inferred") for r in trades)
+
+
+def test_unmatched_backfill_keeps_exit_null_with_the_reason_and_a_mismatch_line(tmp_path):
+    a = tmp_path / "archive" / "2026-11-13"
+    a.mkdir(parents=True)
+    (a / "paper_portfolio_weekly.json").write_text(json.dumps({"positions": {
+        "Y": {"entry_date": "2026-11-09", "entry_price": 50.0, "shares": 5, "atr_stop": 45}}}), encoding="utf-8")
+    ledger = [{"ticker": "Y", "signal_date": "2026-11-09", "entry": 49.9, "status": "HIT_STOP"}]
+    (row,) = PT.rows_from_archives(tmp_path / "archive", {"positions": {}}, ledger)
+    assert row["exit_date"] is None and row["exit_price"] is None and row["r_multiple"] is None
+    assert row["exit_reason"] == "exit_unknown: archived fill matches no ledger row"
+    assert "same fill date" in row["mismatch"] and "49.9" in row["mismatch"]
+
+
+def test_a_recorded_exit_later_restates_an_unknown_one_without_touching_it(tmp_path):
+    f = tmp_path / PT.OUT_FILE
+    PT.append(f, [{"trade_id": "X:2026-11-02", "ticker": "X", "entry_date": "2026-11-02", "entry": 100.0,
+                   "exit_price": None, "exit_reason": PT.EXIT_UNKNOWN, "provenance": "inferred"}], "2026-11-20")
+    first = f.read_bytes()
+    PT.append(f, PT.rows_from_engine([REC]), "2026-11-27")
+    assert f.read_bytes().startswith(first)
+    cur = PT.trades_current(f)["X:2026-11-02"]
+    assert cur["exit_price"] == 95.0 and cur["exit_reason"] == "stop"
+
+
+def test_committed_unknown_exits_are_kept_with_a_reason():
+    trades = [r for r in PT.read_lines(ROOT / "results" / PT.OUT_FILE) if r.get("kind") == "trade"]
+    unknown = [r for r in trades if r.get("exit_source") is None]
+    assert all(r["exit_price"] is None and r["exit_reason"] == PT.EXIT_UNKNOWN and r.get("mismatch") for r in unknown)
