@@ -205,3 +205,9 @@ def test_the_reviews_file_is_tracked_not_ignored():
     rel = C.CORPORATE_ACTION_REVIEWS.relative_to(ROOT).as_posix()
     ignored = subprocess.run(["git", "check-ignore", "-q", rel], cwd=ROOT, check=False).returncode == 0
     assert not ignored, f"{rel} is gitignored — whitelist it in .gitignore"
+
+
+def test_aplapollo_2026_11_23_is_reviewed_as_a_genuine_move():
+    """Owner review 2026-11-29: exchange and vendor agree on a genuine fall with no announced event, so the
+    2026-11-23 hold is released and the normal stop rules apply from the 2026-12-05 scan."""
+    assert ("APLAPOLLO", "2026-11-23") in C.load_ca_reviews()

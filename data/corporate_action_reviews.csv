@@ -12,3 +12,4 @@
 #
 # `date` is the session the hold names (the card's ca_hold.date). Rows are never deleted.
 symbol,date,verdict,reviewed_on,note
+APLAPOLLO,2026-11-23,GENUINE_MOVE,2026-11-29,"Owner review 2026-11-29: not a corporate action. NSE bhavcopy prev_close equals the prior close every session (f = 1) and the exchange closes match the vendor (2121.60 -> 1670.00 on 11-23 -> 1476.00 on 11-25, on 26.1M and 45.1M shares); the NSE corporate-actions listing has no event since the 2026-09-08 dividend. Genuine fall; normal stop rules apply."
