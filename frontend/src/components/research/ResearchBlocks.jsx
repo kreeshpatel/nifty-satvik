@@ -198,6 +198,7 @@ export function TaxValue({ t }) {
         <div><dt>Available to offset</dt><dd data-num>{inr(t.stcl_available)} ST · {inr(t.ltcl_available)} LT</dd><span className="d7-sub2">after set-off this year</span></div>
         <div><dt>Tax value</dt><dd data-num className="up">{inr(t.tax_value_if_offset)}</dd><span className="d7-sub2">if offset at {Math.round((t.rates?.stcg || 0) * 100)}% / {((t.rates?.ltcg || 0) * 100).toFixed(1)}% + cess · saved so far {inr(t.tax_saved_this_fy)}</span></div>
       </dl>
+      <p className="d7-note" data-testid="tax-caveat"><b>Paper book, illustrative: your actual tax position depends on your real trades and gains. CONFIRM WITH CA.</b></p>
       <p className="d7-note">{t.caveat}{t.exit_unknown?.length ? ` ${t.exit_unknown.length} trades with no recorded exit are not counted.` : ''} Source: {t.source}.</p>
     </div>
   );

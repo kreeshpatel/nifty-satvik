@@ -91,6 +91,6 @@ test('recovery line beside the curve drawdown, the explainer, and the owner tax 
   show();
   expect(screen.getByTestId('curve-dd').textContent).toMatch(/Recovery needed: \+\d+\.\d%/);
   expect(screen.getByRole('table', { name: 'Gain needed to recover from a drawdown' }).textContent).toContain('+11.1%');
-  expect(screen.getByTestId('tax-fy').textContent).toContain('CONFIRM WITH CA');
+  expect(screen.getByTestId('tax-caveat').textContent).toBe('Paper book, illustrative: your actual tax position depends on your real trades and gains. CONFIRM WITH CA.');
   expect(screen.getByTestId('tax-fy').textContent).toContain('₹23,149');
 });

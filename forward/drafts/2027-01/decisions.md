@@ -45,9 +45,9 @@ slightly optimistic.
 - What is omitted: the engine's cost model (`scripts/run_bhanushali_sixstep.py:_cost_leg`) charges brokerage
   0.03% and STT 0.10% per leg plus ADV-tiered slippage. It omits the exchange transaction charge, the SEBI and
   IPFT fees, GST on brokerage and those fees, stamp duty on buys, and the DP charge per sell. Rates and sources
-  are in `models/bhanushali_weekly/statutory_charges.json`; the exchange rate is the conservative pre-2026-03-01
-  figure until the owner confirms the revised one.
-- Size: a Rs 2L round trip carries Rs 81.90 of omitted charges (0.041% of notional), or Rs 97.24 with one
+  are in `models/bhanushali_weekly/statutory_charges.json`; the exchange transaction charge is Rs 307 per crore per
+  side (0.00307%, effective 2026-03-01, NSE circular FA73061), confirmed by the owner 2026-11-29.
+- Size: a Rs 2L round trip carries Rs 82.37 of omitted charges (0.041% of notional), or Rs 97.71 with one
   partial exit. [measured, `scripts/call_metrics.py:statutory_adjustment`]
 - X: the forward Rs 10L book bought 6.55x its average equity per year (13 entries over 0.394 years,
   `results/brain/position_log.csv.gz`), so the omitted charges cost about 0.27 percentage points a year.

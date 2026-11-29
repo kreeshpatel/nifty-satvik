@@ -93,7 +93,7 @@ def test_rule5_gross_engine_net_statutory_and_full_net():
     assert r["statutory_inr"] == stat and r["net_inr"] == round(19100.0 - stat, 2)
     # the statutory pieces: stamp on the buy only, DP per sell, GST on brokerage + exchange + SEBI + IPFT
     turn = 420000.0
-    exch, sebi, ipft, brok = turn * 0.0000297, turn * 0.000001, turn * 0.000001, turn * 0.0003
+    exch, sebi, ipft, brok = turn * 0.0000307, turn * 0.000001, turn * 0.000001, turn * 0.0003
     expect = exch + sebi + ipft + 0.18 * (brok + exch + sebi + ipft) + 200000.0 * 0.00015 + 15.34
     assert abs(stat - expect) < 0.02
 
