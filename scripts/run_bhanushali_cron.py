@@ -452,6 +452,23 @@ def write_paper_trades(sd: Path, led_paper: list, generated_at: str) -> bool:
         return False
 
 
+def write_call_tranches(sd: Path, led_all: list, elog_all: list, open_positions: dict, P: dict,
+                        generated_at: str) -> bool:
+    """results/call_tranches.json: every tranche of every call-record trade (owner 2026-11-29). Reporting only;
+    a failure prints a warning, scan_health reports it AMBER, and the scan continues."""
+    try:
+        from call_tranches import write_from_scan
+        rec = write_from_scan(sd, led_all, elog_all, open_positions, P, generated_at)
+        print(f"call tranches: {len(rec['trades'])} trades | closes {rec['close_source_counts']}"
+              + (f" | bhavcopy unavailable: {rec['bhavcopy_unavailable']}" if rec.get("bhavcopy_unavailable") else ""),
+              flush=True)
+        return True
+    except Exception as exc:  # noqa: BLE001 - a reporting record must not withhold the live book
+        print(f"::warning::call-tranches record FAILED ({type(exc).__name__}: {exc}) - "
+              "results/call_tranches.json not written this week", flush=True)
+        return False
+
+
 MIDCAP150_TRI = ROOT / "diagnostics" / "research" / "benchmarks" / "tri" / "nifty_midcap_150_tri.csv"
 
 
@@ -1632,9 +1649,12 @@ def main(argv=None) -> int:
     # ── UNCAPPED signal ledger — every A signal tracked (cash never runs out), so a name is followed
     #    week to week regardless of what ₹10L could afford. This drives the SIGNALS page.
     led_all: list = []
+    # Owner 2026-11-29: the call record's tranches (every partial book, the exact fill and exit, stop0, sh0) for
+    # results/call_tranches.json. OBSERVATION ONLY — appended to a list the engine never reads back.
+    elog_all: list = []
     out_all = R94.backtest(P, mem, ledger=led_all, start=args.start, return_state=True, uncapped=True,
                            a_grade=a_set, **LIVE_DISCIPLINE, **LIVE_EXIT, **LIVE_STALENESS,
-                           demerger_events=ca_events, **ca_hold)
+                           demerger_events=ca_events, **ca_hold, event_log=elog_all, log_fills=True)
     # ── base-swing WATCHED arm (forward/prereg_swing.md §2) — ALL grades (no a_grade filter), same
     #    ₹10L cash gate and the same LIVE_* discipline as the traded book. Logged, NEVER traded and
     #    NEVER surfaced: the owner rule above forbids showing Grade B, so this result is deliberately
@@ -1711,6 +1731,7 @@ def main(argv=None) -> int:
     (sd / "signals_history_weekly.json").write_text(json.dumps(sig_hist, indent=2, default=str), encoding="utf-8")
     write_stop_record(sd / STOP_RECORD_FILE, lambda: stop_record_rows(P, out_all, led_all, generated_at))
     write_paper_trades(sd, led_paper, generated_at)            # first: the issued-calls record joins it
+    write_call_tranches(sd, led_all, elog_all, out_all.get("open_positions") or {}, P, generated_at)
     update_midcap150_tri()                                      # the record's benchmark, before it is read
     write_issued_calls(sd, envelope, sig_hist, generated_at, P, plog)
     (sd / "signal_analytics_weekly.json").write_text(json.dumps(analytics, indent=2, default=str), encoding="utf-8")

@@ -296,6 +296,30 @@ def check_stop_record(path: Path | None = None) -> CheckResult:
     return CheckResult(name, desc, _worst(fs), True, 1 if fs else 0, fs, note=note)
 
 
+def check_call_tranches(path: Path | None = None, ref: Path | None = None) -> CheckResult:
+    """results/call_tranches.json must be written by this scan (same as-of as the signal envelope). AMBER when it
+    is missing or behind: the Research page then falls back to the ledger's rounded, last-tranche figures and
+    flags open trades whose partial exits are unrecorded. Reporting only; never RED."""
+    name = "call-tranches"
+    desc = "the call record's tranches were written this scan"
+    p = path or ROOT / "results" / "call_tranches.json"
+    r = ref or ROOT / "results" / "signals_today_weekly.json"
+    try:
+        import json as _json
+        have = _json.loads(p.read_text(encoding="utf-8")).get("as_of") if p.exists() else None
+        want = str(_json.loads(r.read_text(encoding="utf-8")).get("generated_at"))[:10] if r.exists() else None
+    except Exception as exc:                          # noqa: BLE001
+        f = Finding(f"{name}:unreadable", AMBER, f"could not read {p.name}: {exc}")
+        return CheckResult(name, desc, AMBER, False, None, [f], note="call tranches: unreadable")
+    fs = [] if (have and (want is None or have >= want)) else [Finding(
+        f"{name}:missing" if not have else f"{name}:stale", AMBER,
+        f"results/call_tranches.json {'is missing' if not have else f'is as of {have}, the scan is {want}'}: the "
+        "writer failed or did not run; the Research page uses the ledger's rounded last-tranche figures")]
+    note = f"call tranches: as of {have or '—'}"
+    print(note)
+    return CheckResult(name, desc, _worst(fs), True, 1 if fs else 0, fs, note=note)
+
+
 TRI_STALE_SESSIONS = 5
 
 
@@ -334,6 +358,7 @@ CHECKS: list[tuple[str, Callable[[], CheckResult]]] = [
     ("stop-record", check_stop_record),
     ("calendar-coverage", check_calendar),
     ("benchmark-tri", check_benchmark_tri),
+    ("call-tranches", check_call_tranches),
 ]
 
 

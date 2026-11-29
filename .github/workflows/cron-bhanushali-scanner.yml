@@ -232,6 +232,7 @@ jobs:
           opt results/ca_events.jsonl           # GENUINE_MOVE hold releases (live) + corporate-action audit, append-only
           opt diagnostics/research/benchmarks/tri/nifty_midcap150_momentum_50_tri.csv   # benchmark TRI top-up
           opt diagnostics/research/benchmarks/tri/nifty_midcap_150_tri.csv              # Research benchmark (cron top-up)
+          opt results/call_tranches.json                                                # call-record tranches (owner 2026-11-29)
           if git commit -m "chore(weekly): Saturday weekly-swing paper state $(date -u +%F)"; then
             # --autostash: the OHLCV download leaves UNSTAGED cache changes that abort a plain
             # `git pull --rebase`, which silently swallowed the push as "nothing to push" and dropped
