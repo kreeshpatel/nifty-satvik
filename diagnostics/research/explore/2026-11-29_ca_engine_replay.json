@@ -5,39 +5,22 @@
  ],
  "bhavcopy_days": 1843,
  "truth_bonus_split": 560,
- "observable": 536,
- "unobservable": 24,
+ "observable": 553,
+ "unobservable": 7,
  "unobservable_list": [
-  "GUJENERGY 2019-01-15 Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share",
-  "DHARAN 2020-07-02 Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share",
-  "COHANCE 2020-09-25 Bonus 1:1",
-  "CCAVENUE 2021-03-18 Bonus 1:1",
-  "VEEDOL 2021-07-26 Bonus 1:1 + Face Value Split (Sub-Division) - From Rs 5/- Per Share To Re 2/- Per Share",
-  "DHARAN 2021-08-12 Face Value Split (Sub-Division) - From Rs 2/- Per Share To Re 1/- Per Share + Bonus 4:1",
-  "AURIGROW 2022-01-20 Bonus 1:1",
   "ESSENTIA 2022-02-03 Face Value Split (Sub-Division) - From Rs 3/- Per Share To Re 1/- Per Share",
-  "CCAVENUE 2022-03-14 Bonus 1:1",
   "DRCSYSTEMS 2022-03-16 Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share",
-  "AURIGROW 2022-03-24 Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share",
-  "COSMOFIRST 2022-06-16 Bonus 1:2",
-  "UNOMINDA 2022-07-07 Bonus 1:1",
-  "SONAMLTD 2022-07-14 Bonus 1:1",
-  "LANDSMILL 2022-09-28 Bonus 1:2 + Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share",
-  "GVPTECH 2023-01-23 Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share",
-  "TIPSMUSIC 2023-04-21 Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share",
   "NDRAUTO 2023-07-24 Bonus 1:1",
   "DOLPHIN 2024-01-25 Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share",
   "UEL 2024-09-20 Bonus 1:4",
-  "DHARAN 2025-04-04 Bonus 1:1",
-  "ACUTAAS 2025-04-25 Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share",
   "UEL 2025-05-30 Bonus 17:25",
   "UEL 2025-10-10 Bonus 2:1"
  ],
  "full": {
-  "auto_apply": 534,
-  "recall_hits": 534,
+  "auto_apply": 551,
+  "recall_hits": 551,
   "recall_misses": 2,
-  "recall_pct": 99.627,
+  "recall_pct": 99.638,
   "false_auto_apply": 0,
   "false_auto_apply_list": [],
   "misses": [
@@ -59,30 +42,30 @@
    }
   ],
   "rules": {
-   "DIVIDEND": 9166,
-   "AUTO_APPLY": 534,
-   "HOLD": 294,
-   "PENDING": 23
+   "DIVIDEND": 9585,
+   "AUTO_APPLY": 551,
+   "HOLD": 321,
+   "PENDING": 7
   },
   "hold_classes": {
-   "RIGHTS": 216,
-   "DEMERGER": 70,
-   "SCHEME": 5,
+   "RIGHTS": 230,
+   "DEMERGER": 82,
+   "SCHEME": 6,
    "BONUS": 2,
    "CAPITAL_REDUCTION": 1
   }
  },
  "exchange_only": {
   "provisional": 1849,
-  "recall_hits_all": 283,
-  "recall_pct_all": 52.799,
-  "standard_ratio_events": 470,
-  "recall_pct_standard": 60.213,
-  "false_positive_provisional": 1558,
+  "recall_hits_all": 288,
+  "recall_pct_all": 52.08,
+  "standard_ratio_events": 486,
+  "recall_pct_standard": 59.259,
+  "false_positive_provisional": 1553,
   "false_positive_by_announced_kind": {
-   "none": 1525,
-   "DEMERGER": 13,
-   "RIGHTS": 10,
+   "none": 1518,
+   "DEMERGER": 14,
+   "RIGHTS": 11,
    "DIVIDEND": 6,
    "NONE": 3,
    "SCHEME": 1
@@ -103,7 +86,6 @@
    "ATNINTER 2019-01-14 BONUS 1:2 f=0.6667",
    "SPYL 2019-01-14 BONUS 1:5 f=0.8333",
    "VISESHINFO 2019-01-14 BONUS 1:1 f=0.5000",
-   "GUJGASLTD 2019-01-15 BONUS 4:1 f=0.2000",
    "RAJRAYON 2019-01-15 BONUS 1:2 f=0.6667",
    "UVSL 2019-01-15 BONUS 1:2 f=0.6667",
    "VISESHINFO 2019-01-15 BONUS 1:1 f=0.5000",
@@ -287,7 +269,8 @@
    "SUJANAUNI 2019-05-24 BONUS 1:5 f=0.8333",
    "UVSL 2019-05-24 BONUS 1:1 f=0.5000",
    "PRAKASHSTL 2019-05-27 BONUS 1:5 f=0.8333",
-   "RAJRAYON 2019-05-27 BONUS 1:1 f=0.5000"
+   "RAJRAYON 2019-05-27 BONUS 1:1 f=0.5000",
+   "VISESHINFO 2019-05-27 BONUS 1:1 f=0.5000"
   ],
   "rules": {
    "HOLD": 4772,
@@ -296,8 +279,8 @@
  },
  "genuine_move": {
   "historical_hold_days": 5537,
-  "released": 3573,
-  "kept_held": 1964,
+  "released": 3547,
+  "kept_held": 1990,
   "released_that_were_real_corporate_actions": 15,
   "real_list": [
    "AJOONI 2022-09-21 close -18.4%",
@@ -319,25 +302,26 @@
   "kept_reason": "open-only drop (close within 15%) or a share-count event within 10 sessions"
  },
  "hold_list": {
-  "n": 294,
+  "n": 321,
   "by_classification": {
-   "RIGHTS": 216,
-   "DEMERGER": 70,
-   "SCHEME": 5,
+   "RIGHTS": 230,
+   "DEMERGER": 82,
+   "SCHEME": 6,
    "BONUS": 2,
    "CAPITAL_REDUCTION": 1
   },
   "by_year": {
-   "2019": 23,
-   "2020": 26,
-   "2021": 24,
-   "2022": 29,
-   "2023": 42,
-   "2024": 60,
-   "2025": 70,
+   "2019": 27,
+   "2020": 31,
+   "2021": 29,
+   "2022": 35,
+   "2023": 44,
+   "2024": 62,
+   "2025": 73,
    "2026": 20
   },
   "sample": [
+   "KPIT 2019-01-24 SCHEME: Composite Scheme Of Arrangement",
    "KREBSBIO 2019-01-31 RIGHTS: Rights 21:100 @ Premium Rs 76 Per Share",
    "IDEA 2019-03-29 RIGHTS: Rights 87:38 @ Premium Of Rs 2.50 Per Share",
    "BHARATGEAR 2019-04-02 RIGHTS: Rights 1:7 @ Premium Rs 95 Per Share",
@@ -347,15 +331,18 @@
    "5PAISA 2019-05-28 RIGHTS: Rights 1:1 @ Premium Rs 70 Per Share",
    "DCM 2019-05-30 DEMERGER: Demerger",
    "IIFL 2019-05-30 SCHEME: Scheme Of Arrangement",
+   "TATASPONGE 2019-06-24 RIGHTS: Rights 15:7@ Premium Rs 490 Per Share",
    "AARTIIND 2019-07-03 DEMERGER: Scheme Of Demerger",
    "GREENPLY 2019-07-12 DEMERGER: Demerger",
    "GFLLIMITED 2019-08-06 DEMERGER: Demerger",
+   "HSIL 2019-08-19 DEMERGER: Demerger",
    "BRITANNIA 2019-08-22 SCHEME: Scheme Of Arangement- Bonus - 1 Debenture For 1 Equity Share Held",
    "ALEMBICLTD 2019-08-26 DEMERGER: Demerger",
    "ZUARI 2019-09-13 RIGHTS: Rights:14 Compulosry Convertible Debentures For Every 15 Equity Shares",
    "PATELENG 2019-09-17 RIGHTS: Rights 7:5 @ Premium Rs 8/- Per Share",
    "TATACOMM 2019-09-17 DEMERGER: Demerger",
    "TEXRAIL 2019-09-24 RIGHTS: Rights 19:100 @ Premium Rs 45.70/-",
+   "CENTURYTEX 2019-10-11 DEMERGER: Demerger",
    "THOMASCOOK 2019-12-05 DEMERGER: Demerger",
    "ABB 2019-12-20 DEMERGER: Demerger",
    "KESORAMIND 2019-12-24 DEMERGER: Demerger",
@@ -373,11 +360,7 @@
    "RELIANCE 2020-05-13 RIGHTS: Rights 1:15 @ Premium Rs 1247",
    "REFEX 2020-06-16 RIGHTS: Rights 5:14@ Premium Rs 35/-",
    "ABFRL 2020-06-30 RIGHTS: Rights 9:77 Partly Paid @ Premium Rs 100/-",
-   "M&MFIN 2020-07-22 RIGHTS: Rights 1:1 @ Premium Rs 48/-",
-   "GDL 2020-07-23 RIGHTS: Rights 4:27 @ Premium Rs 62/-",
-   "SPENCERS 2020-07-28 RIGHTS: Rights 2:15 @ Premium Rs 70/-",
-   "SATIN 2020-08-04 RIGHTS: Rights 48:125 @ Premium Rs 50/-",
-   "RUSHIL 2020-09-10 RIGHTS: Rights 1:3 @ Premium Rs 40/-"
+   "PVR 2020-07-09 RIGHTS: Rights 7:94 @ Premium Rs 774/-"
   ]
  }
 }

@@ -48,6 +48,13 @@ from pathlib import Path
 
 import pandas as pd
 
+
+def _exdate(x):
+    """Ex-date from either source: ISO 'YYYY-MM-DD' (exchange bc file) or '07-Sep-2026' (listing API). ISO is
+    parsed first: reading it day-first turned 2026-09-07 into 9 July (found 2026-11-29)."""
+    t = pd.to_datetime(str(x).strip(), format="%Y-%m-%d", errors="coerce")
+    return t if pd.notna(t) else pd.to_datetime(x, format="mixed", dayfirst=True, errors="coerce")
+
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "config" / "ca_engine.json"
 EVENTS = ROOT / "results" / "ca_events.jsonl"
@@ -124,14 +131,76 @@ def parse_announcement(subject: str) -> dict:
     return {"kind": "NONE", "factor": None, "ratio": None, "cash": None}
 
 
-def announcements_frame(rows: list[dict]) -> pd.DataFrame:
+# ------------------------------------------------------------------------------------------- symbol changes
+# NSE's corporate-actions API reports every event under the CURRENT ticker (HEG's 2026-09-07 demerger is listed as
+# HEGAM, the name it took on 2026-09-22), while prices, the exchange bc file and the live book use the ticker IN
+# FORCE on the day. Announcements are therefore mapped to the point-in-time ticker through NSE's own symbol-change
+# file (nsearchives.nseindia.com/content/equities/symbolchange.csv; measured 2026-11-29).
+SYMCHG_URL = "https://nsearchives.nseindia.com/content/equities/symbolchange.csv"
+SYMCHG_CACHE = ROOT / ".cache" / "symchg" / "symbolchange.csv"
+
+
+def load_symbol_changes(path: Path = SYMCHG_CACHE, fetch: bool = True) -> pd.DataFrame:
+    """old, new, effective (Timestamp). Fetched once (archive host) and cached; empty frame if unavailable."""
+    import io
+    raw = None
+    if Path(path).exists():
+        raw = Path(path).read_bytes()
+    elif fetch:
+        try:
+            import requests
+            r = requests.get(SYMCHG_URL, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124",
+                                                  "Referer": "https://www.nseindia.com/", "Accept": "*/*"}, timeout=40)
+            if r.status_code == 200:
+                raw = r.content
+                Path(path).parent.mkdir(parents=True, exist_ok=True)
+                Path(path).write_bytes(raw)
+        except Exception:  # noqa: BLE001
+            raw = None
+    if not raw:
+        return pd.DataFrame(columns=["old", "new", "effective"])
+    df = pd.read_csv(io.BytesIO(raw), header=None, encoding="latin-1", dtype=str)
+    df = df.iloc[1:, 1:4]
+    df.columns = ["old", "new", "effective"]
+    df["old"], df["new"] = df["old"].str.strip(), df["new"].str.strip()
+    df["effective"] = pd.to_datetime(df["effective"].str.strip(), format="%d-%b-%Y", errors="coerce")
+    return df.dropna(subset=["effective"])
+
+
+def pit_symbol(sym: str, day, changes: pd.DataFrame) -> str:
+    """The ticker in force on ``day`` for a CURRENT ticker ``sym`` (walks renames backwards)."""
+    cur, d = sym, pd.Timestamp(day)
+    for _ in range(10):
+        hit = changes[(changes["new"] == cur) & (changes["effective"] > d)] if len(changes) else changes
+        if not len(hit):
+            return cur
+        cur = hit.sort_values("effective").iloc[0]["old"]
+    return cur
+
+
+def aliases(sym: str, changes: pd.DataFrame) -> set:
+    """Every ticker linked to ``sym`` through renames, in either direction (sym included)."""
+    out, todo = {sym}, [sym]
+    while todo and len(changes):
+        x = todo.pop()
+        for y in set(changes.loc[changes["old"] == x, "new"]) | set(changes.loc[changes["new"] == x, "old"]):
+            if y not in out:
+                out.add(y)
+                todo.append(y)
+    return out
+
+
+def announcements_frame(rows: list[dict], changes: pd.DataFrame | None = None) -> pd.DataFrame:
     """NSE corporate-actions API rows -> symbol, ex_date, subject + parsed kind/factor/ratio/cash."""
     out = []
     for r in rows or []:
-        ex = pd.to_datetime(r.get("exDate"), format="mixed", dayfirst=True, errors="coerce")
+        ex = _exdate(r.get("exDate"))
         if pd.isna(ex) or not r.get("symbol"):
             continue
-        out.append({"symbol": str(r["symbol"]).strip(), "ex_date": ex.normalize(), "subject": str(r.get("subject", "")).strip(),
+        sym = str(r["symbol"]).strip()
+        if changes is not None and len(changes):
+            sym = pit_symbol(sym, ex, changes)
+        out.append({"symbol": sym, "ex_date": ex.normalize(), "subject": str(r.get("subject", "")).strip(),
                     **parse_announcement(r.get("subject", ""))})
     return pd.DataFrame(out, columns=["symbol", "ex_date", "subject", "kind", "factor", "ratio", "cash"])
 
@@ -570,7 +639,7 @@ def run_scan(*, names, vendor_ohlcv: dict, positions: dict, scan_as_of, results_
         bhav = bhav[pd.to_datetime(bhav["date"]) >= since - pd.Timedelta(days=10)] if len(bhav) else bhav
         rows, reachable, note = ann_fetch(since - pd.Timedelta(days=30), asof + pd.Timedelta(days=30))
         out["reachability"]["nse_announcements"] = ("ok, " if reachable else "unreachable, ") + note
-        ann = announcements_frame(rows)
+        ann = announcements_frame(rows, load_symbol_changes())
         try:
             rows2, reach2, note2 = bc_fetch(since - pd.Timedelta(days=10), asof)
         except Exception as exc:  # noqa: BLE001

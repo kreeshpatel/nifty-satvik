@@ -5,36 +5,22 @@
  ],
  "bhavcopy_days": 1357,
  "truth_bonus_split": 507,
- "observable": 486,
- "unobservable": 21,
+ "observable": 500,
+ "unobservable": 7,
  "unobservable_list": [
-  "CCAVENUE 2021-03-18 Bonus 1:1",
-  "VEEDOL 2021-07-26 Bonus 1:1 + Face Value Split (Sub-Division) - From Rs 5/- Per Share To Re 2/- Per Share",
-  "DHARAN 2021-08-12 Face Value Split (Sub-Division) - From Rs 2/- Per Share To Re 1/- Per Share + Bonus 4:1",
-  "AURIGROW 2022-01-20 Bonus 1:1",
   "ESSENTIA 2022-02-03 Face Value Split (Sub-Division) - From Rs 3/- Per Share To Re 1/- Per Share",
-  "CCAVENUE 2022-03-14 Bonus 1:1",
   "DRCSYSTEMS 2022-03-16 Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share",
-  "AURIGROW 2022-03-24 Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share",
-  "COSMOFIRST 2022-06-16 Bonus 1:2",
-  "UNOMINDA 2022-07-07 Bonus 1:1",
-  "SONAMLTD 2022-07-14 Bonus 1:1",
-  "LANDSMILL 2022-09-28 Bonus 1:2 + Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share",
-  "GVPTECH 2023-01-23 Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share",
-  "TIPSMUSIC 2023-04-21 Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share",
   "NDRAUTO 2023-07-24 Bonus 1:1",
   "DOLPHIN 2024-01-25 Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share",
   "UEL 2024-09-20 Bonus 1:4",
-  "DHARAN 2025-04-04 Bonus 1:1",
-  "ACUTAAS 2025-04-25 Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share",
   "UEL 2025-05-30 Bonus 17:25",
   "UEL 2025-10-10 Bonus 2:1"
  ],
  "full": {
-  "auto_apply": 484,
-  "recall_hits": 484,
+  "auto_apply": 498,
+  "recall_hits": 498,
   "recall_misses": 2,
-  "recall_pct": 99.588,
+  "recall_pct": 99.6,
   "false_auto_apply": 0,
   "false_auto_apply_list": [],
   "misses": [
@@ -56,14 +42,14 @@
    }
   ],
   "rules": {
-   "DIVIDEND": 7171,
-   "AUTO_APPLY": 484,
-   "HOLD": 245,
-   "PENDING": 21
+   "DIVIDEND": 7430,
+   "AUTO_APPLY": 498,
+   "HOLD": 263,
+   "PENDING": 7
   },
   "hold_classes": {
-   "RIGHTS": 190,
-   "DEMERGER": 49,
+   "RIGHTS": 200,
+   "DEMERGER": 57,
    "SCHEME": 3,
    "BONUS": 2,
    "CAPITAL_REDUCTION": 1
@@ -71,15 +57,15 @@
  },
  "exchange_only": {
   "provisional": 690,
-  "recall_hits_all": 258,
-  "recall_pct_all": 53.086,
-  "standard_ratio_events": 430,
-  "recall_pct_standard": 60.0,
-  "false_positive_provisional": 427,
+  "recall_hits_all": 261,
+  "recall_pct_all": 52.2,
+  "standard_ratio_events": 443,
+  "recall_pct_standard": 58.916,
+  "false_positive_provisional": 424,
   "false_positive_by_announced_kind": {
-   "none": 404,
-   "DEMERGER": 11,
-   "RIGHTS": 10,
+   "none": 399,
+   "DEMERGER": 12,
+   "RIGHTS": 11,
    "NONE": 1,
    "DIVIDEND": 1
   },
@@ -190,7 +176,6 @@
    "AJOONI-RE 2022-12-09 BONUS 1:2 f=0.6667",
    "KOTAKSILVE 2023-01-04 BONUS 1:5 f=0.8333",
    "HERITGFOOD 2023-01-20 BONUS 1:1 f=0.5000",
-   "4THDIM 2023-01-23 BONUS 4:1 f=0.2000",
    "GTLINFRA 2023-01-27 BONUS 1:5 f=0.8333",
    "EBBETF0430 2023-02-03 BONUS 1:5 f=0.8333",
    "PATEL-RE 2023-02-22 BONUS 1:5 f=0.8333",
@@ -203,7 +188,6 @@
    "SEPC-RE 2023-04-11 BONUS 1:2 f=0.6667",
    "QUICKHEAL 2023-04-18 BONUS 1:5 f=0.8333",
    "SEPC-RE 2023-04-18 BONUS 1:2 f=0.6667",
-   "TIPSINDLTD 2023-04-21 SPLIT FV 10->1 f=0.1000",
    "GISO-RE 2023-05-03 BONUS 1:5 f=0.8333",
    "BLUECHIP 2023-05-08 BONUS 1:5 f=0.8333",
    "TCNSBRANDS 2023-05-08 BONUS 1:5 f=0.8333",
@@ -283,7 +267,9 @@
    "OCCL 2024-07-01 BONUS 3:1 f=0.2500",
    "JAIPURKURT 2024-07-04 BONUS 1:5 f=0.8333",
    "BSLSENETFG 2024-07-18 BONUS 1:5 f=0.8333",
-   "INVENT-RE 2024-07-24 BONUS 1:5 f=0.8333"
+   "INVENT-RE 2024-07-24 BONUS 1:5 f=0.8333",
+   "AVG 2024-08-05 BONUS 1:5 f=0.8333",
+   "CENTRUM 2024-08-05 BONUS 1:5 f=0.8333"
   ],
   "rules": {
    "HOLD": 1862,
@@ -292,8 +278,8 @@
  },
  "genuine_move": {
   "historical_hold_days": 2146,
-  "released": 1193,
-  "kept_held": 953,
+  "released": 1174,
+  "kept_held": 972,
   "released_that_were_real_corporate_actions": 14,
   "real_list": [
    "AJOONI 2022-09-21 close -18.4%",
@@ -314,31 +300,35 @@
   "kept_reason": "open-only drop (close within 15%) or a share-count event within 10 sessions"
  },
  "hold_list": {
-  "n": 245,
+  "n": 263,
   "by_classification": {
-   "RIGHTS": 190,
-   "DEMERGER": 49,
+   "RIGHTS": 200,
+   "DEMERGER": 57,
    "SCHEME": 3,
    "BONUS": 2,
    "CAPITAL_REDUCTION": 1
   },
   "by_year": {
-   "2021": 24,
-   "2022": 29,
-   "2023": 42,
-   "2024": 60,
-   "2025": 70,
+   "2021": 29,
+   "2022": 35,
+   "2023": 44,
+   "2024": 62,
+   "2025": 73,
    "2026": 20
   },
   "sample": [
    "URJA 2021-01-14 RIGHTS: Rights 7:71 @ Premium Rs 4/-",
+   "L&TFH 2021-01-21 RIGHTS: Rights 17:74@ Premium Rs 55 Per Share",
+   "JUBILANT 2021-02-04 DEMERGER: Demerger",
    "PATINTLOG 2021-02-17 RIGHTS: Rights 27:47",
    "ARVINDFASN 2021-02-23 RIGHTS: Rights 3:20 @ Premium Rs 131/-",
    "GFLLIMITED 2021-03-26 DEMERGER: Demerger",
    "KDDL 2021-03-30 RIGHTS: Rights 7:75 @ Premium Rs 220/-",
+   "SUNDARMHLD 2021-04-26 RIGHTS: Rights 23:49 @ Premium Rs 45/-",
    "VIKASLIFE 2021-05-20 RIGHTS: Rights 2:5 @ Premium Re 0.85/-",
    "BRITANNIA 2021-05-25 SCHEME: Scheme Of Arangement- Bonus - 1 Debenture For 1 Equity Share Held",
    "VIKASECO 2021-06-09 RIGHTS: Rights 13:10 @ Premium Rs 0.35/-",
+   "MEGASOFT 2021-07-12 RIGHTS: Rights 2:3",
    "DVL 2021-08-05 BONUS: Bonus 1:2",
    "PRAXIS 2021-09-07 RIGHTS: Rights 11:8 @ Premium Rs 6.35/-",
    "ASIANTILES 2021-09-08 RIGHTS: Rights 19:29 @ Premium Rs 90/-",
@@ -347,6 +337,7 @@
    "RPPINFRA 2021-09-17 RIGHTS: Rights 3:5 @ Premium Rs 20/-",
    "BHARTIARTL 2021-09-27 RIGHTS: Rights 1:14 @ Premium Rs 530/-",
    "TEXRAIL 2021-10-21 RIGHTS: Rights 2:7 @ Premium Rs 22/-",
+   "NXTDIGITAL 2021-10-22 RIGHTS: Rights 2:5 @ Premium Rs 290/-",
    "BHARATGEAR 2021-10-28 RIGHTS: Rights 1:10 @ Premium Rs 95/-",
    "PATINTLOG 2021-10-28 RIGHTS: Rights 613:399",
    "VIKASLIFE 2021-10-29 RIGHTS: Rights 4:21 @ Premium Rs 1.80/-",
@@ -355,6 +346,8 @@
    "SHIVAMAUTO 2021-12-09 RIGHTS: Rights 2:9 @ Premium Rs 16/-",
    "BEARDSELL 2021-12-16 RIGHTS: Rights 1:3 @ Premium Rs 8/-",
    "SDBL 2021-12-31 RIGHTS: Rights 1:13@ Premium Rs 30/-",
+   "GMRINFRA 2022-01-11 DEMERGER: Demerger",
+   "MOTHERSUMI 2022-01-14 DEMERGER: Demerger",
    "ARSHIYA 2022-03-03 DEMERGER: Demerger",
    "WOCKPHARMA 2022-03-08 RIGHTS: Rights 3:10@ Premium Rs 220 Per Share",
    "NGIL 2022-03-30 RIGHTS: Rights 1:4@ Premium Rs 110/-",
@@ -363,14 +356,7 @@
    "AURUM 2022-04-12 RIGHTS: Rights 3:2 @ Premium Rs 75/-",
    "DYNPRO 2022-05-12 RIGHTS: Rights 1:20 @ Premium Rs. 440/-",
    "DHAMPURSUG 2022-05-13 DEMERGER: Demerger",
-   "MAXIND 2022-07-26 CAPITAL_REDUCTION: Capital Reduction Pursuant To Nclt Order",
-   "TEMBO 2022-08-08 RIGHTS: Rights 9:25 @ Premium Rs 90/-",
-   "COASTCORP 2022-08-25 RIGHTS: Rights 1:6 @ Premium Rs 215/-",
-   "PEL 2022-08-30 DEMERGER: Demerger",
-   "KAMDHENU 2022-09-06 DEMERGER: Demerger",
-   "BEML 2022-09-08 DEMERGER: Demerger",
-   "LIBAS 2022-09-15 RIGHTS: Rights 1:2 @ Premium Rs 11/-",
-   "SUZLON 2022-10-03 RIGHTS: Rights 5:21 @ Premium Rs 3/-"
+   "TIPSINDLTD 2022-05-19 DEMERGER: Demerger"
   ]
  }
 }

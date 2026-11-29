@@ -43,7 +43,7 @@ DUMP = None
 def truth_frame(lo, hi) -> pd.DataFrame:
     c = pd.read_parquet(TRUTH)
     rows = [{"symbol": str(r.symbol).strip(), "exDate": r.exDate, "subject": r.subject} for r in c.itertuples(index=False)]
-    a = E.announcements_frame(rows)
+    a = E.announcements_frame(rows, E.load_symbol_changes())   # current -> point-in-time tickers (HEG/HEGAM)
     return a[(a["ex_date"] >= pd.Timestamp(lo)) & (a["ex_date"] <= pd.Timestamp(hi))].drop_duplicates(["symbol", "ex_date", "subject"])
 
 
