@@ -191,7 +191,13 @@ def test_an_exit_outside_the_lookback_is_not_a_suppression():
     assert rep["rows"] == [] and rep["unpriceable"] == []
 
 
-def test_build_monitor_publishes_the_suppression_count_beside_the_exit_count():
+def test_build_monitor_publishes_the_suppression_count_beside_the_exit_count(monkeypatch):
+    # With no signals, build_monitor has no bar date and falls back to the wall clock, so this test
+    # began failing once real time moved past the lookback (2026-11-28). Pin "today" to TODAY.
+    import run_bhanushali_monitor as M
+    orig = M.build_missed_exits_report
+    monkeypatch.setattr(M, "build_missed_exits_report",
+                        lambda e, h, o, today=None: orig(e, h, o, today=today if today is not None else TODAY))
     env = {"generated_at": "2026-08-22", "signals": []}
     out = build_monitor(env, {"GLENMARK": _frame(["2026-06-29"], 2186.6)}, history=[_booked()])
     assert out["n_missed_exits"] == 0                # the page correctly shows nothing …

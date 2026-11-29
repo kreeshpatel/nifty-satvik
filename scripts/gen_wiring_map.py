@@ -91,6 +91,8 @@ ALIAS_HAZARDS: list[tuple[str, str, str]] = [
 #
 # "Engine-internal" is a legitimate answer. "Nobody looked" is not, and is what this prevents.
 INTENTIONALLY_UNREAD: dict[str, str] = {
+    "ca_hold":
+        "The engine's corporate-action hold on a held name (prod-override b2f2011), first published by the 2026-11-28 scan (TECHM). No page reads it yet: the issued-calls record (branch eng/issued-calls-record, owner task 2026-11-28) will show it as 'Corporate action pending'. Remove this entry when that reader lands.",
     "band_is_wide":
         "Shown by the deleted SignalsV3 page as an informational chip or row; the v7 redesign (PR #179) dropped it. On 2026-11-13 the owner restored only the trade-management fields (stop hit, +2R reached, next exit, fill, distance to stop, buy window, no-chase ceiling) to This Week. This one stays unread pending the owner's product call.",
     "band_width_pct":

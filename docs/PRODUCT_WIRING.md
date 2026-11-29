@@ -20,7 +20,7 @@ Written by the weekly scanner (Saturday).
 
 | field | on cards | api | api-exec | recon | cards lib | This week | Research | Dashboard | Portfolio | Paper book | Stock | History | read by |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `actionability` | HIT_STOP,HIT_TARGET | ✓ | · | ✓ | · | ✓ | · | · | · | · | · | · | **3** |
+| `actionability` | ACTIVE,HIT_STOP,HIT_TARGET | ✓ | · | ✓ | · | ✓ | · | · | · | · | · | · | **3** |
 | `band_is_wide` | FRESH | · | · | · | · | · | · | · | · | · | · | · | **0** |
 | `band_width_pct` | FRESH | · | · | · | · | · | · | · | · | · | · | · | **0** |
 | `body_ratio` | FRESH | · | · | · | · | · | · | · | · | · | · | · | **0** |
@@ -29,6 +29,7 @@ Written by the weekly scanner (Saturday).
 | `buy_window_until` | FRESH | · | · | · | ✓ | · | · | ✓ | · | · | · | · | **2** |
 | `buy_zone_high` | FRESH | · | · | · | · | ✓ | · | · | · | · | · | · | **1** |
 | `buy_zone_low` | FRESH | · | · | · | · | ✓ | · | · | · | · | · | · | **1** |
+| `ca_hold` | ACTIVE | · | · | · | · | · | · | · | · | · | · | · | **0** |
 | `close` | ACTIVE,FRESH,HIT_STOP,HIT_TARGET | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | **9** |
 | `corporate_actions` | ACTIVE | · | ✓ | · | ✓ | · | · | · | · | ✓ | · | · | **3** |
 | `crs_rank` | FRESH | · | · | · | · | · | · | ✓ | · | · | · | · | **1** |
@@ -57,13 +58,14 @@ Written by the weekly scanner (Saturday).
 | `target` | ACTIVE,FRESH,HIT_STOP,HIT_TARGET | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **11** |
 | `ticker` | ACTIVE,FRESH,HIT_STOP,HIT_TARGET | ✓ | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **10** |
 | `tier` | ACTIVE,FRESH,HIT_STOP,HIT_TARGET | ✓ | · | · | · | ✓ | · | · | · | · | · | · | **2** |
-| `why` | HIT_STOP,HIT_TARGET | ✓ | · | · | · | · | · | · | · | · | · | · | **1** |
+| `why` | ACTIVE,HIT_STOP,HIT_TARGET | ✓ | · | · | · | · | · | · | · | · | · | · | **1** |
 
-**Unread by decision (7)**
+**Unread by decision (8)**
 
 - `band_is_wide` — Shown by the deleted SignalsV3 page as an informational chip or row; the v7 redesign (PR #179) dropped it. On 2026-11-13 the owner restored only the trade-management fields (stop hit, +2R reached, next exit, fill, distance to stop, buy window, no-chase ceiling) to This Week. This one stays unread pending the owner's product call.
 - `band_width_pct` — Shown by the deleted SignalsV3 page as an informational chip or row; the v7 redesign (PR #179) dropped it. On 2026-11-13 the owner restored only the trade-management fields (stop hit, +2R reached, next exit, fill, distance to stop, buy window, no-chase ceiling) to This Week. This one stays unread pending the owner's product call.
 - `body_ratio` — Shown by the deleted SignalsV3 page as an informational chip or row; the v7 redesign (PR #179) dropped it. On 2026-11-13 the owner restored only the trade-management fields (stop hit, +2R reached, next exit, fill, distance to stop, buy window, no-chase ceiling) to This Week. This one stays unread pending the owner's product call.
+- `ca_hold` — The engine's corporate-action hold on a held name (prod-override b2f2011), first published by the 2026-11-28 scan (TECHM). No page reads it yet: the issued-calls record (branch eng/issued-calls-record, owner task 2026-11-28) will show it as 'Corporate action pending'. Remove this entry when that reader lands.
 - `ext_cap_pct` — Shown by the deleted SignalsV3 page as an informational chip or row; the v7 redesign (PR #179) dropped it. On 2026-11-13 the owner restored only the trade-management fields (stop hit, +2R reached, next exit, fill, distance to stop, buy window, no-chase ceiling) to This Week. This one stays unread pending the owner's product call.
 - `ext_pct_over_sma44` — Shown by the deleted SignalsV3 page as an informational chip or row; the v7 redesign (PR #179) dropped it. On 2026-11-13 the owner restored only the trade-management fields (stop hit, +2R reached, next exit, fill, distance to stop, buy window, no-chase ceiling) to This Week. This one stays unread pending the owner's product call.
 - `record_would_skip_as_extended` — Shown by the deleted SignalsV3 page as an informational chip or row; the v7 redesign (PR #179) dropped it. On 2026-11-13 the owner restored only the trade-management fields (stop hit, +2R reached, next exit, fill, distance to stop, buy window, no-chase ceiling) to This Week. This one stays unread pending the owner's product call.
