@@ -43,6 +43,9 @@ import {
 import { monthlySeries } from '@/lib/monthly';
 import { costBasisOf, demergerNotes, isRebased, parseCalendarDate } from '@/lib/cards';
 import PaperRefRecord from '@/components/portfolio/PaperRefRecord';
+import { Book10lPanel } from '@/components/research/ResearchBlocks';
+import useBook10l from '@/hooks/queries/useBook10l';
+import '@/styles/dashboard-v5.css';
 import '@/styles/portfolio-v3.css';
 
 // A self-reported ledger position (Stage 4) joined to an owner quote, mapped to the same shape the
@@ -1494,6 +1497,8 @@ export default function PortfolioV3({ initialMode } = {}) {
   const { user } = useContext(AuthContext);
   const isAdmin = !!user?.is_admin;
   const isPaper = isAdmin && mode === 'paper';
+  // the ₹10L book's risk record, positions line and the 60/40 benchmark beside it (owner-only endpoint)
+  const book10l = useBook10l({ enabled: isPaper });
 
   const overviewQuery   = useOverview({ enabled: isAdmin });
   const navHistoryQuery = useNavHistory({ enabled: isAdmin });     // model NAV (Paper view only)
@@ -1668,6 +1673,9 @@ export default function PortfolioV3({ initialMode } = {}) {
           )}
           {isPaper && (
             <section className="pv3-row"><PaperRefRecord /></section>
+          )}
+          {isPaper && book10l.data?.visible && (
+            <section className="pv3-row d7 d7-embed"><Book10lPanel data={book10l.data} /></section>
           )}
           <section className="pv3-row">
             <EquityHero

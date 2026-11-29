@@ -10,7 +10,7 @@
  * Every number is read from the payload as given; the only arithmetic here is the index → "return since start".
  */
 import { Link } from 'react-router-dom';
-import { callRecordStats, sessionsLeft } from '@/lib/issuedCalls';
+import { sessionsLeft } from '@/lib/issuedCalls';
 
 const MINUS = '−';
 const n = (v) => (v == null || v === '' || Number.isNaN(Number(v)) ? null : Number(v));
@@ -66,35 +66,52 @@ export function ThisWeekCalls({ rows, loading, asOf, today }) {
   );
 }
 
-function StatList({ label, items }) {
+const rfmt = (v, dp = 2) => { const x = n(v); if (x == null) return '—'; if (Math.abs(x) < 0.5 * 10 ** -dp) return `${(0).toFixed(dp)}R`; return `${x > 0 ? '+' : MINUS}${Math.abs(x).toFixed(dp)}R`; };
+const ci = (c) => (Array.isArray(c) ? `90% CI ${rfmt(c[0])} to ${rfmt(c[1])}` : 'interval needs 2+ calls');
+const sinr = (v) => (n(v) == null ? '—' : `${n(v) < 0 ? MINUS : n(v) > 0 ? '+' : ''}₹${fmt(Math.abs(n(v)), 0)}`);
+
+/**
+ * The risk-aware headline. Reads the numbers exactly as the payload gives them (issued_calls.json risk_summary,
+ * or the ₹10L book's summary.risk); nothing is recomputed here.
+ */
+export function RiskStats({ label, closed, all, pnl, rod, excessClosed, excessAll, nExcessClosed, nExcessAll, nClosed, ready = 40, tooEarly }) {
+  const c = closed || {}; const a = all || {};
   return (
-    <dl className="d7-kv d7-kv-4" aria-label={label}>
-      {items.map(([k, v, cls, sub]) => (
-        <div key={k}><dt>{k}</dt><dd data-num className={cls || ''}>{v}</dd>{sub && <span className="d7-sub2">{sub}</span>}</div>
-      ))}
-    </dl>
+    <>
+      {tooEarly && (
+        <p className="d7-banner" role="note" data-testid="too-early"><b>Too early to judge: {nClosed} of {ready} closed calls.</b> Closed calls skew to losers early: stops exit fast, winners run.</p>
+      )}
+      <dl className="d7-kv d7-kv-4" aria-label={label}>
+        <div><dt>Expectancy, closed</dt><dd data-num className={tone(c.expectancy_r)} data-testid="exp-closed">{rfmt(c.expectancy_r)}</dd><span className="d7-sub2">{ci(c.expectancy_ci90)} · n {c.n ?? 0}</span></div>
+        <div><dt>Expectancy, all</dt><dd data-num className={tone(a.expectancy_r)} data-testid="exp-all">{rfmt(a.expectancy_r)}</dd><span className="d7-sub2">{a.n == null ? 'open marked at the close' : `${ci(a.expectancy_ci90)} · n ${a.n}`}</span></div>
+        <div><dt>Win rate · profit factor</dt><dd data-num data-testid="win-pf">{a.win_rate_pct == null ? '—' : `${n(a.win_rate_pct).toFixed(0)}%`} · {a.profit_factor == null ? '—' : n(a.profit_factor).toFixed(2)}</dd><span className="d7-sub2">avg win {rfmt(a.avg_win_r)} · avg loss {rfmt(a.avg_loss_r)}</span></div>
+        <div><dt>P&amp;L at engine sizing</dt><dd data-num className={tone(pnl)} data-testid="pnl">{sinr(pnl)}</dd><span className="d7-sub2">{rod == null ? '—' : pct(rod, 2)} on deployed capital</span></div>
+      </dl>
+      {(excessClosed !== undefined) && (
+        <p className="d7-note" data-testid="excess">Average excess return vs the Nifty Midcap 150 TRI: closed <b className={tone(excessClosed)}>{pct(excessClosed, 2)}</b> (n {nExcessClosed ?? 0}) · all <b className={tone(excessAll)}>{pct(excessAll, 2)}</b> (n {nExcessAll ?? 0}).</p>
+      )}
+    </>
   );
 }
 
-export function CallRecordPanel({ rows, loading }) {
-  const s = callRecordStats(rows);
+export function CallRecordPanel({ risk, loading }) {
+  const r = risk || {};
   return (
     <section className="d7-panel" aria-labelledby="rec-h">
       <header className="d7-panel-head"><h2 id="rec-h">Call record</h2><span className="d7-panel-meta">every card acted on inside the band</span></header>
       {loading ? <div className="d7-skel" /> : (
-        <StatList label="Call record" items={[
-          ['Calls', s.calls, '', 'filled inside the band'],
-          ['Avg return', pct(s.avgReturn), tone(s.avgReturn), `over ${s.nAveraged} calls`],
-          ['Win rate', s.winRate == null ? '—' : `${s.winRate.toFixed(0)}%`, '', s.nClosedScored ? `${s.wins} of ${s.nClosedScored} closed` : 'no closed calls yet'],
-          ['Open · closed', `${s.open} · ${s.closed}`, '', 'positions'],
-        ]} />
+        <RiskStats label="Call record" closed={r.closed} all={r.all} pnl={r.pnl_inr} rod={r.return_on_deployed_pct}
+          excessClosed={r.avg_excess_closed_pct} excessAll={r.avg_excess_all_pct} nExcessClosed={r.n_excess_closed} nExcessAll={r.n_excess_all}
+          nClosed={r.n_closed} ready={r.ready_closed} tooEarly={r.too_early} />
       )}
+      {!loading && r.open_partials_unrecorded > 0 && <p className="d7-note">{r.open_partials_unrecorded} open calls are marked without partial exits (the ledger does not record them for open trades).</p>}
     </section>
   );
 }
 
 export function Book10lPanel({ data }) {
   const s = data?.summary || {};
+  const k = s.risk || {};
   const bench = data?.benchmark || {};
   const rows = bench.rows || [];
   return (
@@ -102,12 +119,10 @@ export function Book10lPanel({ data }) {
       <header className="d7-panel-head">
         <h2 id="book-h">₹10L paper book</h2><span className="d7-panel-meta">what the portfolio held{data?.public ? '' : ' · owner only'}</span>
       </header>
-      <StatList label="₹10L paper book" items={[
-        ['Calls', s.closed ?? '—', '', 'closed trades'],
-        ['Avg return', pct(s.avg_return_pct), tone(s.avg_return_pct), `over ${s.closed_exit_known ?? 0} with a known exit`],
-        ['Win rate', s.win_rate_pct == null ? '—' : `${n(s.win_rate_pct).toFixed(0)}%`, '', s.closed_exit_known ? `${s.wins} of ${s.closed_exit_known}` : 'no closed trades yet'],
-        ['Open · closed', `${s.open ?? 0} · ${s.closed ?? 0}`, '', 'positions'],
-      ]} />
+      <RiskStats label="₹10L paper book" closed={k} all={k} pnl={k.pnl_inr}
+        rod={k.deployed_inr ? (n(k.pnl_inr) / n(k.deployed_inr)) * 100 : null}
+        nClosed={k.n_closed ?? 0} ready={k.ready_closed} tooEarly={k.too_early} />
+      <p className="d7-note">Open · closed: {s.open ?? 0} · {s.closed ?? 0}. The ₹10L book has no open-trade marks here, so its closed and all figures are the same.</p>
       <p className="d7-note" data-testid="book-capacity">{s.open ?? 0} positions (each capped at {s.position_cap_pct ?? 20}% of the book){n(s.book_value) != null ? ` · book value ${inr(s.book_value)}` : ''}</p>
       {(s.inferred > 0 || s.closed_exit_unknown > 0) && (
         <p className="d7-note">{s.inferred} of {s.closed} closed trades were inferred from the weekly archives, not recorded by the scan{s.closed_exit_unknown ? `; ${s.closed_exit_unknown} have no recorded exit and are left out of the return and win rate` : ''}.</p>

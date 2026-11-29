@@ -602,6 +602,8 @@ def get_issued_calls(
         rows = [{k: v for k, v in r.items() if not k.startswith("book_10l")} for r in rows if isinstance(r, dict)]
     return {"as_of": rec.get("as_of"), "book": rec.get("book"), "summary": rec.get("summary") or {},
             "definitions": rec.get("definitions") or {}, "rows": rows, "book_10l_visible": book_visible,
+            "risk_summary": rec.get("risk_summary") or {}, "breakdowns": rec.get("breakdowns") or {},
+            "equity_curve": rec.get("equity_curve") or {},
             "source": "backend"}
 
 

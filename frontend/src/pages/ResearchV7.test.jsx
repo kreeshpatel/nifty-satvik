@@ -1,0 +1,78 @@
+/**
+ * Research page render tests: every new block renders from fixtures, empty states included, the numbers on the
+ * page equal the record's JSON, members get no ₹10L column or panel, and nothing logs a console error.
+ */
+import { render, screen, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import RECORD from '../../../results/issued_calls.json';
+import ResearchV7 from './ResearchV7';
+import { Book10lPanel } from '@/components/research/ResearchBlocks';
+
+jest.mock('@/components/charts/LwChart', () => function LwChartMock({ label }) { return <div role="img" aria-label={label} />; });
+let mockIssued = { data: null, isLoading: false };
+let mockBook = { data: { visible: false } };
+jest.mock('@/hooks/queries/useIssuedCalls', () => ({ __esModule: true, default: () => mockIssued, useIssuedCalls: () => mockIssued }));
+jest.mock('@/hooks/queries/useBook10l', () => ({ __esModule: true, default: () => mockBook, useBook10l: () => mockBook }));
+
+const R = (v) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(2)}R`;
+const show = () => render(<MemoryRouter><ResearchV7 /></MemoryRouter>);
+let errors;
+beforeEach(() => { errors = jest.spyOn(console, 'error').mockImplementation(() => {}); });
+afterEach(() => { expect(errors).not.toHaveBeenCalled(); errors.mockRestore(); });
+
+const BOOK = {
+  visible: true, public: false,
+  summary: { closed: 10, closed_exit_known: 6, closed_exit_unknown: 4, inferred: 10, recorded: 0, open: 6, position_cap_pct: 20, book_value: 814257.48,
+    risk: { n: 6, expectancy_r: -1.813, expectancy_ci90: [-2.9, -1.1], win_rate_pct: 0, avg_win_r: null, avg_loss_r: -1.813, profit_factor: null,
+      pnl_inr: -61000, deployed_inr: 1200000, n_closed: 6, ready_closed: 40, too_early: true } },
+  benchmark: { start_date: '2026-11-27', rows: [] },
+};
+
+test('the committed record renders and its headline equals the JSON', () => {
+  mockIssued = { data: { ...RECORD, book_10l_visible: false, source: 'backend' }, isLoading: false };
+  mockBook = { data: { visible: false } };
+  show();
+  const rs = RECORD.risk_summary;
+  expect(screen.getByTestId('exp-closed').textContent).toContain(R(rs.closed.expectancy_r));
+  expect(screen.getByTestId('exp-all').textContent).toContain(R(rs.all.expectancy_r));
+  expect(screen.getByTestId('win-pf').textContent).toContain(`${rs.all.win_rate_pct.toFixed(0)}% · ${rs.all.profit_factor.toFixed(2)}`);
+  expect(screen.getByTestId('too-early').textContent).toContain(`Too early to judge: ${rs.n_closed} of 40 closed calls.`);
+  expect(screen.getByTestId('too-early').textContent).toContain('Closed calls skew to losers early: stops exit fast, winners run.');
+  // this week's calls: every WINDOW_OPEN row
+  const week = screen.getByRole('region', { name: 'This week’s calls' });
+  const open = RECORD.rows.filter((r) => r.state === 'WINDOW_OPEN').map((r) => r.ticker);
+  open.forEach((t) => expect(within(week).getByRole('link', { name: t })).toBeTruthy());
+  // members: no ₹10L column, no ₹10L panel, no plain average-return headline
+  expect(screen.queryByRole('columnheader', { name: 'In ₹10L book' })).toBeNull();
+  expect(screen.queryByRole('region', { name: '₹10L paper book' })).toBeNull();
+  expect(screen.queryByText('Filled calls, avg return')).toBeNull();
+  expect(screen.getByRole('columnheader', { name: 'Risk at entry' })).toBeTruthy();
+  expect(screen.getByRole('columnheader', { name: 'Excess vs index' })).toBeTruthy();
+  expect(screen.getByLabelText('Definitions').textContent).toContain('Issued');
+});
+
+test('empty states: no calls this week, no filled calls', () => {
+  mockIssued = { data: { as_of: '2026-11-27', rows: [], risk_summary: { closed: { n: 0 }, all: { n: 0 }, n_closed: 0, ready_closed: 40, too_early: true }, breakdowns: { month: [], grade: [], sector: [] }, equity_curve: { record: [] }, source: 'backend' }, isLoading: false };
+  show();
+  expect(screen.getByText(/No calls this week/)).toBeTruthy();
+  expect(screen.getAllByText('No filled calls yet.').length).toBeGreaterThanOrEqual(2);
+  expect(screen.getByTestId('too-early').textContent).toContain('0 of 40');
+  expect(screen.getByText('No calls match.')).toBeTruthy();
+});
+
+test('owner view: ₹10L panel, positions line, benchmark empty state, no closed trades recorded', () => {
+  render(<MemoryRouter><Book10lPanel data={BOOK} /></MemoryRouter>);
+  expect(screen.getByTestId('book-capacity').textContent).toContain('6 positions (each capped at 20% of the book)');
+  expect(screen.getByTestId('book-capacity').textContent).not.toMatch(/seat|Sharpe/i);
+  expect(screen.getByTestId('exp-closed').textContent).toContain('−1.81R');
+  expect(screen.getByText('The 60/40 forward benchmark has no weeks recorded yet.')).toBeTruthy();
+  expect(screen.getByText(/10 of 10 closed trades were inferred/)).toBeTruthy();
+});
+
+test('owner view on the page shows the ₹10L column and panel', () => {
+  mockIssued = { data: { ...RECORD, book_10l_visible: true, source: 'backend' }, isLoading: false };
+  mockBook = { data: BOOK };
+  show();
+  expect(screen.getByRole('columnheader', { name: 'In ₹10L book' })).toBeTruthy();
+  expect(screen.getByRole('region', { name: '₹10L paper book' })).toBeTruthy();
+});
