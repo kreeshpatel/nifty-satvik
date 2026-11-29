@@ -1,0 +1,6 @@
+{
+  "_doc": "Corporate-action engine policy, owner-editable. genuine_move_release: live | shadow | off. LIVE from 2026-11-29 by owner decision (nq/data/genuine_move.py): a held position's corporate-action hold is released automatically when the vendor fell more than 15% close-to-close, the vendor and NSE bhavcopy closes agree within 1%, and no share-count-changing event is announced within 10 sessions. Everything else in the corporate-action engine (PR #225) stays SHADOW.",
+  "genuine_move_release": "live",
+  "mode": "shadow",
+  "provisional": false
+}
