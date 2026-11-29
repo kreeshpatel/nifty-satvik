@@ -3,22 +3,103 @@
  "method": "Each released hold with a share-count-changing event (truth file) within +-30 sessions, or a demerger-register row within 60 days, was checked: distance from the drop session to the event's ex-date, in the symbol's own sessions.",
  "answer": "0. All 15 near cases have the event 11-30 sessions away (never on the drop session) and none is in the demerger register; the drop is not the ex-date.",
  "cases": [
-  ["AJOONI", "2022-09-21", "FV split ex 2022-10-07", 11],
-  ["ARCHIDPLY", "2020-03-23", "Demerger ex 2020-02-13", -25],
-  ["BANCOINDIA", "2025-02-10", "Bonus 1:1 ex 2024-12-30", -30],
-  ["BHARATRAS", "2026-01-20", "Bonus 1:1 + FV split ex 2025-12-12", -25],
-  ["DEVIT", "2022-12-23", "FV split ex 2022-11-25", -20],
-  ["HINDPETRO", "2024-06-04", "Bonus 1:2 ex 2024-06-21", 12],
-  ["IIFL", "2024-03-05", "Rights 1:9 ex 2024-04-23", 30],
-  ["IIFL", "2024-03-06", "Rights 1:9 ex 2024-04-23", 29],
-  ["JETFREIGHT", "2023-02-14", "Rights 1:1 ex 2023-01-11", -23],
-  ["LIBAS", "2021-08-23", "Bonus 1:5 ex 2021-09-21", 20],
-  ["OSWALSEEDS", "2024-03-13", "Bonus 1:5 ex 2024-02-02", -27],
-  ["RAJMET", "2023-01-04", "FV split ex 2022-11-30", -25],
-  ["RMDRIP", "2026-02-25", "Bonus 5:7 ex 2026-04-10", 28],
-  ["RMDRIP", "2026-02-26", "Bonus 5:7 ex 2026-04-10", 27],
-  ["SRPL", "2023-08-25", "Rights 1:1 ex 2023-07-06", -18]
+  [
+   "AJOONI",
+   "2022-09-21",
+   "FV split ex 2022-10-07",
+   11
+  ],
+  [
+   "ARCHIDPLY",
+   "2020-03-23",
+   "Demerger ex 2020-02-13",
+   -25
+  ],
+  [
+   "BANCOINDIA",
+   "2025-02-10",
+   "Bonus 1:1 ex 2024-12-30",
+   -30
+  ],
+  [
+   "BHARATRAS",
+   "2026-01-20",
+   "Bonus 1:1 + FV split ex 2025-12-12",
+   -25
+  ],
+  [
+   "DEVIT",
+   "2022-12-23",
+   "FV split ex 2022-11-25",
+   -20
+  ],
+  [
+   "HINDPETRO",
+   "2024-06-04",
+   "Bonus 1:2 ex 2024-06-21",
+   12
+  ],
+  [
+   "IIFL",
+   "2024-03-05",
+   "Rights 1:9 ex 2024-04-23",
+   30
+  ],
+  [
+   "IIFL",
+   "2024-03-06",
+   "Rights 1:9 ex 2024-04-23",
+   29
+  ],
+  [
+   "JETFREIGHT",
+   "2023-02-14",
+   "Rights 1:1 ex 2023-01-11",
+   -23
+  ],
+  [
+   "LIBAS",
+   "2021-08-23",
+   "Bonus 1:5 ex 2021-09-21",
+   20
+  ],
+  [
+   "OSWALSEEDS",
+   "2024-03-13",
+   "Bonus 1:5 ex 2024-02-02",
+   -27
+  ],
+  [
+   "RAJMET",
+   "2023-01-04",
+   "FV split ex 2022-11-30",
+   -25
+  ],
+  [
+   "RMDRIP",
+   "2026-02-25",
+   "Bonus 5:7 ex 2026-04-10",
+   28
+  ],
+  [
+   "RMDRIP",
+   "2026-02-26",
+   "Bonus 5:7 ex 2026-04-10",
+   27
+  ],
+  [
+   "SRPL",
+   "2023-08-25",
+   "Rights 1:1 ex 2023-07-06",
+   -18
+  ]
  ],
- "columns": ["symbol", "drop_session", "nearest_share_count_event", "sessions_from_drop_to_event"],
- "vendor_assumption": "No point-in-time vendor history exists, so the vendor close was taken as the exchange close; the vendor-agreement leg of the rule is untested historically."
+ "columns": [
+  "symbol",
+  "drop_session",
+  "nearest_share_count_event",
+  "sessions_from_drop_to_event"
+ ],
+ "vendor_assumption": "No point-in-time vendor history exists, so the vendor close was taken as the exchange close; the vendor-agreement leg of the rule is untested historically.",
+ "correction_2026_11_29": "APPENDED; the fields above are left as written. The 'answer' above (0 real corporate actions among 3,573 releases) missed renamed tickers: NSE's listing API reports events under the CURRENT ticker (HEG's 2026-09-07 demerger is listed as HEGAM). Under the PR #226 rule the true count was 26 wrongly released real corporate actions; PR #227 (merged 2026-11-29 19:23 UTC, before any scan ran under #226) brings it to 0. Source: diagnostics/research/explore/2026-11-29_genuine_move_replay_227.json and 2026-11-29_genuine_move_rename_correction.json. No live release occurred between the merges: the scanner last ran 2026-11-28 12:34 UTC."
 }
