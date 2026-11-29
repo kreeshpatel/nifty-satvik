@@ -35,6 +35,8 @@
       "must_update_if_produced": [
         "results/cards_archive.jsonl",
         "results/stop_record_weekly.json",
+        "results/issued_calls.json",
+        "results/paper_trades_10l.jsonl",
         "results/base_swing_forward.json",
         "results/shadow_exit_forward.json",
         "results/data_quarantine.json",

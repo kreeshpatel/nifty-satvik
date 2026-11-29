@@ -578,6 +578,24 @@ def get_signal_history(
     return {"today": today, "history": history, "analytics": analytics, "source": "backend"}
 
 
+@router.get("/signals/issued-calls")
+def get_issued_calls(
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Every buy card the weekly scan has published, and what became of it (results/issued_calls.json).
+
+    Written each Saturday by scripts/run_bhanushali_cron.py (scripts/issued_calls.py). One row per issued
+    call: issued_date is the Friday the card was published, entry_date the signal ledger's fill. States are
+    WINDOW_OPEN | FILLED | NOT_FILLED | EXITED. `/signals/history` is unchanged for its other consumers.
+    """
+    rec = _read_json_with_fallback(RESULTS_DIR / "issued_calls.json", "results/issued_calls.json", {}) or {}
+    if not isinstance(rec, dict):
+        rec = {}
+    return {"as_of": rec.get("as_of"), "book": rec.get("book"), "summary": rec.get("summary") or {},
+            "definitions": rec.get("definitions") or {}, "rows": rec.get("rows") or [], "source": "backend"}
+
+
 @router.get("/signals/sell-guidance")
 def get_sell_guidance(
     user: User = Depends(get_current_user),

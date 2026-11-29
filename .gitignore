@@ -44,6 +44,8 @@ dashboard/backend/.env
 # 2026-09-09 while registering HEG's 2026-09-07 demerger, before the first commit rather than
 # after a month of silent loss. Watcher: tests/test_post_harvest_corporate_actions.py.
 !data/corporate_actions_post_harvest.csv
+# Post-harvest cash dividends for issued-call names (2026-11-28); read by scripts/issued_calls.py only.
+!data/dividends_post_harvest.csv
 # Owner reviews that RELEASE a corporate-action hold on the live swing book (GENUINE_MOVE rows).
 # Ignored, the cron would read an empty file in CI and every released hold would freeze again.
 # Watcher: tests/test_ca_hold_guard.py::test_the_reviews_file_is_tracked_not_ignored.
@@ -94,7 +96,11 @@ results/*
 # Forward stop record (PR #216): the engine's stop / exit trigger / fill per trade, written every scan. Same
 # `results/*` trap, found 2026-11-28: it was never committed. Watcher: tests/test_written_and_read_outputs_are_committed.py.
 !results/stop_record_weekly.json
-# GENUINE_MOVE hold releases (live 2026-11-29) and the corporate-action engine audit (shadow): append-only; the per-scan summary.
+# The issued-calls record (scripts/issued_calls.py), written every scan; the Research page reads it. Same trap.
+!results/issued_calls.json
+# The Rs 10L paper book's closed trades, append-only (scripts/paper_trades_10l.py), 2026-11-28. Same trap.
+!results/paper_trades_10l.jsonl
+# GENUINE_MOVE hold releases (live 2026-11-29) and the corporate-action engine audit: append-only.
 !results/ca_events.jsonl
 !results/ca_shadow.json
 # The append-only forward record (ADR-0018): frozen ledger, weekly audit, drift log, amendments.
