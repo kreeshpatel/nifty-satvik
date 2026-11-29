@@ -95,6 +95,8 @@ results/*
 !results/degenerate_stops.json
 # The issued-calls record (scripts/issued_calls.py), written every scan; the Research page reads it. Same trap.
 !results/issued_calls.json
+# The Rs 10L paper book's closed trades, append-only (scripts/paper_trades_10l.py), 2026-11-28. Same trap.
+!results/paper_trades_10l.jsonl
 # The append-only forward record (ADR-0018): frozen ledger, weekly audit, drift log, amendments.
 # Whitelisted up front, before the record is switched on, so the first seeded ledger cannot be a
 # silent `git add` no-op.

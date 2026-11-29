@@ -8,7 +8,8 @@
  * Friday the card was published), buy_window_start/end, band_low/high, stop, target, state
  * (WINDOW_OPEN | FILLED | NOT_FILLED | EXITED), not_filled_reason, entry_date, fill_price, exit_date,
  * exit_price, exit_reason, last_price, price_return_pct, total_return_pct (incl. dividends),
- * r_multiple, sessions, corporate_action_pending.
+ * r_multiple, sessions, corporate_action_pending, book_10l_held. "Entered" is the call record (the uncapped
+ * signal ledger: every card acted on inside the band); "In ₹10L book" says whether the capital book held it.
  * Display rules live in lib/issuedCalls.js (unit-tested): not-filled and window-open rows carry no
  * return; corporate-action-pending rows show that instead of a return; averages are over filled
  * calls only and leave both out.
@@ -18,7 +19,7 @@ import { Link } from 'react-router-dom';
 import useIssuedCalls from '@/hooks/queries/useIssuedCalls';
 import Spark from '@/components/charts/Spark';
 import { DISCLAIMER } from '@/lib/signalCopy';
-import { STATE, FILTERS, outcome, returnCell, summarize, sortRows, matchesFilter, hasReturn } from '@/lib/issuedCalls';
+import { STATE, FILTERS, outcome, returnCell, summarize, sortRows, matchesFilter, hasReturn, bookLabel } from '@/lib/issuedCalls';
 import '@/styles/dashboard-v5.css';
 
 const MINUS = '−';
@@ -56,6 +57,7 @@ function Row({ r, latestWeek }) {
       <th scope="row"><Link to={`/stock/${encodeURIComponent(r.ticker)}`}>{r.ticker}</Link>{r.issued_date === latestWeek && <span className="d7-flag">New</span>}</th>
       <td className="d7-muted" data-num>{dmy(r.issued_date)}</td>
       <td className="d7-muted" data-num>{filled ? dmy(r.entry_date) : r.state === STATE.WINDOW_OPEN ? <span className="d7-qty">until {dmy(r.buy_window_end)}</span> : '—'}</td>
+      <td className="d7-muted">{filled ? bookLabel(r.book_10l_held) : '—'}</td>
       <td className="r" data-num>{filled ? fmt(r.fill_price) : <span className="d7-qty">{fmt(r.band_low)}–{fmt(r.band_high)}</span>}</td>
       <td className="r" data-num>{filled ? <>{fmt(last)}<span className="d7-qty">{isOpen ? 'latest close' : dmy(r.exit_date)}</span></> : '—'}</td>
       <td className="r d7-muted" data-num>{filled ? (r.sessions ?? '—') : '—'}</td>
@@ -124,7 +126,7 @@ export default function ResearchV7() {
         {q.isLoading ? <div><div className="d7-skel" /><div className="d7-skel" /><div className="d7-skel" /></div> : shown.length === 0 ? <p className="d7-empty">No calls match.</p> : (
           <div className="d7-tw"><table className="d7-t">
             <thead><tr>
-              <th scope="col">Symbol</th><th scope="col">Issued</th><th scope="col">Entered</th>
+              <th scope="col">Symbol</th><th scope="col">Issued</th><th scope="col" title="Call record: every card acted on inside the band">Entered</th><th scope="col" title="Whether the ₹10L paper book also held this call">In ₹10L book</th>
               <th scope="col" className="r">Entry</th><th scope="col" className="r">Exit / last</th>
               <th scope="col" className="r">Sessions</th><th scope="col" className="r">Price return</th>
               <th scope="col" className="r">Total return</th><th scope="col" className="r">Plan result</th>
@@ -135,7 +137,7 @@ export default function ResearchV7() {
         )}
       </section>
 
-      <footer className="d7-disc">Issued = the Friday the call was published; Entered = the paper book’s fill. {DISCLAIMER} Not SEBI-registered. Price return = exit or latest daily close versus the fill. Total return adds cash dividends that went ex while the call was held. Plan result = the call’s own R-multiple, including partial exits. Returns are before costs and taxes.</footer>
+      <footer className="d7-disc">Issued = the Friday the call was published; Entered = the call record (every card acted on inside the band); In ₹10L book = whether the ₹10L paper book, which can fund only some calls, also held it. {DISCLAIMER} Not SEBI-registered. Price return = exit or latest daily close versus the fill. Total return adds cash dividends that went ex while the call was held. Plan result = the call’s own R-multiple, including partial exits. Returns are before costs and taxes.</footer>
     </div>
   );
 }

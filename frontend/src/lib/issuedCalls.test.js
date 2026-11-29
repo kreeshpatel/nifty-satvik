@@ -1,4 +1,10 @@
-import { outcome, returnCell, summarize, sortRows, matchesFilter, hasReturn } from './issuedCalls';
+import { outcome, returnCell, summarize, sortRows, matchesFilter, hasReturn, bookLabel } from './issuedCalls';
+
+test('In ₹10L book reads yes / no / unknown', () => {
+  expect(bookLabel(true)).toBe('Yes');
+  expect(bookLabel(false)).toBe('No');
+  expect(bookLabel(null)).toBe('—');
+});
 
 // One row per state, the shape scripts/issued_calls.py writes.
 const exited = { id: 'A:2026-11-06', ticker: 'A', issued_date: '2026-11-06', state: 'EXITED', exit_reason: 'stop',

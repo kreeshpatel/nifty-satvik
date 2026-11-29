@@ -31,6 +31,9 @@ const EXIT_LABEL = {
 
 const num = (v) => (v == null || v === '' || Number.isNaN(Number(v)) ? null : Number(v));
 
+/** "In ₹10L book" cell: Yes / No, or — when the record does not say. */
+export const bookLabel = (v) => (v === true ? 'Yes' : v === false ? 'No' : '—');
+
 export const isFilled = (r) => r.state === STATE.FILLED || r.state === STATE.EXITED;
 
 /** Whether the row's return may be shown and averaged. */

@@ -5,7 +5,8 @@
   "source": "results/archive/*/signals_today_weekly.json (FRESH cards) joined to signals_history_weekly.json",
   "definitions": {
     "issued_date": "the Friday the call was published (the card's signal_date)",
-    "entry_date": "the signal ledger's fill",
+    "entry_date": "the call record's fill (the uncapped signal ledger: every card acted on inside the band)",
+    "book_10l_held": "whether the Rs 10L paper book also held the call (its daily position log)",
     "price_return_pct": "(exit or last price) / fill price - 1",
     "total_return_pct": "price return + cash dividends per share with ex-date in (entry, exit-or-as_of], / fill price",
     "sessions": "NSE sessions from entry to exit (or as_of), both inclusive",

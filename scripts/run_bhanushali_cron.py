@@ -421,6 +421,22 @@ def write_issued_calls(sd: Path, envelope: dict, sig_hist: list, generated_at: s
         return False
 
 
+def write_paper_trades(sd: Path, led_paper: list, generated_at: str) -> bool:
+    """Append the Rs 10L paper book's closed trades to results/paper_trades_10l.jsonl (owner 2026-11-28).
+
+    `led_paper` is rebuilt from inception every scan and was never persisted. Append-only: a trade line is never
+    rewritten; a later rebuild that disagrees adds a restatement line beside it. Reporting only; never aborts."""
+    try:
+        from paper_trades_10l import write_from_scan
+        res = write_from_scan(sd, led_paper, generated_at)
+        print(f"paper trades (10L): {res['appended']} appended, {res['restatements']} restatement(s)", flush=True)
+        return True
+    except Exception as exc:  # noqa: BLE001 - a reporting record must not withhold the live book
+        print(f"::warning::paper-trades record FAILED ({type(exc).__name__}: {exc}) - "
+              "results/paper_trades_10l.jsonl not appended this week", flush=True)
+        return False
+
+
 def _record_stop(entry: float, week_low: float) -> float:
     """The stop the RECORD will actually use for a fill at ``entry`` — constitution D5 parity.
 
@@ -1657,6 +1673,7 @@ def main(argv=None) -> int:
     (sd / "signals_history_weekly.json").write_text(json.dumps(sig_hist, indent=2, default=str), encoding="utf-8")
     write_stop_record(sd / STOP_RECORD_FILE, lambda: stop_record_rows(P, out_all, led_all, generated_at))
     write_issued_calls(sd, envelope, sig_hist, generated_at, P, plog)
+    write_paper_trades(sd, led_paper, generated_at)
     (sd / "signal_analytics_weekly.json").write_text(json.dumps(analytics, indent=2, default=str), encoding="utf-8")
     (sd / "paper_portfolio_weekly.json").write_text(json.dumps(portfolio, indent=2, default=str), encoding="utf-8")
     hist_df.to_csv(sd / "portfolio_history_weekly.csv", index=False)
