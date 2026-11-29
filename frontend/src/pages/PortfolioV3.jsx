@@ -44,6 +44,7 @@ import { monthlySeries } from '@/lib/monthly';
 import { costBasisOf, demergerNotes, isRebased, parseCalendarDate } from '@/lib/cards';
 import PaperRefRecord from '@/components/portfolio/PaperRefRecord';
 import { Book10lPanel } from '@/components/research/ResearchBlocks';
+import { RecoveryNote, RecoveryExplainer } from '@/components/shared/Recovery';
 import useBook10l from '@/hooks/queries/useBook10l';
 import '@/styles/dashboard-v5.css';
 import '@/styles/portfolio-v3.css';
@@ -584,8 +585,10 @@ function PerfRibbon({ metrics, portfolio, isLoading }) {
       src: 'paper',
     },
     {
-      label: 'Max drawdown',
+      // portfolio.drawdown_pct is the CURRENT drawdown from the peak, not the maximum: labelled as such
+      label: 'Drawdown from peak',
       value: drawdown != null ? fmtPct1(-Math.abs(drawdown)) : '—',
+      recovery: drawdown,
       src: 'paper',
     },
     {
@@ -616,6 +619,7 @@ function PerfRibbon({ metrics, portfolio, isLoading }) {
         <div key={c.label} className="pv3-prc">
           <span className="pv3-prc-l">{c.label}</span>
           <span className="pv3-prc-v">{isLoading ? '—' : c.value}</span>
+          {c.recovery != null && !isLoading && <RecoveryNote drawdownPct={c.recovery} className="pv3-prc-src" />}
           {c.src && (
             <span className={`pv3-prc-src ${SRC_CLS[c.src] || ''}`}>
               {SRC_TAG[c.src]}
@@ -678,7 +682,7 @@ function RiskRibbon({ portfolio, metrics, isLoading }) {
   const wrValue = winRate != null ? `${Number(winRate).toFixed(0)}%` : '—';
 
   const cells = [
-    { name: 'Drawdown vs −50% halt', ...riskCell(ddValue, ddFill ?? 0, ddStatus) },
+    { name: 'Drawdown vs −50% halt', ...riskCell(ddValue, ddFill ?? 0, ddStatus), recovery: ddAbs },
     { name: 'Rolling-20 WR',  ...riskCell(wrValue, wrFill ?? 0, wrStatus) },
     // Not computed anywhere — see the block comment above. "not evaluated" is the honest word;
     // "—" reads like a value that failed to load rather than a limit nobody measures.
@@ -718,6 +722,7 @@ function RiskRibbon({ portfolio, metrics, isLoading }) {
             <div className="pv3-rc-val">
               {isLoading ? '—' : k.value}
             </div>
+            {k.recovery != null && !isLoading && <RecoveryNote drawdownPct={k.recovery} className="pv3-rc-pct" />}
             <div className="pv3-rc-bar">
               <span style={{ width: k.status === 'unknown' ? '0%' : Math.round(k.fill * 100) + '%' }} />
             </div>
@@ -1678,7 +1683,7 @@ export default function PortfolioV3({ initialMode } = {}) {
             <section className="pv3-row"><PaperRefRecord /></section>
           )}
           {isPaper && book10l.data?.visible && (
-            <section className="pv3-row d7 d7-embed"><Book10lPanel data={book10l.data} /></section>
+            <section className="pv3-row d7 d7-embed"><Book10lPanel data={book10l.data} /><RecoveryExplainer /></section>
           )}
           <section className="pv3-row">
             <EquityHero

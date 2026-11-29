@@ -7,6 +7,7 @@
  */
 import { useMemo } from 'react';
 import LwChart from '@/components/charts/LwChart';
+import { RecoveryNote, RecoveryExplainer } from '@/components/shared/Recovery';
 
 const BIN = 0.5;
 
@@ -58,6 +59,13 @@ const css = (v, f) => (typeof window === 'undefined' ? f : getComputedStyle(docu
 const uniq = (pts) => Object.values(Object.fromEntries((pts || []).map((p) => [p.date, { time: p.date, value: p.value }])))
   .sort((a, b) => (a.time < b.time ? -1 : 1));
 
+/** Max and current drawdown of an indexed curve, in percent (negative or 0). */
+export function drawdowns(points) {
+  let peak = -Infinity, max = 0, now = 0;
+  (points || []).forEach((p) => { peak = Math.max(peak, p.value); now = (p.value / peak - 1) * 100; max = Math.min(max, now); });
+  return { max, now };
+}
+
 export function RecordCurve({ curve }) {
   const series = useMemo(() => {
     if (!curve?.record?.length) return [];
@@ -68,13 +76,16 @@ export function RecordCurve({ curve }) {
     ];
   }, [curve]);
   if (!series.length) return <p className="d7-empty">No filled calls yet.</p>;
+  const dd = drawdowns(curve.record);
   return (
     <figure className="d7-fig">
+      <p className="d7-sub2" data-testid="curve-dd">Max drawdown <b data-num>{dd.max.toFixed(1)}%</b> <RecoveryNote drawdownPct={dd.max} /> · from peak now <b data-num>{dd.now.toFixed(1)}%</b> <RecoveryNote drawdownPct={dd.now} /></p>
       <LwChart series={series} height={220} label="Call record at engine sizing versus the Nifty Midcap 150 TRI and the 60/40 forward record, indexed to 100" priceFormat={{ type: 'price', precision: 1, minMove: 0.1 }} />
       <figcaption className="d7-sub2">
         Indexed to 100 at the first call’s entry. {curve.daily ? `Marked daily (closes: ${(curve.close_sources || []).join(', ')}; panel = labelled fallback when NSE refused)` : 'Steps at each exit; open calls marked at the latest close (daily marks start with the 5 Dec 2026 scan)'}; uncapped on a ₹10L base.
         TRI through {curve.tri_through || '—'}. 60/40 forward record only from its own start{curve.bench_6040_start ? ` (${curve.bench_6040_start})` : ''}, at the call record’s level that day.
       </figcaption>
+      <RecoveryExplainer />
     </figure>
   );
 }

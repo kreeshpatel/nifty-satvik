@@ -19,6 +19,7 @@
  * House design system only: pv3-* classes, tabular-nums on every figure, no new dependency
  * (the sparkline is an inline SVG polyline, the same approach DashboardV3 uses).
  */
+import { RecoveryNote } from '@/components/shared/Recovery';
 import React, { useMemo } from 'react';
 import { usePaperRef } from '@/hooks/queries/usePaperRef';
 
@@ -217,14 +218,15 @@ timeZone: 'Asia/Kolkata',       dateStyle: 'medium', timeStyle: 'short',
         {[
           ['NAV', fmtL(s.total_value)],
           ['Since inception', fmtPct(s.since_inception_pct), tone(s.since_inception_pct)],
-          ['From peak', fmtPct(s.drawdown_from_peak_pct), tone(s.drawdown_from_peak_pct)],
+          ['From peak', fmtPct(s.drawdown_from_peak_pct), tone(s.drawdown_from_peak_pct), s.drawdown_from_peak_pct],
           ['Open', `${s.n_positions ?? 0}`],
           ['Closed', `${s.total_trades ?? 0}`],
           ['Cash', fmtL(s.cash)],
-        ].map(([label, value, cls]) => (
+        ].map(([label, value, cls, dd]) => (
           <div className="pv3-stat" key={label}>
             <div className="pv3-t-ui-micro">{label}</div>
             <div className={`pv3-t-num-small tabular-nums ${cls || ''}`}>{isLoading ? '—' : value}</div>
+            {dd != null && !isLoading && <RecoveryNote drawdownPct={dd} className="pv3-t-ui-micro" />}
           </div>
         ))}
       </div>

@@ -83,3 +83,14 @@ test('owner view on the page shows the ₹10L column and panel', () => {
   expect(screen.getByRole('columnheader', { name: 'In ₹10L book' })).toBeTruthy();
   expect(screen.getByRole('region', { name: '₹10L paper book' })).toBeTruthy();
 });
+
+test('recovery line beside the curve drawdown, the explainer, and the owner tax block', () => {
+  mockIssued = { data: { ...RECORD, book_10l_visible: true, source: 'backend' }, isLoading: false };
+  mockBook = { data: { ...BOOK, tax_fy: { fy: 'FY2026-27', stcl: 111292, stcg: 0, ltcl: 0, ltcg: 0, stcl_available: 111292, ltcl_available: 0,
+    tax_value_if_offset: 23149, tax_saved_this_fy: 0, rates: { stcg: 0.2, ltcg: 0.125, cess: 0.04 }, exit_unknown: ['X'], source: 's', caveat: 'CONFIRM WITH CA.' } } };
+  show();
+  expect(screen.getByTestId('curve-dd').textContent).toMatch(/Recovery needed: \+\d+\.\d%/);
+  expect(screen.getByRole('table', { name: 'Gain needed to recover from a drawdown' }).textContent).toContain('+11.1%');
+  expect(screen.getByTestId('tax-fy').textContent).toContain('CONFIRM WITH CA');
+  expect(screen.getByTestId('tax-fy').textContent).toContain('₹23,149');
+});

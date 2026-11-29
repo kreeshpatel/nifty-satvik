@@ -97,3 +97,19 @@ def test_issued_calls_strip_book_fields_for_members(client: TestClient, make_use
     assert m["book_10l_visible"] is False and not any(k.startswith("book_10l") for k in m["rows"][0])
     a = client.get("/api/signals/issued-calls", cookies=auth_cookies(admin)).json()
     assert a["book_10l_visible"] is True and a["rows"][0]["book_10l_held"] is True
+
+
+def test_realised_tax_splits_short_and_long_term_and_sets_off_in_order() -> None:
+    rates = {"stcg": 0.20, "ltcg": 0.125, "cess": 0.04}
+    tr = [{"trade_id": "A", "shares": 100, "entry": 100.0, "exit_price": 90.0, "entry_date": "2026-07-01", "exit_date": "2026-08-01"},
+          {"trade_id": "B", "shares": 100, "entry": 100.0, "exit_price": 104.0, "entry_date": "2026-07-01", "exit_date": "2026-09-01"},
+          {"trade_id": "C", "shares": 10, "entry": 100.0, "exit_price": 150.0, "entry_date": "2025-01-01", "exit_date": "2026-10-01"},
+          {"trade_id": "D", "shares": 10, "entry": 100.0, "exit_price": None, "entry_date": "2026-07-01", "exit_date": None},
+          {"trade_id": "E", "shares": 10, "entry": 100.0, "exit_price": 50.0, "entry_date": "2025-06-01", "exit_date": "2026-02-01"}]
+    x = research.realised_tax(tr, "2026-11-29", rates)
+    assert x["fy"] == "FY2026-27" and (x["stcl"], x["stcg"], x["ltcg"], x["ltcl"]) == (1000, 400, 500, 0)
+    # STCL 1000: 400 vs STCG at 20%, then 500 vs LTCG at 12.5%; 100 left to carry forward
+    assert x["tax_saved_this_fy"] == round((400 * 0.20 + 500 * 0.125) * 1.04)
+    assert x["stcl_available"] == 100 and x["tax_value_if_offset"] == round(100 * 0.20 * 1.04)
+    assert x["exit_unknown"] == ["D"] and "CONFIRM WITH CA" in x["caveat"]
+    assert research.tax_rates()["stcg"] == 0.20 and research.tax_rates()["ltcg"] == 0.125

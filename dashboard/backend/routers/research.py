@@ -118,6 +118,74 @@ def benchmark_rows(bench: list[dict] | None, nav_rows: list[tuple[str, float]]) 
     return {"start_date": start, "rows": rows}
 
 
+TAX_CFG = Path(__file__).resolve().parents[3] / "config" / "tax_india_fy2627.yaml"
+
+
+def tax_rates(path: Path = TAX_CFG) -> dict:
+    """stcg / ltcg / cess / ltcg_exemption from the repo's tax config (the same file the tax-lot simulator,
+    forward/benchmark_60_40/taxlots.py, reads). Parsed by key: pyyaml is not a backend dependency."""
+    import re
+    out = {}
+    try:
+        txt = Path(path).read_text(encoding="utf-8")
+        for k in ("stcg", "ltcg", "cess", "ltcg_exemption"):
+            m = re.search(rf"^\s*{k}:\s*([0-9.]+)", txt, re.M)
+            if m:
+                out[k] = float(m.group(1))
+    except Exception:  # noqa: BLE001
+        pass
+    return out
+
+
+def fy_of(day: str) -> str:
+    y, m = int(day[:4]), int(day[5:7])
+    a = y if m >= 4 else y - 1
+    return f"FY{a}-{str(a + 1)[2:]}"
+
+
+def realised_tax(trades: list[dict], today: str, rates: dict) -> dict:
+    """The Rs 10L paper book's realised gains and losses in the current financial year (Apr-Mar), split short-term
+    (held <= 12 months) and long-term, and the tax value of the losses at the config's rates incl. cess.
+    Gains are shares x (exit - entry), before costs. Trades whose exit is unknown are counted, not guessed.
+    CONFIRM WITH CA: rates, the 12-month rule's day count, and set-off order (STCL vs STCG then LTCG; LTCL vs LTCG)."""
+    import pandas as pd
+    fy = fy_of(today)
+    st_g = st_l = lt_g = lt_l = 0.0
+    unknown = []
+    for t in trades:
+        if t.get("exit_price") is None or not t.get("exit_date"):
+            unknown.append(t.get("trade_id"))
+            continue
+        if fy_of(str(t["exit_date"])[:10]) != fy or not t.get("shares"):
+            continue
+        g = float(t["shares"]) * (float(t["exit_price"]) - float(t["entry"]))
+        ed = t.get("entry_date") or str(t.get("trade_id", "")).split(":")[-1]
+        try:
+            held = (pd.Timestamp(t["exit_date"]) - pd.Timestamp(ed)).days
+        except Exception:  # noqa: BLE001 - no entry date: count it short-term (the conservative side)
+            held = 0
+        lt = held > 365
+        if lt:
+            lt_g, lt_l = (lt_g + g, lt_l) if g > 0 else (lt_g, lt_l - g)
+        else:
+            st_g, st_l = (st_g + g, st_l) if g > 0 else (st_g, st_l - g)
+    cess = 1.0 + rates.get("cess", 0.0)
+    stcg, ltcg = rates.get("stcg"), rates.get("ltcg")
+    # set-off within the year: LTCL only against LTCG; STCL against STCG, then LTCG
+    lt_used = min(lt_l, lt_g)
+    st_vs_st = min(st_l, st_g)
+    st_vs_lt = min(st_l - st_vs_st, lt_g - lt_used)
+    value_used = (st_vs_st * (stcg or 0) + (lt_used + st_vs_lt) * (ltcg or 0)) * cess
+    carry_st, carry_lt = st_l - st_vs_st - st_vs_lt, lt_l - lt_used
+    return {"fy": fy, "stcg": round(st_g, 0), "stcl": round(st_l, 0), "ltcg": round(lt_g, 0), "ltcl": round(lt_l, 0),
+            "stcl_available": round(carry_st, 0), "ltcl_available": round(carry_lt, 0),
+            "tax_saved_this_fy": round(value_used, 0),
+            "tax_value_if_offset": round((carry_st * (stcg or 0) + carry_lt * (ltcg or 0)) * cess, 0),
+            "rates": {"stcg": stcg, "ltcg": ltcg, "cess": rates.get("cess")}, "exit_unknown": unknown,
+            "source": "config/tax_india_fy2627.yaml (rates); results/paper_trades_10l.jsonl (trades)",
+            "caveat": "CONFIRM WITH CA. Before costs; paper trades, not a tax filing."}
+
+
 def _nav_rows() -> list[tuple[str, float]]:
     df = fetch_github_csv(NAV)
     if df is None or df.empty or "date" not in df or "total_value" not in df:
@@ -144,6 +212,7 @@ def get_book_10l(user: User = Depends(get_current_user)):
         "summary": book_summary(trades, book if isinstance(book, dict) else None),
         "benchmark": benchmark_rows(fetch_github_jsonl(BENCH), _nav_rows()),
         "annotations": notes,
+        "tax_fy": realised_tax(trades, __import__("datetime").date.today().isoformat(), tax_rates()),
         "excluding_annotated": excluding_annotated(book if isinstance(book, dict) else None, notes,
                                                    float(getattr(config, "INITIAL_CAPITAL", 1_000_000.0))),
         "sources": {"trades": TRADES, "book": BOOK, "nav": NAV, "benchmark": BENCH},

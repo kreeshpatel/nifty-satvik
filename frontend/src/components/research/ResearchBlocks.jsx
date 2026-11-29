@@ -182,7 +182,24 @@ export function Book10lPanel({ data }) {
         <p className="d7-note">{s.inferred} of {s.closed} closed trades were inferred from the weekly archives, not recorded by the scan{s.closed_exit_unknown ? `; ${s.closed_exit_unknown} have no recorded exit and are left out of the return and win rate` : ''}.</p>
       )}
       <BenchmarkTable start={bench.start_date} rows={rows} />
+      {data?.tax_fy && <TaxValue t={data.tax_fy} />}
     </section>
+  );
+}
+
+/** Owner-only: the tax value of the ₹10L book's realised losses this financial year (CONFIRM WITH CA). */
+export function TaxValue({ t }) {
+  return (
+    <div className="d7-bench" data-testid="tax-fy">
+      <h3 className="d7-h3">Realised losses, {t.fy}<span className="d7-qty">CONFIRM WITH CA</span></h3>
+      <dl className="d7-kv d7-kv-4" aria-label={`Realised gains and losses, ${t.fy}`}>
+        <div><dt>STCL · STCG</dt><dd data-num>{inr(t.stcl)} · {inr(t.stcg)}</dd><span className="d7-sub2">held ≤ 12 months</span></div>
+        <div><dt>LTCL · LTCG</dt><dd data-num>{inr(t.ltcl)} · {inr(t.ltcg)}</dd><span className="d7-sub2">held &gt; 12 months</span></div>
+        <div><dt>Available to offset</dt><dd data-num>{inr(t.stcl_available)} ST · {inr(t.ltcl_available)} LT</dd><span className="d7-sub2">after set-off this year</span></div>
+        <div><dt>Tax value</dt><dd data-num className="up">{inr(t.tax_value_if_offset)}</dd><span className="d7-sub2">if offset at {Math.round((t.rates?.stcg || 0) * 100)}% / {((t.rates?.ltcg || 0) * 100).toFixed(1)}% + cess · saved so far {inr(t.tax_saved_this_fy)}</span></div>
+      </dl>
+      <p className="d7-note">{t.caveat}{t.exit_unknown?.length ? ` ${t.exit_unknown.length} trades with no recorded exit are not counted.` : ''} Source: {t.source}.</p>
+    </div>
   );
 }
 
