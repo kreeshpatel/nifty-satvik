@@ -58,6 +58,11 @@ for _k, _v in {
     "HOLD_DAYS": int(os.getenv("HOLD_DAYS", "63")),               # LH is a 63-day hold
     "BROKERAGE_PCT": float(os.getenv("BROKERAGE_PCT", "0.0003")),  # 0.03% per leg
     "STT_PCT": float(os.getenv("STT_PCT", "0.001")),              # 0.1% delivery, per leg
+    # Research page: the Rs 10L paper book panel is owner-only. Members see it only when this flag is on AND
+    # results/paper_trades_10l.jsonl holds >= BOOK_10L_PUBLIC_MIN_RECORDED scan-recorded (not inferred) closed
+    # trades (owner decision 2026-11-29). Default: owner-only.
+    "BOOK_10L_PUBLIC": os.getenv("BOOK_10L_PUBLIC", "false").strip().lower() in ("1", "true", "yes"),
+    "BOOK_10L_PUBLIC_MIN_RECORDED": int(os.getenv("BOOK_10L_PUBLIC_MIN_RECORDED", "10")),
     "LOOKBACK_YEARS": 11,
     "NIFTY_500": [],
     "NSE_HOLIDAYS": set(),

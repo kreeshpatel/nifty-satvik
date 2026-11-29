@@ -11,6 +11,9 @@
     "price_return_pct": "(exit or last price) / fill price - 1",
     "total_return_pct": "price return + cash dividends per share with ex-date in (entry, exit-or-as_of], / fill price",
     "sessions": "NSE sessions from entry to exit (or as_of), both inclusive",
+    "no_chase_price": "the highest open the no-chase rule accepts: the card's 44-week SMA x (1 + 20%); display only",
+    "window_sessions": "WINDOW_OPEN rows only: the buy window's NSE sessions (the page counts those not yet past)",
+    "vendor_data_quarantined": "the name is in this scan's vendor-data quarantine (data_quarantine.json or the scan's suspect list)",
     "averages": "over FILLED and EXITED calls only; corporate-action-pending calls excluded"
   },
   "summary": {
@@ -67,6 +70,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": null,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -107,6 +113,9 @@
       "book_10l_held": true,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": null,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -160,6 +169,9 @@
         }
       ],
       "book_10l_exit_unrecorded": true,
+      "no_chase_price": null,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "NOT_FILLED",
@@ -200,6 +212,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": null,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -240,6 +255,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": null,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "FILLED",
@@ -280,6 +298,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 1981.5,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "NOT_FILLED",
@@ -320,6 +341,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 4512.05,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -360,6 +384,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 254.65,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "FILLED",
@@ -400,6 +427,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 756.67,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "NOT_FILLED",
@@ -440,6 +470,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 1115.67,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -480,6 +513,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 413.79,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "NOT_FILLED",
@@ -520,6 +556,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 20821.54,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "FILLED",
@@ -560,6 +599,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 195.86,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -600,6 +642,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 1896.37,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "FILLED",
@@ -647,6 +692,9 @@
       "book_10l_held": true,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 2296.28,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "FILLED",
@@ -687,6 +735,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 1252.03,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -727,6 +778,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 1947.43,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -767,6 +821,9 @@
       "book_10l_held": true,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 2992.55,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "FILLED",
@@ -807,6 +864,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 1449.52,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -847,6 +907,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 192.32,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -887,6 +950,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 676.64,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -927,6 +993,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 541.35,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -967,6 +1036,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 837.24,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -1007,6 +1079,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 92.71,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -1047,6 +1122,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 339.96,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -1087,6 +1165,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 205.81,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -1152,6 +1233,9 @@
         }
       ],
       "book_10l_exit_unrecorded": true,
+      "no_chase_price": 2014.44,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -1192,6 +1276,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 1573.19,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "FILLED",
@@ -1232,6 +1319,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 434.46,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -1272,6 +1362,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 1145.59,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "NOT_FILLED",
@@ -1325,6 +1418,9 @@
         }
       ],
       "book_10l_exit_unrecorded": false,
+      "no_chase_price": 33339.57,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -1365,6 +1461,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 367.88,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -1418,6 +1517,9 @@
         }
       ],
       "book_10l_exit_unrecorded": true,
+      "no_chase_price": 2013.72,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -1458,6 +1560,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 613.07,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "FILLED",
@@ -1498,6 +1603,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 1822.44,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "FILLED",
@@ -1538,6 +1646,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 543.69,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "EXITED",
@@ -1585,6 +1696,9 @@
       "book_10l_held": true,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 1794.94,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "FILLED",
@@ -1625,6 +1739,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 1173.9,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "FILLED",
@@ -1665,6 +1782,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 667.3,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "FILLED",
@@ -1705,6 +1825,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 1257.24,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "NOT_FILLED",
@@ -1745,6 +1868,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 647.11,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "NOT_FILLED",
@@ -1785,6 +1911,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 558.97,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "NOT_FILLED",
@@ -1825,6 +1954,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 422.2,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "FILLED",
@@ -1865,6 +1997,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 209.51,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "FILLED",
@@ -1905,6 +2040,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 1596.5,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "FILLED",
@@ -1945,6 +2083,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 9810.72,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "FILLED",
@@ -1985,6 +2126,9 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 2992.7,
+      "vendor_data_quarantined": false,
+      "window_sessions": null,
       "state_history": [
         {
           "state": "FILLED",
@@ -2025,6 +2169,15 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 166.36,
+      "vendor_data_quarantined": false,
+      "window_sessions": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04"
+      ],
       "state_history": [
         {
           "state": "WINDOW_OPEN",
@@ -2065,6 +2218,15 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 20731.92,
+      "vendor_data_quarantined": false,
+      "window_sessions": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04"
+      ],
       "state_history": [
         {
           "state": "WINDOW_OPEN",
@@ -2105,6 +2267,15 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 5453.46,
+      "vendor_data_quarantined": false,
+      "window_sessions": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04"
+      ],
       "state_history": [
         {
           "state": "WINDOW_OPEN",
@@ -2145,6 +2316,15 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
+      "no_chase_price": 1956.75,
+      "vendor_data_quarantined": false,
+      "window_sessions": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04"
+      ],
       "state_history": [
         {
           "state": "WINDOW_OPEN",

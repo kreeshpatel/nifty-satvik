@@ -60,7 +60,9 @@ ISSUED_FIELDS = ("ticker", "issued_date", "buy_window_start", "buy_window_end", 
                  "card_entry", "stop", "target", "crs_rank", "ext_pct_over_sma44", "first_seen_in")
 OUTCOME_FIELDS = ("state", "not_filled_reason", "not_filled_detail", "entry_date", "fill_price", "exit_date", "exit_price",
                   "exit_reason", "last_price", "price_return_pct", "dividends_ps", "total_return_pct",
-                  "r_multiple", "sessions", "corporate_action_pending", "ca_hold", "book_10l_held", "book_10l", "book_10l_exit_unrecorded")
+                  "r_multiple", "sessions", "corporate_action_pending", "ca_hold", "book_10l_held", "book_10l", "book_10l_exit_unrecorded",
+                  # display-only, re-derived every run from the frozen issued fields / this scan's quarantine record
+                  "no_chase_price", "vendor_data_quarantined", "window_sessions")
 
 
 # ── inputs ────────────────────────────────────────────────────────────────────────────────────────────
@@ -147,6 +149,28 @@ def classify_not_filled(card: dict, opens: list[tuple[str, float]] | None, w0: s
     return "guard_refused"
 
 
+def no_chase_price(card: dict) -> float | None:
+    """The highest open the no-chase rule accepts: SMA_signal x (1 + ext_cap), the SMA recovered from the card
+    exactly as classify_not_filled does. Display only; the engine's own check is unchanged. None without ext_pct."""
+    ext, entry = card.get("ext_pct_over_sma44"), card.get("entry")
+    if ext is None or entry is None:
+        return None
+    return round(float(entry) / (1.0 + float(ext) / 100.0) * (1.0 + EXT_CAP), 2)
+
+
+def quarantined_names(state_dir: Path, envelope: dict | None = None) -> set[str]:
+    """Names held back by vendor-data checks this scan: data_quarantine.json `quarantined[]` plus the scan
+    envelope's demerger-suspect `quarantined` list. Missing or malformed files read as none."""
+    out: set[str] = set()
+    try:
+        rec = json.loads((Path(state_dir) / "data_quarantine.json").read_text(encoding="utf-8"))
+        out |= {str(q.get("ticker")) for q in rec.get("quarantined") or [] if isinstance(q, dict) and q.get("ticker")}
+    except Exception:  # noqa: BLE001 - no quarantine record = nothing quarantined
+        pass
+    out |= {str(t) for t in (envelope or {}).get("quarantined") or [] if isinstance(t, str)}
+    return out
+
+
 def _match_fill(card: dict, ledger: list[dict], w0: str, w1: str) -> dict | None:
     """The ledger row this card became: same ticker, entry date inside the buy window (earliest wins)."""
     m = [r for r in ledger if isinstance(r, dict) and r.get("ticker") == card["ticker"]
@@ -192,7 +216,8 @@ def build_rows(snapshots: list[tuple[str, dict]], ledger: list[dict], as_of: str
                dividends: dict[str, list[tuple[str, float]]] | None = None,
                ca_pending: dict[str, dict] | None = None,
                book_10l: set[tuple[str, str]] | None = None,
-               paper_trades: dict[str, dict] | None = None) -> list[dict]:
+               paper_trades: dict[str, dict] | None = None,
+               quarantined: set[str] | None = None) -> list[dict]:
     """One row per issued card. Pure: every input is passed in.
 
     snapshots  [(label, envelope)] in chronological order (archives, then the scan's own envelope)
@@ -204,8 +229,10 @@ def build_rows(snapshots: list[tuple[str, dict]], ledger: list[dict], as_of: str
     book_10l   {(ticker, entry_date)} the ₹10L capital book held (None => not reported)
     paper_trades {trade_id: trade} from results/paper_trades_10l.jsonl (current values), joined by ticker and an
                entry date in (issued_date, buy_window_end]; a trade whose exit is unknown is shown as such
+    quarantined {ticker} names this scan's vendor-data quarantine holds (display flag only)
     """
     opens, dividends, ca_pending = opens or {}, dividends or {}, ca_pending or {}
+    quarantined = quarantined or set()
     rows = []
     for key, (card, first) in issued_cards(snapshots).items():
         w0, w1 = _window(card)
@@ -219,10 +246,14 @@ def build_rows(snapshots: list[tuple[str, dict]], ledger: list[dict], as_of: str
         }
         row.update({k: None for k in OUTCOME_FIELDS})
         row["corporate_action_pending"] = False
+        row["no_chase_price"] = no_chase_price(card)
+        row["vendor_data_quarantined"] = card["ticker"] in quarantined
         fill = _match_fill(card, ledger, w0, w1)
         if fill is None:
             if as_of < w1:
                 row["state"] = "WINDOW_OPEN"
+                # the window's NSE sessions, so the page can count those still ahead without its own calendar
+                row["window_sessions"] = [d.isoformat() for d in _sessions(w0, w1)]
             else:
                 row["state"] = "NOT_FILLED"
                 row["not_filled_reason"] = classify_not_filled(card, opens.get(card["ticker"]), w0, w1)
@@ -355,6 +386,9 @@ def build_record(snapshots, ledger, as_of, prior_rows=None, **kw) -> dict:
             "price_return_pct": "(exit or last price) / fill price - 1",
             "total_return_pct": "price return + cash dividends per share with ex-date in (entry, exit-or-as_of], / fill price",
             "sessions": "NSE sessions from entry to exit (or as_of), both inclusive",
+            "no_chase_price": "the highest open the no-chase rule accepts: the card's 44-week SMA x (1 + 20%); display only",
+            "window_sessions": "WINDOW_OPEN rows only: the buy window's NSE sessions (the page counts those not yet past)",
+            "vendor_data_quarantined": "the name is in this scan's vendor-data quarantine (data_quarantine.json or the scan's suspect list)",
             "averages": "over FILLED and EXITED calls only; corporate-action-pending calls excluded",
         },
         "summary": summarize(rows),
@@ -395,7 +429,8 @@ def write_from_scan(sd: Path, envelope: dict, sig_hist: list, generated_at: str,
         book = book_10l_entries(pd.DataFrame(plog, columns=["date", "tkr", "entry"]))
     prior = read_prior(Path(sd) / OUT_FILE)
     rec = build_record(snaps, sig_hist, generated_at, prior, opens=opens, dividends=load_dividends(),
-                       ca_pending=_ca_pending(envelope), book_10l=book, paper_trades=_paper_trades(sd))
+                       ca_pending=_ca_pending(envelope), book_10l=book, paper_trades=_paper_trades(sd),
+                       quarantined=quarantined_names(sd, envelope))
     write_record(Path(sd) / OUT_FILE, rec)
     return rec
 
@@ -469,7 +504,7 @@ def main(argv=None) -> int:
     rec = build_record(snaps, ledger, as_of, read_prior(sd / OUT_FILE), opens=opens, dividends=load_dividends(),
                        ca_pending=_ca_pending(current),
                        book_10l=_book_10l_from_position_log(sd / "brain" / "position_log.csv.gz"),
-                       paper_trades=_paper_trades(sd))
+                       paper_trades=_paper_trades(sd), quarantined=quarantined_names(sd, current))
     write_record(sd / OUT_FILE, rec)
     s = rec["summary"]
     print(f"issued calls -> {sd / OUT_FILE}: issued {s['issued']} | filled {s['filled']} "

@@ -1,0 +1,81 @@
+"""GET /api/research/book-10l and the Rs 10L fields of /api/signals/issued-calls.
+
+The Rs 10L paper book is owner-only (ADR 0011) until the BOOK_10L_PUBLIC flag is on AND the closed-trade file
+holds >= 10 scan-recorded trades (owner decision 2026-11-29).
+"""
+from __future__ import annotations
+
+from typing import Any
+
+import pandas as pd
+import pytest
+from fastapi.testclient import TestClient
+
+import config
+from routers import research, signals
+
+T = lambda tid, prov="inferred", entry=100.0, exit_price=110.0: {  # noqa: E731
+    "trade_id": tid, "kind": "trade", "provenance": prov, "entry": entry,
+    "exit_price": exit_price, "exit_date": "2026-11-20" if exit_price is not None else None}
+TRADES = [T("A:1", exit_price=110.0), T("B:1", exit_price=95.0), T("C:1", exit_price=None)]
+BOOK = {"total_value": 814257.48, "positions": {"X": {}, "Y": {}}}
+BENCH = [{"week": 1, "friday": "2026-11-27", "pre_tax_nav": 2000000.0, "after_tax_nav": 1999880.0, "status": "OK"},
+         {"week": 2, "friday": "2026-12-04", "pre_tax_nav": 2020000.0, "after_tax_nav": 2015000.0, "status": "OK"}]
+NAV = pd.DataFrame({"date": ["2026-11-26", "2026-11-27", "2026-12-03"], "total_value": [800000.0, 814257.48, 830542.63]})
+ISSUED = {"as_of": "2026-11-27", "rows": [{"id": "A:x", "ticker": "A", "state": "FILLED", "book_10l_held": True,
+                                           "book_10l": [{"trade_id": "A:1"}], "book_10l_exit_unrecorded": False}]}
+
+
+@pytest.fixture(autouse=True)
+def _artifacts(monkeypatch):
+    def jsonl(path):
+        return {research.TRADES: TRADES, research.BENCH: BENCH}.get(path)
+    monkeypatch.setattr(research, "fetch_github_jsonl", jsonl)
+    monkeypatch.setattr(research, "fetch_github_json", lambda p: BOOK if p == research.BOOK else None)
+    monkeypatch.setattr(research, "fetch_github_csv", lambda p: NAV if p == research.NAV else None)
+    monkeypatch.setattr("github_data.fetch_github_jsonl", jsonl)
+    monkeypatch.setattr(signals, "_read_json_with_fallback", lambda *a, **k: ISSUED)
+    monkeypatch.setattr(config, "BOOK_10L_PUBLIC", False, raising=False)
+
+
+def test_member_gets_nothing_admin_gets_the_book(client: TestClient, make_user: Any, auth_cookies: Any) -> None:
+    member, admin = make_user(name="M", is_admin=False), make_user(name="O", is_admin=True)
+    assert client.get("/api/research/book-10l", cookies=auth_cookies(member)).json() == {"visible": False}
+    body = client.get("/api/research/book-10l", cookies=auth_cookies(admin)).json()
+    assert body["visible"] is True and body["public"] is False
+    s = body["summary"]
+    assert (s["closed"], s["closed_exit_known"], s["closed_exit_unknown"], s["open"]) == (3, 2, 1, 2)
+    assert s["avg_return_pct"] == 2.5 and s["win_rate_pct"] == 50.0      # (+10% and -5%) / 2; 1 of 2 won
+    assert s["inferred"] == 3 and s["recorded"] == 0
+
+
+def test_benchmark_and_book_are_indexed_to_100_on_the_first_friday() -> None:
+    out = research.benchmark_rows(BENCH, [(d, v) for d, v in zip(NAV["date"], NAV["total_value"])])
+    assert out["start_date"] == "2026-11-27"
+    w1, w2 = out["rows"]
+    assert (w1["pre_tax_index"], w1["after_tax_index"], w1["book_index"]) == (100.0, 100.0, 100.0)
+    assert w2["pre_tax_index"] == 101.0 and w2["after_tax_index"] == round(2015000 / 1999880 * 100, 2)
+    assert w2["book_nav"] == 830542.63 and w2["book_index"] == round(830542.63 / 814257.48 * 100, 2)
+    assert research.benchmark_rows([], [])["rows"] == []
+
+
+def test_public_needs_the_flag_and_ten_recorded_closed_trades(monkeypatch) -> None:
+    ten = [T(f"R:{i}", prov="recorded") for i in range(10)]
+    assert not research.is_public(ten)                                   # flag off
+    monkeypatch.setattr(config, "BOOK_10L_PUBLIC", True, raising=False)
+    assert research.is_public(ten)
+    assert not research.is_public(ten[:9] + [T("I:1")])                   # inferred trades do not count
+    assert not research.is_public(ten[:9] + [T("O:1", prov="recorded", exit_price=None) | {"exit_date": None}])
+
+
+def test_restatement_supersedes_by_trade_id() -> None:
+    cur = research.current_trades([T("A:1", exit_price=None), {**T("A:1", exit_price=120.0), "kind": "restatement"}])
+    assert len(cur) == 1 and cur[0]["exit_price"] == 120.0
+
+
+def test_issued_calls_strip_book_fields_for_members(client: TestClient, make_user: Any, auth_cookies: Any) -> None:
+    member, admin = make_user(name="M2", is_admin=False), make_user(name="O2", is_admin=True)
+    m = client.get("/api/signals/issued-calls", cookies=auth_cookies(member)).json()
+    assert m["book_10l_visible"] is False and not any(k.startswith("book_10l") for k in m["rows"][0])
+    a = client.get("/api/signals/issued-calls", cookies=auth_cookies(admin)).json()
+    assert a["book_10l_visible"] is True and a["rows"][0]["book_10l_held"] is True

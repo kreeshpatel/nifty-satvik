@@ -592,8 +592,17 @@ def get_issued_calls(
     rec = _read_json_with_fallback(RESULTS_DIR / "issued_calls.json", "results/issued_calls.json", {}) or {}
     if not isinstance(rec, dict):
         rec = {}
+    rows = rec.get("rows") or []
+    # The Rs 10L book is the owner's paper book (ADR 0011): members get the rows without its fields unless the
+    # book has been made public (routers/research.py, owner decision 2026-11-29).
+    from routers.research import TRADES, current_trades, is_public
+    from github_data import fetch_github_jsonl
+    book_visible = bool(user.is_admin) or is_public(current_trades(fetch_github_jsonl(TRADES)))
+    if not book_visible:
+        rows = [{k: v for k, v in r.items() if not k.startswith("book_10l")} for r in rows if isinstance(r, dict)]
     return {"as_of": rec.get("as_of"), "book": rec.get("book"), "summary": rec.get("summary") or {},
-            "definitions": rec.get("definitions") or {}, "rows": rec.get("rows") or [], "source": "backend"}
+            "definitions": rec.get("definitions") or {}, "rows": rows, "book_10l_visible": book_visible,
+            "source": "backend"}
 
 
 @router.get("/signals/sell-guidance")
