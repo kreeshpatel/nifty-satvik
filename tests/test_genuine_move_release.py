@@ -28,7 +28,8 @@ def test_aplapollo_like_genuine_fall_is_released(tmp_path):
     got = GM.live_releases(v, "2026-11-01", "2026-11-27", tmp_path,
                            fetch_bhav=lambda d: pd.concat([_bhav("APLAPOLLO", v["APLAPOLLO"].index[3], 1670.0),
                                                            _bhav("APLAPOLLO", v["APLAPOLLO"].index[4], 1476.0)]),
-                           listing_fn=lambda a, b: [{"symbol": "APLAPOLLO", "exDate": "08-Sep-2026", "subject": "Dividend - Rs 8.50 Per Share"}])
+                           listing_fn=lambda a, b: [{"symbol": "APLAPOLLO", "exDate": "08-Sep-2026", "subject": "Dividend - Rs 8.50 Per Share"}],
+                           bc_fn=lambda days: [], changes_fn=lambda: pd.DataFrame(columns=["old", "new", "effective"]))
     assert (("APLAPOLLO", str(day.date())) in got)
     rows = [json.loads(x) for x in (tmp_path / "ca_events.jsonl").read_text().splitlines()]
     assert any(r["rule"] == "GENUINE_MOVE_RELEASE" and r["symbol"] == "APLAPOLLO" for r in rows)
@@ -39,7 +40,8 @@ def test_techm_like_vendor_break_is_not_released(tmp_path):
     v["TECHM"].iloc[:2] *= 2          # vendor history broke on day 3: the old 1,750-level closes, then ~half
     got = GM.live_releases(v, "2026-11-01", "2026-11-27", tmp_path,
                            fetch_bhav=lambda d: _bhav("TECHM", d, 1723.0),
-                           listing_fn=lambda a, b: [{"symbol": "TECHM", "exDate": "30-Nov-2026", "subject": "Bonus 1:1"}])
+                           listing_fn=lambda a, b: [{"symbol": "TECHM", "exDate": "30-Nov-2026", "subject": "Bonus 1:1"}],
+                           bc_fn=lambda days: [], changes_fn=lambda: pd.DataFrame(columns=["old", "new", "effective"]))
     assert got == set()                 # vendor 861.5 vs exchange 1723: closes disagree
 
 
@@ -85,3 +87,25 @@ def test_events_file_is_whitelisted_and_committed():
 def test_model_config_documents_the_override():
     cfg = json.loads((ROOT / "models" / "bhanushali_weekly" / "config.json").read_text(encoding="utf-8"))
     assert cfg["live_ca_genuine_move_release"].startswith("2026-11-29 (owner decision")
+
+
+
+def test_a_renamed_ticker_demerger_blocks_the_release():
+    """HEG 2026-09-07: the listing API names the demerger HEGAM (the ticker since 2026-09-22). Before the fix
+    the listing-only check found nothing for HEG and would have released a real corporate action."""
+    v = _vendor([709.0, 728.25, 272.2, 258.6], start="2026-09-03")
+    cands = GM.hold_candidates({"HEG": v}, "2026-09-01")
+    changes = pd.DataFrame({"old": ["HEG"], "new": ["HEGAM"], "effective": ["22-SEP-2026"]})
+    listing = [{"symbol": "HEGAM", "exDate": "07-Sep-2026", "subject": "Demerger"}]
+    recs = GM.decide_releases(cands, _bhav("HEG", cands[0][1], 272.2), listing, {"HEG": v.index}, changes)
+    assert recs[0]["released"] is False and "demerger" in recs[0]["reason"]
+    bc_only = [{"symbol": "HEG", "exDate": "2026-09-07", "subject": "DEMERGER"}]          # the exchange record
+    assert GM.decide_releases(cands, _bhav("HEG", cands[0][1], 272.2), bc_only, {"HEG": v.index}, None)[0]["released"] is False
+
+
+def test_missing_rename_map_or_exchange_record_releases_nothing(tmp_path):
+    v = {"X": _vendor([100, 101, 80, 81])}
+    kw = dict(fetch_bhav=lambda d: _bhav("X", d, 80.0), listing_fn=lambda a, b: [])
+    assert GM.live_releases(v, "2026-11-01", "2026-11-27", tmp_path, bc_fn=lambda d: None,
+                            changes_fn=lambda: pd.DataFrame(columns=["old", "new", "effective"]), **kw) == set()
+    assert GM.live_releases(v, "2026-11-01", "2026-11-27", tmp_path, bc_fn=lambda d: [], changes_fn=lambda: None, **kw) == set()
