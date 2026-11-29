@@ -30,7 +30,7 @@ Written by the weekly scanner (Saturday).
 | `buy_zone_high` | FRESH | · | · | · | · | · | ✓ | · | · | · | · | · | · | **1** |
 | `buy_zone_low` | FRESH | · | · | · | · | · | ✓ | · | · | · | · | · | · | **1** |
 | `ca_hold` | ACTIVE | · | · | · | · | ✓ | · | · | · | · | · | · | · | **1** |
-| `close` | ACTIVE,FRESH,HIT_STOP,HIT_TARGET | ✓ | · | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | **9** |
+| `close` | ACTIVE,FRESH,HIT_STOP,HIT_TARGET | ✓ | · | ✓ | ✓ | · | ✓ | · | ✓ | ✓ | ✓ | ✓ | · | **8** |
 | `corporate_actions` | ACTIVE | · | ✓ | · | ✓ | · | · | · | · | · | ✓ | · | · | **3** |
 | `crs_rank` | FRESH | · | · | · | · | ✓ | · | · | ✓ | · | · | · | · | **2** |
 | `current_price` | ACTIVE,FRESH,HIT_STOP,HIT_TARGET | ✓ | · | · | · | ✓ | ✓ | · | ✓ | ✓ | ✓ | · | · | **6** |
@@ -42,8 +42,8 @@ Written by the weekly scanner (Saturday).
 | `exit_stage` | ACTIVE,HIT_STOP,HIT_TARGET | · | · | · | ✓ | · | · | · | · | · | · | · | · | **1** |
 | `ext_cap_pct` | FRESH | · | · | · | · | · | · | · | · | · | · | · | · | **0** |
 | `ext_pct_over_sma44` | FRESH | · | · | · | · | ✓ | · | · | · | · | · | · | · | **1** |
-| `fill_price` | ACTIVE,HIT_STOP,HIT_TARGET | · | · | · | ✓ | ✓ | · | ✓ | · | · | · | · | · | **3** |
-| `grade` | ACTIVE,FRESH,HIT_STOP,HIT_TARGET | · | · | · | · | · | · | · | ✓ | · | · | · | · | **1** |
+| `fill_price` | ACTIVE,HIT_STOP,HIT_TARGET | · | · | · | ✓ | ✓ | · | · | · | · | · | · | · | **2** |
+| `grade` | ACTIVE,FRESH,HIT_STOP,HIT_TARGET | · | · | · | · | ✓ | · | · | ✓ | · | · | · | · | **2** |
 | `hold_days` | ACTIVE,FRESH,HIT_STOP,HIT_TARGET | · | · | · | · | · | · | · | · | · | ✓ | · | · | **1** |
 | `no_chase_above` | FRESH | · | · | · | ✓ | · | · | · | · | · | · | · | · | **1** |
 | `nq_position_id` | ACTIVE,HIT_STOP,HIT_TARGET | · | · | ✓ | · | · | · | · | · | · | · | · | · | **1** |
@@ -52,7 +52,7 @@ Written by the weekly scanner (Saturday).
 | `record_would_skip_as_extended` | FRESH | · | · | · | · | · | · | · | · | · | · | · | · | **0** |
 | `signal_conviction` | FRESH | · | · | · | · | · | · | · | ✓ | · | · | · | · | **1** |
 | `signal_date` | ACTIVE,FRESH,HIT_STOP,HIT_TARGET | · | · | ✓ | ✓ | ✓ | ✓ | · | · | · | ✓ | ✓ | · | **6** |
-| `status` | ACTIVE,FRESH,HIT_STOP,HIT_TARGET | ✓ | · | ✓ | ✓ | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | **10** |
+| `status` | ACTIVE,FRESH,HIT_STOP,HIT_TARGET | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **11** |
 | `stop` | ACTIVE,FRESH,HIT_STOP,HIT_TARGET | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **12** |
 | `stop_week_low` | FRESH | · | · | · | · | · | · | · | · | · | · | · | · | **0** |
 | `target` | ACTIVE,FRESH,HIT_STOP,HIT_TARGET | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **12** |
@@ -75,7 +75,7 @@ Written by the daily monitor (weekdays 16:15 IST).
 
 | field | on cards | api | api-exec | recon | cards lib | issued calls | This week | Research | Dashboard | Portfolio | Paper book | Stock | History | read by |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `as_of` | buy,hold,missed_exits | ✓ | · | ✓ | · | ✓ | · | · | · | · | · | ✓ | · | **4** |
+| `as_of` | buy,hold,missed_exits | ✓ | · | ✓ | · | ✓ | · | ✓ | · | · | · | ✓ | · | **5** |
 | `buy_window_open` | buy | · | · | · | ✓ | · | · | · | · | · | · | · | · | **1** |
 | `buy_window_until` | buy | · | · | · | ✓ | ✓ | · | · | ✓ | · | · | · | · | **3** |
 | `cause` | missed_exits | · | · | ✓ | · | · | ✓ | · | · | · | · | · | · | **2** |
@@ -100,8 +100,8 @@ Written by the daily monitor (weekdays 16:15 IST).
 | `plan_tags` | hold | · | · | · | · | · | · | · | · | · | · | · | · | **0** |
 | `pnl_pct` | hold | · | · | · | ✓ | · | · | · | · | · | · | · | · | **1** |
 | `r_at_exit` | missed_exits | · | · | ✓ | · | · | ✓ | · | · | · | · | · | · | **2** |
-| `r_multiple` | hold | · | · | · | ✓ | ✓ | · | ✓ | · | · | · | · | ✓ | **4** |
-| `r_now` | missed_exits | · | · | ✓ | · | · | · | · | · | · | · | · | · | **1** |
+| `r_multiple` | hold | · | · | · | ✓ | ✓ | · | · | · | · | · | · | ✓ | **3** |
+| `r_now` | missed_exits | · | · | ✓ | · | · | · | ✓ | · | · | · | · | · | **2** |
 | `reason` | missed_exits | ✓ | · | ✓ | ✓ | ✓ | · | · | ✓ | · | ✓ | · | ✓ | **7** |
 | `severity` | missed_exits | · | · | ✓ | · | · | ✓ | · | · | · | ✓ | · | · | **3** |
 | `signal_date` | missed_exits | · | · | ✓ | ✓ | ✓ | ✓ | · | · | · | ✓ | ✓ | · | **6** |
@@ -147,7 +147,7 @@ Parse them as LOCAL dates (`parseCalendarDate` in SignalsV3.jsx), never with a b
 
 | field | referenced by |
 |---|---|
-| `as_of` | api, recon, issued calls, Stock |
+| `as_of` | api, recon, issued calls, Research, Stock |
 | `bought_date` | api, recon, cards lib, issued calls, This week |
 | `buy_window_until` | cards lib, issued calls, Dashboard |
 | `due_date` | recon, This week |
