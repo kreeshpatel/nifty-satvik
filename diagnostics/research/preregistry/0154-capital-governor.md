@@ -60,6 +60,14 @@ swing 0.30) of the risk sleeve:
 - wₛ = mₛ × (P − 0.60) / (0.95 − 0.60) for 0.60 ≤ P < 0.95;
 - wₛ = mₛ if P ≥ 0.95.
 
+Two gates override the function (owner, 2026-11-29):
+
+- **Readiness:** wₛ = 0 until strategy s has **at least 40 closed trades** in its forward record (the existing
+  readiness gate, `scripts/bhanushali_review_scorecard.py:41` `READY_CLOSED`, prereg_swing.md §10.2). For momentum,
+  whose record has no trades, the gate is 40 closed weekly rebalances.
+- **Concentration:** wₛ ≤ **50% of capital** for any single strategy until it has completed **26 weeks of paper and
+  a quarterly review**.
+
 The remainder, 1 − Σ wₛ, goes to the 60/40 core. The function is non-decreasing in P and can never exceed the
 mission's own share, so the governor can only hold **less** risk than the mission blend, never more.
 
@@ -68,7 +76,8 @@ mission's own share, so the governor can only hold **less** risk than the missio
 For the swing book, the Kelly fraction of capital risked per trade on an R-multiple bet is f* ≈ μₙ / σ². The
 governor sets the risk per trade to **min(0.25 × f*, 2%)**, then the existing cap applies: notional ≤ 20% of the
 book per position (`LIVE_DISCIPLINE max_notional_pct`). With μₙ ≤ 0 the risk per trade is 0 (no new entries).
-Consistent with 0003, this is a **ceiling**: it can only reduce today's 2%-risk / 20%-notional sizing.
+Consistent with finding 0003 ("do not build a Kelly sizer"; Kelly is useful as a ceiling), this is a **ceiling
+only**: it can lower today's 2%-risk / 20%-notional sizing, never raise it (owner, 2026-11-29).
 
 ## c) Drawdown governor on the combined book (all thresholds fixed now)
 
@@ -103,7 +112,10 @@ Drawdown d = combined NAV / high-water mark − 1, read on each weekly close.
 
 - Losses are realised when the engine's exit rules realise them, **never deferred** to avoid booking a loss (the
   disposition effect, §Registry).
-- In addition, between 1 and 31 March each year, an open position with an unrealised short-term loss may be sold
+- **March loss-harvesting defaults OFF** until CA question 5 (whether a same-week sale and re-purchase is
+  recognised as a loss, with no wash-sale rule) is answered (owner, 2026-11-29). If the answer allows it, the rule
+  below is switched on at a quarterly review, as a `rules_version` change.
+- When switched on: between 1 and 31 March each year, an open position with an unrealised short-term loss may be sold
   and re-bought the next session **only** when that financial year has realised short-term or long-term gains for
   the loss to offset. The sale size is capped at the loss needed to offset those gains. India has no wash-sale rule
   [assumed; CONFIRM WITH CA].
@@ -132,6 +144,8 @@ Drawdown d = combined NAV / high-water mark − 1, read on each weekly close.
 - Every parameter is fixed in this draft:
   - prior sd τ (0.25R; 5%/yr) and variance floors (1.0R; 10%/yr);
   - P thresholds 0.60 and 0.95, mission shares 0.70 and 0.30;
+  - readiness gate 40 closed trades; single-strategy cap 50% until 26 weeks of paper and a quarterly review;
+  - March loss-harvesting OFF until CA question 5 is answered;
   - Kelly fraction 0.25, caps 2% risk and 20% notional;
   - drawdown steps −10/−15/−20% with multipliers 0.75/0.50/0.25, re-risk after 4 weeks at +5pp;
   - kill thresholds 1.0pp, 3.0pp, 50% and 5 episodes.
