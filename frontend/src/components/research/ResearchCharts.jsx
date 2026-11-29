@@ -72,7 +72,7 @@ export function RecordCurve({ curve }) {
     <figure className="d7-fig">
       <LwChart series={series} height={220} label="Call record at engine sizing versus the Nifty Midcap 150 TRI and the 60/40 forward record, indexed to 100" priceFormat={{ type: 'price', precision: 1, minMove: 0.1 }} />
       <figcaption className="d7-sub2">
-        Indexed to 100 at the first call’s entry. Steps at each exit; open calls marked at the latest close; uncapped on a ₹10L base.
+        Indexed to 100 at the first call’s entry. {curve.daily ? `Marked daily (closes: ${(curve.close_sources || []).join(', ')}; panel = labelled fallback when NSE refused)` : 'Steps at each exit; open calls marked at the latest close (daily marks start with the 5 Dec 2026 scan)'}; uncapped on a ₹10L base.
         TRI through {curve.tri_through || '—'}. 60/40 forward record only from its own start{curve.bench_6040_start ? ` (${curve.bench_6040_start})` : ''}, at the call record’s level that day.
       </figcaption>
     </figure>

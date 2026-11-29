@@ -604,6 +604,7 @@ def get_issued_calls(
             "definitions": rec.get("definitions") or {}, "rows": rows, "book_10l_visible": book_visible,
             "risk_summary": rec.get("risk_summary") or {}, "breakdowns": rec.get("breakdowns") or {},
             "equity_curve": rec.get("equity_curve") or {},
+            "accounting": rec.get("accounting") or {}, "accounting_summary": rec.get("accounting_summary") or {},
             "source": "backend"}
 
 

@@ -33,13 +33,17 @@ test('the committed record renders and its headline equals the JSON', () => {
   mockBook = { data: { visible: false } };
   show();
   const rs = RECORD.risk_summary;
-  expect(screen.getByTestId('exp-closed').textContent).toContain(R(rs.closed.expectancy_r));
-  expect(screen.getByTestId('exp-all').textContent).toContain(R(rs.all.expectancy_r));
-  expect(screen.getByTestId('win-pf').textContent).toContain(`${rs.all.win_rate_pct.toFixed(0)}% · ${rs.all.profit_factor.toFixed(2)}`);
+  const ac = RECORD.accounting_summary;
+  expect(screen.getByTestId('exp-closed').textContent).toContain(R(ac.closed.expectancy_r_net));
+  expect(screen.getByTestId('exp-all').textContent).toContain(R(ac.all.expectancy_r_net));
+  expect(screen.getByTestId('win-pf').textContent).toContain(`${ac.all.win_rate_pct.toFixed(0)}% · ${ac.all.profit_factor.toFixed(2)}`);
+  expect(screen.getByTestId('cost-split').textContent).toContain('engine-cost net');
+  expect(screen.getByTestId('basis').textContent).toContain('Provisional until the 5 Dec 2026 scan');
+  expect(screen.getByTestId('excluded').textContent).toContain(`${ac.excluded.n} filled calls are left out`);
   const lo = rs.loss_overshoot;
   expect(screen.getByTestId('loss-overshoot').textContent).toContain(`Average loss ${R(lo.avg_loss_r)} vs designed −1.00R (n ${lo.n_losses})`);
   expect(screen.getByTestId('loss-overshoot').textContent).toContain(`gap cost about ${lo.overshoot_r.toFixed(2)}R per loss; ${lo.stop_gap_cost_r.toFixed(2)}R on the ${lo.n_stop_exits} pure stop exits`);
-  expect(screen.getByTestId('too-early').textContent).toContain(`Too early to judge: ${rs.n_closed} of 40 closed calls.`);
+  expect(screen.getByTestId('too-early').textContent).toContain(`Too early to judge: ${ac.n_closed} of 40 closed calls.`);
   expect(screen.getByTestId('too-early').textContent).toContain('Closed calls skew to losers early: stops exit fast, winners run.');
   // this week's calls: every WINDOW_OPEN row
   const week = screen.getByRole('region', { name: 'This week’s calls' });

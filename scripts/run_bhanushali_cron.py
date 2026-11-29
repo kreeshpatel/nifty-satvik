@@ -469,6 +469,23 @@ def write_call_tranches(sd: Path, led_all: list, elog_all: list, open_positions:
         return False
 
 
+def refresh_dividends(sd: Path, envelope: dict, generated_at: str) -> bool:
+    """Append new dividends for issued-call names from the NSE corporate-actions listing (owner 2026-11-29),
+    before the issued-calls record reads them. Display only; never aborts."""
+    try:
+        import json as _json
+        from dividends_feed import refresh
+        rec = Path(sd) / "issued_calls.json"
+        syms = {r["ticker"] for r in (_json.loads(rec.read_text(encoding="utf-8")).get("rows") or [])} if rec.exists() else set()
+        syms |= {s.get("ticker") for s in (envelope or {}).get("signals") or [] if s.get("ticker")}
+        res = refresh(syms, "2026-06-25", generated_at, retrieved=generated_at)
+        print(f"dividends: {res['appended']} appended" + (f" | {res['unavailable']}" if res["unavailable"] else ""), flush=True)
+        return res["unavailable"] is None
+    except Exception as exc:  # noqa: BLE001
+        print(f"::warning::dividend refresh FAILED ({type(exc).__name__}: {exc})", flush=True)
+        return False
+
+
 MIDCAP150_TRI = ROOT / "diagnostics" / "research" / "benchmarks" / "tri" / "nifty_midcap_150_tri.csv"
 
 
@@ -1733,6 +1750,7 @@ def main(argv=None) -> int:
     write_paper_trades(sd, led_paper, generated_at)            # first: the issued-calls record joins it
     write_call_tranches(sd, led_all, elog_all, out_all.get("open_positions") or {}, P, generated_at)
     update_midcap150_tri()                                      # the record's benchmark, before it is read
+    refresh_dividends(sd, envelope, generated_at)              # total return per call, before it is read
     write_issued_calls(sd, envelope, sig_hist, generated_at, P, plog)
     (sd / "signal_analytics_weekly.json").write_text(json.dumps(analytics, indent=2, default=str), encoding="utf-8")
     (sd / "paper_portfolio_weekly.json").write_text(json.dumps(portfolio, indent=2, default=str), encoding="utf-8")

@@ -161,6 +161,11 @@ def no_chase_price(card: dict) -> float | None:
     return round(float(entry) / (1.0 + float(ext) / 100.0) * (1.0 + EXT_CAP), 2)
 
 
+def _tranches(sd: Path) -> dict | None:
+    import call_tranches as CT
+    return CT.load(Path(sd) / CT.OUT_FILE)
+
+
 def _bench_6040() -> list[dict]:
     try:
         return [json.loads(ln) for ln in CM.BENCH_6040.read_text(encoding="utf-8").splitlines() if ln.strip()]
@@ -398,10 +403,13 @@ def _cards_from_rows(rows: list[dict]) -> dict:
                         for r in rows or [] if r.get("issued_date")]}
 
 
-def build_record(snapshots, ledger, as_of, prior_rows=None, bench_6040=None, **kw) -> dict:
+def build_record(snapshots, ledger, as_of, prior_rows=None, bench_6040=None, tranches=None, **kw) -> dict:
     snaps = ([("record", _cards_from_rows(prior_rows))] if prior_rows else []) + list(snapshots)
     rows = merge_append_only(prior_rows or [], build_rows(snaps, ledger, as_of, **kw), as_of)
     tri = kw.get("tri") or []
+    # the trade-accounting standard (owner 2026-11-29): tranches when the cron wrote them, else the ledger
+    tr_by_id = {t["trade_id"]: t for t in (tranches or {}).get("trades") or []}
+    acct = CM.apply_accounting(rows, tr_by_id, CM.load_statutory(), kw.get("dividends") or {}, tri, as_of)
     return {
         "schema_version": SCHEMA_VERSION, "as_of": as_of,
         "book": "signal ledger (uncapped; the book the cards follow)",
@@ -421,8 +429,13 @@ def build_record(snapshots, ledger, as_of, prior_rows=None, bench_6040=None, **k
         },
         "summary": summarize(rows),
         "risk_summary": CM.risk_summary(rows),
+        "accounting": {**acct, "tranches_as_of": (tranches or {}).get("as_of"),
+                       "statutory_rates": "models/bhanushali_weekly/statutory_charges.json",
+                       "engine_cost_model": "scripts/run_bhanushali_sixstep.py:_cost_leg"},
+        "accounting_summary": CM.accounting_summary(rows),
         "breakdowns": CM.breakdowns(rows),
-        "equity_curve": CM.equity_curve(rows, as_of, tri, bench_6040 or []),
+        "equity_curve": CM.daily_curve(rows, tr_by_id, as_of, tri, bench_6040 or [])
+                        or {**CM.equity_curve(rows, as_of, tri, bench_6040 or []), "daily": False},
         "rows": rows,
     }
 
@@ -461,7 +474,8 @@ def write_from_scan(sd: Path, envelope: dict, sig_hist: list, generated_at: str,
     prior = read_prior(Path(sd) / OUT_FILE)
     rec = build_record(snaps, sig_hist, generated_at, prior, opens=opens, dividends=load_dividends(),
                        ca_pending=_ca_pending(envelope), book_10l=book, paper_trades=_paper_trades(sd),
-                       quarantined=quarantined_names(sd, envelope), tri=CM.load_tri(), bench_6040=_bench_6040())
+                       quarantined=quarantined_names(sd, envelope), tri=CM.load_tri(), bench_6040=_bench_6040(),
+                       tranches=_tranches(sd))
     write_record(Path(sd) / OUT_FILE, rec)
     return rec
 
@@ -536,7 +550,7 @@ def main(argv=None) -> int:
                        ca_pending=_ca_pending(current),
                        book_10l=_book_10l_from_position_log(sd / "brain" / "position_log.csv.gz"),
                        paper_trades=_paper_trades(sd), quarantined=quarantined_names(sd, current),
-                       tri=CM.load_tri(), bench_6040=_bench_6040())
+                       tri=CM.load_tri(), bench_6040=_bench_6040(), tranches=_tranches(sd))
     write_record(sd / OUT_FILE, rec)
     s = rec["summary"]
     print(f"issued calls -> {sd / OUT_FILE}: issued {s['issued']} | filled {s['filled']} "

@@ -57,7 +57,7 @@ function Row({ r, latestWeek, showBook }) {
           <td className={`r m-hide ${tone(r.excess_return_pct)}`} data-num title={r.bench_return_pct == null ? `Benchmark data runs to ${r.bench_through || '—'}` : `Midcap 150 TRI ${pct(r.bench_return_pct)} over the same window`}>
             {r.bench_return_pct == null ? <span className="d7-qty">n/a, benchmark data ends {dmy(r.bench_through)}</span> : pct(r.excess_return_pct)}
           </td>
-          <td className={`r ${scored ? tone(r.r_now) : ''}`} data-num>{scored ? rr(r.r_now) : '—'}<span className="d7-qty">{r.state === STATE.EXITED ? 'final' : r.r_partials_unrecorded ? 'now · no partials' : 'now'}</span></td>
+          <td className={`r ${scored ? tone(r.r_net ?? r.r_now) : ''}`} data-num>{scored ? rr(r.r_net ?? r.r_now) : '—'}<span className="d7-qty">{r.state === STATE.EXITED ? 'final, net' : 'now, net'}{r.r_gross != null ? ` · gross ${rr(r.r_gross)}` : ''}</span></td>
         </>
       ) : (
         <td className="r d7-muted" colSpan={3}>{cell.text}</td>
@@ -103,7 +103,8 @@ export default function ResearchV7() {
       <ThisWeekCalls rows={week} loading={q.isLoading} asOf={q.data?.as_of} />
 
       <div className="d7-books">
-        <CallRecordPanel risk={q.data?.risk_summary} loading={q.isLoading} />
+        <CallRecordPanel risk={q.data?.risk_summary} loading={q.isLoading} acct={q.data?.accounting_summary}
+          basis={q.data?.accounting?.basis} tranchesAsOf={q.data?.accounting?.tranches_as_of} />
         {book.data?.visible && <Book10lPanel data={book.data} />}
       </div>
       {book.data?.visible && <p className="d7-note">The two records differ on purpose. The call record counts every card acted on inside its band, as if capital were unlimited. The ₹10L book could fund only the calls that fit its cash, each capped at 20% of the book, so it held fewer of them and its results are its own.</p>}

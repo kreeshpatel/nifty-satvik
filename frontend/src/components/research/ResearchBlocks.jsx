@@ -106,12 +106,46 @@ export function LossOvershoot({ o }) {
   );
 }
 
-export function CallRecordPanel({ risk, loading }) {
+/**
+ * The trade-accounting standard's headline (owner 2026-11-29): NET of every charge incl. dividends is the
+ * headline; engine-cost net and the statutory adjustment beside it; equal- and capital-weighted returns.
+ */
+export function AccountingStats({ acct, basis, tranchesAsOf }) {
+  if (!acct || !acct.closed) return null;
+  const c = acct.closed; const a = acct.all || {};
+  const inrS = (v) => sinr(v);
+  return (
+    <>
+      {acct.too_early && (
+        <p className="d7-banner" role="note" data-testid="too-early"><b>Too early to judge: {acct.n_closed} of {acct.ready_closed} closed calls.</b> Closed calls skew to losers early: stops exit fast, winners run.</p>
+      )}
+      <dl className="d7-kv d7-kv-4" aria-label="Call record, net of all charges">
+        <div><dt>Expectancy, closed (net)</dt><dd data-num className={tone(c.expectancy_r_net)} data-testid="exp-closed">{rfmt(c.expectancy_r_net)}</dd><span className="d7-sub2">{ci(c.expectancy_ci90)} · n {c.n} · gross {rfmt(c.expectancy_r_gross)}</span></div>
+        <div><dt>Expectancy, all (net)</dt><dd data-num className={tone(a.expectancy_r_net)} data-testid="exp-all">{rfmt(a.expectancy_r_net)}</dd><span className="d7-sub2">{ci(a.expectancy_ci90)} · n {a.n ?? 0}, open marked</span></div>
+        <div><dt>Win rate · profit factor</dt><dd data-num data-testid="win-pf">{a.win_rate_pct == null ? '—' : `${n(a.win_rate_pct).toFixed(0)}%`} · {a.profit_factor == null ? '—' : n(a.profit_factor).toFixed(2)}</dd><span className="d7-sub2">by whole-trade net P&amp;L · avg win {rfmt(a.avg_win_r)} · loss {rfmt(a.avg_loss_r)}</span></div>
+        <div><dt>Net P&amp;L, all</dt><dd data-num className={tone(a.net_inr)} data-testid="pnl">{inrS(a.net_inr)}</dd><span className="d7-sub2">capital-weighted {pct(a.capital_weighted_return_pct, 2)} · equal-weighted {pct(a.equal_weighted_return_pct, 2)}</span></div>
+      </dl>
+      <p className="d7-note" data-testid="cost-split">
+        Costs, all filled calls: gross {inrS(a.gross_inr)} → engine-cost net {inrS(a.engine_net_inr)} → statutory charges {inrS(-(a.statutory_inr || 0))} →
+        plus dividends {inrS(a.dividends_inr)} = <b>net {inrS(a.net_inr)}</b>. Closed only: net {inrS(c.net_inr)} ({pct(c.capital_weighted_return_pct, 2)} of capital).
+      </p>
+      <p className="d7-note" data-testid="excess">Average excess vs the Midcap 150 TRI over each trade’s own days: closed <b className={tone(c.avg_excess_pct)}>{pct(c.avg_excess_pct, 2)}</b> (n {c.n_excess}) · all <b className={tone(a.avg_excess_pct)}>{pct(a.avg_excess_pct, 2)}</b> (n {a.n_excess}); the rest read “n/a, benchmark data ends”.</p>
+      {acct.excluded?.n > 0 && <p className="d7-note" data-testid="excluded">{acct.excluded.n} filled calls are left out of the averages until recorded: {acct.excluded.reasons.join('; ')}.</p>}
+      <p className="d7-note" data-testid="basis">{basis === 'tranches'
+        ? `Exact: every tranche from the engine (as of ${tranchesAsOf}).`
+        : 'Provisional until the 5 Dec 2026 scan writes every tranche: closed trades use the ledger’s net P&L and the card stop; open trades with unrecorded partial exits are left out.'}</p>
+    </>
+  );
+}
+
+export function CallRecordPanel({ risk, loading, acct, basis, tranchesAsOf }) {
   const r = risk || {};
   return (
     <section className="d7-panel" aria-labelledby="rec-h">
       <header className="d7-panel-head"><h2 id="rec-h">Call record</h2><span className="d7-panel-meta">every card acted on inside the band</span></header>
-      {loading ? <div className="d7-skel" /> : (
+      {loading ? <div className="d7-skel" /> : acct?.closed ? (
+        <AccountingStats acct={acct} basis={basis} tranchesAsOf={tranchesAsOf} />
+      ) : (
         <RiskStats label="Call record" closed={r.closed} all={r.all} pnl={r.pnl_inr} rod={r.return_on_deployed_pct}
           excessClosed={r.avg_excess_closed_pct} excessAll={r.avg_excess_all_pct} nExcessClosed={r.n_excess_closed} nExcessAll={r.n_excess_all}
           nClosed={r.n_closed} ready={r.ready_closed} tooEarly={r.too_early} />

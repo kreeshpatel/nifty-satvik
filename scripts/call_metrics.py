@@ -38,6 +38,29 @@ READY_CLOSED = 40          # scripts/bhanushali_review_scorecard.py:41 (READY_CL
 BOOT_N, BOOT_SEED, BOOT_CI = 10_000, 20261129, 0.90
 
 
+STATUTORY_FILE = ROOT / "models" / "bhanushali_weekly" / "statutory_charges.json"
+BROKERAGE_PCT = 0.03          # config.py BROKERAGE_PCT (0.0003) as a percent — GST applies to it
+
+
+def load_statutory(path: Path = STATUTORY_FILE) -> dict:
+    import json
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def statutory_adjustment(buy_notional: float, sell_notionals: list[float], rates: dict) -> float:
+    """Charges the engine's cost model omits, in rupees (positive = cost): exchange transaction, SEBI and IPFT
+    fees on both legs, GST on brokerage + those fees, stamp duty on the buy, and the DP charge per sell.
+    Brokerage and STT themselves are already in the engine's net."""
+    turnover = float(buy_notional) + sum(float(x) for x in sell_notionals)
+    pct = lambda k: float(rates.get(k, 0.0)) / 100.0  # noqa: E731
+    exch, sebi, ipft = turnover * pct("exchange_txn_pct"), turnover * pct("sebi_fee_pct"), turnover * pct("ipft_pct")
+    brok = turnover * BROKERAGE_PCT / 100.0
+    gst = (brok + exch + sebi + ipft) * pct("gst_pct")
+    stamp = float(buy_notional) * pct("stamp_duty_buy_pct")
+    dp = float(rates.get("dp_charge_per_sell_inr", 0.0)) * len([x for x in sell_notionals if x > 0])
+    return round(exch + sebi + ipft + gst + stamp + dp, 2)
+
+
 # ── per call ──────────────────────────────────────────────────────────────────────────────────────────
 def stop0(entry: float, card_stop: float | None) -> float:
     floor = entry * (1.0 - MAX_RISK)
@@ -97,6 +120,7 @@ def call_fields(row: dict, fill: dict | None, as_of: str, tri) -> dict:
     if closed:
         out["r_now"] = row.get("r_multiple")
         out["pnl_inr"] = fill.get("net_pnl")
+        out["ledger_net_pnl"] = fill.get("net_pnl")
         out["pnl_basis"] = "net of costs (ledger)"
         end = row.get("exit_date") or as_of
     else:
@@ -115,8 +139,12 @@ def call_fields(row: dict, fill: dict | None, as_of: str, tri) -> dict:
     return out
 
 
+ACCOUNTING_FIELDS = ("accounting_basis", "stop0_source", "sh0", "risk0_inr", "blended_exit", "gross_pnl_inr",
+                     "engine_cost_inr", "engine_net_inr", "statutory_inr", "net_inr", "dividends_inr", "net_total_inr",
+                     "realised_net_inr", "unrealised_gross_inr", "r_gross", "r_net", "win", "excluded",
+                     "capital_inr", "tranches_n", "ledger_net_pnl", "rule10")
 FIELDS = ("stop0", "risk_at_entry_pct", "shares", "size_inr", "size_pct_book", "r_now", "r_partials_unrecorded",
-          "pnl_inr", "pnl_basis", "bench_return_pct", "excess_return_pct", "bench_through", "sector", "grade")
+          "pnl_inr", "pnl_basis", "bench_return_pct", "excess_return_pct", "bench_through", "sector", "grade") + ACCOUNTING_FIELDS
 
 
 # ── aggregates ────────────────────────────────────────────────────────────────────────────────────────
@@ -251,3 +279,196 @@ def equity_curve(rows: list[dict], as_of: str, tri, bench_6040: list[dict]) -> d
     return {"start": start, "record": record, "tri": tri_pts, "tri_through": tri[-1][0] if tri else None,
             "bench_6040": b_pts, "bench_6040_start": b[0]["friday"] if b else None,
             "method": "step: realised P&L at each exit, open calls marked at the latest close; Rs 10L base, uncapped"}
+
+
+# ── trade-accounting standard (owner 2026-11-29) ─────────────────────────────────────────────────────────────
+def _held_at(tranches: list[dict], sh0: float, day: str) -> float:
+    """Shares still held at the START of `day` (a tranche sold on the ex-date itself no longer gets that dividend
+    only if sold before it; exits are at the open, so a same-day sale is treated as sold)."""
+    return sh0 - sum(t["shares"] for t in tranches if t["date"] <= day)
+
+
+def _tri_excess(tri, entry_date: str, tranches: list[dict], end: str, remaining_frac: float, price_ret: float | None):
+    """Benchmark over the exact days held, tranche-weighted: each tranche's share of the original size earns the
+    TRI from the entry to its own exit date; the remainder to `end`. None when any leg ends after the TRI."""
+    legs = [(t["fraction_of_original"], t["date"]) for t in tranches] + ([(remaining_frac, end)] if remaining_frac > 1e-9 else [])
+    tot = 0.0
+    for w, d in legs:
+        b = bench_return_pct(tri, entry_date, d)
+        if b is None:
+            return None, None
+        tot += w * b
+    return round(tot, 2), (round(price_ret - tot, 2) if price_ret is not None else None)
+
+
+def apply_accounting(rows: list[dict], tranches: dict[str, dict] | None, rates: dict, dividends: dict, tri,
+                     as_of: str) -> dict:
+    """Per filled row, the standard's fields. Uses results/call_tranches.json when present (exact: every tranche,
+    the engine's stop0 and sh0); otherwise the ledger (rounded prices, last-tranche only), labelled 'ledger'.
+    Returns {'basis', 'est_engine_cost_frac', 'rule10': [...]} for the record."""
+    tranches = tranches or {}
+    # measured engine round-trip cost fraction, from closed no-partial ledger rows (gross from prices - net_pnl)
+    fr = []
+    for r in rows:
+        if r.get("state") == "EXITED" and r.get("exit_reason") in ("stop", "sma_break") and r.get("ledger_net_pnl") is not None \
+                and r.get("shares") and r.get("exit_price") and r.get("fill_price"):
+            gross = float(r["shares"]) * (float(r["exit_price"]) - float(r["fill_price"]))
+            fr.append((gross - float(r["ledger_net_pnl"])) / (float(r["shares"]) * float(r["fill_price"])))
+    est_cost = sorted(fr)[len(fr) // 2] if fr else 0.0
+    rule10, used_tr = [], 0
+    for r in rows:
+        for k in ACCOUNTING_FIELDS:
+            if k not in ("ledger_net_pnl",):
+                r[k] = None
+        if r.get("state") not in ("FILLED", "EXITED") or r.get("fill_price") is None:
+            continue
+        tid = f"{r['ticker']}:{r['entry_date']}"
+        t = tranches.get(tid)
+        divs = [(d, a) for d, a in dividends.get(r["ticker"], []) if r["entry_date"] < d <= (r.get("exit_date") or as_of)]
+        if t:
+            used_tr += 1
+            sh0, en, st0 = float(t["sh0"]), float(t["entry"]), float(t["stop0"])
+            trs = t["tranches"]
+            sold = sum(x["shares"] for x in trs)
+            blended = (sum(x["shares"] * x["price"] for x in trs) / sold) if sold > 0 else None
+            gross_real = sum(x["gross"] for x in trs)
+            eng_cost = float(t["engine_cost_entry"]) + sum(x["engine_cost"] for x in trs)
+            unreal = float(t.get("unrealised_gross") or 0.0)
+            rem = float(t.get("remaining_shares") or 0.0)
+            stat = statutory_adjustment(sh0 * en, [x["shares"] * x["price"] for x in trs], rates)
+            div_inr = sum(a * _held_at(trs, sh0, d) for d, a in divs)
+            if r["state"] == "EXITED":
+                eng_net = gross_real - eng_cost
+                gross = gross_real
+            else:   # open: realised tranches + the remainder marked at the close, before its exit costs
+                eng_net = gross_real + unreal - eng_cost
+                gross = gross_real + unreal
+            r.update(accounting_basis="tranches", stop0_source="engine", sh0=round(sh0, 4),
+                     risk0_inr=round((en - st0) * sh0, 2), blended_exit=None if blended is None else round(blended, 4),
+                     tranches_n=len(trs), realised_net_inr=round(gross_real - (eng_cost if r["state"] == "EXITED" else
+                                                                               float(t["engine_cost_entry"]) * (sold / sh0) + sum(x["engine_cost"] for x in trs)), 2),
+                     unrealised_gross_inr=round(unreal, 2), r_gross=round(gross / ((en - st0) * sh0), 3))
+            if r["state"] == "EXITED" and t.get("ledger_net_pnl") is not None:
+                d_p = round(eng_net - float(t["ledger_net_pnl"]), 2)
+                d_r = round(r["r_gross"] - float(t.get("ledger_r") or 0.0), 3)
+                r["rule10"] = {"d_pnl": d_p, "d_r": d_r, "ok": abs(d_p) <= 1.0 and abs(d_r) <= 0.011}
+                if not r["rule10"]["ok"]:
+                    rule10.append({"trade_id": tid, "engine_net": round(eng_net, 2), "ledger_net_pnl": t["ledger_net_pnl"],
+                                   "r_recomputed": r["r_gross"], "ledger_r": t.get("ledger_r")})
+            excl = None
+            rem_frac = rem / sh0 if sh0 else 0.0
+            bpct, xs = _tri_excess(tri, r["entry_date"], trs, as_of if r["state"] == "FILLED" else (r.get("exit_date") or as_of),
+                                   rem_frac, r.get("price_return_pct"))
+        else:
+            sh0 = float(r.get("shares") or 0.0)
+            en, st0 = float(r["fill_price"]), float(r.get("stop0") or r["fill_price"])
+            r.update(accounting_basis="ledger", stop0_source="card", sh0=round(sh0, 4), risk0_inr=round((en - st0) * sh0, 2),
+                     tranches_n=None)
+            if r["state"] == "EXITED":
+                ex = float(r["exit_price"]) if r.get("exit_price") is not None else en
+                # the ledger's net_pnl includes every tranche; its exit price is only the LAST one, so gross is
+                # net + the measured round-trip engine cost (a partial trade's gross from prices would miss its tranches)
+                eng_cost = sh0 * en * est_cost
+                eng_net = float(r["ledger_net_pnl"]) if r.get("ledger_net_pnl") is not None else sh0 * (ex - en) - eng_cost
+                gross = eng_net + eng_cost
+                stat = statutory_adjustment(sh0 * en, [sh0 * ex], rates)
+                r["blended_exit"] = None                 # partials unrecorded: the ledger's exit is the LAST tranche
+                r["r_gross"] = r.get("r_multiple")
+            else:
+                last = float(r["last_price"]) if r.get("last_price") is not None else en
+                gross = sh0 * (last - en)
+                eng_cost = sh0 * en * est_cost           # round trip at the measured median engine cost (estimate)
+                eng_net = gross - eng_cost
+                stat = statutory_adjustment(sh0 * en, [sh0 * last], rates)
+                r["r_gross"] = r.get("r_now")
+                r["unrealised_gross_inr"] = round(gross, 2)
+            div_inr = sum(a * sh0 for d, a in divs)       # on all shares: the ledger does not say when tranches sold
+            bpct, xs = r.get("bench_return_pct"), r.get("excess_return_pct")
+            excl = "partial exits unrecorded (open)" if (r["state"] == "FILLED" and r.get("r_partials_unrecorded")) else None
+        net = eng_net - stat
+        r.update(gross_pnl_inr=round(gross, 2), engine_cost_inr=round(eng_cost, 2), engine_net_inr=round(eng_net, 2),
+                 statutory_inr=round(stat, 2), net_inr=round(net, 2), dividends_inr=round(div_inr, 2),
+                 net_total_inr=round(net + div_inr, 2), capital_inr=round(sh0 * en, 2),
+                 r_net=round((net + div_inr) / r["risk0_inr"], 3) if r.get("risk0_inr") else None,
+                 win=(net + div_inr) > 0, bench_return_pct=bpct, excess_return_pct=xs)
+        if r.get("corporate_action_pending"):
+            excl = "corporate action pending"
+        r["excluded"] = excl
+    return {"basis": "tranches" if used_tr else "ledger", "trades_with_tranches": used_tr,
+            "est_engine_cost_frac": round(est_cost, 6), "rule10_mismatches": rule10}
+
+
+def accounting_summary(rows: list[dict]) -> dict:
+    """Headline under the standard: NET (all charges, incl. dividends) is the headline; gross and engine-cost net
+    beside it. Equal-weighted (mean net R per trade) and capital-weighted (net rupees / capital deployed)."""
+    sc = [r for r in rows if r.get("state") in ("FILLED", "EXITED") and r.get("net_inr") is not None and not r.get("excluded")]
+    closed = [r for r in sc if r["state"] == "EXITED"]
+
+    def block(rs):
+        net = sum(float(r["net_total_inr"]) for r in rs)
+        cap = sum(float(r["capital_inr"]) for r in rs)
+        rr = [float(r["r_net"]) for r in rs if r.get("r_net") is not None]
+        wins = [r for r in rs if r.get("win")]
+        gw = sum(float(r["net_total_inr"]) for r in wins); gl = -sum(float(r["net_total_inr"]) for r in rs if not r.get("win"))
+        return {"n": len(rs), "expectancy_r_net": round(sum(rr) / len(rr), 3) if rr else None,
+                "expectancy_ci90": bootstrap_mean_ci(rr),
+                "expectancy_r_gross": round(sum(float(r["r_gross"]) for r in rs if r.get("r_gross") is not None) / max(1, sum(r.get("r_gross") is not None for r in rs)), 3) if rs else None,
+                "win_rate_pct": round(len(wins) / len(rs) * 100.0, 1) if rs else None,
+                "avg_win_r": round(sum(float(r["r_net"]) for r in wins) / len(wins), 3) if wins else None,
+                "avg_loss_r": round(sum(float(r["r_net"]) for r in rs if not r.get("win")) / max(1, len(rs) - len(wins)), 3) if len(rs) > len(wins) else None,
+                "profit_factor": round(gw / gl, 3) if gl > 0 else None,
+                "gross_inr": round(sum(float(r["gross_pnl_inr"]) for r in rs), 0),
+                "engine_net_inr": round(sum(float(r["engine_net_inr"]) for r in rs), 0),
+                "statutory_inr": round(sum(float(r["statutory_inr"]) for r in rs), 0),
+                "dividends_inr": round(sum(float(r["dividends_inr"]) for r in rs), 0),
+                "net_inr": round(net, 0), "capital_inr": round(cap, 0),
+                "capital_weighted_return_pct": round(net / cap * 100.0, 3) if cap else None,
+                "equal_weighted_return_pct": round(sum(float(r["net_total_inr"]) / float(r["capital_inr"]) for r in rs) / len(rs) * 100.0, 3) if rs else None,
+                "avg_excess_pct": _mean([r.get("excess_return_pct") for r in rs]),
+                "n_excess": sum(r.get("excess_return_pct") is not None for r in rs)}
+    excluded = [r for r in rows if r.get("excluded")]
+    return {"closed": block(closed), "all": block(sc),
+            "excluded": {"n": len(excluded), "reasons": sorted({r["excluded"] for r in excluded})},
+            "n_closed": len(closed), "ready_closed": READY_CLOSED, "too_early": len(closed) < READY_CLOSED,
+            "headline": "net of all charges (engine cost model + statutory), incl. dividends"}
+
+
+def daily_curve(rows: list[dict], tranches: dict[str, dict], as_of: str, tri, bench_6040: list[dict]) -> dict | None:
+    """The call record marked DAILY from results/call_tranches.json (owner 2026-11-29): on each session, realised
+    tranches net of engine costs plus the remaining shares at that day's close (bhavcopy first, the cron's panel as
+    a labelled fallback). Rs 10L base, uncapped, indexed to 100 at the first entry. None before the cron writes
+    the tranches (the record then keeps the step curve)."""
+    use = [(r, tranches[f"{r['ticker']}:{r['entry_date']}"]) for r in rows
+           if r.get("state") in ("FILLED", "EXITED") and not r.get("excluded")
+           and f"{r['ticker']}:{r.get('entry_date')}" in tranches and tranches[f"{r['ticker']}:{r['entry_date']}"].get("closes")]
+    if not use:
+        return None
+    days = sorted({c[0] for _, t in use for c in t["closes"]} | {as_of})
+    start = min(t["entry_date"] if "entry_date" in t else r["entry_date"] for r, t in use)
+    days = [d for d in days if d >= start]
+    vals = []
+    for d in days:
+        pnl = 0.0
+        for r, t in use:
+            ed = r["entry_date"]
+            if d < ed:
+                continue
+            en, sh0 = float(t["entry"]), float(t["sh0"])
+            sold = [x for x in t["tranches"] if x["date"] <= d]
+            held = sh0 - sum(x["shares"] for x in sold)
+            px = [c[1] for c in t["closes"] if c[0] <= d]
+            mark = px[-1] if px else en
+            pnl += sum(x["gross"] - x["engine_cost"] for x in sold) - float(t["engine_cost_entry"]) + held * (mark - en)
+        vals.append({"date": d, "value": round((EQ0 + pnl) / EQ0 * 100.0, 3)})
+    t0 = tri_on(tri, start) if tri else None
+    tri_pts = [{"date": d, "value": round(v / t0 * 100.0, 2)} for d, v in tri if t0 and start <= d <= as_of]
+    b = sorted([x for x in bench_6040 or [] if x.get("friday") and x.get("pre_tax_nav")], key=lambda x: x["friday"])
+    b_pts = []
+    if b:
+        base = next((p["value"] for p in reversed(vals) if p["date"] <= b[0]["friday"]), 100.0)
+        b_pts = [{"date": x["friday"], "value": round(base * float(x["pre_tax_nav"]) / float(b[0]["pre_tax_nav"]), 2)} for x in b]
+    src = sorted({t.get("close_source", "panel") for _, t in use})
+    return {"start": start, "record": vals, "tri": tri_pts, "tri_through": tri[-1][0] if tri else None,
+            "bench_6040": b_pts, "bench_6040_start": b[0]["friday"] if b else None, "daily": True,
+            "close_sources": src, "excluded_open_unrecorded": 0,
+            "method": "daily: realised tranches net of engine costs + remaining shares at each close; Rs 10L base, uncapped"}

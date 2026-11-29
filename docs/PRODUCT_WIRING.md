@@ -114,7 +114,7 @@ Written by the daily monitor (weekdays 16:15 IST).
 | `target_reached` | hold | · | · | · | ✓ | · | · | · | · | · | · | · | · | **1** |
 | `ticker` | buy,hold,missed_exits | ✓ | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **11** |
 | `today_open` | buy | · | · | · | · | · | · | · | · | · | · | · | · | **0** |
-| `tranches` | hold | · | · | · | ✓ | · | ✓ | · | · | · | · | · | · | **2** |
+| `tranches` | hold | · | · | · | ✓ | ✓ | ✓ | · | · | · | · | · | · | **3** |
 | `window_basis` | buy | · | · | · | · | · | · | · | · | · | · | · | · | **0** |
 | `window_filled` | buy | · | · | · | ✓ | · | · | · | · | · | · | · | · | **1** |
 
