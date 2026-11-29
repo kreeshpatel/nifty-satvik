@@ -16,12 +16,21 @@ Every number here is read from committed artifacts; nothing is re-simulated:
 """
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
 from fastapi import APIRouter, Depends
 
 from auth import get_current_user
 import config
 from database import User
 from github_data import fetch_github_csv, fetch_github_json, fetch_github_jsonl
+
+# the same risk statistics the issued-calls record uses (scripts/call_metrics.py), so the two panels agree
+_SCRIPTS = str(Path(__file__).resolve().parents[3] / "scripts")
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
+import call_metrics as CM  # noqa: E402
 
 router = APIRouter(tags=["research"])
 
@@ -57,6 +66,15 @@ def book_summary(trades: list[dict], book: dict | None) -> dict:
         "open": len(positions) if isinstance(positions, dict) else 0,
         "position_cap_pct": 20,
         "book_value": (book or {}).get("total_value"),
+        # risk-aware: expectancy in R over closed trades with a known exit (the ₹10L book's own r_multiple)
+        "risk": {
+            **CM.r_stats([t.get("r_multiple") for t in known if t.get("r_multiple") is not None]),
+            "pnl_inr": round(sum(float(t["shares"]) * (float(t["exit_price"]) - float(t["entry"]))
+                                 for t in known if t.get("shares")), 0) if any(t.get("shares") for t in known) else None,
+            "deployed_inr": round(sum(float(t["shares"]) * float(t["entry"]) for t in known if t.get("shares")), 0),
+            "n_closed": len(known), "ready_closed": CM.READY_CLOSED, "too_early": len(known) < CM.READY_CLOSED,
+            "pnl_basis": "shares x (exit - entry), before costs",
+        },
     }
 
 

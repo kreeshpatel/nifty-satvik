@@ -36,6 +36,531 @@
       "unknown": 1
     }
   },
+  "risk_summary": {
+    "closed": {
+      "n": 22,
+      "expectancy_r": -1.384,
+      "expectancy_ci90": [
+        -1.702,
+        -1.121
+      ],
+      "win_rate_pct": 4.5,
+      "avg_win_r": 0.03,
+      "avg_loss_r": -1.451,
+      "profit_factor": 0.001
+    },
+    "all": {
+      "n": 37,
+      "expectancy_r": -0.321,
+      "expectancy_ci90": [
+        -0.771,
+        0.147
+      ],
+      "win_rate_pct": 37.8,
+      "avg_win_r": 1.476,
+      "avg_loss_r": -1.414,
+      "profit_factor": 0.635
+    },
+    "pnl_inr": -29676.0,
+    "deployed_inr": 7400000.0,
+    "return_on_deployed_pct": -0.4,
+    "avg_excess_closed_pct": -3.14,
+    "avg_excess_all_pct": -3.14,
+    "n_excess_closed": 22,
+    "n_excess_all": 22,
+    "n_closed": 22,
+    "ready_closed": 40,
+    "too_early": true,
+    "open_partials_unrecorded": 10,
+    "ca_pending_excluded": 2,
+    "bootstrap": {
+      "resamples": 10000,
+      "seed": 20261129,
+      "interval": 0.9,
+      "method": "percentile, mean R"
+    },
+    "sizing": "uncapped signal ledger on a fixed Rs 10L base: min(2% risk, 20% notional) per call"
+  },
+  "breakdowns": {
+    "month": [
+      {
+        "key": "2026-07",
+        "n": 5,
+        "n_closed": 4,
+        "expectancy_r": -0.404
+      },
+      {
+        "key": "2026-08",
+        "n": 12,
+        "n_closed": 8,
+        "expectancy_r": 0.201
+      },
+      {
+        "key": "2026-09",
+        "n": 11,
+        "n_closed": 9,
+        "expectancy_r": -1.106
+      },
+      {
+        "key": "2026-10",
+        "n": 2,
+        "n_closed": 1,
+        "expectancy_r": -0.375
+      },
+      {
+        "key": "2026-11",
+        "n": 7,
+        "n_closed": 0,
+        "expectancy_r": 0.096
+      }
+    ],
+    "grade": [
+      {
+        "key": "A",
+        "n": 37,
+        "n_closed": 22,
+        "expectancy_r": -0.321
+      }
+    ],
+    "sector": [
+      {
+        "key": "Auto",
+        "n": 1,
+        "n_closed": 0,
+        "expectancy_r": 1.75
+      },
+      {
+        "key": "Banking",
+        "n": 5,
+        "n_closed": 3,
+        "expectancy_r": -0.624
+      },
+      {
+        "key": "Chemicals",
+        "n": 2,
+        "n_closed": 1,
+        "expectancy_r": -0.83
+      },
+      {
+        "key": "Diversified",
+        "n": 1,
+        "n_closed": 1,
+        "expectancy_r": -0.57
+      },
+      {
+        "key": "Energy",
+        "n": 2,
+        "n_closed": 0,
+        "expectancy_r": 0.385
+      },
+      {
+        "key": "FMCG",
+        "n": 1,
+        "n_closed": 1,
+        "expectancy_r": -2.18
+      },
+      {
+        "key": "Finance_NBFC",
+        "n": 8,
+        "n_closed": 5,
+        "expectancy_r": -0.51
+      },
+      {
+        "key": "Industrials",
+        "n": 3,
+        "n_closed": 2,
+        "expectancy_r": 0.3
+      },
+      {
+        "key": "Infrastructure",
+        "n": 4,
+        "n_closed": 2,
+        "expectancy_r": 0.257
+      },
+      {
+        "key": "Metals",
+        "n": 6,
+        "n_closed": 5,
+        "expectancy_r": -0.287
+      },
+      {
+        "key": "Pharma",
+        "n": 4,
+        "n_closed": 2,
+        "expectancy_r": -0.745
+      }
+    ],
+    "sector_note": "sector is a static label (config.py SECTOR_MAP), not point-in-time"
+  },
+  "equity_curve": {
+    "start": "2026-07-27",
+    "record": [
+      {
+        "date": "2026-07-27",
+        "value": 100.0
+      },
+      {
+        "date": "2026-08-03",
+        "value": 99.51
+      },
+      {
+        "date": "2026-08-17",
+        "value": 97.44
+      },
+      {
+        "date": "2026-08-24",
+        "value": 96.23
+      },
+      {
+        "date": "2026-09-15",
+        "value": 95.24
+      },
+      {
+        "date": "2026-09-28",
+        "value": 88.59
+      },
+      {
+        "date": "2026-10-05",
+        "value": 79.83
+      },
+      {
+        "date": "2026-10-12",
+        "value": 74.46
+      },
+      {
+        "date": "2026-10-19",
+        "value": 70.58
+      },
+      {
+        "date": "2026-10-26",
+        "value": 67.09
+      },
+      {
+        "date": "2026-11-27",
+        "value": 97.03,
+        "marked": true
+      }
+    ],
+    "tri": [
+      {
+        "date": "2026-07-27",
+        "value": 100.0
+      },
+      {
+        "date": "2026-07-28",
+        "value": 100.0
+      },
+      {
+        "date": "2026-07-29",
+        "value": 100.84
+      },
+      {
+        "date": "2026-07-30",
+        "value": 100.44
+      },
+      {
+        "date": "2026-07-31",
+        "value": 100.91
+      },
+      {
+        "date": "2026-08-03",
+        "value": 102.14
+      },
+      {
+        "date": "2026-08-04",
+        "value": 101.83
+      },
+      {
+        "date": "2026-08-05",
+        "value": 102.08
+      },
+      {
+        "date": "2026-08-06",
+        "value": 101.68
+      },
+      {
+        "date": "2026-08-07",
+        "value": 101.92
+      },
+      {
+        "date": "2026-08-10",
+        "value": 102.39
+      },
+      {
+        "date": "2026-08-11",
+        "value": 102.34
+      },
+      {
+        "date": "2026-08-12",
+        "value": 102.61
+      },
+      {
+        "date": "2026-08-13",
+        "value": 102.69
+      },
+      {
+        "date": "2026-08-14",
+        "value": 102.18
+      },
+      {
+        "date": "2026-08-17",
+        "value": 102.33
+      },
+      {
+        "date": "2026-08-18",
+        "value": 101.94
+      },
+      {
+        "date": "2026-08-19",
+        "value": 101.69
+      },
+      {
+        "date": "2026-08-20",
+        "value": 102.05
+      },
+      {
+        "date": "2026-08-21",
+        "value": 102.15
+      },
+      {
+        "date": "2026-08-24",
+        "value": 102.22
+      },
+      {
+        "date": "2026-08-25",
+        "value": 102.68
+      },
+      {
+        "date": "2026-08-26",
+        "value": 102.69
+      },
+      {
+        "date": "2026-08-27",
+        "value": 102.59
+      },
+      {
+        "date": "2026-08-28",
+        "value": 102.59
+      },
+      {
+        "date": "2026-08-31",
+        "value": 102.72
+      },
+      {
+        "date": "2026-09-01",
+        "value": 101.48
+      },
+      {
+        "date": "2026-09-02",
+        "value": 100.88
+      },
+      {
+        "date": "2026-09-03",
+        "value": 101.34
+      },
+      {
+        "date": "2026-09-04",
+        "value": 101.11
+      },
+      {
+        "date": "2026-09-07",
+        "value": 100.65
+      },
+      {
+        "date": "2026-09-08",
+        "value": 100.78
+      },
+      {
+        "date": "2026-09-09",
+        "value": 100.34
+      },
+      {
+        "date": "2026-09-10",
+        "value": 99.97
+      },
+      {
+        "date": "2026-09-11",
+        "value": 99.73
+      },
+      {
+        "date": "2026-09-15",
+        "value": 97.59
+      },
+      {
+        "date": "2026-09-16",
+        "value": 97.64
+      },
+      {
+        "date": "2026-09-17",
+        "value": 98.51
+      },
+      {
+        "date": "2026-09-18",
+        "value": 99.96
+      },
+      {
+        "date": "2026-09-21",
+        "value": 99.59
+      },
+      {
+        "date": "2026-09-22",
+        "value": 99.47
+      },
+      {
+        "date": "2026-09-23",
+        "value": 100.08
+      },
+      {
+        "date": "2026-09-24",
+        "value": 98.08
+      },
+      {
+        "date": "2026-09-25",
+        "value": 97.94
+      },
+      {
+        "date": "2026-09-28",
+        "value": 96.34
+      },
+      {
+        "date": "2026-09-29",
+        "value": 95.39
+      },
+      {
+        "date": "2026-09-30",
+        "value": 95.46
+      },
+      {
+        "date": "2026-10-01",
+        "value": 94.48
+      },
+      {
+        "date": "2026-10-05",
+        "value": 94.98
+      },
+      {
+        "date": "2026-10-06",
+        "value": 95.96
+      },
+      {
+        "date": "2026-10-07",
+        "value": 95.34
+      },
+      {
+        "date": "2026-10-08",
+        "value": 93.04
+      },
+      {
+        "date": "2026-10-09",
+        "value": 94.31
+      },
+      {
+        "date": "2026-10-12",
+        "value": 94.39
+      },
+      {
+        "date": "2026-10-13",
+        "value": 95.3
+      },
+      {
+        "date": "2026-10-14",
+        "value": 95.26
+      },
+      {
+        "date": "2026-10-15",
+        "value": 94.98
+      },
+      {
+        "date": "2026-10-16",
+        "value": 94.9
+      },
+      {
+        "date": "2026-10-19",
+        "value": 93.86
+      },
+      {
+        "date": "2026-10-21",
+        "value": 92.56
+      },
+      {
+        "date": "2026-10-22",
+        "value": 91.81
+      },
+      {
+        "date": "2026-10-23",
+        "value": 89.92
+      },
+      {
+        "date": "2026-10-26",
+        "value": 90.88
+      },
+      {
+        "date": "2026-10-27",
+        "value": 91.71
+      },
+      {
+        "date": "2026-10-28",
+        "value": 91.99
+      },
+      {
+        "date": "2026-10-29",
+        "value": 92.78
+      },
+      {
+        "date": "2026-10-30",
+        "value": 91.94
+      },
+      {
+        "date": "2026-11-02",
+        "value": 93.1
+      },
+      {
+        "date": "2026-11-03",
+        "value": 94.03
+      },
+      {
+        "date": "2026-11-04",
+        "value": 95.53
+      },
+      {
+        "date": "2026-11-05",
+        "value": 97.38
+      },
+      {
+        "date": "2026-11-06",
+        "value": 97.3
+      },
+      {
+        "date": "2026-11-08",
+        "value": 97.55
+      },
+      {
+        "date": "2026-11-09",
+        "value": 97.91
+      },
+      {
+        "date": "2026-11-11",
+        "value": 98.75
+      },
+      {
+        "date": "2026-11-12",
+        "value": 99.46
+      },
+      {
+        "date": "2026-11-13",
+        "value": 99.11
+      }
+    ],
+    "tri_through": "2026-11-13",
+    "bench_6040": [
+      {
+        "date": "2026-11-27",
+        "value": 97.03
+      }
+    ],
+    "bench_6040_start": "2026-11-27",
+    "method": "step: realised P&L at each exit, open calls marked at the latest close; Rs 10L base, uncapped"
+  },
   "rows": [
     {
       "ticker": "3MINDIA",
@@ -73,6 +598,20 @@
       "no_chase_price": null,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 34710.0,
+      "risk_at_entry_pct": 3.02,
+      "shares": 5.5882,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": -0.57,
+      "r_partials_unrecorded": null,
+      "pnl_inr": -4852.53,
+      "pnl_basis": "net of costs (ledger)",
+      "bench_return_pct": 2.14,
+      "excess_return_pct": -3.87,
+      "bench_through": "2026-11-13",
+      "sector": "Diversified",
+      "grade": "A",
       "state_history": [
         {
           "state": "EXITED",
@@ -116,6 +655,20 @@
       "no_chase_price": null,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 1340.0,
+      "risk_at_entry_pct": 4.93,
+      "shares": 141.8903,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": -1.46,
+      "r_partials_unrecorded": null,
+      "pnl_inr": -20714.19,
+      "pnl_basis": "net of costs (ledger)",
+      "bench_return_pct": 2.33,
+      "excess_return_pct": -12.35,
+      "bench_through": "2026-11-13",
+      "sector": "Infrastructure",
+      "grade": "A",
       "state_history": [
         {
           "state": "EXITED",
@@ -172,6 +725,20 @@
       "no_chase_price": null,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": null,
+      "risk_at_entry_pct": null,
+      "shares": null,
+      "size_inr": null,
+      "size_pct_book": null,
+      "r_now": null,
+      "r_partials_unrecorded": null,
+      "pnl_inr": null,
+      "pnl_basis": null,
+      "bench_return_pct": null,
+      "excess_return_pct": null,
+      "bench_through": null,
+      "sector": "Industrials",
+      "grade": "A",
       "state_history": [
         {
           "state": "NOT_FILLED",
@@ -215,6 +782,20 @@
       "no_chase_price": null,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 324.9,
+      "risk_at_entry_pct": 10.0,
+      "shares": 554.0166,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": -0.78,
+      "r_partials_unrecorded": null,
+      "pnl_inr": -16204.54,
+      "pnl_basis": "net of costs (ledger)",
+      "bench_return_pct": -3.66,
+      "excess_return_pct": -4.1,
+      "bench_through": "2026-11-13",
+      "sector": "Finance_NBFC",
+      "grade": "A",
       "state_history": [
         {
           "state": "EXITED",
@@ -258,6 +839,20 @@
       "no_chase_price": null,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 3550.1,
+      "risk_at_entry_pct": 9.09,
+      "shares": 51.2164,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": 1.75,
+      "r_partials_unrecorded": true,
+      "pnl_inr": 31830.99,
+      "pnl_basis": "marked at the latest close, before costs",
+      "bench_return_pct": null,
+      "excess_return_pct": null,
+      "bench_through": "2026-11-13",
+      "sector": "Auto",
+      "grade": "A",
       "state_history": [
         {
           "state": "FILLED",
@@ -301,6 +896,20 @@
       "no_chase_price": 1981.5,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": null,
+      "risk_at_entry_pct": null,
+      "shares": null,
+      "size_inr": null,
+      "size_pct_book": null,
+      "r_now": null,
+      "r_partials_unrecorded": null,
+      "pnl_inr": null,
+      "pnl_basis": null,
+      "bench_return_pct": null,
+      "excess_return_pct": null,
+      "bench_through": null,
+      "sector": "Finance_NBFC",
+      "grade": "A",
       "state_history": [
         {
           "state": "NOT_FILLED",
@@ -344,6 +953,20 @@
       "no_chase_price": 4512.05,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 3962.2,
+      "risk_at_entry_pct": 8.12,
+      "shares": 46.3786,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": -0.96,
+      "r_partials_unrecorded": null,
+      "pnl_inr": -16660.64,
+      "pnl_basis": "net of costs (ledger)",
+      "bench_return_pct": -8.11,
+      "excess_return_pct": 0.13,
+      "bench_through": "2026-11-13",
+      "sector": "Industrials",
+      "grade": "A",
       "state_history": [
         {
           "state": "EXITED",
@@ -387,6 +1010,20 @@
       "no_chase_price": 254.65,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 222.38,
+      "risk_at_entry_pct": 6.81,
+      "shares": 838.0825,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": 3.09,
+      "r_partials_unrecorded": false,
+      "pnl_inr": 52053.3,
+      "pnl_basis": "marked at the latest close, before costs",
+      "bench_return_pct": null,
+      "excess_return_pct": null,
+      "bench_through": "2026-11-13",
+      "sector": "Industrials",
+      "grade": "A",
       "state_history": [
         {
           "state": "FILLED",
@@ -430,6 +1067,20 @@
       "no_chase_price": 756.67,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": null,
+      "risk_at_entry_pct": null,
+      "shares": null,
+      "size_inr": null,
+      "size_pct_book": null,
+      "r_now": null,
+      "r_partials_unrecorded": null,
+      "pnl_inr": null,
+      "pnl_basis": null,
+      "bench_return_pct": null,
+      "excess_return_pct": null,
+      "bench_through": null,
+      "sector": "Industrials",
+      "grade": "A",
       "state_history": [
         {
           "state": "NOT_FILLED",
@@ -473,6 +1124,20 @@
       "no_chase_price": 1115.67,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 981.35,
+      "risk_at_entry_pct": 6.84,
+      "shares": 189.8614,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": -1.13,
+      "r_partials_unrecorded": null,
+      "pnl_inr": -16146.9,
+      "pnl_basis": "net of costs (ledger)",
+      "bench_return_pct": -5.86,
+      "excess_return_pct": -1.87,
+      "bench_through": "2026-11-13",
+      "sector": "Metals",
+      "grade": "A",
       "state_history": [
         {
           "state": "EXITED",
@@ -516,6 +1181,20 @@
       "no_chase_price": 413.79,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": null,
+      "risk_at_entry_pct": null,
+      "shares": null,
+      "size_inr": null,
+      "size_pct_book": null,
+      "r_now": null,
+      "r_partials_unrecorded": null,
+      "pnl_inr": null,
+      "pnl_basis": null,
+      "bench_return_pct": null,
+      "excess_return_pct": null,
+      "bench_through": null,
+      "sector": "Metals",
+      "grade": "A",
       "state_history": [
         {
           "state": "NOT_FILLED",
@@ -559,6 +1238,20 @@
       "no_chase_price": 20821.54,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 17776.0,
+      "risk_at_entry_pct": 7.89,
+      "shares": 10.3632,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": 3.23,
+      "r_partials_unrecorded": false,
+      "pnl_inr": 63847.87,
+      "pnl_basis": "marked at the latest close, before costs",
+      "bench_return_pct": null,
+      "excess_return_pct": null,
+      "bench_through": "2026-11-13",
+      "sector": "Metals",
+      "grade": "A",
       "state_history": [
         {
           "state": "FILLED",
@@ -602,6 +1295,20 @@
       "no_chase_price": 195.86,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 171.4,
+      "risk_at_entry_pct": 6.69,
+      "shares": 1088.7909,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": -1.2,
+      "r_partials_unrecorded": null,
+      "pnl_inr": -16685.55,
+      "pnl_basis": "net of costs (ledger)",
+      "bench_return_pct": -7.24,
+      "excess_return_pct": -0.76,
+      "bench_through": "2026-11-13",
+      "sector": "Banking",
+      "grade": "A",
       "state_history": [
         {
           "state": "EXITED",
@@ -645,6 +1352,20 @@
       "no_chase_price": 1896.37,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 1640.4,
+      "risk_at_entry_pct": 3.51,
+      "shares": 117.6471,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": 2.61,
+      "r_partials_unrecorded": false,
+      "pnl_inr": 21176.47,
+      "pnl_basis": "marked at the latest close, before costs",
+      "bench_return_pct": null,
+      "excess_return_pct": null,
+      "bench_through": "2026-11-13",
+      "sector": "Energy",
+      "grade": "A",
       "state_history": [
         {
           "state": "FILLED",
@@ -695,6 +1416,20 @@
       "no_chase_price": 2296.28,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 1951.7,
+      "risk_at_entry_pct": 6.39,
+      "shares": 95.9246,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": -4.32,
+      "r_partials_unrecorded": true,
+      "pnl_inr": -55201.75,
+      "pnl_basis": "marked at the latest close, before costs",
+      "bench_return_pct": null,
+      "excess_return_pct": null,
+      "bench_through": "2026-11-13",
+      "sector": "Metals",
+      "grade": "A",
       "state_history": [
         {
           "state": "FILLED",
@@ -738,6 +1473,20 @@
       "no_chase_price": 1252.03,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 1116.2,
+      "risk_at_entry_pct": 2.19,
+      "shares": 175.251,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": -2.18,
+      "r_partials_unrecorded": null,
+      "pnl_inr": -12092.96,
+      "pnl_basis": "net of costs (ledger)",
+      "bench_return_pct": -0.11,
+      "excess_return_pct": -5.26,
+      "bench_through": "2026-11-13",
+      "sector": "FMCG",
+      "grade": "A",
       "state_history": [
         {
           "state": "EXITED",
@@ -781,6 +1530,20 @@
       "no_chase_price": 1947.43,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 1725.0,
+      "risk_at_entry_pct": 5.75,
+      "shares": 109.2777,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": -1.08,
+      "r_partials_unrecorded": null,
+      "pnl_inr": -13770.49,
+      "pnl_basis": "net of costs (ledger)",
+      "bench_return_pct": -7.41,
+      "excess_return_pct": 1.2,
+      "bench_through": "2026-11-13",
+      "sector": "Pharma",
+      "grade": "A",
       "state_history": [
         {
           "state": "EXITED",
@@ -824,6 +1587,20 @@
       "no_chase_price": 2992.55,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 2620.35,
+      "risk_at_entry_pct": 9.83,
+      "shares": 68.8236,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": 2.89,
+      "r_partials_unrecorded": false,
+      "pnl_inr": 68412.03,
+      "pnl_basis": "marked at the latest close, before costs",
+      "bench_return_pct": null,
+      "excess_return_pct": null,
+      "bench_through": "2026-11-13",
+      "sector": "Finance_NBFC",
+      "grade": "A",
       "state_history": [
         {
           "state": "FILLED",
@@ -867,6 +1644,20 @@
       "no_chase_price": 1449.52,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 1250.4,
+      "risk_at_entry_pct": 3.67,
+      "shares": 154.0832,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": -1.37,
+      "r_partials_unrecorded": null,
+      "pnl_inr": -10717.38,
+      "pnl_basis": "net of costs (ledger)",
+      "bench_return_pct": -7.09,
+      "excess_return_pct": 2.08,
+      "bench_through": "2026-11-13",
+      "sector": "Metals",
+      "grade": "A",
       "state_history": [
         {
           "state": "EXITED",
@@ -910,6 +1701,20 @@
       "no_chase_price": 192.32,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 168.11,
+      "risk_at_entry_pct": 2.57,
+      "shares": 1159.1515,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": 0.03,
+      "r_partials_unrecorded": null,
+      "pnl_inr": -467.31,
+      "pnl_basis": "net of costs (ledger)",
+      "bench_return_pct": -11.1,
+      "excess_return_pct": 6.21,
+      "bench_through": "2026-11-13",
+      "sector": "Metals",
+      "grade": "A",
       "state_history": [
         {
           "state": "EXITED",
@@ -953,6 +1758,20 @@
       "no_chase_price": 676.64,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 586.85,
+      "risk_at_entry_pct": 2.66,
+      "shares": 331.73,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": -1.74,
+      "r_partials_unrecorded": null,
+      "pnl_inr": -9975.17,
+      "pnl_basis": "net of costs (ledger)",
+      "bench_return_pct": -4.99,
+      "excess_return_pct": 0.35,
+      "bench_through": "2026-11-13",
+      "sector": "Metals",
+      "grade": "A",
       "state_history": [
         {
           "state": "EXITED",
@@ -996,6 +1815,20 @@
       "no_chase_price": 541.35,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 479.0,
+      "risk_at_entry_pct": 3.02,
+      "shares": 404.9403,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": -0.74,
+      "r_partials_unrecorded": null,
+      "pnl_inr": -5850.86,
+      "pnl_basis": "net of costs (ledger)",
+      "bench_return_pct": -11.53,
+      "excess_return_pct": 3.79,
+      "bench_through": "2026-11-13",
+      "sector": "Metals",
+      "grade": "A",
       "state_history": [
         {
           "state": "EXITED",
@@ -1039,6 +1872,20 @@
       "no_chase_price": 837.24,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 745.05,
+      "risk_at_entry_pct": 5.21,
+      "shares": 254.4529,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": -1.91,
+      "r_partials_unrecorded": null,
+      "pnl_inr": -20531.6,
+      "pnl_basis": "net of costs (ledger)",
+      "bench_return_pct": -5.64,
+      "excess_return_pct": -4.28,
+      "bench_through": "2026-11-13",
+      "sector": "Pharma",
+      "grade": "A",
       "state_history": [
         {
           "state": "EXITED",
@@ -1082,6 +1929,20 @@
       "no_chase_price": 92.71,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 82.5,
+      "risk_at_entry_pct": 4.39,
+      "shares": 2317.7657,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": -1.46,
+      "r_partials_unrecorded": null,
+      "pnl_inr": -13514.17,
+      "pnl_basis": "net of costs (ledger)",
+      "bench_return_pct": -5.64,
+      "excess_return_pct": -0.77,
+      "bench_through": "2026-11-13",
+      "sector": "Banking",
+      "grade": "A",
       "state_history": [
         {
           "state": "EXITED",
@@ -1125,6 +1986,20 @@
       "no_chase_price": 339.96,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 289.05,
+      "risk_at_entry_pct": 5.23,
+      "shares": 655.7592,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": -1.15,
+      "r_partials_unrecorded": null,
+      "pnl_inr": -13781.78,
+      "pnl_basis": "net of costs (ledger)",
+      "bench_return_pct": -1.28,
+      "excess_return_pct": -5.26,
+      "bench_through": "2026-11-13",
+      "sector": "Finance_NBFC",
+      "grade": "A",
       "state_history": [
         {
           "state": "EXITED",
@@ -1168,6 +2043,20 @@
       "no_chase_price": 205.81,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 161.67,
+      "risk_at_entry_pct": 8.66,
+      "shares": 1129.9435,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": -1.25,
+      "r_partials_unrecorded": null,
+      "pnl_inr": -22375.86,
+      "pnl_basis": "net of costs (ledger)",
+      "bench_return_pct": -3.28,
+      "excess_return_pct": -7.57,
+      "bench_through": "2026-11-13",
+      "sector": "Banking",
+      "grade": "A",
       "state_history": [
         {
           "state": "EXITED",
@@ -1236,6 +2125,20 @@
       "no_chase_price": 2014.44,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 1795.1,
+      "risk_at_entry_pct": 2.16,
+      "shares": 109.0037,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": -4.53,
+      "r_partials_unrecorded": null,
+      "pnl_inr": -20283.59,
+      "pnl_basis": "net of costs (ledger)",
+      "bench_return_pct": -1.28,
+      "excess_return_pct": -8.52,
+      "bench_through": "2026-11-13",
+      "sector": "Finance_NBFC",
+      "grade": "A",
       "state_history": [
         {
           "state": "EXITED",
@@ -1279,6 +2182,20 @@
       "no_chase_price": 1573.19,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 1352.0,
+      "risk_at_entry_pct": 3.49,
+      "shares": 142.7613,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": 2.63,
+      "r_partials_unrecorded": false,
+      "pnl_inr": 21365.65,
+      "pnl_basis": "marked at the latest close, before costs",
+      "bench_return_pct": null,
+      "excess_return_pct": null,
+      "bench_through": "2026-11-13",
+      "sector": "Infrastructure",
+      "grade": "A",
       "state_history": [
         {
           "state": "FILLED",
@@ -1322,6 +2239,20 @@
       "no_chase_price": 434.46,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 378.0,
+      "risk_at_entry_pct": 6.69,
+      "shares": 493.7053,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": -1.08,
+      "r_partials_unrecorded": null,
+      "pnl_inr": -15085.6,
+      "pnl_basis": "net of costs (ledger)",
+      "bench_return_pct": -4.64,
+      "excess_return_pct": -2.56,
+      "bench_through": "2026-11-13",
+      "sector": "Finance_NBFC",
+      "grade": "A",
       "state_history": [
         {
           "state": "EXITED",
@@ -1365,6 +2296,20 @@
       "no_chase_price": 1145.59,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": null,
+      "risk_at_entry_pct": null,
+      "shares": null,
+      "size_inr": null,
+      "size_pct_book": null,
+      "r_now": null,
+      "r_partials_unrecorded": null,
+      "pnl_inr": null,
+      "pnl_basis": null,
+      "bench_return_pct": null,
+      "excess_return_pct": null,
+      "bench_through": null,
+      "sector": "Industrials",
+      "grade": "A",
       "state_history": [
         {
           "state": "NOT_FILLED",
@@ -1421,6 +2366,20 @@
       "no_chase_price": 33339.57,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 29645.0,
+      "risk_at_entry_pct": 8.73,
+      "shares": 6.1576,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": -1.23,
+      "r_partials_unrecorded": null,
+      "pnl_inr": -22171.47,
+      "pnl_basis": "net of costs (ledger)",
+      "bench_return_pct": -5.76,
+      "excess_return_pct": -4.99,
+      "bench_through": "2026-11-13",
+      "sector": "Industrials",
+      "grade": "A",
       "state_history": [
         {
           "state": "EXITED",
@@ -1464,6 +2423,20 @@
       "no_chase_price": 367.88,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 313.15,
+      "risk_at_entry_pct": 4.53,
+      "shares": 609.7561,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": -1.15,
+      "r_partials_unrecorded": null,
+      "pnl_inr": -11067.2,
+      "pnl_basis": "net of costs (ledger)",
+      "bench_return_pct": -1.42,
+      "excess_return_pct": -3.76,
+      "bench_through": "2026-11-13",
+      "sector": "Finance_NBFC",
+      "grade": "A",
       "state_history": [
         {
           "state": "EXITED",
@@ -1520,6 +2493,20 @@
       "no_chase_price": 2013.72,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 1754.3,
+      "risk_at_entry_pct": 5.31,
+      "shares": 107.9552,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": -1.56,
+      "r_partials_unrecorded": null,
+      "pnl_inr": -17606.91,
+      "pnl_basis": "net of costs (ledger)",
+      "bench_return_pct": -2.03,
+      "excess_return_pct": -6.43,
+      "bench_through": "2026-11-13",
+      "sector": "Infrastructure",
+      "grade": "A",
       "state_history": [
         {
           "state": "EXITED",
@@ -1563,6 +2550,20 @@
       "no_chase_price": 613.07,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 513.0,
+      "risk_at_entry_pct": 6.86,
+      "shares": 363.1082,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": 0.52,
+      "r_partials_unrecorded": true,
+      "pnl_inr": 7135.08,
+      "pnl_basis": "marked at the latest close, before costs",
+      "bench_return_pct": null,
+      "excess_return_pct": null,
+      "bench_through": "2026-11-13",
+      "sector": "Finance_NBFC",
+      "grade": "A",
       "state_history": [
         {
           "state": "FILLED",
@@ -1606,6 +2607,20 @@
       "no_chase_price": 1822.44,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 1605.1,
+      "risk_at_entry_pct": 6.1,
+      "shares": 117.0001,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": 1.2,
+      "r_partials_unrecorded": true,
+      "pnl_inr": 14695.21,
+      "pnl_basis": "marked at the latest close, before costs",
+      "bench_return_pct": null,
+      "excess_return_pct": null,
+      "bench_through": "2026-11-13",
+      "sector": "Finance_NBFC",
+      "grade": "A",
       "state_history": [
         {
           "state": "FILLED",
@@ -1649,6 +2664,20 @@
       "no_chase_price": 543.69,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 460.45,
+      "risk_at_entry_pct": 6.98,
+      "shares": 404.0404,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": -1.95,
+      "r_partials_unrecorded": null,
+      "pnl_inr": -28557.15,
+      "pnl_basis": "net of costs (ledger)",
+      "bench_return_pct": -3.18,
+      "excess_return_pct": -10.45,
+      "bench_through": "2026-11-13",
+      "sector": "Chemicals",
+      "grade": "A",
       "state_history": [
         {
           "state": "EXITED",
@@ -1699,6 +2728,20 @@
       "no_chase_price": 1794.94,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 1611.0,
+      "risk_at_entry_pct": 7.71,
+      "shares": 114.5758,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": -6.23,
+      "r_partials_unrecorded": true,
+      "pnl_inr": -96085.52,
+      "pnl_basis": "marked at the latest close, before costs",
+      "bench_return_pct": null,
+      "excess_return_pct": null,
+      "bench_through": "2026-11-13",
+      "sector": "IT",
+      "grade": "A",
       "state_history": [
         {
           "state": "FILLED",
@@ -1742,6 +2785,20 @@
       "no_chase_price": 1173.9,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 1044.54,
+      "risk_at_entry_pct": 10.0,
+      "shares": 172.3247,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": 1.42,
+      "r_partials_unrecorded": true,
+      "pnl_inr": 28450.8,
+      "pnl_basis": "marked at the latest close, before costs",
+      "bench_return_pct": null,
+      "excess_return_pct": null,
+      "bench_through": "2026-11-13",
+      "sector": "Infrastructure",
+      "grade": "A",
       "state_history": [
         {
           "state": "FILLED",
@@ -1785,6 +2842,20 @@
       "no_chase_price": 667.3,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 602.33,
+      "risk_at_entry_pct": 8.6,
+      "shares": 303.4901,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": 0.29,
+      "r_partials_unrecorded": true,
+      "pnl_inr": 4992.41,
+      "pnl_basis": "marked at the latest close, before costs",
+      "bench_return_pct": null,
+      "excess_return_pct": null,
+      "bench_through": "2026-11-13",
+      "sector": "Chemicals",
+      "grade": "A",
       "state_history": [
         {
           "state": "FILLED",
@@ -1828,6 +2899,20 @@
       "no_chase_price": 1257.24,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": null,
+      "risk_at_entry_pct": null,
+      "shares": null,
+      "size_inr": null,
+      "size_pct_book": null,
+      "r_now": null,
+      "r_partials_unrecorded": null,
+      "pnl_inr": null,
+      "pnl_basis": null,
+      "bench_return_pct": null,
+      "excess_return_pct": null,
+      "bench_through": null,
+      "sector": "Industrials",
+      "grade": "A",
       "state_history": [
         {
           "state": "NOT_FILLED",
@@ -1871,6 +2956,20 @@
       "no_chase_price": 647.11,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": null,
+      "risk_at_entry_pct": null,
+      "shares": null,
+      "size_inr": null,
+      "size_pct_book": null,
+      "r_now": null,
+      "r_partials_unrecorded": null,
+      "pnl_inr": null,
+      "pnl_basis": null,
+      "bench_return_pct": null,
+      "excess_return_pct": null,
+      "bench_through": null,
+      "sector": "Finance_NBFC",
+      "grade": "A",
       "state_history": [
         {
           "state": "NOT_FILLED",
@@ -1914,6 +3013,20 @@
       "no_chase_price": 558.97,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": null,
+      "risk_at_entry_pct": null,
+      "shares": null,
+      "size_inr": null,
+      "size_pct_book": null,
+      "r_now": null,
+      "r_partials_unrecorded": null,
+      "pnl_inr": null,
+      "pnl_basis": null,
+      "bench_return_pct": null,
+      "excess_return_pct": null,
+      "bench_through": null,
+      "sector": "Consumer",
+      "grade": "A",
       "state_history": [
         {
           "state": "NOT_FILLED",
@@ -1957,6 +3070,20 @@
       "no_chase_price": 422.2,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 374.05,
+      "risk_at_entry_pct": 3.15,
+      "shares": 517.8664,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": 0.31,
+      "r_partials_unrecorded": true,
+      "pnl_inr": 1967.89,
+      "pnl_basis": "marked at the latest close, before costs",
+      "bench_return_pct": null,
+      "excess_return_pct": null,
+      "bench_through": "2026-11-13",
+      "sector": "Banking",
+      "grade": "A",
       "state_history": [
         {
           "state": "FILLED",
@@ -2000,6 +3127,20 @@
       "no_chase_price": 209.51,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 186.8,
+      "risk_at_entry_pct": 8.07,
+      "shares": 984.3004,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": 0.48,
+      "r_partials_unrecorded": true,
+      "pnl_inr": 7785.82,
+      "pnl_basis": "marked at the latest close, before costs",
+      "bench_return_pct": null,
+      "excess_return_pct": null,
+      "bench_through": "2026-11-13",
+      "sector": "Banking",
+      "grade": "A",
       "state_history": [
         {
           "state": "FILLED",
@@ -2043,6 +3184,20 @@
       "no_chase_price": 1596.5,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 1417.0,
+      "risk_at_entry_pct": 6.32,
+      "shares": 132.2227,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": -1.84,
+      "r_partials_unrecorded": true,
+      "pnl_inr": -23218.3,
+      "pnl_basis": "marked at the latest close, before costs",
+      "bench_return_pct": null,
+      "excess_return_pct": null,
+      "bench_through": "2026-11-13",
+      "sector": "Energy",
+      "grade": "A",
       "state_history": [
         {
           "state": "FILLED",
@@ -2086,6 +3241,20 @@
       "no_chase_price": 9810.72,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 8534.5,
+      "risk_at_entry_pct": 8.03,
+      "shares": 21.5517,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": -0.2,
+      "r_partials_unrecorded": true,
+      "pnl_inr": -3275.86,
+      "pnl_basis": "marked at the latest close, before costs",
+      "bench_return_pct": null,
+      "excess_return_pct": null,
+      "bench_through": "2026-11-13",
+      "sector": "Pharma",
+      "grade": "A",
       "state_history": [
         {
           "state": "FILLED",
@@ -2129,6 +3298,20 @@
       "no_chase_price": 2992.7,
       "vendor_data_quarantined": false,
       "window_sessions": null,
+      "stop0": 2595.9,
+      "risk_at_entry_pct": 5.26,
+      "shares": 72.9927,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": 0.21,
+      "r_partials_unrecorded": true,
+      "pnl_inr": 2218.98,
+      "pnl_basis": "marked at the latest close, before costs",
+      "bench_return_pct": null,
+      "excess_return_pct": null,
+      "bench_through": "2026-11-13",
+      "sector": "Pharma",
+      "grade": "A",
       "state_history": [
         {
           "state": "FILLED",
@@ -2178,6 +3361,20 @@
         "2026-12-03",
         "2026-12-04"
       ],
+      "stop0": null,
+      "risk_at_entry_pct": null,
+      "shares": null,
+      "size_inr": null,
+      "size_pct_book": null,
+      "r_now": null,
+      "r_partials_unrecorded": null,
+      "pnl_inr": null,
+      "pnl_basis": null,
+      "bench_return_pct": null,
+      "excess_return_pct": null,
+      "bench_through": null,
+      "sector": "Banking",
+      "grade": "A",
       "state_history": [
         {
           "state": "WINDOW_OPEN",
@@ -2227,6 +3424,20 @@
         "2026-12-03",
         "2026-12-04"
       ],
+      "stop0": null,
+      "risk_at_entry_pct": null,
+      "shares": null,
+      "size_inr": null,
+      "size_pct_book": null,
+      "r_now": null,
+      "r_partials_unrecorded": null,
+      "pnl_inr": null,
+      "pnl_basis": null,
+      "bench_return_pct": null,
+      "excess_return_pct": null,
+      "bench_through": null,
+      "sector": "Chemicals",
+      "grade": "A",
       "state_history": [
         {
           "state": "WINDOW_OPEN",
@@ -2276,6 +3487,20 @@
         "2026-12-03",
         "2026-12-04"
       ],
+      "stop0": null,
+      "risk_at_entry_pct": null,
+      "shares": null,
+      "size_inr": null,
+      "size_pct_book": null,
+      "r_now": null,
+      "r_partials_unrecorded": null,
+      "pnl_inr": null,
+      "pnl_basis": null,
+      "bench_return_pct": null,
+      "excess_return_pct": null,
+      "bench_through": null,
+      "sector": "Pharma",
+      "grade": "A",
       "state_history": [
         {
           "state": "WINDOW_OPEN",
@@ -2325,6 +3550,20 @@
         "2026-12-03",
         "2026-12-04"
       ],
+      "stop0": null,
+      "risk_at_entry_pct": null,
+      "shares": null,
+      "size_inr": null,
+      "size_pct_book": null,
+      "r_now": null,
+      "r_partials_unrecorded": null,
+      "pnl_inr": null,
+      "pnl_basis": null,
+      "bench_return_pct": null,
+      "excess_return_pct": null,
+      "bench_through": null,
+      "sector": "IT",
+      "grade": "A",
       "state_history": [
         {
           "state": "WINDOW_OPEN",

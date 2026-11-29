@@ -15,7 +15,8 @@ import config
 from routers import research, signals
 
 T = lambda tid, prov="inferred", entry=100.0, exit_price=110.0: {  # noqa: E731
-    "trade_id": tid, "kind": "trade", "provenance": prov, "entry": entry,
+    "trade_id": tid, "kind": "trade", "provenance": prov, "entry": entry, "shares": 100.0,
+    "r_multiple": None if exit_price is None else round((exit_price - entry) / 5.0, 2),
     "exit_price": exit_price, "exit_date": "2026-11-20" if exit_price is not None else None}
 TRADES = [T("A:1", exit_price=110.0), T("B:1", exit_price=95.0), T("C:1", exit_price=None)]
 BOOK = {"total_value": 814257.48, "positions": {"X": {}, "Y": {}}}
@@ -47,6 +48,9 @@ def test_member_gets_nothing_admin_gets_the_book(client: TestClient, make_user: 
     assert (s["closed"], s["closed_exit_known"], s["closed_exit_unknown"], s["open"]) == (3, 2, 1, 2)
     assert s["avg_return_pct"] == 2.5 and s["win_rate_pct"] == 50.0      # (+10% and -5%) / 2; 1 of 2 won
     assert s["inferred"] == 3 and s["recorded"] == 0
+    k = s["risk"]                                                        # R = +2.0 and -1.0 on a 5-rupee risk
+    assert (k["n"], k["expectancy_r"], k["win_rate_pct"], k["profit_factor"]) == (2, 0.5, 50.0, 2.0)
+    assert k["pnl_inr"] == 500.0 and k["deployed_inr"] == 20000.0 and k["too_early"] is True
 
 
 def test_benchmark_and_book_are_indexed_to_100_on_the_first_friday() -> None:
