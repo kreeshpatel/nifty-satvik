@@ -357,7 +357,7 @@ def test_the_live_ledger_names_the_erased_trade(built):
 
 # --------------------------------------------------------------------------- forward stop record (2026-11-19)
 def _row(**kw):
-    base = {"trade_id": "X:2026-11-21", "ticker": "X", "signal_date": "2026-11-21", "as_of_snapshot": "2026-11-21",
+    base = {"trade_id": "X:2026-12-04", "ticker": "X", "signal_date": "2026-12-04", "as_of_snapshot": "2026-12-04",
             "state": "open", "entry": 100.0, "stop": 92.0, "stop_width_pct": 8.0, "status": "ACTIVE",
             "exit_reason": None, "r_multiple": None, "engine_stop": 92.0, "engine_stop_source": "recorded"}
     base.update(kw)
@@ -409,9 +409,9 @@ def test_a_forward_row_missing_the_engine_stop_shows_red_in_the_health_report(tm
     import scan_health as H
     led = tmp_path / "attribution_ledger.csv"
     pd.concat([_row(engine_stop=None, engine_stop_source=None),
-               _row(trade_id="Y:2026-11-21", ticker="Y")]).to_csv(led, index=False)
+               _row(trade_id="Y:2026-12-04", ticker="Y")]).to_csv(led, index=False)
     r = H.check_stop_record(led)
-    assert r.status == H.RED and [f.key for f in r.findings] == ["stop-record:X:2026-11-21"]
+    assert r.status == H.RED and [f.key for f in r.findings] == ["stop-record:X:2026-12-04"]
     green = H.CheckResult("other", "other", H.GREEN, True, 0, [])
     res = H.run_all([("other", lambda: green), ("stop-record", lambda: H.check_stop_record(led))])
     assert [x.name for x in res] == ["other", "stop-record"]   # every check ran; nothing skipped

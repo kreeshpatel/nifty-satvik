@@ -76,7 +76,11 @@ OUTCOME_FIELDS = ("status", "r_multiple", "return_pct", "exit_reason", "hold_day
 #   inferred           neither exists: entry x (1 - engine-implied width), from return% / R. Marked, never
 #                      presented as recorded.
 ENGINE_FIELDS = ("engine_stop", "exit_trigger_date", "exit_trigger_basis", "exit_fill_date", "exit_fill_price")
-STOP_RECORD_FROM = "2026-11-20"
+# 2026-11-28: moved from 2026-11-20 to the first scan that runs this code (as-of Friday 2026-12-04). The merge
+# slipped past 11-20, so the 11-20 and 11-27 scans never wrote a record. Three trades first seen 2026-11-20
+# (ADANIENSOL, APOLLOHOSP, GLAXO) had no engine stop in any archive on 2026-11-28. The 12-04 scan writes one for
+# every tracked trade; for these three its written_at (after the event) shows it was recorded late.
+STOP_RECORD_FROM = "2026-12-04"
 
 # Fields this ledger CANNOT fill, each with the reason. Declaring a hole is an admission that
 # something is permanently unmeasurable here, so it costs a sentence. It is not a way to be quiet.
