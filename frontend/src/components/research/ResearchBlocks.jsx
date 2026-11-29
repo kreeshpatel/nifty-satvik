@@ -135,6 +135,13 @@ export function Book10lPanel({ data }) {
       <RiskStats label="₹10L paper book" closed={k} all={k} pnl={k.pnl_inr}
         rod={k.deployed_inr ? (n(k.pnl_inr) / n(k.deployed_inr)) * 100 : null}
         nClosed={k.n_closed ?? 0} ready={k.ready_closed} tooEarly={k.too_early} />
+      {data?.excluding_annotated && (
+        <p className="d7-note" data-testid="book-ex-annotated">
+          Record: book return <b className={tone(data.excluding_annotated.record_return_pct)}>{pct(data.excluding_annotated.record_return_pct, 2)}</b> since ₹10L.
+          Separately, excluding {data.excluding_annotated.tickers.join(', ')} (entered only because of a vendor price error):
+          <b className={tone(data.excluding_annotated.return_pct)}> {pct(data.excluding_annotated.return_pct, 2)}</b>. The record itself is unchanged.
+        </p>
+      )}
       <p className="d7-note">Open · closed: {s.open ?? 0} · {s.closed ?? 0}. The ₹10L book has no open-trade marks here, so its closed and all figures are the same.</p>
       <p className="d7-note" data-testid="book-capacity">{s.open ?? 0} positions (each capped at {s.position_cap_pct ?? 20}% of the book){n(s.book_value) != null ? ` · book value ${inr(s.book_value)}` : ''}</p>
       {(s.inferred > 0 || s.closed_exit_unknown > 0) && (

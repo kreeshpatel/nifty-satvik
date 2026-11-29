@@ -1333,7 +1333,7 @@ function RealizedStrip({ trades }) {
   );
 }
 
-function PositionsTable({ holdings, isLoading, caIndex }) {
+function PositionsTable({ holdings, isLoading, caIndex, notes = [] }) {
   const rows = useMemo(() => (holdings || []).map((h, i) => {
     const qty = Number(h.shares) || 0;
     const entry = Number(h.entry_price) || 0;
@@ -1345,8 +1345,9 @@ function PositionsTable({ holdings, isLoading, caIndex }) {
     const target = Number(h.target) || 0;
     const rr = (entry > 0 && entry !== stop && target > 0) ? (target - entry) / (entry - stop) : null;
     const _demergers = demergerNotes(caIndex?.byTicker.get(String(h.ticker || '').toUpperCase()));
-    return { id: h.ticker || i, sym: h.ticker || '—', sector: h.sector || 'Other', qty, entry, ltp, value, pnl, pnlPct, stop, target, rr, days: h.hold_days, _demergers };
-  }), [holdings, caIndex]);
+    const _notes = notes.filter((a) => a.ticker === h.ticker && (!h.entry_date || String(h.entry_date).slice(0, 10) === a.entry_date));
+    return { id: h.ticker || i, sym: h.ticker || '—', sector: h.sector || 'Other', qty, entry, ltp, value, pnl, pnlPct, stop, target, rr, days: h.hold_days, _demergers, _notes };
+  }), [holdings, caIndex, notes]);
   return (
     <div className="pv3-stocks-table">
       <div className="pv3-stocks-table-head">
@@ -1375,7 +1376,9 @@ function PositionsTable({ holdings, isLoading, caIndex }) {
             <div className="pv3-td pv3-td-name">
               <Logo sym={r.sym} size={32} radius={8} />
               <div>
-                <div className="pv3-td-name-sym">{r.sym}</div>
+                <div className="pv3-td-name-sym">{r.sym}{(r._notes || []).map((a) => (
+                  <span key={a.code} className="d7-chip warn pv3-note-chip" tabIndex={0} data-tip={a.note} aria-label={`Vendor-price entry. ${a.note}`} data-testid="vendor-entry-chip">Vendor-price entry</span>
+                ))}</div>
                 <div className="pv3-td-name-full">{r.sector}</div>
                 <DemergerLines notes={r._demergers} paperEntry={r.entry} />
               </div>
@@ -1714,7 +1717,7 @@ export default function PortfolioV3({ initialMode } = {}) {
           <section className="pv3-row"><UnrealizedStrip holdings={activeHoldings} isPaper={isPaper} /></section>
           <section className="pv3-row">
             {isPaper
-              ? <PositionsTable holdings={paperPos} isLoading={isHoldingsLoading} caIndex={caIndex} />
+              ? <PositionsTable holdings={paperPos} isLoading={isHoldingsLoading} caIndex={caIndex} notes={book10l.data?.annotations || []} />
               : <HoldingsTable holdings={activeHoldings} isPaper={isPaper} totalEquity={totalEquity} isLoading={isHoldingsLoading} caIndex={caIndex} />}
           </section>
           <section className="pv3-row"><AllocCard holdings={activeHoldings} cash={cash} totalEquity={totalEquity} isPaper={isPaper} isLoading={isHoldingsLoading} /></section>

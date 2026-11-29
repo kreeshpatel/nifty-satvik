@@ -244,3 +244,26 @@ def test_window_open_rows_list_their_nse_sessions():
     # NSE calendar, not weekdays: 2026-11-24 is an exchange holiday
     assert rows["D"]["window_sessions"] == ["2026-11-23", "2026-11-25", "2026-11-26", "2026-11-27"]
     assert rows["A"]["window_sessions"] is None and rows["B"]["window_sessions"] is None
+
+
+def test_annotation_is_append_only_and_never_changes_a_trade(tmp_path):
+    import paper_trades_10l as PT
+    f = tmp_path / "pt.jsonl"
+    PT.append(f, [{"trade_id": "A:2026-01-05", "ticker": "A", "entry": 10.0, "exit_price": 11.0, "provenance": "inferred"}], "2026-01-10")
+    before = f.read_text(encoding="utf-8")
+    kw = dict(trade_id="A:2026-01-05", ticker="A", entry_date="2026-01-05", code="vendor_price_entry", note="n", evidence={}, as_of="2026-01-11")
+    assert PT.annotate(f, **kw) is True and PT.annotate(f, **kw) is False        # idempotent
+    after = f.read_text(encoding="utf-8")
+    assert after.startswith(before) and after.count("\n") == before.count("\n") + 1
+    assert PT.trades_current(f)["A:2026-01-05"]["exit_price"] == 11.0
+    assert [a["code"] for a in PT.annotations_from_lines(PT.read_lines(f))] == ["vendor_price_entry"]
+    with pytest.raises(ValueError):
+        PT.annotate(f, **{**kw, "code": "made_up"})
+
+
+def test_committed_graphite_annotation_is_present():
+    import paper_trades_10l as PT
+    notes = PT.annotations_from_lines(PT.read_lines(ROOT / "results" / "paper_trades_10l.jsonl"))
+    g = [a for a in notes if a["trade_id"] == "GRAPHITE:2026-11-20"]
+    assert len(g) == 1 and "halved price" in g[0]["note"]
+    assert g[0]["evidence"]["ticket_pre_error"] > g[0]["evidence"]["cash"] >= g[0]["evidence"]["ticket_vendor"]

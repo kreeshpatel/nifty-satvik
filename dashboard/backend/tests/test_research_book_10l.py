@@ -72,9 +72,23 @@ def test_public_needs_the_flag_and_ten_recorded_closed_trades(monkeypatch) -> No
     assert not research.is_public(ten[:9] + [T("O:1", prov="recorded", exit_price=None) | {"exit_date": None}])
 
 
-def test_restatement_supersedes_by_trade_id() -> None:
-    cur = research.current_trades([T("A:1", exit_price=None), {**T("A:1", exit_price=120.0), "kind": "restatement"}])
-    assert len(cur) == 1 and cur[0]["exit_price"] == 120.0
+def test_restatement_applies_new_values_and_annotations_never_change_a_trade() -> None:
+    cur = research.current_trades([T("A:1", exit_price=None),
+                                   {"kind": "restatement", "trade_id": "A:1", "new": {"exit_price": 120.0}},
+                                   {"kind": "annotation", "trade_id": "A:1", "code": "vendor_price_entry", "note": "x"}])
+    assert len(cur) == 1 and cur[0]["exit_price"] == 120.0 and cur[0]["kind"] == "trade"
+
+
+def test_excluding_annotated_is_a_separate_line() -> None:
+    book = {"total_value": 814257.48, "positions": {"GRAPHITE": {"entry_date": "2026-11-20", "unrealised_pnl": 1364.71},
+                                                     "CUB": {"entry_date": "2026-07-06", "unrealised_pnl": 5000.0}}}
+    notes = [{"kind": "annotation", "ticker": "GRAPHITE", "entry_date": "2026-11-20", "trade_id": "GRAPHITE:2026-11-20"}]
+    x = research.excluding_annotated(book, notes, 1_000_000.0)
+    assert x["tickers"] == ["GRAPHITE"] and x["value"] == 812892.77
+    assert x["return_pct"] == -18.71 and x["record_return_pct"] == -18.57
+    assert research.excluding_annotated(book, [], 1_000_000.0) is None
+    # an annotation for a different entry of the same ticker does not match
+    assert research.excluding_annotated(book, [dict(notes[0], entry_date="2026-01-01")], 1_000_000.0) is None
 
 
 def test_issued_calls_strip_book_fields_for_members(client: TestClient, make_user: Any, auth_cookies: Any) -> None:

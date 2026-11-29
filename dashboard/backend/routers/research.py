@@ -31,6 +31,7 @@ _SCRIPTS = str(Path(__file__).resolve().parents[3] / "scripts")
 if _SCRIPTS not in sys.path:
     sys.path.insert(0, _SCRIPTS)
 import call_metrics as CM  # noqa: E402
+import paper_trades_10l as PT  # noqa: E402
 
 router = APIRouter(tags=["research"])
 
@@ -41,12 +42,24 @@ BENCH = "forward/benchmark_60_40/ledger.jsonl"
 
 
 def current_trades(lines: list[dict] | None) -> list[dict]:
-    """Latest line per trade_id (a restatement is appended beside the original, never over it)."""
-    by_id: dict[str, dict] = {}
-    for ln in lines or []:
-        if isinstance(ln, dict) and ln.get("trade_id"):
-            by_id[ln["trade_id"]] = ln
-    return [t for t in by_id.values() if t.get("kind", "trade") in ("trade", "restatement")]
+    """The writer's own reading (scripts/paper_trades_10l.py): first trade line per trade_id with every later
+    restatement's `new` values applied; annotation lines never change a trade."""
+    return list(PT.current_from_lines([ln for ln in lines or [] if isinstance(ln, dict) and ln.get("trade_id")]).values())
+
+
+def excluding_annotated(book: dict | None, annotations: list[dict], start_value: float) -> dict | None:
+    """The book's return with each annotated OPEN position's unrealised P&L taken out (as if never bought:
+    its cost stays cash). A separate, labelled line beside the record — it never replaces it."""
+    pos = (book or {}).get("positions") or {}
+    hit = [a for a in annotations if a.get("ticker") in pos and str(pos[a["ticker"]].get("entry_date"))[:10] == a.get("entry_date")]
+    if not hit or not (book or {}).get("total_value"):
+        return None
+    pnl = sum(float(pos[a["ticker"]].get("unrealised_pnl") or 0.0) for a in hit)
+    tv = float(book["total_value"])
+    return {"tickers": [a["ticker"] for a in hit], "removed_pnl": round(pnl, 2),
+            "value": round(tv - pnl, 2), "return_pct": round((tv - pnl) / start_value * 100.0 - 100.0, 2),
+            "record_return_pct": round(tv / start_value * 100.0 - 100.0, 2),
+            "basis": "annotated open positions' unrealised P&L removed; entry costs not modelled"}
 
 
 def book_summary(trades: list[dict], book: dict | None) -> dict:
@@ -119,14 +132,19 @@ def is_public(trades: list[dict]) -> bool:
 
 @router.get("/research/book-10l")
 def get_book_10l(user: User = Depends(get_current_user)):
-    trades = current_trades(fetch_github_jsonl(TRADES))
+    lines = fetch_github_jsonl(TRADES) or []
+    trades = current_trades(lines)
     if not (user.is_admin or is_public(trades)):
         return {"visible": False}
     book = fetch_github_json(BOOK)
+    notes = PT.annotations_from_lines(lines)
     return {
         "visible": True,
         "public": is_public(trades),
         "summary": book_summary(trades, book if isinstance(book, dict) else None),
         "benchmark": benchmark_rows(fetch_github_jsonl(BENCH), _nav_rows()),
+        "annotations": notes,
+        "excluding_annotated": excluding_annotated(book if isinstance(book, dict) else None, notes,
+                                                   float(getattr(config, "INITIAL_CAPITAL", 1_000_000.0))),
         "sources": {"trades": TRADES, "book": BOOK, "nav": NAV, "benchmark": BENCH},
     }
