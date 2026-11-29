@@ -1,0 +1,452 @@
+"""The issued-calls record: one row per buy card the weekly scan has ever PUBLISHED, and what became of it.
+
+WHY THIS FILE EXISTS. The Research page used to read `signals_history_weekly.json`, which is the signal
+ledger's list of FILLS. That file cannot answer "what did we tell people to buy, and how did it go":
+
+  * its `signal_date` is the FILL date (the Monday), not the Friday the card was published;
+  * a card whose buy window closed without a fill leaves no row at all, so the page counted only the
+    calls that worked out well enough to be bought, and the fill rate was invisible;
+  * it carries fills that were never published as a card (weeks with no archived scan).
+
+The source of truth for "issued" is the write-once weekly archive of `signals_today_weekly.json`
+(`results/archive/<as_of>[__rerun-...]/`). Every FRESH buy card in any archived snapshot is an issued call.
+Each call is joined to the signal ledger's fill (same ticker, entry date inside the card's buy window) and,
+if it exited, to the ledger's exit.
+
+THE BOOK. Fills and exits come from the SIGNAL LEDGER — the uncapped book that every card follows
+(`signals_history_weekly.json`, `out_all` in the cron). It is the book whose "Bought on" date the cards
+print. The ₹10L capital book holds only the subset ₹10L could fund; whether it held the call is reported
+alongside (`book_10l_held`) but does not decide the state. In the uncapped book `seats_full` cannot occur;
+the reason is kept in the vocabulary for a capped book.
+
+APPEND-ONLY. Rows are keyed `TICKER:issued_date`. A row, once written, is never deleted, and its ISSUED
+fields (band, stop, target, window) are frozen at first publication. The OUTCOME fields are refreshed every
+scan, because the ledger they come from is itself recomputed from inception; every change of `state` is
+appended to `state_history` so a restatement is visible rather than silent.
+
+Formulas (all per share, before costs and tax):
+  price_return_pct  = (exit_price or last_price) / fill_price - 1, x100
+  dividends_ps      = sum of cash dividends with entry_date < ex_date <= (exit_date or as_of)
+                      (data/dividends_post_harvest.csv; a full-position approximation — a partial exit
+                      before the ex-date is not netted out)
+  total_return_pct  = price_return_pct + dividends_ps / fill_price x100
+  r_multiple        = the ledger's own R for a closed call (includes partial exits); None while open
+  sessions          = NSE sessions from entry_date to (exit_date or as_of), both inclusive
+                      (nq.data.trading_calendar.sessions_between)
+
+    python scripts/issued_calls.py                  # rebuild results/issued_calls.json from committed artifacts
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+OUT_FILE = "issued_calls.json"
+DIVIDENDS_FILE = ROOT / "data" / "dividends_post_harvest.csv"
+SCHEMA_VERSION = 1
+
+STATES = ("WINDOW_OPEN", "FILLED", "NOT_FILLED", "EXITED")
+REASONS = ("outside_band", "no_chase_breached", "seats_full", "guard_refused", "unknown")
+EXT_CAP = 0.20     # LIVE_DISCIPLINE["ext_cap"] — the fill-time extension refusal ("no chase")
+
+ISSUED_FIELDS = ("ticker", "issued_date", "buy_window_start", "buy_window_end", "band_low", "band_high",
+                 "card_entry", "stop", "target", "crs_rank", "ext_pct_over_sma44", "first_seen_in")
+OUTCOME_FIELDS = ("state", "not_filled_reason", "not_filled_detail", "entry_date", "fill_price", "exit_date", "exit_price",
+                  "exit_reason", "last_price", "price_return_pct", "dividends_ps", "total_return_pct",
+                  "r_multiple", "sessions", "corporate_action_pending", "ca_hold", "book_10l_held")
+
+
+# ── inputs ────────────────────────────────────────────────────────────────────────────────────────────
+def load_snapshots(archive_dir: Path) -> list[tuple[str, dict]]:
+    """[(label, envelope)] for every archived signals_today_weekly.json, in label (chronological) order."""
+    out = []
+    if not Path(archive_dir).is_dir():
+        return out
+    for d in sorted(p for p in Path(archive_dir).iterdir() if p.is_dir()):
+        f = d / "signals_today_weekly.json"
+        if f.exists():
+            out.append((d.name, json.loads(f.read_text(encoding="utf-8"))))
+    return out
+
+
+def load_dividends(path: Path = DIVIDENDS_FILE) -> dict[str, list[tuple[str, float]]]:
+    """{symbol: [(ex_date, rupees_per_share)]}. Missing file => no dividends (total == price return)."""
+    if not Path(path).exists():
+        return {}
+    import pandas as pd
+    df = pd.read_csv(path, comment="#", dtype={"symbol": str, "ex_date": str})
+    out: dict[str, list[tuple[str, float]]] = {}
+    for _, r in df.iterrows():
+        out.setdefault(str(r["symbol"]).strip(), []).append((str(r["ex_date"]).strip(), float(r["amount"])))
+    return out
+
+
+def issued_cards(snapshots: list[tuple[str, dict]]) -> dict[str, tuple[dict, str]]:
+    """{id: (card, first_label)} — every FRESH buy card in any snapshot, frozen at its first appearance."""
+    cards: dict[str, tuple[dict, str]] = {}
+    for label, env in snapshots:
+        for s in (env or {}).get("signals", []) or []:
+            if not isinstance(s, dict) or s.get("status") != "FRESH" or s.get("bought_date"):
+                continue
+            if s.get("tier", "signal") != "signal" or not s.get("signal_date"):
+                continue
+            key = f"{s['ticker']}:{s['signal_date']}"
+            if key not in cards:
+                cards[key] = (s, label)
+    return cards
+
+
+# ── calendar ──────────────────────────────────────────────────────────────────────────────────────────
+def _sessions(start: str, end: str) -> list[date]:
+    from nq.data.trading_calendar import sessions_between
+    return sessions_between(start, end, include_start=True, include_end=True)
+
+
+def _window(card: dict) -> tuple[str, str]:
+    """(first, last) NSE session of the buy window: the sessions after the Friday card, up to buy_window_until."""
+    ss = _sessions(card["signal_date"], card.get("buy_window_until") or card["signal_date"])
+    ss = [d for d in ss if d.isoformat() > card["signal_date"]]
+    if not ss:
+        return card["signal_date"], card.get("buy_window_until") or card["signal_date"]
+    return ss[0].isoformat(), ss[-1].isoformat()
+
+
+# ── classification ────────────────────────────────────────────────────────────────────────────────────
+def classify_not_filled(card: dict, opens: list[tuple[str, float]] | None, w0: str, w1: str) -> str:
+    """Why a card's window closed without a fill, from the window's daily opens.
+
+    The live fill rule (run_bhanushali_weekly_rank.backtest, in-range branch): fill at the first session
+    whose OPEN is strictly inside (band_low, band_high) and not above SMA_signal x (1 + ext_cap). So:
+      no in-band open at all                      -> outside_band
+      in-band opens, every one above the ext cap  -> no_chase_breached
+      an in-band, under-cap open and still no fill -> guard_refused (membership / quarantine / sizing)
+    The SMA is recovered from the card (entry / (1 + ext_pct/100)); a card without ext_pct cannot be
+    judged on the cap, so an in-band open there reads `unknown`.
+    """
+    if not opens:
+        return "unknown"
+    lo, hi = float(card["entry_low"]), float(card["entry_high"])
+    inband = [o for d, o in opens if w0 <= d <= w1 and lo < o < hi]
+    if not [1 for d, _ in opens if w0 <= d <= w1]:
+        return "unknown"
+    if not inband:
+        return "outside_band"
+    ext = card.get("ext_pct_over_sma44")
+    if ext is None:
+        return "unknown"
+    sma = float(card["entry"]) / (1.0 + float(ext) / 100.0)
+    if all(o > sma * (1.0 + EXT_CAP) for o in inband):
+        return "no_chase_breached"
+    return "guard_refused"
+
+
+def _match_fill(card: dict, ledger: list[dict], w0: str, w1: str) -> dict | None:
+    """The ledger row this card became: same ticker, entry date inside the buy window (earliest wins)."""
+    m = [r for r in ledger if isinstance(r, dict) and r.get("ticker") == card["ticker"]
+         and w0 <= str(r.get("signal_date"))[:10] <= w1]
+    return min(m, key=lambda r: str(r["signal_date"])) if m else None
+
+
+def _detail(reason: str, card: dict, ledger: list[dict], w0: str) -> str:
+    """One plain sentence for the page. `guard_refused` names the guard when the ledger shows it."""
+    if reason == "outside_band":
+        return "no session in the buy window opened inside the band"
+    if reason == "no_chase_breached":
+        return f"every in-band open was more than {EXT_CAP:.0%} above the 44-week SMA (the no-chase rule)"
+    if reason == "seats_full":
+        return "the book had no free capital on the in-band sessions"
+    if reason == "unknown":
+        return "the artifacts do not settle it (no daily opens, or no extension recorded on the card)"
+    held = [r for r in ledger if isinstance(r, dict) and r.get("ticker") == card["ticker"]
+            and str(r.get("signal_date"))[:10] < w0
+            and (r.get("status") == "ACTIVE" or str(r.get("close_date") or "")[:10] >= w0)]
+    if held:
+        return f"already held in the signal ledger since {str(held[0]['signal_date'])[:10]}"
+    return ("an in-band open under the no-chase cap, but no fill: index membership, a data quarantine, "
+            "or the week's Grade-A set restated when the ledger was rebuilt")
+
+
+def _dividends_between(divs: list[tuple[str, float]], after: str, upto: str) -> float:
+    return round(sum(a for d, a in divs if after < d <= upto), 4)
+
+
+def _ca_pending(envelope: dict | None) -> dict[str, dict]:
+    """{ticker: ca_hold} for every held card the engine has frozen for a corporate-action review."""
+    out = {}
+    for s in (envelope or {}).get("signals", []) or []:
+        if isinstance(s, dict) and s.get("ca_hold"):
+            out[s["ticker"]] = s["ca_hold"]
+    return out
+
+
+# ── build ─────────────────────────────────────────────────────────────────────────────────────────────
+def build_rows(snapshots: list[tuple[str, dict]], ledger: list[dict], as_of: str, *,
+               opens: dict[str, list[tuple[str, float]]] | None = None,
+               dividends: dict[str, list[tuple[str, float]]] | None = None,
+               ca_pending: dict[str, dict] | None = None,
+               book_10l: set[tuple[str, str]] | None = None) -> list[dict]:
+    """One row per issued card. Pure: every input is passed in.
+
+    snapshots  [(label, envelope)] in chronological order (archives, then the scan's own envelope)
+    ledger     the signal ledger's rows (signals_history_weekly.json shape)
+    as_of      the data's last session (the scan's generated_at)
+    opens      {ticker: [(YYYY-MM-DD, open)]} daily opens, for the not-filled reason
+    dividends  {ticker: [(ex_date, rupees)]}
+    ca_pending {ticker: ca_hold} for held names frozen by the engine's corporate-action hold
+    book_10l   {(ticker, entry_date)} the ₹10L capital book held (None => not reported)
+    """
+    opens, dividends, ca_pending = opens or {}, dividends or {}, ca_pending or {}
+    rows = []
+    for key, (card, first) in issued_cards(snapshots).items():
+        w0, w1 = _window(card)
+        row = {
+            "id": key, "ticker": card["ticker"], "issued_date": card["signal_date"],
+            "buy_window_start": w0, "buy_window_end": w1,
+            "band_low": card.get("entry_low"), "band_high": card.get("entry_high"),
+            "card_entry": card.get("entry"), "stop": card.get("stop"), "target": card.get("target"),
+            "crs_rank": card.get("crs_rank"), "ext_pct_over_sma44": card.get("ext_pct_over_sma44"),
+            "first_seen_in": first,
+        }
+        row.update({k: None for k in OUTCOME_FIELDS})
+        row["corporate_action_pending"] = False
+        fill = _match_fill(card, ledger, w0, w1)
+        if fill is None:
+            if as_of < w1:
+                row["state"] = "WINDOW_OPEN"
+            else:
+                row["state"] = "NOT_FILLED"
+                row["not_filled_reason"] = classify_not_filled(card, opens.get(card["ticker"]), w0, w1)
+                row["not_filled_detail"] = _detail(row["not_filled_reason"], card, ledger, w0)
+        else:
+            closed = fill.get("status") != "ACTIVE"
+            ed = str(fill["signal_date"])[:10]
+            fp = float(fill["entry"])
+            row["state"] = "EXITED" if closed else "FILLED"
+            row["entry_date"], row["fill_price"] = ed, round(fp, 2)
+            if closed:
+                row["exit_date"] = str(fill.get("close_date"))[:10] if fill.get("close_date") else None
+                row["exit_price"] = fill.get("close_price")
+                row["exit_reason"] = fill.get("exit_reason")
+                row["r_multiple"] = fill.get("r_multiple")
+                px, end = fill.get("close_price"), row["exit_date"] or as_of
+            else:
+                px, end = fill.get("current_price", fill.get("close_price")), as_of
+                row["last_price"] = px
+            if px is not None and fp > 0:
+                pr = (float(px) / fp - 1.0) * 100.0
+                dps = _dividends_between(dividends.get(card["ticker"], []), ed, end)
+                row["price_return_pct"] = round(pr, 2)
+                row["dividends_ps"] = dps
+                row["total_return_pct"] = round(pr + dps / fp * 100.0, 2)
+            row["sessions"] = len(_sessions(ed, end))
+            if not closed and card["ticker"] in ca_pending:
+                row["corporate_action_pending"] = True
+                row["ca_hold"] = ca_pending[card["ticker"]]
+            if book_10l is not None:
+                row["book_10l_held"] = (card["ticker"], ed) in book_10l
+        rows.append(row)
+    rows.sort(key=lambda r: (r["issued_date"], r["ticker"]))
+    return rows
+
+
+def merge_append_only(prior: list[dict], new: list[dict], as_of: str) -> list[dict]:
+    """Prior rows are never deleted and keep their ISSUED fields; outcomes come from `new`.
+
+    A prior row absent from `new` (its archive is gone) is carried unchanged. A state change is appended
+    to `state_history` as {state, as_of}.
+    """
+    by_id = {r["id"]: dict(r) for r in prior or []}
+    for r in new:
+        old = by_id.get(r["id"])
+        if old is None:
+            r = dict(r)
+            r["state_history"] = [{"state": r["state"], "as_of": as_of}]
+            by_id[r["id"]] = r
+            continue
+        merged = {k: old.get(k) for k in ISSUED_FIELDS}
+        merged["id"] = r["id"]
+        merged.update({k: r.get(k) for k in OUTCOME_FIELDS})
+        if (r["state"] == "NOT_FILLED" and old.get("state") == "NOT_FILLED" and r.get("not_filled_reason") == "unknown"
+                and old.get("not_filled_reason") not in (None, "unknown")):
+            # a run that cannot see the window's opens must not erase a reason an earlier run measured
+            merged["not_filled_reason"], merged["not_filled_detail"] = old["not_filled_reason"], old.get("not_filled_detail")
+        hist = list(old.get("state_history") or [{"state": old.get("state"), "as_of": None}])
+        if hist[-1].get("state") != r["state"]:
+            hist.append({"state": r["state"], "as_of": as_of})
+        merged["state_history"] = hist
+        by_id[r["id"]] = merged
+    return sorted(by_id.values(), key=lambda r: (r["issued_date"], r["ticker"]))
+
+
+def summarize(rows: list[dict]) -> dict:
+    """Headline counts. Averages are over FILLED + EXITED rows only, excluding corporate-action-pending ones."""
+    filled = [r for r in rows if r["state"] in ("FILLED", "EXITED")]
+    notf = [r for r in rows if r["state"] == "NOT_FILLED"]
+    scored = [r for r in filled if not r.get("corporate_action_pending")]
+
+    def _avg(key):
+        v = [float(r[key]) for r in scored if r.get(key) is not None]
+        return round(sum(v) / len(v), 2) if v else None
+
+    decided = len(filled) + len(notf)
+    return {
+        "issued": len(rows), "filled": len(filled), "exited": sum(r["state"] == "EXITED" for r in rows),
+        "open": sum(r["state"] == "FILLED" for r in rows), "not_filled": len(notf),
+        "window_open": sum(r["state"] == "WINDOW_OPEN" for r in rows),
+        "corporate_action_pending": sum(bool(r.get("corporate_action_pending")) for r in rows),
+        "fill_rate_pct": round(len(filled) / decided * 100.0, 1) if decided else None,
+        "avg_price_return_pct": _avg("price_return_pct"), "avg_total_return_pct": _avg("total_return_pct"),
+        "n_in_averages": len(scored),
+        "not_filled_reasons": {k: sum(r.get("not_filled_reason") == k for r in notf) for k in REASONS},
+    }
+
+
+def _cards_from_rows(rows: list[dict]) -> dict:
+    """A pseudo-envelope re-issuing prior rows from their frozen ISSUED fields, so a row whose archive is
+    gone still has its outcome refreshed (and is never dropped)."""
+    return {"signals": [{"ticker": r["ticker"], "signal_date": r["issued_date"], "buy_window_until": r["buy_window_end"],
+                         "entry_low": r["band_low"], "entry_high": r["band_high"], "entry": r["card_entry"],
+                         "stop": r["stop"], "target": r["target"], "crs_rank": r.get("crs_rank"),
+                         "ext_pct_over_sma44": r.get("ext_pct_over_sma44"), "status": "FRESH", "tier": "signal"}
+                        for r in rows or [] if r.get("issued_date")]}
+
+
+def build_record(snapshots, ledger, as_of, prior_rows=None, **kw) -> dict:
+    snaps = ([("record", _cards_from_rows(prior_rows))] if prior_rows else []) + list(snapshots)
+    rows = merge_append_only(prior_rows or [], build_rows(snaps, ledger, as_of, **kw), as_of)
+    return {
+        "schema_version": SCHEMA_VERSION, "as_of": as_of,
+        "book": "signal ledger (uncapped; the book the cards follow)",
+        "source": "results/archive/*/signals_today_weekly.json (FRESH cards) joined to signals_history_weekly.json",
+        "definitions": {
+            "issued_date": "the Friday the call was published (the card's signal_date)",
+            "entry_date": "the signal ledger's fill",
+            "price_return_pct": "(exit or last price) / fill price - 1",
+            "total_return_pct": "price return + cash dividends per share with ex-date in (entry, exit-or-as_of], / fill price",
+            "sessions": "NSE sessions from entry to exit (or as_of), both inclusive",
+            "averages": "over FILLED and EXITED calls only; corporate-action-pending calls excluded",
+        },
+        "summary": summarize(rows),
+        "rows": rows,
+    }
+
+
+def read_prior(path: Path) -> list[dict]:
+    try:
+        return list(json.loads(Path(path).read_text(encoding="utf-8")).get("rows") or [])
+    except Exception:  # noqa: BLE001 - no record yet
+        return []
+
+
+def write_record(path: Path, record: dict) -> None:
+    Path(path).write_text(json.dumps(record, indent=2, default=str) + "\n", encoding="utf-8")
+
+
+# ── cron entry point ──────────────────────────────────────────────────────────────────────────────────
+def write_from_scan(sd: Path, envelope: dict, sig_hist: list, generated_at: str, P: dict,
+                    plog: list | None = None) -> dict:
+    """Called by the weekly cron right after signals_history_weekly.json is written.
+
+    The scan's own envelope is appended to the archived snapshots (the archiver runs after the cron), the
+    daily opens come from the panel `P` the engine just used, and the ₹10L book's holdings from its
+    position log. Returns the record written.
+    """
+    import pandas as pd
+    snaps = load_snapshots(Path(sd) / "archive") + [("current", envelope)]
+    opens = {}
+    for t, s in (P or {}).items():
+        try:
+            opens[t] = [(str(pd.Timestamp(d).date()), float(o)) for d, o in zip(s["dates"], s["o"])]
+        except Exception:  # noqa: BLE001 - a malformed panel entry only costs that name its reason
+            continue
+    book = None
+    if plog is not None:
+        book = book_10l_entries(pd.DataFrame(plog, columns=["date", "tkr", "entry"]))
+    prior = read_prior(Path(sd) / OUT_FILE)
+    rec = build_record(snaps, sig_hist, generated_at, prior, opens=opens, dividends=load_dividends(),
+                       ca_pending=_ca_pending(envelope), book_10l=book)
+    write_record(Path(sd) / OUT_FILE, rec)
+    return rec
+
+
+# ── offline rebuild from committed artifacts ──────────────────────────────────────────────────────────
+def book_10l_entries(df) -> set[tuple[str, str]]:
+    """{(ticker, entry_date)} from the ₹10L book's daily position log (columns date, tkr, entry).
+
+    A holding starts on a ticker's first logged session, and again after a gap of more than 7 calendar days
+    or when the entry price moves by more than 2% (a new fill; B′ re-bases are far smaller for every
+    registered event to date).
+    """
+    import pandas as pd
+    out: set[tuple[str, str]] = set()
+    if df is None or not len(df):
+        return out
+    df = df.assign(date=pd.to_datetime(df["date"]))
+    for t, g in df.sort_values("date").groupby("tkr"):
+        prev_d = prev_e = None
+        for d, e in zip(g["date"], g["entry"].astype(float)):
+            if prev_d is None or (d - prev_d).days > 7 or abs(e / prev_e - 1.0) > 0.02:
+                out.add((str(t), str(d.date())))
+            prev_d, prev_e = d, e
+    return out
+
+
+def _book_10l_from_position_log(path: Path) -> set[tuple[str, str]] | None:
+    """{(ticker, entry_date)} from results/brain/position_log.csv.gz (the ₹10L book, daily)."""
+    if not Path(path).exists():
+        return None
+    import pandas as pd
+    return book_10l_entries(pd.read_csv(path))
+
+
+def _yf_opens(tickers: list[str], start: str, end: str) -> dict[str, list[tuple[str, float]]]:
+    """Daily opens from the same vendor the cron uses (nq.data.ohlcv.download_ohlcv). Network."""
+    if not tickers:
+        return {}
+    from nq.data.ohlcv import download_ohlcv
+    data = download_ohlcv(tickers, start=start, end=end, min_bars=1) or {}
+    return {t: [(str(d.date()), float(o)) for d, o in df["Open"].items()] for t, df in data.items()
+            if df is not None and len(df)}
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--state-dir", default=str(ROOT / "results"))
+    ap.add_argument("--no-network", action="store_true", help="skip the vendor fetch (reasons read 'unknown')")
+    args = ap.parse_args(argv)
+    sd = Path(args.state_dir)
+    snaps = load_snapshots(sd / "archive")
+    current = json.loads((sd / "signals_today_weekly.json").read_text(encoding="utf-8"))
+    as_of = str(current["generated_at"])[:10]
+    if not snaps or snaps[-1][1].get("generated_at") != current.get("generated_at"):
+        snaps.append(("current", current))
+    ledger = json.loads((sd / "signals_history_weekly.json").read_text(encoding="utf-8"))
+    pre = build_rows(snaps, ledger, as_of)
+    need = sorted({r["ticker"] for r in pre if r["state"] == "NOT_FILLED"})
+    opens = {}
+    if need and not args.no_network:
+        lo = min(r["buy_window_start"] for r in pre if r["state"] == "NOT_FILLED")
+        hi = max(r["buy_window_end"] for r in pre if r["state"] == "NOT_FILLED")
+        import pandas as pd
+        opens = _yf_opens(need, lo, str((pd.Timestamp(hi) + pd.Timedelta(days=1)).date()))
+    rec = build_record(snaps, ledger, as_of, read_prior(sd / OUT_FILE), opens=opens, dividends=load_dividends(),
+                       ca_pending=_ca_pending(current),
+                       book_10l=_book_10l_from_position_log(sd / "brain" / "position_log.csv.gz"))
+    write_record(sd / OUT_FILE, rec)
+    s = rec["summary"]
+    print(f"issued calls -> {sd / OUT_FILE}: issued {s['issued']} | filled {s['filled']} "
+          f"({s['open']} open, {s['exited']} exited) | not filled {s['not_filled']} {s['not_filled_reasons']} | "
+          f"window open {s['window_open']} | fill rate {s['fill_rate_pct']}% | "
+          f"avg price {s['avg_price_return_pct']}% total {s['avg_total_return_pct']}% over {s['n_in_averages']}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

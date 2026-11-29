@@ -204,6 +204,7 @@ jobs:
           opt results/data_quarantine.json       # data guards: names quarantined this scan (empty list = none); reporting only
           opt results/signal_axes_capture.jsonl  # write-once at-signal quality axes; survives a failed scan's archive gap
           opt results/cards_archive.jsonl
+          opt results/issued_calls.json          # every published buy card + what became of it (Research page); reporting only
           need results/brain/position_log.csv.gz        # the capital book's holdings; unrecoverable if missed
           need results/brain/management_events.jsonl    # tranches/ratchets/halts; a snapshot cannot rebuild them
           opt results/brain                      # the Saturday post-mortem page (B4); reporting only
