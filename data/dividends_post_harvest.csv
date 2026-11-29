@@ -1,0 +1,54 @@
+# NiftyQuant — cash dividends for ISSUED-CALL names after the 2026Q3 foundation-audit harvest (ends 2026-06-24).
+#
+# WHY THIS FILE EXISTS. scripts/issued_calls.py reports a total return per issued call = price return + cash
+# dividends per share that went ex while the call was held. The foundation-audit corporate-action harvest
+# stops at 2026-06-24, so post-harvest dividends are carried here. DESCRIPTIVE ONLY: no engine path reads
+# this file; it changes no price series, signal, stop or fill.
+#
+# SCOPE. Only symbols that appear in results/issued_calls.json, series EQ, subjects containing "Dividend".
+# `amount` is rupees per share, summed when one record carries several (e.g. special + final).
+# SOURCE. NSE corporate-actions API, GET https://www.nseindia.com/api/corporates-corporateActions
+# ?index=equities&from_date=01-07-2026&to_date=31-12-2026, retrieved 2026-11-28 (1,471 records, HTTP 200).
+# REFRESH by re-running that query for names added to the issued record; the weekly cron cannot reach NSE.
+#
+symbol,ex_date,amount,subject,record_date,source
+TECHM,2026-07-03,36.0,"Dividend - Rs 36 Per Share",03-Jul-2026,NSE corporates-corporateActions 2026-11-28
+UNIONBANK,2026-07-03,5.0,"Dividend - Rs 5 Per Share",03-Jul-2026,NSE corporates-corporateActions 2026-11-28
+JSWSTEEL,2026-07-07,7.1,"Dividend - Rs 7.10 Per Share",07-Jul-2026,NSE corporates-corporateActions 2026-11-28
+HINDALCO,2026-07-10,5.0,"Dividend - Rs 5 Per Share",10-Jul-2026,NSE corporates-corporateActions 2026-11-28
+M&MFIN,2026-07-13,7.5,"Dividend - Rs 7.50 Per Share",13-Jul-2026,NSE corporates-corporateActions 2026-11-28
+3MINDIA,2026-07-17,506.0,"Dividend - Rs 160 Per Share/Special Dividend - Rs 346 Per Share",17-Jul-2026,NSE corporates-corporateActions 2026-11-28
+GRAPHITE,2026-07-20,7.0,"Dividend - Rs 7 Per Share",20-Jul-2026,NSE corporates-corporateActions 2026-11-28
+ANGELONE,2026-07-21,1.0,"Interim Dividend - Re 1 Per Share",21-Jul-2026,NSE corporates-corporateActions 2026-11-28
+CHOLAFIN,2026-07-21,0.7,"Dividend - Re 0.70 Per Share",21-Jul-2026,NSE corporates-corporateActions 2026-11-28
+OBEROIRLTY,2026-07-23,2.0,"Interim Dividend - Rs 2 Per Share",23-Jul-2026,NSE corporates-corporateActions 2026-11-28
+SOLARINDS,2026-07-28,11.0,"Dividend - Rs 11 Per Share",28-Jul-2026,NSE corporates-corporateActions 2026-11-28
+CARBORUNIV,2026-07-31,2.5,"Dividend - Rs 2.50 Per Share",31-Jul-2026,NSE corporates-corporateActions 2026-11-28
+GESHIP,2026-08-07,14.4,"Interim Dividend - Rs 14.40 Per Share",07-Aug-2026,NSE corporates-corporateActions 2026-11-28
+IDFCFIRSTB,2026-08-07,0.25,"Dividend - Re 0.25 Per Share",07-Aug-2026,NSE corporates-corporateActions 2026-11-28
+USHAMART,2026-08-13,3.75,"Dividend - Rs 3.75 Per Share",13-Aug-2026,NSE corporates-corporateActions 2026-11-28
+APOLLOHOSP,2026-08-14,10.0,"Dividend - Rs 10 Per Sh",14-Aug-2026,NSE corporates-corporateActions 2026-11-28
+RBLBANK,2026-08-14,1.0,"Dividend - Re 1 Per Share",14-Aug-2026,NSE corporates-corporateActions 2026-11-28
+BANDHANBNK,2026-08-17,1.5,"Dividend - Rs 1.50 Per Share",17-Aug-2026,NSE corporates-corporateActions 2026-11-28
+MANAPPURAM,2026-08-17,1.0,"Interim Dividend - Re 1 Per Share",17-Aug-2026,NSE corporates-corporateActions 2026-11-28
+GVT&D,2026-08-21,10.0,"Dividend - Rs 10 Per Share",21-Aug-2026,NSE corporates-corporateActions 2026-11-28
+POWERINDIA,2026-08-21,8.0,"Dividend - Rs 8 Per Share",21-Aug-2026,NSE corporates-corporateActions 2026-11-28
+ZENTEC,2026-08-21,1.0,"Dividend - Re 1 Per Share",21-Aug-2026,NSE corporates-corporateActions 2026-11-28
+NATIONALUM,2026-08-24,1.0,"Dividend - Re 1 Per Share",24-Aug-2026,NSE corporates-corporateActions 2026-11-28
+MCX,2026-08-28,8.0,"Dividend - Rs 8 Per Share",28-Aug-2026,NSE corporates-corporateActions 2026-11-28
+CCL,2026-09-01,3.0,"Dividend - Rs 3 Per Share",01-Sep-2026,NSE corporates-corporateActions 2026-11-28
+ACE,2026-09-03,2.0,"Dividend - Rs 2 Per Share",03-Sep-2026,NSE corporates-corporateActions 2026-11-28
+FINCABLES,2026-09-04,9.0,"Dividend - Rs 9 Per Share",04-Sep-2026,NSE corporates-corporateActions 2026-11-28
+APLAPOLLO,2026-09-08,8.5,"Dividend - Rs 8.50 Per Share",08-Sep-2026,NSE corporates-corporateActions 2026-11-28
+AARTIIND,2026-09-11,1.0,"Dividend - Re 1 Per Share",14-Sep-2026,NSE corporates-corporateActions 2026-11-28
+KALYANKJIL,2026-09-11,2.5,"Dividend - Rs 2.50 Per Share",12-Sep-2026,NSE corporates-corporateActions 2026-11-28
+ENGINERSIN,2026-09-24,2.5,"Dividend - Rs 2.50 Per Share",24-Sep-2026,NSE corporates-corporateActions 2026-11-28
+SAIL,2026-09-30,2.35,"Dividend - Rs 2.35 Per Share",30-Sep-2026,NSE corporates-corporateActions 2026-11-28
+ANGELONE,2026-10-22,1.4,"Interim Dividend - Rs 1.40 Per Share",22-Oct-2026,NSE corporates-corporateActions 2026-11-28
+OBEROIRLTY,2026-10-23,2.0,"Interim Dividend - Rs 2 Per Share",23-Oct-2026,NSE corporates-corporateActions 2026-11-28
+TECHM,2026-10-23,15.0,"Interim Dividend - Rs 15 Per Share",23-Oct-2026,NSE corporates-corporateActions 2026-11-28
+ENGINERSIN,2026-11-05,1.5,"Interim Dividend - Rs 1.50 Per Share",05-Nov-2026,NSE corporates-corporateActions 2026-11-28
+NATIONALUM,2026-11-06,4.5,"Interim Dividend - Rs 4.50 Per Share",06-Nov-2026,NSE corporates-corporateActions 2026-11-28
+BALRAMCHIN,2026-11-11,4.0,"Interim Dividend - Rs 4 Per Share",11-Nov-2026,NSE corporates-corporateActions 2026-11-28
+GESHIP,2026-11-13,14.4,"Interim Dividend - Rs 14.40 Per Share",13-Nov-2026,NSE corporates-corporateActions 2026-11-28
+MANAPPURAM,2026-11-18,1.0,"Interim Dividend - Re 1 Per Share",18-Nov-2026,NSE corporates-corporateActions 2026-11-28

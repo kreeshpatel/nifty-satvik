@@ -1,20 +1,25 @@
 /**
  * Research — product definition §13 (docs/DESIGN_BRIEF_V5.md): ONLY the calls we have issued and
- * how each has done since issue. Shared model data (docs/DATA_MAP.md §1).
- * Source: GET /api/signals/history (useSignalHistory) — real fields, checked against the API:
- *   ticker, signal_date, entry, status (ACTIVE | HIT_STOP), exit_reason (stop | stop_part |
- *   sma_break | null), close_price/close_date, current_price, return_pct, r_multiple, net_pnl,
- *   hold_days, days_since; open rows also carry stop/target.
- * Two returns are shown because they differ: PRICE return (exit or latest price vs entry) and the
- * PLAN result in R (includes partial profit-taking along the way — e.g. a call can exit at -0.4%
- * on price yet +3.1R on the plan). Closed calls skew to losers (stops exit fast, winners run), so
- * open, closed and all-calls figures are always shown side by side.
+ * how each has done since issue.
+ * Source: GET /api/signals/issued-calls (useIssuedCalls) → results/issued_calls.json, built by
+ * scripts/issued_calls.py from the write-once weekly card archives joined to the signal ledger.
+ * One row per PUBLISHED buy card — including the ones whose buy window closed without a fill, which
+ * the old source (/signals/history, fills only) could not show. Row fields: ticker, issued_date (the
+ * Friday the card was published), buy_window_start/end, band_low/high, stop, target, state
+ * (WINDOW_OPEN | FILLED | NOT_FILLED | EXITED), not_filled_reason, entry_date, fill_price, exit_date,
+ * exit_price, exit_reason, last_price, price_return_pct, total_return_pct (incl. dividends),
+ * r_multiple, sessions, corporate_action_pending, book_10l_held. "Entered" is the call record (the uncapped
+ * signal ledger: every card acted on inside the band); "In ₹10L book" says whether the capital book held it.
+ * Display rules live in lib/issuedCalls.js (unit-tested): not-filled and window-open rows carry no
+ * return; corporate-action-pending rows show that instead of a return; averages are over filled
+ * calls only and leave both out.
  */
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import useSignalHistory from '@/hooks/queries/useSignalHistory';
+import useIssuedCalls from '@/hooks/queries/useIssuedCalls';
 import Spark from '@/components/charts/Spark';
 import { DISCLAIMER } from '@/lib/signalCopy';
+import { STATE, FILTERS, outcome, returnCell, summarize, sortRows, matchesFilter, hasReturn, bookLabel, unrecordedExits } from '@/lib/issuedCalls';
 import '@/styles/dashboard-v5.css';
 
 const MINUS = '−';
@@ -25,16 +30,6 @@ const pct = (v, dp = 1) => { const x = n(v); if (x == null) return '—'; if (Ma
 const rr = (v) => { const x = n(v); if (x == null) return '—'; if (Math.abs(x) < 0.005) return '0.00R'; return `${x > 0 ? '+' : MINUS}${Math.abs(x).toFixed(2)}R`; };
 const tone = (v) => (n(v) == null || Math.abs(n(v)) < 0.05 ? '' : n(v) > 0 ? 'up' : 'down');
 const dmy = (d) => (d ? new Date(d).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: '2-digit' }) : '—');
-const mean = (a) => (a.length ? a.reduce((s, v) => s + v, 0) / a.length : null);
-
-const OUTCOME = {
-  stop: ['Stopped out', 'down'],
-  stop_part: ['Partial profit, then stopped', 'warn'],
-  sma_break: ['Trend-break exit', ''],
-  target: ['Target hit', 'up'],
-  time: ['Time exit', ''],
-};
-const outcomeOf = (r) => (r.status === 'ACTIVE' ? ['Open', 'acc'] : OUTCOME[r.exit_reason] || [r.exit_reason || 'Closed', '']);
 
 function Rail({ entry, stop, target, price }) {
   const e = n(entry), st = n(stop), t = n(target), p = n(price);
@@ -50,52 +45,82 @@ function Rail({ entry, stop, target, price }) {
   );
 }
 
+function Row({ r, latestWeek }) {
+  const [label, t] = outcome(r);
+  const cell = returnCell(r);
+  const filled = r.state === STATE.FILLED || r.state === STATE.EXITED;
+  const isOpen = r.state === STATE.FILLED;
+  const last = isOpen ? r.last_price : r.exit_price;
+  const showR = r.state === STATE.EXITED && hasReturn(r);
+  return (
+    <tr className="d7-static">
+      <th scope="row"><Link to={`/stock/${encodeURIComponent(r.ticker)}`}>{r.ticker}</Link>{r.issued_date === latestWeek && <span className="d7-flag">New</span>}</th>
+      <td className="d7-muted" data-num>{dmy(r.issued_date)}</td>
+      <td className="d7-muted" data-num>{filled ? dmy(r.entry_date) : r.state === STATE.WINDOW_OPEN ? <span className="d7-qty">until {dmy(r.buy_window_end)}</span> : '—'}</td>
+      <td className="d7-muted">{filled || r.book_10l_held ? bookLabel(r.book_10l_held) : '—'}
+        {unrecordedExits(r).map((t) => (
+          <span key={t.trade_id} className="d7-qty" title={t.mismatch || undefined}>Exit not recorded{(r.book_10l || []).length > 1 ? ` (${dmy(t.entry_date)} fill)` : ''}</span>
+        ))}
+      </td>
+      <td className="r" data-num>{filled ? fmt(r.fill_price) : <span className="d7-qty">{fmt(r.band_low)}–{fmt(r.band_high)}</span>}</td>
+      <td className="r" data-num>{filled ? <>{fmt(last)}<span className="d7-qty">{isOpen ? 'latest close' : dmy(r.exit_date)}</span></> : '—'}</td>
+      <td className="r d7-muted" data-num>{filled ? (r.sessions ?? '—') : '—'}</td>
+      {cell.kind === 'value' ? (
+        <>
+          <td className={`r ${tone(cell.price)}`} data-num>{pct(cell.price)}</td>
+          <td className={`r ${tone(cell.total)}`} data-num>{pct(cell.total)}</td>
+        </>
+      ) : (
+        <td className="r d7-muted" colSpan={2} title={r.not_filled_detail || undefined}>{cell.text}</td>
+      )}
+      <td className={`r ${showR ? tone(r.r_multiple) : ''}`} data-num>{showR ? rr(r.r_multiple) : <span className="d7-muted">{isOpen ? 'open' : '—'}</span>}</td>
+      <td><span className={`d7-tag ${t}`}>{label}</span></td>
+      <td className="d7-col-rail">{isOpen ? <Rail entry={r.fill_price} stop={r.stop} target={r.target} price={r.last_price} /> : <span className="d7-muted" data-num>{fmt(r.stop)} → {fmt(r.target)}</span>}</td>
+    </tr>
+  );
+}
+
 export default function ResearchV7() {
-  const q = useSignalHistory({});
+  const q = useIssuedCalls();
   const [view, setView] = useState('all');
   const [find, setFind] = useState('');
-  const rows = useMemo(() => [...(q.data?.history ?? [])].sort((a, b) => String(b.signal_date).localeCompare(String(a.signal_date))), [q.data]);
-  const open = rows.filter((r) => r.status === 'ACTIVE');
-  const closed = rows.filter((r) => r.status !== 'ACTIVE');
-  const ret = (arr) => arr.map((r) => n(r.return_pct)).filter((v) => v != null);
-  const allRet = ret(rows);
-  const closedR = closed.map((r) => n(r.r_multiple)).filter((v) => v != null);
-  const latestWeek = rows[0]?.signal_date;
-
-  const shown = rows.filter((r) => (view === 'open' ? r.status === 'ACTIVE' : view === 'closed' ? r.status !== 'ACTIVE' : true))
+  const rows = useMemo(() => sortRows(q.data?.rows), [q.data]);
+  const s = useMemo(() => summarize(rows), [rows]);
+  const latestWeek = rows[0]?.issued_date;
+  const shown = rows.filter((r) => matchesFilter(r, view))
     .filter((r) => !find || String(r.ticker).toUpperCase().includes(find.trim().toUpperCase()));
-  // chronological price-return series for the strip chart (oldest → newest)
-  const series = useMemo(() => [...rows].reverse().map((r) => n(r.return_pct) ?? 0), [rows]);
+  // chronological price-return series of the calls in the averages (oldest → newest)
+  const series = useMemo(() => [...rows].reverse().filter(hasReturn).map((r) => n(r.price_return_pct) ?? 0), [rows]);
 
   return (
     <div className="d7">
       <header className="d7-head">
         <div>
           <h1>Research</h1>
-          <p className="d7-sub">Every call we have issued, and how it has done since — open calls at the latest daily close, closed calls at their exit.</p>
+          <p className="d7-sub">Every call we have published, filled or not, and how each filled call has done since — open calls at the latest daily close, closed calls at their exit.</p>
         </div>
-        <p className="d7-fresh"><span className="d7-dot" aria-hidden />{rows.length ? `${rows.length} calls since ${dmy(rows[rows.length - 1]?.signal_date)}` : 'Loading…'}</p>
+        <p className="d7-fresh"><span className="d7-dot" aria-hidden />{rows.length ? `${rows.length} calls since ${dmy(rows[rows.length - 1]?.issued_date)}` : q.isLoading ? 'Loading…' : 'No calls yet'}</p>
       </header>
 
-      {q.error && <div className="d7-panel"><p className="d7-empty">Couldn’t load the call history. Use Refresh in the strip above to retry.</p></div>}
+      {q.error && <div className="d7-panel"><p className="d7-empty">Couldn’t load the call record. Use Refresh in the strip above to retry.</p></div>}
 
       <dl className="d7-stats d7-stats-6" aria-label="Record of issued calls">
-        <div><dt>Calls issued</dt><dd data-num>{q.isLoading ? '—' : rows.length}</dd><span className="d7-sub2">{open.length} open · {closed.length} closed</span></div>
-        <div><dt>All calls, avg return</dt><dd data-num className={tone(mean(allRet))}>{pct(mean(allRet))}</dd><Spark data={series} width={88} height={20} bars label="Price return of each call, oldest to newest" /></div>
-        <div><dt>Open, avg return</dt><dd data-num className={tone(mean(ret(open)))}>{pct(mean(ret(open)))}</dd><span className="d7-sub2">at the latest close</span></div>
-        <div><dt>Closed, avg return</dt><dd data-num className={tone(mean(ret(closed)))}>{pct(mean(ret(closed)))}</dd><span className="d7-sub2">at exit, on price</span></div>
-        <div><dt>Closed, plan result</dt><dd data-num className={tone(mean(closedR))}>{rr(mean(closedR))}</dd><span className="d7-sub2">avg, incl. partial exits</span></div>
-        <div><dt>Positive now or at exit</dt><dd data-num>{allRet.filter((v) => v > 0).length}<small> / {allRet.length}</small></dd><span className="d7-sub2">on price return</span></div>
+        <div><dt>Calls issued</dt><dd data-num>{q.isLoading ? '—' : s.issued}</dd><span className="d7-sub2">{s.windowOpen} with the window still open</span></div>
+        <div><dt>Filled</dt><dd data-num>{s.filled}</dd><span className="d7-sub2">{s.open} open · {s.exited} exited</span></div>
+        <div><dt>Not filled</dt><dd data-num>{s.notFilled}</dd><span className="d7-sub2">window closed, no fill</span></div>
+        <div><dt>Fill rate</dt><dd data-num>{s.fillRate == null ? '—' : `${s.fillRate.toFixed(0)}%`}</dd><span className="d7-sub2">filled ÷ windows closed</span></div>
+        <div><dt>Filled calls, avg return</dt><dd data-num className={tone(s.avgPrice)}>{pct(s.avgPrice)}</dd><Spark data={series} width={88} height={20} bars label="Price return of each filled call, oldest to newest" /></div>
+        <div><dt>Incl. dividends</dt><dd data-num className={tone(s.avgTotal)}>{pct(s.avgTotal)}</dd><span className="d7-sub2">over {s.nAveraged} calls{s.caPending ? ` · ${s.caPending} CA pending left out` : ''}</span></div>
       </dl>
 
-      <p className="d7-note d7-note-band">Read the open and closed figures together. Losing calls exit quickly at their stop while winning calls stay open for weeks, so closed calls on their own look worse than the record, and open calls on their own look better. This is a forward paper record, not certified.</p>
+      <p className="d7-note d7-note-band">Averages are over filled calls only. Calls that were never filled carry no return, and a call frozen for a corporate-action review is left out until it is resolved. Losing calls exit quickly at their stop while winners stay open for weeks, so read open and exited calls together. This is a forward paper record, not certified.</p>
 
       <section className="d7-panel" aria-labelledby="calls-h">
         <header className="d7-panel-head">
           <h2 id="calls-h">Issued calls</h2><span className="d7-count" data-num>{shown.length}</span>
           <span className="d7-panel-act d7-tools">
             <span className="seg" role="tablist" aria-label="Filter calls">
-              {[['all', 'All'], ['open', 'Open'], ['closed', 'Closed']].map(([k, l]) => (
+              {FILTERS.map(([k, l]) => (
                 <button key={k} type="button" role="tab" aria-selected={view === k} className={view === k ? 'on' : ''} onClick={() => setView(k)}>{l}</button>
               ))}
             </span>
@@ -105,33 +130,18 @@ export default function ResearchV7() {
         {q.isLoading ? <div><div className="d7-skel" /><div className="d7-skel" /><div className="d7-skel" /></div> : shown.length === 0 ? <p className="d7-empty">No calls match.</p> : (
           <div className="d7-tw"><table className="d7-t">
             <thead><tr>
-              <th scope="col">Symbol</th><th scope="col">Issued</th><th scope="col" className="r">Entry</th>
-              <th scope="col" className="r">Exit / last</th><th scope="col" className="r">Days</th>
-              <th scope="col" className="r">Price return</th><th scope="col" className="r">Plan result</th>
+              <th scope="col">Symbol</th><th scope="col">Issued</th><th scope="col" title="Call record: every card acted on inside the band">Entered</th><th scope="col" title="Whether the ₹10L paper book also held this call">In ₹10L book</th>
+              <th scope="col" className="r">Entry</th><th scope="col" className="r">Exit / last</th>
+              <th scope="col" className="r">Sessions</th><th scope="col" className="r">Price return</th>
+              <th scope="col" className="r">Total return</th><th scope="col" className="r">Plan result</th>
               <th scope="col">Outcome</th><th scope="col" className="d7-col-rail">Stop → target</th>
             </tr></thead>
-            <tbody>{shown.map((r) => {
-              const [label, t] = outcomeOf(r);
-              const isOpen = r.status === 'ACTIVE';
-              return (
-                <tr key={`${r.ticker}-${r.signal_date}`} className="d7-static">
-                  <th scope="row"><Link to={`/stock/${encodeURIComponent(r.ticker)}`}>{r.ticker}</Link>{r.signal_date === latestWeek && <span className="d7-flag">New</span>}</th>
-                  <td className="d7-muted" data-num>{dmy(r.signal_date)}</td>
-                  <td className="r" data-num>{fmt(r.entry)}</td>
-                  <td className="r" data-num>{fmt(isOpen ? (r.current_price ?? r.close_price) : r.close_price)}<span className="d7-qty">{isOpen ? 'latest close' : dmy(r.close_date)}</span></td>
-                  <td className="r d7-muted" data-num>{r.hold_days ?? r.days_since ?? '—'}</td>
-                  <td className={`r ${tone(r.return_pct)}`} data-num>{pct(r.return_pct)}</td>
-                  <td className={`r ${tone(r.r_multiple)}`} data-num>{isOpen ? <span className="d7-muted">open</span> : rr(r.r_multiple)}</td>
-                  <td><span className={`d7-tag ${t}`}>{label}</span></td>
-                  <td className="d7-col-rail">{isOpen ? <Rail entry={r.entry} stop={r.stop} target={r.target} price={r.current_price} /> : <span className="d7-muted">closed</span>}</td>
-                </tr>
-              );
-            })}</tbody>
+            <tbody>{shown.map((r) => <Row key={r.id} r={r} latestWeek={latestWeek} />)}</tbody>
           </table></div>
         )}
       </section>
 
-      <footer className="d7-disc">{DISCLAIMER} Not SEBI-registered. Price return = exit or latest daily close versus entry. Plan result = the call’s own R-multiple, including partial exits. Returns are before costs and taxes unless a fill was recorded.</footer>
+      <footer className="d7-disc">Issued = the Friday the call was published; Entered = the call record (every card acted on inside the band); In ₹10L book = whether the ₹10L paper book, which can fund only some calls, also held it. {DISCLAIMER} Not SEBI-registered. Price return = exit or latest daily close versus the fill. Total return adds cash dividends that went ex while the call was held. Plan result = the call’s own R-multiple, including partial exits. Returns are before costs and taxes.</footer>
     </div>
   );
 }

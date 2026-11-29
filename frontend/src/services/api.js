@@ -316,6 +316,15 @@ export const fetchRegime = () =>
 // public GitHub raw URLs and broke when the repo went private (and exposed the
 // paid signals unauthenticated). authJson attaches the bearer token + handles
 // session-expiry detection.
+// Every published buy card and what became of it — results/issued_calls.json (Research page).
+export const fetchIssuedCalls = async () => {
+  try {
+    const data = await authJson(`${API}/api/signals/issued-calls`);
+    if (data) return data;
+  } catch {}
+  return { as_of: null, summary: {}, rows: [], source: 'fallback' };
+};
+
 export const fetchSignalHistory = async (model = 'bhanushali') => {
   try {
     const data = await authJson(`${API}/api/signals/history?model=${model}`);
@@ -740,6 +749,7 @@ export default {
   fetchPositions,
   fetchSignals,
   fetchSignalHistory,
+  fetchIssuedCalls,
 
   // Analytics
   fetchTrades,
