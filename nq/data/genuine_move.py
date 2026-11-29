@@ -10,8 +10,15 @@ genuine price move, by the owner's rule:
     AND no share-count-changing event (bonus, split, rights, demerger, scheme / amalgamation, consolidation,
         capital reduction) is announced within 10 sessions, per the NSE corporate-actions listing.
 
-Fail-safe: if the bhavcopy for the session or the NSE listing cannot be fetched, nothing is released (the hold
-stays and the owner reviews it as before). Every release is appended to results/ca_events.jsonl.
+Fail-safe: if the bhavcopy for the session, the NSE listing, the exchange bc file or NSE's symbol-change file
+cannot be fetched, nothing is released (the hold stays and the owner reviews it as before). Every decision is
+appended to results/ca_events.jsonl.
+
+RENAMES (prod-fix 2026-11-29): NSE's listing API reports every event under the CURRENT ticker - HEG's 2026-09-07
+demerger is listed as HEGAM, the name it took on 2026-09-22 - so a listing-only check misses a share-count event
+on a renamed name and could release a real corporate action. An event now blocks the release if its ticker is
+the candidate's or any ticker linked to it in NSE's symbol-change file, and the exchange's point-in-time
+corporate-action file (bcDDMMYYYY.csv in the daily PR zip) is checked as well.
 
 Validation (diagnostics/research/explore/2026-11-29_ca_engine_replay.json, PR #225): over 2019-01..2026-06-24
 the rule would have released 3,573 of 5,537 historical hold days, and 0 of them were the corporate action
@@ -25,6 +32,13 @@ import re
 from pathlib import Path
 
 import pandas as pd
+
+
+def _exdate(x):
+    """Ex-date from either source: ISO 'YYYY-MM-DD' (exchange bc file) or '07-Sep-2026' (listing API). ISO is
+    parsed first: reading it day-first turned 2026-09-07 into 9 July (found 2026-11-29)."""
+    t = pd.to_datetime(str(x).strip(), format="%Y-%m-%d", errors="coerce")
+    return t if pd.notna(t) else pd.to_datetime(x, format="mixed", dayfirst=True, errors="coerce")
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "config" / "ca_engine.json"
@@ -65,25 +79,83 @@ def hold_candidates(ohlcv: dict, since) -> list[tuple[str, pd.Timestamp, float, 
     return out
 
 
-def share_events_near(listing_rows: list[dict], sym: str, day: pd.Timestamp, sessions: pd.DatetimeIndex) -> list[str]:
-    """Share-count-changing announcements for sym within SESSIONS sessions of day (calendar fallback +-15 days)."""
+def load_symbol_changes(session=None) -> pd.DataFrame | None:
+    """NSE's symbol-change file (old, new, effective); None if unreachable (then nothing is released)."""
+    import io
+
+    import requests
+    try:
+        r = (session or requests).get("https://nsearchives.nseindia.com/content/equities/symbolchange.csv",
+                                      headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124",
+                                               "Referer": "https://www.nseindia.com/", "Accept": "*/*"}, timeout=40)
+        if r.status_code != 200:
+            return None
+        df = pd.read_csv(io.BytesIO(r.content), header=None, encoding="latin-1", dtype=str).iloc[1:, 1:4]
+        df.columns = ["old", "new", "effective"]
+        return df.assign(old=df["old"].str.strip(), new=df["new"].str.strip())
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def aliases(sym: str, changes: pd.DataFrame | None) -> set:
+    """sym plus every ticker linked to it through renames, in either direction."""
+    out, todo = {sym}, [sym]
+    while todo and changes is not None and len(changes):
+        x = todo.pop()
+        for y in set(changes.loc[changes["old"] == x, "new"]) | set(changes.loc[changes["new"] == x, "old"]):
+            if y not in out:
+                out.add(y)
+                todo.append(y)
+    return out
+
+
+def fetch_bc_rows(days, session=None) -> list[dict] | None:
+    """The exchange's point-in-time corporate-action rows from each day's PR zip; None if none could be fetched."""
+    import io
+    import zipfile
+
+    from nq.data import bhavcopy as BC
+    pol, rows, got = BC._Polite(session), [], 0
+    for ts in sorted(set(pd.DatetimeIndex(days))):
+        try:
+            code, body = BC._cached(pol, f"{BC.HOST}/archives/equities/bhavcopy/pr/PR{ts:%d%m%y}.zip", f"pr_{ts:%Y%m%d}.zip")
+        except BC.SourceBlocked:
+            return None
+        if code != 200 or body[:2] != b"PK":
+            continue
+        got += 1
+        z = zipfile.ZipFile(io.BytesIO(body))
+        name = next((n for n in z.namelist() if n.lower().startswith("bc")), None)
+        if name:
+            df = pd.read_csv(io.BytesIO(z.read(name)), dtype=str)
+            rows += [{"symbol": str(a).strip(), "exDate": b, "subject": str(c).strip()}
+                     for a, b, c in zip(df["SYMBOL"], df["EX_DT"], df["PURPOSE"])]
+    return rows if got else None
+
+
+def share_events_near(listing_rows: list[dict], sym: str, day: pd.Timestamp, sessions: pd.DatetimeIndex,
+                      changes: pd.DataFrame | None = None) -> list[str]:
+    """Share-count-changing announcements for sym (or any renamed alias of it) within SESSIONS sessions of day
+    (calendar fallback +-15 days)."""
     sess = pd.DatetimeIndex(sessions)
     if day in sess:
         i = sess.get_loc(day)
         lo, hi = sess[max(0, i - SESSIONS)], sess[min(len(sess) - 1, i + SESSIONS)]
     else:
         lo, hi = day - pd.Timedelta(days=15), day + pd.Timedelta(days=15)
+    names = aliases(sym, changes)
     out = []
     for r in listing_rows:
-        if str(r.get("symbol", "")).strip() != sym or not _SHARE.search(str(r.get("subject", ""))):
+        if str(r.get("symbol", "")).strip() not in names or not _SHARE.search(str(r.get("subject", ""))):
             continue
-        ex = pd.to_datetime(r.get("exDate"), format="mixed", dayfirst=True, errors="coerce")
+        ex = _exdate(r.get("exDate"))
         if pd.notna(ex) and lo <= ex.normalize() <= hi:
-            out.append(f"{ex.date()} {str(r['subject']).strip()}")
-    return out
+            out.append(f"{ex.date()} {str(r['subject']).strip().lower()}")
+    return sorted(set(out))
 
 
-def decide_releases(cands, bhav: pd.DataFrame, listing_rows: list[dict] | None, sessions_by_sym: dict) -> list[dict]:
+def decide_releases(cands, bhav: pd.DataFrame, listing_rows: list[dict] | None, sessions_by_sym: dict,
+                    changes: pd.DataFrame | None = None) -> list[dict]:
     """One record per candidate: released True/False with the reason. Pure: no I/O."""
     b = bhav[bhav["series"].isin(["EQ", "BE", "BZ"])].drop_duplicates(["symbol", "date"]).set_index(["symbol", "date"])["close"] \
         if bhav is not None and len(bhav) else pd.Series(dtype=float)
@@ -94,7 +166,7 @@ def decide_releases(cands, bhav: pd.DataFrame, listing_rows: list[dict] | None, 
         xc = b.get((sym, day))
         rec["exchange_close"] = None if xc is None else float(xc)
         if listing_rows is None:
-            rec["reason"] = "NSE listing unreachable: not released (fail-safe)"
+            rec["reason"] = "NSE listing, exchange bc file or symbol-change file unreachable: not released (fail-safe)"
         elif xc is None:
             rec["reason"] = "no bhavcopy row for the session: not released (fail-safe)"
         elif rec["vendor_move"] is None or rec["vendor_move"] > -MOVE:
@@ -102,7 +174,7 @@ def decide_releases(cands, bhav: pd.DataFrame, listing_rows: list[dict] | None, 
         elif abs(vc / float(xc) - 1) > AGREE:
             rec["reason"] = f"vendor and exchange closes disagree by {100 * (vc / float(xc) - 1):+.2f}%: not released"
         else:
-            near = share_events_near(listing_rows, sym, day, sessions_by_sym.get(sym, pd.DatetimeIndex([])))
+            near = share_events_near(listing_rows, sym, day, sessions_by_sym.get(sym, pd.DatetimeIndex([])), changes)
             if near:
                 rec["reason"] = f"share-count-changing event within {SESSIONS} sessions ({'; '.join(near)}): not released"
             else:
@@ -151,7 +223,8 @@ def fetch_listing(start, end, session=None) -> list[dict] | None:
         return None
 
 
-def live_releases(ohlcv: dict, since, scan_as_of: str, results_dir: Path, *, fetch_bhav=None, listing_fn=fetch_listing) -> set:
+def live_releases(ohlcv: dict, since, scan_as_of: str, results_dir: Path, *, fetch_bhav=None, listing_fn=fetch_listing,
+                  bc_fn=fetch_bc_rows, changes_fn=load_symbol_changes) -> set:
     """{(symbol, 'YYYY-MM-DD')} to add to the engine's reviewed set. Never raises; any failure releases nothing."""
     try:
         cands = hold_candidates(ohlcv, since)
@@ -170,9 +243,17 @@ def live_releases(ohlcv: dict, since, scan_as_of: str, results_dir: Path, *, fet
                 bhav_parts.append(part)
         bhav = pd.concat(bhav_parts, ignore_index=True) if bhav_parts else pd.DataFrame(columns=["symbol", "series", "date", "close"])
         listing = listing_fn(min(days) - pd.Timedelta(days=20), max(days) + pd.Timedelta(days=20))
+        changes = changes_fn()
+        bc_days = sorted({x for d in days for x in pd.bdate_range(d - pd.Timedelta(days=16), d + pd.Timedelta(days=16))
+                          if x <= pd.Timestamp.today().normalize()})
+        bc = bc_fn(bc_days)
+        if listing is not None and (changes is None or bc is None):
+            listing = None             # a missing rename map or exchange record: fail safe, release nothing
+        elif listing is not None:
+            listing = list(listing) + list(bc)
         sess = {s: pd.DatetimeIndex(pd.DatetimeIndex(df.index).tz_localize(None) if getattr(df.index, "tz", None)
                                     else df.index).normalize() for s, df in ohlcv.items() if df is not None}
-        recs = decide_releases(cands, bhav, listing, sess)
+        recs = decide_releases(cands, bhav, listing, sess, changes)
         append_events(recs, scan_as_of, path=Path(results_dir) / EVENTS.name)
         for r in recs:
             print(f"  genuine-move {'RELEASED' if r['released'] else 'kept'}: {r['symbol']} {r['date']} - {r['reason']}",
