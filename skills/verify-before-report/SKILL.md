@@ -52,6 +52,7 @@ from, because each has bitten this programme:
 | single path | one start date and one cost assumption standing in for a distribution |
 | open trades at cutoff | unclosed positions marked at the cut and counted as outcomes |
 | fresh-capital slicing | a sub-period re-run from the window start, which resets the equity peak and manufactures a pass |
+| renamed tickers (any symbol-keyed join or replay) | events, filings or prices keyed by today's ticker matched to history keyed by the ticker of the day. NSE's corporate-actions API lists HEG's 2026-09-07 demerger as HEGAM (renamed 2026-09-22), so a symbol-keyed replay said "0 of 3,573" GENUINE_MOVE releases were real corporate actions when the true count was 26 (#226 → #227). **Standing check:** map every symbol to the ticker in force on its date through NSE `symbolchange.csv` (`nq.data.ca_engine.pit_symbol` / `aliases`), and report how many rows the mapping moved |
 
 ## 3. Independent re-derivation
 
@@ -149,6 +150,7 @@ that item.** A general "go ahead" earlier in a session is not that word.
 2. Formula, window, universe and dependence handling stated **above** the results.
 3. Anchor reproduced in-run and printed.
 4. Three or more artifacts listed, each ruled out with its method or marked not checked.
+   Any symbol-keyed join or replay states its renamed-ticker check (§2) and how many rows the mapping moved.
 5. Decision-driving numbers re-derived by a fresh sub-agent; both numbers reported; within 5%.
    Any candidate recommended carries its spike table (§4c).
 6. Anything added after the first look labelled as such and counted.
