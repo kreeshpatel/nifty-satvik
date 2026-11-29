@@ -267,12 +267,42 @@ def check_degenerate_stops(runner: Callable = _run_script, path: Path | None = N
         print(f"{f.severity}: {f.message}")
     return CheckResult(name, desc, _worst(fs), True, 1 if fs else 0, fs, note=note)
 
+def check_stop_record(path: Path | None = None) -> CheckResult:
+    """Every forward trade first seen on/after the stop-record start must carry the ENGINE stop the scan wrote
+    (owner 2026-11-19 / 2026-11-28). RED: the R denominator of a forward trade is then an inference, which is the
+    defect PR #216 exists to end. It reads the attribution ledger the workflow built earlier this run and reports
+    only; it can never withhold the book (this step is continue-on-error and the RED gate runs after the commit)."""
+    name = "stop-record"
+    desc = "every new forward trade carries the engine's recorded stop"
+    p = path or ROOT / "results" / "attribution_ledger.csv"
+    if not p.exists():
+        f = Finding(f"{name}:not-run", AMBER, f"no attribution ledger at {p.name}: the stop record could not be checked")
+        return CheckResult(name, desc, AMBER, True, 1, [f], note="stop record: NOT CHECKED")
+    try:
+        import pandas as pd
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import collect_attribution_ledger as CAL
+        bad = CAL.missing_engine_stops(pd.read_csv(p, dtype=str).assign(
+            engine_stop=lambda d: pd.to_numeric(d.get("engine_stop"), errors="coerce")))
+    except Exception as exc:                          # noqa: BLE001 - an unreadable ledger proves nothing
+        f = Finding(f"check-crashed:{name}", AMBER, f"could not check {p.name}: {exc}")
+        return CheckResult(name, desc, AMBER, False, None, [f], note="stop record: check crashed")
+    fs = [Finding(f"{name}:{t}", RED,
+                  f"forward trade {t} has no RECORDED engine stop (first seen on/after {CAL.STOP_RECORD_FROM}): its R "
+                  "would rest on an inferred stop. The scan must write results/stop_record_weekly.json for it.")
+          for t in bad]
+    note = f"stop record: {len(bad)} forward trade(s) without a recorded engine stop"
+    print(note)
+    return CheckResult(name, desc, _worst(fs), True, 1 if fs else 0, fs, note=note)
+
+
 CHECKS: list[tuple[str, Callable[[], CheckResult]]] = [
     ("signal-quality-axes", check_signal_quality),
     ("watched-book-loggers", check_loggers),
     ("history-drift", check_history_drift),
     ("data-quarantine", check_data_quarantine),
     ("degenerate-stop", check_degenerate_stops),
+    ("stop-record", check_stop_record),
     ("calendar-coverage", check_calendar),
 ]
 
