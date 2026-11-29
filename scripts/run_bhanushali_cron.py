@@ -151,6 +151,21 @@ def load_ca_reviews(path: Path = CORPORATE_ACTION_REVIEWS) -> frozenset:
 _CA_CLIFF_RESOLUTION = "LEFT_UNADJUSTED_AS_INTENDED"
 
 
+def genuine_move_releases(ohlcv: dict, start: str, results_dir: Path) -> frozenset:
+    """Corporate-action holds released automatically as GENUINE_MOVE (owner decision 2026-11-29, see
+    `live_ca_genuine_move_release` in models/bhanushali_weekly/config.json and nq/data/genuine_move.py).
+
+    Live only when config/ca_engine.json says genuine_move_release = "live". It adds (symbol, date) pairs to the
+    engine's reviewed set exactly as an owner GENUINE_MOVE row in data/corporate_action_reviews.csv would. Fail-safe:
+    any missing source or error releases nothing, so the hold and the owner review stay as before."""
+    from nq.data import genuine_move as GM
+    if GM.release_mode() != "live":
+        return frozenset()
+    ends = [pd.DatetimeIndex(df.index).max() for df in ohlcv.values() if df is not None and len(df)]
+    as_of = str(max(ends).date()) if ends else str(pd.Timestamp.today().date())
+    return frozenset(GM.live_releases(ohlcv, start, as_of, results_dir))
+
+
 def load_demerger_rows(path: Path = CORPORATE_ACTIONS_ADDENDUM) -> list[tuple[str, str, float]]:
     """(ticker, ex_date, retained) for every registered demerger left as a price cliff.
 
@@ -1571,7 +1586,7 @@ def main(argv=None) -> int:
     # signal ledger and the watched arm cannot disagree about a demerged holding. A registered ratio the
     # prices contradict raises DemergerCliffMismatch and the run publishes nothing — fail closed.
     ca_events = R94.build_demerger_events(ohlcv, load_demerger_rows(), **prep_kw)
-    ca_hold = dict(LIVE_CA_HOLD, ca_reviewed=load_ca_reviews())
+    ca_hold = dict(LIVE_CA_HOLD, ca_reviewed=load_ca_reviews() | genuine_move_releases(ohlcv, args.start, sd))
     if q_freeze:
         ca_hold["quarantine"] = q_freeze       # engine: freeze positions in these names after last-good
     # ── ₹10L paper book — realistic capital sim (A-only), kept for the NAV/equity portfolio.

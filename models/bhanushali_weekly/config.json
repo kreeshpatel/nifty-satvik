@@ -81,5 +81,6 @@
     "win_rate_pct": 54,
     "trades": 168,
     "per_trade_meanR": 0.616
-  }
+  },
+  "live_ca_genuine_move_release": "2026-11-29 (owner decision, sole capital-at-risk): the corporate-action hold (live_corporate_action_hold) is RELEASED AUTOMATICALLY when the move is genuine: the vendor closed more than 15% below the prior close, the vendor close agrees with the NSE bhavcopy close within 1% on that session, and the NSE corporate-actions listing shows no share-count-changing event (bonus, split, rights, demerger, scheme/amalgamation, consolidation, capital reduction) within 10 sessions. It acts exactly like an owner GENUINE_MOVE row in data/corporate_action_reviews.csv. Fail-safe: if either source is unreachable nothing is released. Switch: config/ca_engine.json genuine_move_release (live|shadow|off). Code: nq/data/genuine_move.py; scripts/run_bhanushali_cron.py genuine_move_releases. Evidence: the 2019-01..2026-06-24 replay released 3,573 of 5,537 historical hold days and 0 were the corporate action itself (diagnostics/research/explore/2026-11-29_ca_engine_replay.json and 2026-11-29_genuine_move_near_events.json, PR #225). Every release is logged in results/ca_events.jsonl."
 }

@@ -94,7 +94,7 @@ results/*
 # Forward stop record (PR #216): the engine's stop / exit trigger / fill per trade, written every scan. Same
 # `results/*` trap, found 2026-11-28: it was never committed. Watcher: tests/test_written_and_read_outputs_are_committed.py.
 !results/stop_record_weekly.json
-# Corporate-action engine (nq/data/ca_engine.py, shadow from 2026-11-29): the append-only audit and the per-scan summary.
+# GENUINE_MOVE hold releases (live 2026-11-29) and the corporate-action engine audit (shadow): append-only; the per-scan summary.
 !results/ca_events.jsonl
 !results/ca_shadow.json
 # The append-only forward record (ADR-0018): frozen ledger, weekly audit, drift log, amendments.
