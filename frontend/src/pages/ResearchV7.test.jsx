@@ -94,3 +94,15 @@ test('recovery line beside the curve drawdown, the explainer, and the owner tax 
   expect(screen.getByTestId('tax-caveat').textContent).toBe('Paper book, illustrative: your actual tax position depends on your real trades and gains. CONFIRM WITH CA.');
   expect(screen.getByTestId('tax-fy').textContent).toContain('₹23,149');
 });
+
+test('owner page shows the corrected NAV as a labelled line, apart from the official status', () => {
+  const NOTES = [{ date: '2026-11-29', strategy: 'live_swing', kind: 'trigger', text: 't',
+    corrected: { techm_corrected: { cum_return_pct: -8.64, max_dd_weekly_pct: -12.65 }, ex_graphite: { cum_return_pct: -8.75 },
+      recorded: { cum_return_pct: -18.57, status: 'RED' } } }];
+  render(<MemoryRouter><Book10lPanel data={{ ...BOOK, lifecycle_notes: NOTES }} /></MemoryRouter>);
+  const line = screen.getByTestId('corrected-nav').textContent;
+  expect(line).toContain('Corrected NAV (not the official record)');
+  expect(line).toContain('−8.64%');
+  expect(line).toContain('−8.75%');
+  expect(line).toContain('Official status stays RED');
+});

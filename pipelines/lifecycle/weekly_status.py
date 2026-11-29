@@ -208,6 +208,14 @@ def main() -> int:
         f"{ex['n_fills_matched']} fills matched, mean slippage {ex['mean_slippage_bps']} bps / {ex['mean_slippage_R']}R"
         if ex.get("n_fills_matched") else ex.get("note", "not measurable")) + "\n"
     text += "\n" + benchmark_60_40_line() + "\n"
+    # display only: append-only notes beside the status (results/lifecycle_notes.jsonl); never alters OUT above
+    try:
+        import notes as LN
+        nt = LN.notes_text()
+        if nt:
+            text += "\n" + nt
+    except Exception:  # noqa: BLE001 - a notes problem must not stop the status
+        pass
     sys.stdout.buffer.write(text.encode("utf-8"))
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:

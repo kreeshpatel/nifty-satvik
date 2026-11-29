@@ -224,6 +224,7 @@ jobs:
           opt results/scan_health.json   # weekly health report (scripts/scan_health.py); reporting only
           opt forward/records                 # ADR-0020 weekly forward records (append-only)
           opt forward/lifecycle               # stage log and weekly status log (append-only)
+          opt results/lifecycle_notes.jsonl   # append-only lifecycle notes (owner 2026-11-29)
           opt forward/benchmark_60_40/ledger.jsonl  # 60/40 forward paper record (append-only, from 2026-11-27)
           opt results/lifecycle_status.json   # weekly GREEN/AMBER/RED per strategy; reporting only
           opt results/sentiment_forward.jsonl   # weekly market-sentiment reading; research only

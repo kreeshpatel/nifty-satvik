@@ -182,12 +182,31 @@ export function Book10lPanel({ data }) {
         <p className="d7-note">{s.inferred} of {s.closed} closed trades were inferred from the weekly archives, not recorded by the scan{s.closed_exit_unknown ? `; ${s.closed_exit_unknown} have no recorded exit and are left out of the return and win rate` : ''}.</p>
       )}
       <BenchmarkTable start={bench.start_date} rows={rows} />
+      {(data?.lifecycle_notes || []).length > 0 && <LifecycleNotes notes={data.lifecycle_notes} />}
       {data?.tax_fy && <TaxValue t={data.tax_fy} />}
     </section>
   );
 }
 
 /** Owner-only: the tax value of the ₹10L book's realised losses this financial year (CONFIRM WITH CA). */
+/** Owner-only: lifecycle notes for the ₹10L book, with any corrected-NAV line labelled apart from the official record. */
+export function LifecycleNotes({ notes }) {
+  const corr = [...notes].reverse().find((n) => n.corrected);
+  const c = corr?.corrected;
+  return (
+    <div className="d7-bench" data-testid="lifecycle-notes">
+      <h3 className="d7-h3">Lifecycle notes<span className="d7-qty">results/lifecycle_notes.jsonl · they do not change the official status</span></h3>
+      {c && (
+        <p className="d7-note" data-testid="corrected-nav">
+          <b>Corrected NAV (not the official record):</b> TECHM at exchange prices {pct(c.techm_corrected?.cum_return_pct, 2)} (max drawdown {pct(c.techm_corrected?.max_dd_weekly_pct, 2)}),
+          also without GRAPHITE {pct(c.ex_graphite?.cum_return_pct, 2)}; recorded {pct(c.recorded?.cum_return_pct, 2)}. Official status stays {c.recorded?.status} until the TECHM restatement route corrects the record.
+        </p>
+      )}
+      <ul className="d7-notes">{notes.map((n, i) => <li key={`${n.date}-${i}`} className="d7-sub2">{n.date} · {n.kind}: {n.text}</li>)}</ul>
+    </div>
+  );
+}
+
 export function TaxValue({ t }) {
   return (
     <div className="d7-bench" data-testid="tax-fy">

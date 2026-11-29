@@ -36,6 +36,7 @@ import paper_trades_10l as PT  # noqa: E402
 router = APIRouter(tags=["research"])
 
 TRADES = "results/paper_trades_10l.jsonl"
+NOTES = "results/lifecycle_notes.jsonl"            # append-only lifecycle notes (pipelines/lifecycle/notes.py)
 BOOK = "results/paper_portfolio_weekly.json"
 NAV = "results/portfolio_history_weekly.csv"
 BENCH = "forward/benchmark_60_40/ledger.jsonl"
@@ -212,6 +213,8 @@ def get_book_10l(user: User = Depends(get_current_user)):
         "summary": book_summary(trades, book if isinstance(book, dict) else None),
         "benchmark": benchmark_rows(fetch_github_jsonl(BENCH), _nav_rows()),
         "annotations": notes,
+        # the ₹10L book is the live_swing lifecycle record: its notes, incl. the corrected-NAV trigger (owner page)
+        "lifecycle_notes": [n for n in (fetch_github_jsonl(NOTES) or []) if isinstance(n, dict) and n.get("strategy") == "live_swing"],
         "tax_fy": realised_tax(trades, __import__("datetime").date.today().isoformat(), tax_rates()),
         "excluding_annotated": excluding_annotated(book if isinstance(book, dict) else None, notes,
                                                    float(getattr(config, "INITIAL_CAPITAL", 1_000_000.0))),
