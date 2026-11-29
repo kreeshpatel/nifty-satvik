@@ -1,0 +1,9 @@
+{
+  "_doc": "Corporate-action engine policy (nq/data/ca_engine.py). Owner-editable. mode: off | shadow | auto. SHADOW decides and logs to results/ca_events.jsonl and applies nothing. Only the owner switches to auto, after 4 clean shadow weeks (decision 2026-11-29).",
+  "mode": "shadow",
+  "auto_apply": true,
+  "provisional": false,
+  "_provisional_doc": "OFF by evidence (2026-11-29): NSE files publish no adjusted factor, so PROVISIONAL would rest on the raw ex-date gap alone; on the 2019-20 replay that path gave about 1,100 false positives (illiquid names whose circuit moves look like 1:2 or 1:5). With both announcement sources down the engine HOLDs instead. Owner decision.",
+  "vendor_error_quarantine": true,
+  "dividend_credit": true
+}

@@ -401,6 +401,36 @@ def write_stop_record(path: Path, build) -> bool:
     return ok
 
 
+def run_ca_engine_pass(sd: Path, ohlcv: dict, envelope: dict, portfolio: dict, generated_at: str) -> dict | None:
+    """Corporate-action engine (nq/data/ca_engine.py), run every scan for held, carded and universe names.
+
+    Ships in SHADOW mode (config/ca_engine.json, owner decision 2026-11-29): it decides and logs to
+    results/ca_events.jsonl and results/ca_shadow.json, and applies NOTHING - no price, position, stop or card
+    reads its output, so the book and the golden master are unchanged. It runs after every core artifact is
+    written and can never abort the scan."""
+    try:
+        from nq.data import ca_engine as CAE
+        cfg = CAE.load_config()
+        if cfg["mode"] == "auto":
+            print("::warning::ca_engine.mode is 'auto' but applying is not wired in this build - running as shadow",
+                  flush=True)
+            cfg = dict(cfg, mode="shadow")
+        positions = {t: {"shares": p.get("shares"), "entry": p.get("entry_price"), "stop": p.get("atr_stop"),
+                         "target": p.get("target"), "current_price": p.get("current_price")}
+                     for t, p in (portfolio.get("positions") or {}).items()}
+        carded = {s["ticker"] for s in envelope.get("signals") or [] if isinstance(s, dict) and s.get("ticker")}
+        names = sorted(set(ohlcv) | carded | set(positions))
+        res = CAE.run_scan(names=names, vendor_ohlcv=ohlcv, positions=positions, scan_as_of=generated_at[:10],
+                           results_dir=sd, cfg=cfg)
+        print(res.get("summary"), flush=True)
+        for q in res.get("owner_questions") or []:
+            print(f"  ca_engine owner question: {q}", flush=True)
+        return res
+    except Exception as exc:  # noqa: BLE001 - a shadow pass must never withhold the live book
+        print(f"::warning::ca_engine shadow pass FAILED ({type(exc).__name__}: {exc})", flush=True)
+        return None
+
+
 def _record_stop(entry: float, week_low: float) -> float:
     """The stop the RECORD will actually use for a fill at ``entry`` — constitution D5 parity.
 
@@ -1639,6 +1669,7 @@ def main(argv=None) -> int:
     (sd / "signal_analytics_weekly.json").write_text(json.dumps(analytics, indent=2, default=str), encoding="utf-8")
     (sd / "paper_portfolio_weekly.json").write_text(json.dumps(portfolio, indent=2, default=str), encoding="utf-8")
     hist_df.to_csv(sd / "portfolio_history_weekly.csv", index=False)
+    run_ca_engine_pass(sd, ohlcv, envelope, portfolio, generated_at)
     (sd / "base_swing_forward.json").write_text(
         json.dumps(_base_swing_record(out_base, led_base, args.start, generated_at),
                    indent=2, default=str), encoding="utf-8")

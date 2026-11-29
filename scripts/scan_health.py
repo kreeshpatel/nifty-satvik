@@ -296,12 +296,48 @@ def check_stop_record(path: Path | None = None) -> CheckResult:
     return CheckResult(name, desc, _worst(fs), True, 1 if fs else 0, fs, note=note)
 
 
+def check_ca_engine(path: Path | None = None) -> CheckResult:
+    """The corporate-action engine's line (nq/data/ca_engine.py, results/ca_shadow.json).
+
+    One line every scan: "corporate actions: N auto-applied, M provisional, K held (owner), J vendor errors
+    quarantined". In SHADOW mode (the shipped default) nothing is applied, so its findings are AMBER: they say
+    what the engine WOULD have done and ask the owner the question for each HOLD. In AUTO mode a HOLD is RED."""
+    name = "ca-engine"
+    desc = "corporate actions recognised and resolved"
+    p = path or ROOT / "results" / "ca_shadow.json"
+    if not p.exists():
+        f = Finding(f"{name}:not-run", AMBER, "no results/ca_shadow.json: the corporate-action engine did not run")
+        return CheckResult(name, desc, AMBER, True, 1, [f], note="corporate actions: NOT RUN")
+    try:
+        rec = json.loads(p.read_text(encoding="utf-8"))
+    except Exception as exc:                          # noqa: BLE001
+        f = Finding(f"check-crashed:{name}", AMBER, f"could not read {p.name}: {exc}")
+        return CheckResult(name, desc, AMBER, False, None, [f], note="corporate actions: record unreadable")
+    mode = rec.get("mode", "shadow")
+    hold_sev = RED if mode == "auto" else AMBER
+    fs: list[Finding] = []
+    if rec.get("error"):
+        fs.append(Finding(f"{name}:error", AMBER, f"corporate-action engine: {rec['error']}"))
+    for d in rec.get("decisions") or []:
+        if d.get("rule") == "HOLD":
+            fs.append(Finding(f"{name}:hold:{d.get('symbol')}|{d.get('date')}", hold_sev,
+                              d.get("owner_question") or f"{d.get('symbol')} {d.get('date')}: held for the owner"))
+        elif d.get("rule") in ("VENDOR_ERROR", "PROVISIONAL", "REVERT"):
+            fs.append(Finding(f"{name}:{d['rule'].lower()}:{d.get('symbol')}|{d.get('date')}", AMBER,
+                              f"{d.get('symbol')} {d.get('date')}: {d['rule']} ({mode}) - {d.get('note')}"))
+    reach = rec.get("reachability") or {}
+    note = f"{rec.get('summary')} | sources: " + ", ".join(f"{k} {v}" for k, v in reach.items())
+    print(note)
+    return CheckResult(name, desc, _worst(fs), True, 1 if fs else 0, fs, note=note)
+
+
 CHECKS: list[tuple[str, Callable[[], CheckResult]]] = [
     ("signal-quality-axes", check_signal_quality),
     ("watched-book-loggers", check_loggers),
     ("history-drift", check_history_drift),
     ("data-quarantine", check_data_quarantine),
     ("degenerate-stop", check_degenerate_stops),
+    ("ca-engine", check_ca_engine),
     ("stop-record", check_stop_record),
     ("calendar-coverage", check_calendar),
 ]
