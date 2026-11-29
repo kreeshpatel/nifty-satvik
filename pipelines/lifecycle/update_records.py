@@ -44,11 +44,15 @@ def warn(msg: str) -> None:
 
 
 # ------------------------------------------------------------------------------------------------ benchmark
-def update_tri() -> pd.Series:
-    """The committed TRI history, topped up from niftyindices.com when the network allows. Never raises."""
+def update_tri(tri_file: Path = None, name: str = "NIFTY MIDCAP150 MOMENTUM 50") -> pd.Series:
+    """The committed TRI history, topped up from niftyindices.com when the network allows. Never raises.
+
+    Defaults to the Midcap150 Momentum 50 file; the weekly scan also tops up the Nifty Midcap 150 TRI (the
+    Research page's benchmark) by passing its file and index name."""
+    TRI_FILE_ = tri_file or TRI_FILE
     s = pd.Series(dtype=float)
-    if TRI_FILE.exists():
-        d = pd.read_csv(TRI_FILE, parse_dates=["date"])
+    if TRI_FILE_.exists():
+        d = pd.read_csv(TRI_FILE_, parse_dates=["date"])
         s = d.set_index("date")["tri"].astype(float)
     try:
         import requests
@@ -60,7 +64,6 @@ def update_tri() -> pd.Series:
                  "Origin": "https://www.niftyindices.com", "Referer": "https://www.niftyindices.com/reports/historical-data"}
             ses = requests.Session()
             ses.get("https://www.niftyindices.com/reports/historical-data", headers=h, timeout=30)
-            name = "NIFTY MIDCAP150 MOMENTUM 50"
             cinfo = "{'name':'%s','startDate':'%s','endDate':'%s','indexName':'%s'}" % (
                 name, (last + pd.Timedelta(days=1)).strftime("%d-%b-%Y"), today.strftime("%d-%b-%Y"), name)
             r = ses.post("https://www.niftyindices.com/BackPage/getTotalReturnIndexString", headers=h,
@@ -69,8 +72,8 @@ def update_tri() -> pd.Series:
             if rows:
                 new = pd.Series({pd.to_datetime(x["Date"], format="%d %b %Y"): float(x["TotalReturnsIndex"]) for x in rows})
                 s = pd.concat([s, new[~new.index.isin(s.index)]]).sort_index()
-                TRI_FILE.parent.mkdir(parents=True, exist_ok=True)
-                pd.DataFrame({"date": s.index.strftime("%Y-%m-%d"), "tri": s.values}).to_csv(TRI_FILE, index=False)
+                TRI_FILE_.parent.mkdir(parents=True, exist_ok=True)
+                pd.DataFrame({"date": s.index.strftime("%Y-%m-%d"), "tri": s.values}).to_csv(TRI_FILE_, index=False)
     except Exception as exc:                                                  # noqa: BLE001 — a benchmark gap must not stop a record
         warn(f"benchmark TRI not refreshed ({type(exc).__name__}: {exc}); rows carry the last known value or blank")
     return s

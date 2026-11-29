@@ -55,7 +55,7 @@ function Row({ r, latestWeek, showBook }) {
         <>
           <td className={`r ${tone(cell.price)}`} data-num>{pct(cell.price)}</td>
           <td className={`r m-hide ${tone(r.excess_return_pct)}`} data-num title={r.bench_return_pct == null ? `Benchmark data runs to ${r.bench_through || '—'}` : `Midcap 150 TRI ${pct(r.bench_return_pct)} over the same window`}>
-            {pct(r.excess_return_pct)}{r.bench_return_pct == null && <span className="d7-qty">TRI pending</span>}
+            {r.bench_return_pct == null ? <span className="d7-qty">n/a, benchmark data ends {dmy(r.bench_through)}</span> : pct(r.excess_return_pct)}
           </td>
           <td className={`r ${scored ? tone(r.r_now) : ''}`} data-num>{scored ? rr(r.r_now) : '—'}<span className="d7-qty">{r.state === STATE.EXITED ? 'final' : r.r_partials_unrecorded ? 'now · no partials' : 'now'}</span></td>
         </>

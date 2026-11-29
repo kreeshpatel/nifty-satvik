@@ -452,6 +452,29 @@ def write_paper_trades(sd: Path, led_paper: list, generated_at: str) -> bool:
         return False
 
 
+MIDCAP150_TRI = ROOT / "diagnostics" / "research" / "benchmarks" / "tri" / "nifty_midcap_150_tri.csv"
+
+
+def update_midcap150_tri(path: Path = None) -> bool:
+    """Top up the Nifty Midcap 150 TRI (the Research page's benchmark) from niftyindices.com, append-only and
+    incremental, BEFORE the issued-calls record reads it (owner 2026-11-29). Reuses the lifecycle fetcher.
+    Display-only input: the engine never reads it. Never aborts; scan_health flags it AMBER when stale."""
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "update_records", ROOT / "pipelines" / "lifecycle" / "update_records.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        s = mod.update_tri(path or MIDCAP150_TRI, "NIFTY MIDCAP 150")
+        last = s.index.max().strftime("%Y-%m-%d") if len(s) else None
+        print(f"midcap 150 TRI: last row {last}", flush=True)
+        return last is not None
+    except Exception as exc:  # noqa: BLE001 - a benchmark gap must not withhold the live book
+        print(f"::warning::midcap 150 TRI top-up FAILED ({type(exc).__name__}: {exc}) - excess returns use the last "
+              "committed row", flush=True)
+        return False
+
+
 def _record_stop(entry: float, week_low: float) -> float:
     """The stop the RECORD will actually use for a fill at ``entry`` — constitution D5 parity.
 
@@ -1688,6 +1711,7 @@ def main(argv=None) -> int:
     (sd / "signals_history_weekly.json").write_text(json.dumps(sig_hist, indent=2, default=str), encoding="utf-8")
     write_stop_record(sd / STOP_RECORD_FILE, lambda: stop_record_rows(P, out_all, led_all, generated_at))
     write_paper_trades(sd, led_paper, generated_at)            # first: the issued-calls record joins it
+    update_midcap150_tri()                                      # the record's benchmark, before it is read
     write_issued_calls(sd, envelope, sig_hist, generated_at, P, plog)
     (sd / "signal_analytics_weekly.json").write_text(json.dumps(analytics, indent=2, default=str), encoding="utf-8")
     (sd / "paper_portfolio_weekly.json").write_text(json.dumps(portfolio, indent=2, default=str), encoding="utf-8")
