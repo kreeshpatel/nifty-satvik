@@ -189,3 +189,20 @@ def test_book_10l_join_flags_unrecorded_exits_and_counts_a_not_filled_call_as_ta
     assert rows["B"]["book_10l_exit_unrecorded"] is True and rows["B"]["book_10l"][0]["exit_recorded"] is False
     assert rows["A"]["book_10l_exit_unrecorded"] is False
     assert rows["C"]["book_10l_held"] is False and rows["C"]["book_10l"] is None
+
+
+def test_a_released_ca_hold_unpends_the_row_and_its_return_enters_the_averages():
+    """APLAPOLLO 2026-11-29 (#224, GENUINE_MOVE): once the scan stops publishing ca_hold, the row shows its return."""
+    first = IC.build_record(SNAPS, LEDGER, "2026-11-20", None, ca_pending=IC._ca_pending(W2))
+    assert {r["ticker"]: r for r in first["rows"]}["C"]["corporate_action_pending"] is True
+    w2_released = {"generated_at": "2026-11-27", "signals": [dict(s) for s in W2["signals"] if s["ticker"] != "C"]
+                   + [{"ticker": "C", "status": "HIT_STOP", "signal_date": "2026-11-16", "bought_date": "2026-11-16",
+                       "tier": "signal"}]}
+    ledger = [LEDGER[0], dict(LEDGER[1], status="HIT_STOP", close_price=48.0, close_date="2026-11-30",
+                              exit_reason="stop", r_multiple=-5.2)]
+    second = IC.build_record([("2026-11-13", W1), ("2026-11-27", w2_released)], ledger, "2026-11-30", first["rows"],
+                             ca_pending=IC._ca_pending(w2_released))
+    c = {r["ticker"]: r for r in second["rows"]}["C"]
+    assert c["corporate_action_pending"] is False and c["ca_hold"] is None
+    assert c["state"] == "EXITED" and c["price_return_pct"] == -52.0 and c["r_multiple"] == -5.2
+    assert second["summary"]["n_in_averages"] == 2               # A and now C
