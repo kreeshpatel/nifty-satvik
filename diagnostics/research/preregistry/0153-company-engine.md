@@ -135,3 +135,31 @@ No threshold changes.
 - If more history is needed later, a **browser-based BSE fetch** is the fallback. Scripted calls to api.bseindia.com
   returned 403 on 2026-11-20 (`diagnostics/research/explore/2026-11-20_bse_gap_fill_attempt.json`).
 - Gap profile: `diagnostics/replica/phase0/missing_gap_clusters.json`.
+
+## Data note, 2026-11-29: PIT membership is short in 2017-01..2017-10 (no thresholds change)
+
+[measured] `diagnostics/research/explore/2026-11-29_membership_count_2017_2019.json`, produced by
+`pipelines/diagnostics/audit_membership_count_2017_2019.py` (month-end count of tickers in
+`data/nifty500_membership.csv` with from ≤ date ≤ to).
+
+- **Months below 480:** 2017-01..2017-10, rising from 459 to 479.
+- **Months above 520:** none.
+- **2017-11..2019-12:** 484–505.
+- **Likely cause [inferred].** The file is reconstructed from Wayback NSE snapshots (`docs/DATA_AND_ARTIFACTS.md`).
+  It records **0 exits in 2011–2017 and 8 in 2018**, against 23–89 a year from 2021 to 2024. Names that left the
+  index before the earliest snapshot are therefore missing. The count climbs because entrants are added while no
+  one leaves. **2018–19 counts are near 500, but their composition is probably still survivorship-tilted**, given
+  how few 2018 exits are recorded.
+- **What in 0153 uses the short months:**
+  - the L5 label base rate for 2017 (5.99%, `2026-11_phase0_closeout.md`);
+  - the peer clusters from 2017-10 (`2026-11_company_engine_phase0.md`);
+  - NMS-covered weekly signals from 2017-02.
+- **The fundamentals panel's 2018 coverage is unaffected in count.** Its 1,964 member-quarters for 2018 equal about
+  4 × 491, consistent with the 488–496 month-end counts.
+- **Elsewhere:**
+  - 0001's run of record and the IS window of PR #231 start in 2017-01;
+  - long_horizon starts in 2017-09;
+  - PR #231's part 3 pairs that do not involve swing start in 2017.
+- **Suggestion, not a rule (owner decides).** Report any 0153 statistic that includes 2017 both with and without
+  2017. Pre-2019 results stay
+  subject to program law (trust folds from 2019 on).
