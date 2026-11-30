@@ -32,10 +32,21 @@ changes live behaviour by being written down: each live change still needs the o
 | item | owner of the action | status | PRs / notes |
 |---|---|---|---|
 | SEBI Research Analyst question to a lawyer | owner | **TODO** | needed before any paid calls (system 11) |
-| Branch protection + CODEOWNERS on live paths | owner (repo settings) + Claude (CODEOWNERS file) | **TODO** | today the rule is prose only ([#228](https://github.com/kreeshpatel/nifty-satvik/pull/228)); #222 was merged from outside the working sessions on 2026-11-29 |
-| Fix the 3 failing `test_scheduler_health` tests | Claude | **TODO** | zero tolerated red tests (system 10) |
-| Confirm pre-trade checks refuse ASM/GSM, trade-to-trade and price-limit-locked names | Claude | **TODO** | system 7 |
-| Move scheduled checks off the laptop | Claude + owner | **TODO** | the TECHM 2026-12-01 confirm task is a laptop scheduled task (system 9) |
+| Branch protection + CODEOWNERS on live paths | owner (repo settings) + Claude (CODEOWNERS file) | **BLOCKED** (owner decision) | `.github/CODEOWNERS` added (P0 PR, 2026-11-30). Protection NOT switched on: see *Branch-protection settings* below for the exact settings and the two blockers |
+| Fix the 3 failing `test_scheduler_health` tests | Claude | **DONE** (not reproduced) | 2026-11-30: `tests/test_scheduler_health.py` + `_runlog.py` 20/20 pass on main, on `data/membership-rebuild` and on #225; both pin `now_utc` (2026-07-30) and inject `fetch`. CI `pytest -v` has no deselect or known-failures list, and main CI is green. The one locally red test was `test_skills_mirror` (stale gitignored `.claude/skills` mirror), fixed by `python scripts/register_skills.py` |
+| Confirm pre-trade checks refuse ASM/GSM, trade-to-trade and price-limit-locked names | Claude | **DONE (report)**; refusals **TODO** (live change, owner) | none of (i) ASM/GSM, (ii) T2T/BE, (iii) upper-limit lock is checked before entry; (iv) a CA hold only exists on a held name. Census of the 39 call-record fills 2026-07-27..11-23: 0 ASM, 0 T2T, 0 locked (3 touched the upper band, none locked), GSM unmeasured, 0 CA holds at entry. `pipelines/diagnostics/pretrade_checks_census.py` |
+| Move scheduled checks off the laptop | Claude + owner | **IN PROGRESS** | TECHM confirm moved to `.github/workflows/ca-confirm-event.yml` (laptop task kept as fallback). Still laptop-only: the Monday `weekly-research-scout` (an LLM research task; paused in spirit by the research freeze) and Fly deploys via `deploy/v4proxy.py` (manual, owner) |
+
+### Branch-protection settings (written 2026-11-30, not applied)
+
+Target, on `main` (Settings → Branches, or a ruleset):
+- Require a pull request before merging; require review from Code Owners (`.github/CODEOWNERS`); dismiss stale approvals.
+- Required status checks: `Tests (Python 3.12, Ubuntu)` and `Backend tests (Python 3.12, Ubuntu)`; require branches up to date.
+- Block force pushes and deletion.
+
+Two blockers, both owner decisions:
+1. **Scheduled workflows push to main.** `cron-bhanushali-scanner`, `cron-bhanushali-monitor`, `cron-forward-wall`, `cron-intraday-scan` and `cron-judge` commit results with `GITHUB_TOKEN`. Classic protection would reject those pushes and stop the Saturday book from publishing. Fix: use a **ruleset** with the GitHub Actions app as a bypass actor (or move result commits to a `results` branch).
+2. **One account.** The owner and every Claude session act as `kreeshpatel`. GitHub does not let a PR author approve their own PR, so required Code-Owner review can only be met by an admin bypass, which makes it advisory. Fix: a second account (bot or machine user) for Claude sessions, so the owner's review is real.
 
 ## P1 — before January
 

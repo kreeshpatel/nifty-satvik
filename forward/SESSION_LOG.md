@@ -1,0 +1,50 @@
+# Session log — the orchestrating session's hand-off record
+
+**Append-only.** One orchestrating Claude Code session works the repo (owner, 2026-11-30). Every merge, decision and
+open item is logged here with its date, so the hand-off lives in the repo rather than in chat memory. Never edit or
+delete an earlier entry; add a later one that corrects it.
+
+Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECISION (owner), FINDING, OPEN, CLOSED.
+
+---
+
+## 2026-11-30
+
+- 2026-11-30 · OPEN · session start · read CLAUDE.md, hand-offs `handoff-2026-11-29-ca-engine`,
+  `handoff-2026-11-30-membership-rebuild`. No separate "issued-calls" hand-off note exists in memory or the repo; the
+  issued-calls record is PR #222 (merged, ea4ef7e) and #232 (merged), described in the CA-engine hand-off.
+- 2026-11-30 · MERGE · #234 forward/ROADMAP.md · owner-authorised after green CI (Tests, Backend tests pass) ·
+  merge commit f76a6935b8aa7fb36b060433323a98a8b4554b33. Worktree C:/ns-road removed.
+- 2026-11-30 · FINDING · TECHM bonus · `scripts/ca_confirm_event.py` run 2026-11-30 ~18:40 UTC (bhavcopy for 11-30 already
+  published): CHECKS gap=True listing=True bc_file=True. Close 11-27 1813.90, open 11-30 911.00, gap 0.5022 vs 0.5;
+  listing "Bonus 1:1" ex 30-Nov-2026; bc30112026.csv "BONUS 1:1". Adjusted: 218.96 sh, entry 872.78, stop 785.50,
+  target 1047.34; +8.90% / 0.89R on the 11-30 close.
+- 2026-11-30 · MERGE · #235 TECHM restatement (amendments.json key TECHM|2026-10-19 + inert `bonus` row in
+  data/corporate_actions_post_harvest.csv) · owner-authorised (all 3 checks + green CI) · merge commit
+  2a0fd8616ef5dc092be9504ac4938ba0f645b1f2.
+- 2026-11-30 · FINDING · TECHM scan dry-run · `run_bhanushali_cron.py --state-dir <scratch> --allow-stale` on a FRESH
+  OHLCV download (what the 12-05 scan does: first run of the month rebuilds the cache): TECHM rebuilds at 218.96 sh,
+  entry 872.78, stop 785.51, target 1047.34, no ca_hold, no pending restatement. (A dry-run on the stale local cache
+  was not representative: its TECHM series held only November bars.)
+- 2026-11-30 · DECISION (owner, prompt) · TECHM check moved to `.github/workflows/ca-confirm-event.yml` (01:30 UTC
+  2026-12-01 + dispatch); laptop task `techm-bonus-confirm-2026-12-01` rewritten as the fallback. Both exit because
+  the amendment is already on main.
+- 2026-11-30 · FINDING · GitHub setting "Allow GitHub Actions to create and approve pull requests" is OFF
+  (`can_approve_pull_request_reviews: false`), so a workflow cannot open a PR; `ca-confirm-event.yml` falls back to
+  pushing the branch and opening an issue. Not changed (owner setting).
+- 2026-11-30 · FINDING · P0 4a · the 3 "failing test_scheduler_health tests" do not reproduce: 20/20 pass on main,
+  data/membership-rebuild and #225; both files pin now_utc. CI has no known-failures list. Local-only red test was
+  test_skills_mirror (stale gitignored mirror), fixed with `python scripts/register_skills.py`.
+- 2026-11-30 · FINDING · P0 4b · no pre-trade refusal exists for ASM/GSM, T2T/BE or upper-limit lock; CA hold applies to
+  held names only. Census of 39 fills (2026-07-27..11-23): 0 ASM, 0 T2T, 0 locked, GSM unmeasured, 0 holds at entry.
+  Adding any refusal is a live change: OPEN for the owner.
+- 2026-11-30 · OPEN · P0 4c · branch protection not applied: scheduled workflows push to main, and one GitHub account
+  cannot approve its own PRs. Exact settings in forward/ROADMAP.md. Owner decision.
+- 2026-11-30 · MERGE · #225 bhavcopy feed + corporate-action engine, SHADOW mode · owner-authorised after green CI ·
+  main merged in (scan_health.py conflict resolved keeping both sides), full local suite 1933 passed / 6 skipped,
+  R94 + stage-2 golden unchanged · merge commit 9c6912e7a0dd3f58e0528227adb30b97c1887329. On main: mode=shadow,
+  provisional=false, genuine_move_release=live. Shadow week 1 = the 2026-12-05 scan; switch to auto is the owner's
+  decision at the January review.
+- 2026-11-30 · OPEN · holiday calendar 2027 · `scripts/build_nse_holidays.py` on 2026-11-30: NSE CM segment lists 2026
+  only. Re-run with --emit when 2027 appears; PR, not merged.
+- 2026-11-30 · OPEN · after the 2026-12-05 scan: run the step-6 checklist (owner prompt 2026-11-30) and report.

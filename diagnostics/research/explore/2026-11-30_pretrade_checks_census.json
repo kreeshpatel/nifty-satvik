@@ -1,0 +1,106 @@
+{
+ "method": "Pre-trade check census (P0, roadmap System 7) - REPORT ONLY, changes nothing.\n\nFor every filled call in the call record (results/issued_calls.json `rows` with an entry_date), counts the fills\nthat a pre-trade refusal WOULD have blocked, had the engine had it:\n\n  (i)   ASM: the name is on an NSE ASM list in force on the entry session. Stage from data/asm_events.parquet\n        (one row per circular x symbol; stage 0 = moved out). In force = the latest event with eff_date <= entry\n        AND circular date < entry (NSE gives a date, not a time, so same-day circulars are not counted).\n        GSM: not measurable for 2026-07+ (the band-file Remarks panel, data/risk_features.parquet, ends\n        2026-06-25); reported as unmeasured.\n  (ii)  Trade-to-trade: the name trades in series BE (or BZ) on the entry session, from the NSE band list\n        data/nse_bands/sec_list_bands.parquet (last list on or before the entry session).\n  (iii) Upper-limit lock on the entry session: NSE band_hitters says side H that session AND the NSE bhavcopy\n        bar is a lock (high == low, close > prev_close). Bhavcopy from data/bhavcopy.parquet (PR #225 store).\n  (iv)  Unresolved corporate-action hold. The live hold (run_bhanushali_weekly_rank._ca_hold_check) is set only on a\n        HELD position, after its entry, and a name cannot be re-entered while held; so no fill can have been made\n        into a name with an unresolved hold, and the count at entry is 0 by construction. The census lists the\n        fills whose position LATER carried a hold (`ca_hold_after_entry`, from the card's current state).\n\nWrites diagnostics/research/explore/2026-11-30_pretrade_checks_census.json.\n    python pipelines/diagnostics/pretrade_checks_census.py [--bhavcopy PATH]\n",
+ "coverage": {
+  "asm_events_to": "2026-11-20",
+  "band_list_to": "2026-11-20",
+  "band_hitters_to": "2026-11-20",
+  "bhavcopy_to": "2026-11-30"
+ },
+ "n_fills": 39,
+ "fills_window": [
+  "2026-07-27",
+  "2026-11-23"
+ ],
+ "would_refuse": {
+  "asm": 0,
+  "gsm": "unmeasured (no 2026-07+ GSM source locally)",
+  "t2t": 0,
+  "upper_lock": 0,
+  "upper_band_hit_any": 3,
+  "ca_hold_at_entry": 0,
+  "ca_hold_after_entry": 2,
+  "bhavcopy_missing": 0
+ },
+ "flagged": [
+  {
+   "ticker": "APLAPOLLO",
+   "entry_date": "2026-08-17",
+   "fill_price": 2084.97,
+   "asm_stage": 0.0,
+   "asm": false,
+   "series": [
+    "EQ"
+   ],
+   "band_pct": null,
+   "t2t": false,
+   "upper_hit": false,
+   "bar_locked": false,
+   "upper_lock": false,
+   "ca_hold_after_entry": true
+  },
+  {
+   "ticker": "ANGELONE",
+   "entry_date": "2026-09-15",
+   "fill_price": 304.99,
+   "asm_stage": 0.0,
+   "asm": false,
+   "series": [
+    "EQ"
+   ],
+   "band_pct": null,
+   "t2t": false,
+   "upper_hit": true,
+   "bar_locked": false,
+   "upper_lock": false,
+   "ca_hold_after_entry": false
+  },
+  {
+   "ticker": "BANDHANBNK",
+   "entry_date": "2026-09-15",
+   "fill_price": 177.0,
+   "asm_stage": 0.0,
+   "asm": false,
+   "series": [
+    "EQ"
+   ],
+   "band_pct": null,
+   "t2t": false,
+   "upper_hit": true,
+   "bar_locked": false,
+   "upper_lock": false,
+   "ca_hold_after_entry": false
+  },
+  {
+   "ticker": "MANAPPURAM",
+   "entry_date": "2026-09-28",
+   "fill_price": 328.0,
+   "asm_stage": 0.0,
+   "asm": false,
+   "series": [
+    "EQ"
+   ],
+   "band_pct": null,
+   "t2t": false,
+   "upper_hit": true,
+   "bar_locked": false,
+   "upper_lock": false,
+   "ca_hold_after_entry": false
+  },
+  {
+   "ticker": "TECHM",
+   "entry_date": "2026-10-19",
+   "fill_price": 1745.57,
+   "asm_stage": 0.0,
+   "asm": false,
+   "series": [
+    "EQ"
+   ],
+   "band_pct": null,
+   "t2t": false,
+   "upper_hit": false,
+   "bar_locked": false,
+   "upper_lock": false,
+   "ca_hold_after_entry": true
+  }
+ ]
+}
