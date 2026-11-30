@@ -163,3 +163,14 @@ No threshold changes.
 - **Suggestion, not a rule (owner decides).** Report any 0153 statistic that includes 2017 both with and without
   2017. Pre-2019 results stay
   subject to program law (trust folds from 2019 on).
+
+## Amendment, 2026-11-30 (owner-signed in the session prompt): evaluation window while membership is unrebuilt
+
+This rule applies **until PIT membership is rebuilt and the owner switches 0153 to the rebuilt file**. No threshold
+changes. It replaces the 2026-11-29 data note's suggestion with a rule.
+
+- **Primary window.** The primary evaluation window for every 0153 statistic starts **2018-01**.
+- **Also with 2017.** Every statistic is **also** reported with 2017 included.
+- **2017 cannot rescue a result.** A result that holds **only** with 2017 included is treated as **failing**.
+- **Why.** `data/nifty500_membership.csv` counts 459–479 members in 2017-01..2017-10 and records 0 exits for
+  2011–2017 (`diagnostics/research/explore/2026-11-29_membership_count_2017_2019.json`).
