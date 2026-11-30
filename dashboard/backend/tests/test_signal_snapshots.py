@@ -81,3 +81,11 @@ def test_integrity_gate_quarantines_bad_signal(engine: Any) -> None:
     freeze_signals(db, [bad], "2026-07-17")
     snap = get_snapshot(db, "BADCO__2026-07-17")
     assert snap["status"] == "QUARANTINED"
+
+
+def test_integrity_band_check_reads_the_card_buy_zone() -> None:
+    from services.signal_snapshots import _integrity
+    ok = {"entry": 166.39, "stop": 149.75, "entry_low": 145.25, "entry_high": 168.0, "buy_zone_low": 166.39, "buy_zone_high": 168.0}
+    assert _integrity(ok) == "OK"
+    bad = dict(ok, buy_zone_low=170.0, buy_zone_high=168.0)          # an inverted buy zone is quarantined
+    assert _integrity(bad) == "QUARANTINED"

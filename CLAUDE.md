@@ -70,6 +70,8 @@ Almost every expensive mistake here has been a category error, not a reasoning e
 as a measurement, a re-anchor run as a config change — and the class is chosen in the first thirty
 seconds, silently, by whoever starts typing.
 
+Read [`forward/ROADMAP.md`](forward/ROADMAP.md); every task's goal line names the roadmap item it serves; update that item's status in the same PR.
+
 A `SessionStart` hook (`scripts/session_brief.py`) puts the live standing state in front of every
 session, generated from the ledgers rather than recited from prose.
 
@@ -86,6 +88,13 @@ pipeline, never from a chat transcript. Two hard-won corollaries:
 **Engine invariant.** Any overlay must be cfg-gated so the golden master
 (`tests/test_stage2_golden.py`) stays byte-identical when off. After editing `nq/**` or `config.py`:
 regenerate the depgraph (above) **and** run the full suite before pushing.
+
+**Live-change go-ahead (owner, 2026-11-29).** Any change to live behaviour — anything that alters what
+the live or paper book does, including a tightening, a safety fix or a fail-safe — needs the owner's explicit
+go-ahead naming that change **before it is merged**. A standing authorisation for one PR does not cover a
+follow-up fix to it. Open the PR, state the trigger, and state whether the change can only reduce or only add
+actions; then wait for the owner's word. (Why: #227 tightened the live GENUINE_MOVE release after #226 had been
+authorised; it was a fix, but it was still a live change.)
 
 **Pick the process tier before the method** ([`docs/PROCESS_TIERS.md`](docs/PROCESS_TIERS.md), owner
 2026-10-19). Exploration in the Strategy Lab and re-runs/measurements need no pre-registration or screen

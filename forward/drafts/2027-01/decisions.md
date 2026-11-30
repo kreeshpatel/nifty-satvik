@@ -8,7 +8,7 @@ n_trials 3. Facts are in `forward/drafts/2027-01/review_dossier.md` (§ numbers 
 |---|---|---|---|---|
 | 0 | **Expectation** | acknowledge: yes · no | **Acknowledge** | The recommended core (60/40, fund 150738 / arbitrage 119771) is expected to earn **about 15% a year after tax**, at a **p95 drawdown of about 24%**. The base is 15.67% / 23.97 on 2017–26. Adding the measured 1.05pp a year fund drag to the index leg (60% of the book) gives **14.97% / 24.22** (§4). The 2019–24 figure of about 23% came from a strong window. The company engine (0153) is the only route above this, and only if it passes its gates. Owner acknowledges: yes / no. |
 | 1 | **Core capital** | (i) 60/40 index fund 150738 / arbitrage fund 119771, both sleeves paper-only · (ii) retire swing, 0001 paper · (iii) status quo | **(i)** | 60/40 is the highest static mix under −25% on 2017–26 (15.64% / p95 23.99; 15.67 / 23.97 with 119771 alone; ≈15.0 with the real fund's drag) and the blend won 0 of 28 rolling windows after tax (§3, §4). |
-| 2 | **Swing: retire or paper** | retire · keep on paper | **Paper** | Paper keeps the 26-week forward clock at no capital cost; the backtest shows no edge (alpha −3.08%, t −0.45; permutation p 0.09/0.13) but only the forward record can settle it, and no path is killed without a run (§2). |
+| 2 | **Swing: retire or paper** | retire · keep on paper | **Paper** | Paper keeps the 26-week forward clock at no capital cost; the backtest shows no edge (alpha −3.08%, t −0.45; permutation p 0.09/0.13) but only the forward record can settle it, and no path is killed without a run (§2). Start-date sensitivity: the swing engine started in 2017 scores Sharpe 1.70 on 2019–2024, against the live book's 1.03 on the same dates (PR #231). The 5-seat book's results are dominated by path, which supports paper-only. |
 | 3 | **0001 on paper** | paper · retire | **Paper** | Full-run net t 0.44 against a 3.57 hurdle fails, but 2019–24 gross t 2.31 and 2024–26 net +3.97% leave the forward record as the cheapest test (§1). |
 | 4 | **Sign 0153 (company engine)** | sign · amend · defer | **Sign** | Phase 0 data, holdout guard and gate harness are on main; D/E limited to add-on (2026-11-20 note); results gaps cluster in insurers and pre-history, not size (§9). |
 | 5 | **Sign the exploration lane** | sign · amend · defer | **Sign** | A counted 15-trial-per-quarter budget, pre-registered kills and the wall rule keep the search inside the books, with no capital without 26 weeks of paper (`exploration_lane_amendment.md`). |
@@ -17,6 +17,7 @@ n_trials 3. Facts are in `forward/drafts/2027-01/review_dossier.md` (§ numbers 
 | 8 | **Proposed candidate gate** (dossier §10) | adopt · amend | **Adopt** | 0001 passes t ≥ 2 in 2019–24 but not over its full run; full-history testing removes window choice (§1, §10). |
 | 9 | **Results gaps (BSE blocked)** | (a) retry BSE from another network · (b) owner hand-downloads the 607 interior-gap quarters · (c) accept the gaps | **(c): financials excluded from L1 entirely and from L5's fundamental inputs only (L5 price features keep them); the 425 pre-first-filing quarters are not gaps; the remaining interior gaps stay NaN, never interpolated, and the L1 study must report forecast points lost to them. If more history is needed later, a browser-based BSE fetch is the fallback (scripts get 403).** Rule recorded in 0153 (note 2026-11-20, PR #221). | api.bseindia.com refused 5 of 5 calls (403); the gaps are 21.96% in financials vs 5.08% elsewhere and show no size cluster (§9; `diagnostics/research/explore/2026-11-20_bse_gap_fill_attempt.json`). |
 | 10 | **Mission fallback wording in CLAUDE.md** | apply draft · amend · leave | **Apply after item 1** | The draft names exposure 0.60 at 8-week blocks on 2017–26, which matches item 1 (`forward/drafts/2026-11-18_mission_fallback_DRAFT.md`). |
+| 11 | **Reversal (weekly/monthly)** | record · pre-register | **Record, not pre-registered** | Reversal fails friction in all 8 cells: the best is +15.6% a year gross against 55% a year cost (PR #231; `diagnostics/research/explore/2026-11-29_robustness_diversification.md`, part 4). Not pre-registered. |
 
 ## CA questions outstanding (all 10 from `diagnostics/research/2026-11-18_india_tax_practices.md`, none answered)
 
@@ -36,3 +37,59 @@ n_trials 3. Facts are in `forward/drafts/2027-01/review_dossier.md` (§ numbers 
 
 Items 1 and 7 depend on Q6; the family-split gain (+₹81.1k median) depends on Q3 and Q4; the company route on Q1, Q8
 and Q9 (§8).
+
+## Engine backtests omit statutory charges (added 2026-11-29, owner)
+
+Engine backtests omit statutory charges (est. **0.27 pp/yr** at the books' turnover); all backtest figures are
+slightly optimistic.
+
+- What is omitted: the engine's cost model (`scripts/run_bhanushali_sixstep.py:_cost_leg`) charges brokerage
+  0.03% and STT 0.10% per leg plus ADV-tiered slippage. It omits the exchange transaction charge, the SEBI and
+  IPFT fees, GST on brokerage and those fees, stamp duty on buys, and the DP charge per sell. Rates and sources
+  are in `models/bhanushali_weekly/statutory_charges.json`; the exchange transaction charge is Rs 307 per crore per
+  side (0.00307%, effective 2026-03-01, NSE circular FA73061), confirmed by the owner 2026-11-29.
+- Size: a Rs 2L round trip carries Rs 82.37 of omitted charges (0.041% of notional), or Rs 97.71 with one
+  partial exit. [measured, `scripts/call_metrics.py:statutory_adjustment`]
+- X: the forward Rs 10L book bought 6.55x its average equity per year (13 entries over 0.394 years,
+  `results/brain/position_log.csv.gz`), so the omitted charges cost about 0.27 percentage points a year.
+  [measured on 0.39 years of forward data; a backtest's own figure is 0.041% x 20% x its trades per year]
+- The Research page's headline is now net of all charges (owner option b). The engine itself is unchanged, so
+  its backtests remain optimistic by this amount.
+
+## January item: the engine's fill band vs the card's buy zone (added 2026-11-30, owner)
+
+**Question.** The engine fills anywhere in its fill band, from the signal-week candle low (`entry_low`, which is also
+the stop on 35 of 39 filled cards) up to `entry_high`. The card tells members to buy only inside its printed buy zone
+(`buy_zone_low..buy_zone_high`). Should the engine's fill band be narrowed to the card's buy zone? That would be a
+live-behaviour change, so it needs the owner's explicit go-ahead.
+
+**Evidence so far** (fill-band audit 2026-11-30, report only; script in the session scratchpad, numbers from
+`results/issued_calls.json` and the Rs 10L records) [measured]:
+
+- Call record, 39 fills:
+  - 18 inside the card's buy zone;
+  - **13 below it** (between the fill-band low and `buy_zone_low`);
+  - 3 just above it (within 0.1-1.2% of `buy_zone_high`);
+  - 5 on cards that predate the buy zone (2026-07-24 and 07-31).
+  - **0 below the card stop.**
+- The 13 below-zone fills sum to -14.96R (mean -1.15R), mixing closed and open marks; without the two open
+  corporate-action names (TECHM, APLAPOLLO) the sum is -4.41R over 11.
+- Rs 10L book, 16 fills: 2 inside, 4 below, 1 above, 1 with no zone, 8 with no matching card. Too few to read.
+
+**The comparison to run once at least 40 call-record calls have closed** (the readiness gate,
+`scripts/bhanushali_review_scorecard.py` READY_CLOSED), before any change:
+
+- average **net R** of closed fills **inside** the buy zone vs **below** it;
+- each with its 90% percentile-bootstrap interval (10,000 resamples, seed 20261129, `scripts/call_metrics.py`
+  `bootstrap_mean_ci`), and the difference with its own interval;
+- open calls excluded, corporate-action-pending calls excluded, and pre-2026-08-12 cards (no buy zone) excluded;
+- the counts per class stated beside the means.
+
+**Decision rule** (to be fixed before the comparison is run):
+
+- If below-zone fills are worse by an interval that excludes 0, propose narrowing the fill band to the buy zone as a
+  live change.
+- Otherwise, leave it and re-test at the next quarterly review.
+
+This is a measurement on the forward record, not a trial. The proposal itself would be one live change requiring the
+owner's word.

@@ -41,6 +41,8 @@ PROTECTED_GETS = [
     "/api/backtest/historical",
     "/api/backtest/history",
     "/api/auth/me",
+    "/api/research/book-10l",
+    "/api/signals/issued-calls",
 ]
 
 

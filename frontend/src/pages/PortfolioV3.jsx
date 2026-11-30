@@ -43,6 +43,10 @@ import {
 import { monthlySeries } from '@/lib/monthly';
 import { costBasisOf, demergerNotes, isRebased, parseCalendarDate } from '@/lib/cards';
 import PaperRefRecord from '@/components/portfolio/PaperRefRecord';
+import { Book10lPanel } from '@/components/research/ResearchBlocks';
+import { RecoveryNote, RecoveryExplainer } from '@/components/shared/Recovery';
+import useBook10l from '@/hooks/queries/useBook10l';
+import '@/styles/dashboard-v5.css';
 import '@/styles/portfolio-v3.css';
 
 // A self-reported ledger position (Stage 4) joined to an owner quote, mapped to the same shape the
@@ -581,8 +585,10 @@ function PerfRibbon({ metrics, portfolio, isLoading }) {
       src: 'paper',
     },
     {
-      label: 'Max drawdown',
+      // portfolio.drawdown_pct is the CURRENT drawdown from the peak, not the maximum: labelled as such
+      label: 'Drawdown from peak',
       value: drawdown != null ? fmtPct1(-Math.abs(drawdown)) : '—',
+      recovery: drawdown,
       src: 'paper',
     },
     {
@@ -613,6 +619,7 @@ function PerfRibbon({ metrics, portfolio, isLoading }) {
         <div key={c.label} className="pv3-prc">
           <span className="pv3-prc-l">{c.label}</span>
           <span className="pv3-prc-v">{isLoading ? '—' : c.value}</span>
+          {c.recovery != null && !isLoading && <RecoveryNote drawdownPct={c.recovery} className="pv3-prc-src" />}
           {c.src && (
             <span className={`pv3-prc-src ${SRC_CLS[c.src] || ''}`}>
               {SRC_TAG[c.src]}
@@ -675,7 +682,7 @@ function RiskRibbon({ portfolio, metrics, isLoading }) {
   const wrValue = winRate != null ? `${Number(winRate).toFixed(0)}%` : '—';
 
   const cells = [
-    { name: 'Drawdown vs −50% halt', ...riskCell(ddValue, ddFill ?? 0, ddStatus) },
+    { name: 'Drawdown vs −50% halt', ...riskCell(ddValue, ddFill ?? 0, ddStatus), recovery: ddAbs },
     { name: 'Rolling-20 WR',  ...riskCell(wrValue, wrFill ?? 0, wrStatus) },
     // Not computed anywhere — see the block comment above. "not evaluated" is the honest word;
     // "—" reads like a value that failed to load rather than a limit nobody measures.
@@ -715,6 +722,7 @@ function RiskRibbon({ portfolio, metrics, isLoading }) {
             <div className="pv3-rc-val">
               {isLoading ? '—' : k.value}
             </div>
+            {k.recovery != null && !isLoading && <RecoveryNote drawdownPct={k.recovery} className="pv3-rc-pct" />}
             <div className="pv3-rc-bar">
               <span style={{ width: k.status === 'unknown' ? '0%' : Math.round(k.fill * 100) + '%' }} />
             </div>
@@ -1233,7 +1241,7 @@ function ClosedCard({ trades, isLoading }) {
                 <span className="pv3-cl-sym">{t.ticker}</span>
                 <span className={`pv3-cl-rsn ${r[1]}`}>{r[0]}</span>
                 <span className="pv3-cl-held pv3-t-num-small pv3-dim">
-                  {t.hold_days != null ? `${Math.round(t.hold_days)}d` : '—'}
+                  {t.hold_days != null ? `${Math.round(t.hold_days)} sess.` : '—'}
                 </span>
                 <span className={`pv3-cl-pnl pv3-t-num-small ${retPct == null ? '' : retPct >= 0 ? 'num-bull' : 'num-bear'}`}>
                   {retPct != null ? fmtPct(retPct) : '—'}
@@ -1330,7 +1338,7 @@ function RealizedStrip({ trades }) {
   );
 }
 
-function PositionsTable({ holdings, isLoading, caIndex }) {
+function PositionsTable({ holdings, isLoading, caIndex, notes = [] }) {
   const rows = useMemo(() => (holdings || []).map((h, i) => {
     const qty = Number(h.shares) || 0;
     const entry = Number(h.entry_price) || 0;
@@ -1342,8 +1350,9 @@ function PositionsTable({ holdings, isLoading, caIndex }) {
     const target = Number(h.target) || 0;
     const rr = (entry > 0 && entry !== stop && target > 0) ? (target - entry) / (entry - stop) : null;
     const _demergers = demergerNotes(caIndex?.byTicker.get(String(h.ticker || '').toUpperCase()));
-    return { id: h.ticker || i, sym: h.ticker || '—', sector: h.sector || 'Other', qty, entry, ltp, value, pnl, pnlPct, stop, target, rr, days: h.hold_days, _demergers };
-  }), [holdings, caIndex]);
+    const _notes = notes.filter((a) => a.ticker === h.ticker && (!h.entry_date || String(h.entry_date).slice(0, 10) === a.entry_date));
+    return { id: h.ticker || i, sym: h.ticker || '—', sector: h.sector || 'Other', qty, entry, ltp, value, pnl, pnlPct, stop, target, rr, days: h.hold_days, _demergers, _notes };
+  }), [holdings, caIndex, notes]);
   return (
     <div className="pv3-stocks-table">
       <div className="pv3-stocks-table-head">
@@ -1372,7 +1381,9 @@ function PositionsTable({ holdings, isLoading, caIndex }) {
             <div className="pv3-td pv3-td-name">
               <Logo sym={r.sym} size={32} radius={8} />
               <div>
-                <div className="pv3-td-name-sym">{r.sym}</div>
+                <div className="pv3-td-name-sym">{r.sym}{(r._notes || []).map((a) => (
+                  <span key={a.code} className="d7-chip warn pv3-note-chip" tabIndex={0} data-tip={a.note} aria-label={`Vendor-price entry. ${a.note}`} data-testid="vendor-entry-chip">Vendor-price entry</span>
+                ))}</div>
                 <div className="pv3-td-name-full">{r.sector}</div>
                 <DemergerLines notes={r._demergers} paperEntry={r.entry} />
               </div>
@@ -1384,7 +1395,7 @@ function PositionsTable({ holdings, isLoading, caIndex }) {
             <div className="pv3-td pv3-td-r tabular-nums" style={{ color: r.pnl >= 0 ? 'var(--bull)' : 'var(--bear)' }}>
               <div className="pv3-pcol"><span className="pv3-pnl-v">{fmtSignedINR(r.pnl)}</span><span className="pv3-pnl-p">{fmtPct(r.pnlPct)}</span></div>
             </div>
-            <div className="pv3-td pv3-td-r tabular-nums" style={{ color: 'var(--text-3)' }}>{r.days != null ? `${r.days}d` : '—'}</div>
+            <div className="pv3-td pv3-td-r tabular-nums" style={{ color: 'var(--text-3)' }}>{r.days != null ? `${r.days} sess.` : '—'}</div>
             <div className="pv3-td pv3-td-r tabular-nums" style={{ color: 'var(--bear)' }}>{r.stop ? fmtNum(r.stop) : '—'}</div>
             <div className="pv3-td pv3-td-r tabular-nums" style={{ color: 'var(--bull)' }}>{r.target ? fmtNum(r.target) : '—'}</div>
             <div className="pv3-td pv3-td-r tabular-nums">{r.rr != null ? r.rr.toFixed(2) : '—'}</div>
@@ -1428,7 +1439,7 @@ function ClosedTradesTable({ trades, isLoading }) {
               <div className="pv3-td pv3-td-name"><Logo sym={t.ticker} size={32} radius={8} /><div className="pv3-td-name-sym">{t.ticker}</div></div>
               <div className="pv3-td pv3-td-r tabular-nums" style={{ color: 'var(--text-3)' }}>{String(t.entry_date || '').slice(0, 10)}</div>
               <div className="pv3-td pv3-td-r tabular-nums" style={{ color: 'var(--text-3)' }}>{String(t.exit_date || '').slice(0, 10)}</div>
-              <div className="pv3-td pv3-td-r tabular-nums" style={{ color: 'var(--text-3)' }}>{t.hold_days != null ? `${Math.round(t.hold_days)}d` : '—'}</div>
+              <div className="pv3-td pv3-td-r tabular-nums" style={{ color: 'var(--text-3)' }}>{t.hold_days != null ? `${Math.round(t.hold_days)} sess.` : '—'}</div>
               <div className="pv3-td pv3-td-r tabular-nums" style={{ color: 'var(--text-3)' }}>{fmtNum(t.entry_price)}</div>
               <div className="pv3-td pv3-td-r tabular-nums">{fmtNum(t.exit_price)}</div>
               <div className="pv3-td pv3-td-c"><span className={`pv3-cl-rsn ${tone}`}>{lbl}</span></div>
@@ -1494,6 +1505,8 @@ export default function PortfolioV3({ initialMode } = {}) {
   const { user } = useContext(AuthContext);
   const isAdmin = !!user?.is_admin;
   const isPaper = isAdmin && mode === 'paper';
+  // the ₹10L book's risk record, positions line and the 60/40 benchmark beside it (owner-only endpoint)
+  const book10l = useBook10l({ enabled: isPaper });
 
   const overviewQuery   = useOverview({ enabled: isAdmin });
   const navHistoryQuery = useNavHistory({ enabled: isAdmin });     // model NAV (Paper view only)
@@ -1669,6 +1682,9 @@ export default function PortfolioV3({ initialMode } = {}) {
           {isPaper && (
             <section className="pv3-row"><PaperRefRecord /></section>
           )}
+          {isPaper && book10l.data?.visible && (
+            <section className="pv3-row d7 d7-embed"><Book10lPanel data={book10l.data} /><RecoveryExplainer /></section>
+          )}
           <section className="pv3-row">
             <EquityHero
               portfolio={view.portfolio}
@@ -1706,7 +1722,7 @@ export default function PortfolioV3({ initialMode } = {}) {
           <section className="pv3-row"><UnrealizedStrip holdings={activeHoldings} isPaper={isPaper} /></section>
           <section className="pv3-row">
             {isPaper
-              ? <PositionsTable holdings={paperPos} isLoading={isHoldingsLoading} caIndex={caIndex} />
+              ? <PositionsTable holdings={paperPos} isLoading={isHoldingsLoading} caIndex={caIndex} notes={book10l.data?.annotations || []} />
               : <HoldingsTable holdings={activeHoldings} isPaper={isPaper} totalEquity={totalEquity} isLoading={isHoldingsLoading} caIndex={caIndex} />}
           </section>
           <section className="pv3-row"><AllocCard holdings={activeHoldings} cash={cash} totalEquity={totalEquity} isPaper={isPaper} isLoading={isHoldingsLoading} /></section>

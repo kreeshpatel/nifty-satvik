@@ -296,6 +296,59 @@ def check_stop_record(path: Path | None = None) -> CheckResult:
     return CheckResult(name, desc, _worst(fs), True, 1 if fs else 0, fs, note=note)
 
 
+def check_call_tranches(path: Path | None = None, ref: Path | None = None) -> CheckResult:
+    """results/call_tranches.json must be written by this scan (same as-of as the signal envelope). AMBER when it
+    is missing or behind: the Research page then falls back to the ledger's rounded, last-tranche figures and
+    flags open trades whose partial exits are unrecorded. Reporting only; never RED."""
+    name = "call-tranches"
+    desc = "the call record's tranches were written this scan"
+    p = path or ROOT / "results" / "call_tranches.json"
+    r = ref or ROOT / "results" / "signals_today_weekly.json"
+    try:
+        import json as _json
+        have = _json.loads(p.read_text(encoding="utf-8")).get("as_of") if p.exists() else None
+        want = str(_json.loads(r.read_text(encoding="utf-8")).get("generated_at"))[:10] if r.exists() else None
+    except Exception as exc:                          # noqa: BLE001
+        f = Finding(f"{name}:unreadable", AMBER, f"could not read {p.name}: {exc}")
+        return CheckResult(name, desc, AMBER, False, None, [f], note="call tranches: unreadable")
+    fs = [] if (have and (want is None or have >= want)) else [Finding(
+        f"{name}:missing" if not have else f"{name}:stale", AMBER,
+        f"results/call_tranches.json {'is missing' if not have else f'is as of {have}, the scan is {want}'}: the "
+        "writer failed or did not run; the Research page uses the ledger's rounded last-tranche figures")]
+    note = f"call tranches: as of {have or '—'}"
+    print(note)
+    return CheckResult(name, desc, _worst(fs), True, 1 if fs else 0, fs, note=note)
+
+
+TRI_STALE_SESSIONS = 5
+
+
+def check_benchmark_tri(path: Path | None = None, today: str | None = None) -> CheckResult:
+    """The Research page's benchmark (Nifty Midcap 150 TRI, topped up by the scan) must be current. AMBER when its
+    last row is more than TRI_STALE_SESSIONS NSE sessions old: excess returns then read 'n/a, benchmark data
+    ends <date>' for recent trades. Display input only, so never RED."""
+    name = "benchmark-tri"
+    desc = f"Nifty Midcap 150 TRI no more than {TRI_STALE_SESSIONS} sessions stale"
+    p = path or ROOT / "diagnostics" / "research" / "benchmarks" / "tri" / "nifty_midcap_150_tri.csv"
+    try:
+        import csv as _csv
+        from datetime import datetime, timedelta, timezone
+        from nq.data.trading_calendar import sessions_between
+        with open(p, newline="", encoding="utf-8") as fh:
+            last = max(r["date"][:10] for r in _csv.DictReader(fh) if r.get("date"))
+        day = today or (datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)).date().isoformat()
+        gap = len([d for d in sessions_between(last, day, include_start=False, include_end=True)])
+    except Exception as exc:                          # noqa: BLE001 - a missing benchmark is a finding, not a crash
+        f = Finding(f"{name}:unreadable", AMBER, f"could not read {Path(p).name}: {exc}")
+        return CheckResult(name, desc, AMBER, False, None, [f], note="benchmark TRI: unreadable")
+    fs = [] if gap <= TRI_STALE_SESSIONS else [Finding(
+        f"{name}:stale", AMBER, f"Midcap 150 TRI ends {last}, {gap} NSE sessions ago (> {TRI_STALE_SESSIONS}): the "
+        "niftyindices top-up did not land; recent trades show 'n/a, benchmark data ends' for excess return")]
+    note = f"benchmark TRI: last row {last}, {gap} session(s) old"
+    print(note)
+    return CheckResult(name, desc, _worst(fs), True, 1 if fs else 0, fs, note=note)
+
+
 def check_ca_engine(path: Path | None = None) -> CheckResult:
     """The corporate-action engine's line (nq/data/ca_engine.py, results/ca_shadow.json).
 
@@ -347,6 +400,8 @@ CHECKS: list[tuple[str, Callable[[], CheckResult]]] = [
     ("ca-engine", check_ca_engine),
     ("stop-record", check_stop_record),
     ("calendar-coverage", check_calendar),
+    ("benchmark-tri", check_benchmark_tri),
+    ("call-tranches", check_call_tranches),
 ]
 
 

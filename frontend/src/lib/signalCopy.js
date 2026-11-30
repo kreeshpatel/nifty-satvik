@@ -144,14 +144,16 @@ export const DISCLAIMER =
  * @param {function} fmtPct   - percent formatter (+/- sign, 2dp)
  */
 export function buildAnchorRow(sig = {}, fmtPrice, fmtPct) {
-  const { entry, entry_high, max_entry, stop, target, stop_pct, target_pct, rr, hold_days } = sig;
+  const { entry, entry_high, max_entry, stop, target, stop_pct, target_pct, rr, hold_days, buy_zone_low, buy_zone_high } = sig;
 
-  const entryMid = typeof entry === 'number' ? entry : null;
+  // the card's BUY band (buy_zone_low..high) when the card carries it; entry_low/high is the signal-week candle
+  const entryMid = typeof buy_zone_low === 'number' ? buy_zone_low : typeof entry === 'number' ? entry : null;
   // Entry-range high = the buy-limit ceiling (max_entry) — the highest fill that
   // keeps reward:risk above the floor. Legacy signals used entry_high; max_entry
   // is the canonical field. Renders as a range only when it sits above entry.
   const entryHigh =
-    typeof max_entry === 'number' ? max_entry
+    typeof buy_zone_high === 'number' ? buy_zone_high
+    : typeof max_entry === 'number' ? max_entry
     : typeof entry_high === 'number' ? entry_high
     : null;
 

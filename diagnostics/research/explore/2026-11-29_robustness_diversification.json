@@ -1,0 +1,908 @@
+{
+ "anchors": {
+  "swing": {
+   "sharpe": 1.025,
+   "maxdd_pct": -40.1
+  },
+  "0001": {
+   "cagr_pct": 21.73,
+   "sharpe": 1.13
+  },
+  "blend_vt15_daily_worst_dd": -22.85,
+  "long_horizon_full_2017_2026": {
+   "sharpe": 0.647,
+   "cagr_pct": 14.52,
+   "maxdd_pct": -46.26
+  },
+  "swing_direct_engine_call_2019": 1.025,
+  "long_horizon_matches_inventory_reproduction": true,
+  "lh_2024_run_equals_slice_of_2026_run": true
+ },
+ "seed": 20261129,
+ "n_draws": 10000,
+ "part1_reshuffle_vs_bootstrap": {
+  "swing": {
+   "n_trades": 61,
+   "terminal_original": 1.92136,
+   "terminal_shuffle_min": 1.92136,
+   "terminal_shuffle_max": 1.92136,
+   "terminal_max_rel_spread": 6.933982710419197e-16,
+   "maxdd_original_order": 32.88,
+   "maxdd_shuffle": {
+    "p50": 21.54,
+    "p95": 32.02
+   },
+   "original_percentile_in_shuffles": 96.1,
+   "actual_book_terminal": 2.710972,
+   "actual_book_weekly_maxdd": 36.57,
+   "actual_book_daily_maxdd": 40.11,
+   "n_weeks": 278,
+   "boot_full_length": {
+    "p50": 33.59,
+    "p95": 50.59
+   },
+   "boot_h156": {
+    "p50": 23.44,
+    "p95": 45.3
+   },
+   "sum_g": 0.8174,
+   "deeper_p95_full_length": "block bootstrap"
+  },
+  "0001": {
+   "n_trades": 1854,
+   "terminal_original": 7.142292,
+   "terminal_shuffle_min": 7.142292,
+   "terminal_shuffle_max": 7.142292,
+   "terminal_max_rel_spread": 7.461288567023545e-16,
+   "maxdd_original_order": 15.33,
+   "maxdd_shuffle": {
+    "p50": 3.12,
+    "p95": 4.52
+   },
+   "original_percentile_in_shuffles": 100.0,
+   "actual_book_terminal": 6.74114,
+   "actual_book_weekly_maxdd": 31.9,
+   "actual_book_daily_maxdd": 37.17,
+   "n_weeks": 278,
+   "boot_full_length": {
+    "p50": 31.19,
+    "p95": 42.68
+   },
+   "boot_h156": {
+    "p50": 21.13,
+    "p95": 39.1
+   },
+   "sum_g": 1.9794,
+   "deeper_p95_full_length": "block bootstrap"
+  },
+  "blend_vt11": {
+   "n_trades": 1915,
+   "terminal_original": 2.563835,
+   "terminal_shuffle_min": 2.563835,
+   "terminal_shuffle_max": 2.563835,
+   "terminal_max_rel_spread": 3.464257836069229e-16,
+   "maxdd_original_order": 13.37,
+   "maxdd_shuffle": {
+    "p50": 2.31,
+    "p95": 3.43
+   },
+   "original_percentile_in_shuffles": 100.0,
+   "actual_book_terminal": 3.262356,
+   "actual_book_weekly_maxdd": 16.23,
+   "actual_book_daily_maxdd": 17.65,
+   "n_weeks": 277,
+   "boot_full_length": {
+    "p50": 16.23,
+    "p95": 26.1
+   },
+   "boot_h156": {
+    "p50": 13.78,
+    "p95": 23.7
+   },
+   "sum_g": 0.9482,
+   "deeper_p95_full_length": "block bootstrap"
+  }
+ },
+ "part2_is_oos": {
+  "0001": {
+   "is": {
+    "window": [
+     "2017-01-03",
+     "2019-02-28"
+    ],
+    "n_days": 536,
+    "sharpe": -0.449,
+    "ci95": [
+     -1.625,
+     0.734
+    ]
+   },
+   "oos": {
+    "window": [
+     "2019-03-01",
+     "2024-06-28"
+    ],
+    "n_days": 1314,
+    "sharpe": 1.86,
+    "ci95": [
+     0.8,
+     3.09
+    ]
+   },
+   "ratio_oos_over_is": -4.145,
+   "ratio_ci95": [
+    -41.216,
+    36.82
+   ],
+   "share_draws_is_sharpe_le_0": 0.7621,
+   "informative": false
+  },
+  "swing_2017_start": {
+   "is": {
+    "window": [
+     "2017-01-03",
+     "2019-02-28"
+    ],
+    "n_days": 536,
+    "sharpe": 0.873,
+    "ci95": [
+     -0.499,
+     2.512
+    ]
+   },
+   "oos": {
+    "window": [
+     "2019-03-01",
+     "2024-06-28"
+    ],
+    "n_days": 1314,
+    "sharpe": 1.703,
+    "ci95": [
+     0.829,
+     2.577
+    ]
+   },
+   "ratio_oos_over_is": 1.951,
+   "ratio_ci95": [
+    -16.663,
+    21.234
+   ],
+   "share_draws_is_sharpe_le_0": 0.1119,
+   "informative": false
+  },
+  "swing_live_book_oos_reference": {
+   "sharpe": 1.029,
+   "window": [
+    "2019-03-01",
+    "2024-06-28"
+   ]
+  },
+  "membership_changes_by_year": {
+   "2016": 19,
+   "2017": 25,
+   "2018": 28,
+   "2019": 135,
+   "2020": 6,
+   "2021": 176,
+   "2022": 47,
+   "2023": 100,
+   "2024": 174
+  }
+ },
+ "part3_correlation_map": {
+  "swing|0001": {
+   "weeks": [
+    "2019-01-11",
+    "2024-06-28"
+   ],
+   "n_weeks": 286,
+   "pearson": 0.693,
+   "pearson_ci95": [
+    0.566,
+    0.79
+   ],
+   "spearman": 0.655,
+   "spearman_ci95": [
+    0.571,
+    0.727
+   ],
+   "down_n500": {
+    "n_down_weeks": 36,
+    "pearson": 0.722,
+    "pearson_ci95": [
+     0.326,
+     0.873
+    ],
+    "spearman": 0.573,
+    "spearman_ci95": [
+     0.208,
+     0.751
+    ],
+    "correlation_rises_in_selloffs": false
+   },
+   "down_mm50": {
+    "n_down_weeks": 39,
+    "pearson": 0.724,
+    "pearson_ci95": [
+     0.357,
+     0.878
+    ],
+    "spearman": 0.557,
+    "spearman_ci95": [
+     0.245,
+     0.741
+    ],
+    "correlation_rises_in_selloffs": false
+   },
+   "dd156_p95": {
+    "swing": 45.69,
+    "0001": 39.06,
+    "combo_50_50": 40.26,
+    "measured_reduction_vs_swing": 5.43,
+    "measured_reduction_vs_0001": -1.2,
+    "theoretical_combo": 38.99,
+    "theoretical_reduction_vs_swing": 6.7,
+    "theoretical_reduction_vs_0001": 0.07,
+    "diversification_ratio": 0.92
+   },
+   "verdict": "PARTIAL"
+  },
+  "swing|long_horizon": {
+   "weeks": [
+    "2019-01-11",
+    "2024-06-28"
+   ],
+   "n_weeks": 286,
+   "pearson": 0.594,
+   "pearson_ci95": [
+    0.463,
+    0.693
+   ],
+   "spearman": 0.581,
+   "spearman_ci95": [
+    0.458,
+    0.685
+   ],
+   "down_n500": {
+    "n_down_weeks": 36,
+    "pearson": 0.507,
+    "pearson_ci95": [
+     0.092,
+     0.667
+    ],
+    "spearman": 0.394,
+    "spearman_ci95": [
+     -0.039,
+     0.612
+    ],
+    "correlation_rises_in_selloffs": false
+   },
+   "down_mm50": {
+    "n_down_weeks": 39,
+    "pearson": 0.442,
+    "pearson_ci95": [
+     -0.036,
+     0.665
+    ],
+    "spearman": 0.299,
+    "spearman_ci95": [
+     -0.159,
+     0.578
+    ],
+    "correlation_rises_in_selloffs": false
+   },
+   "dd156_p95": {
+    "swing": 45.33,
+    "long_horizon": 49.55,
+    "combo_50_50": 45.1,
+    "measured_reduction_vs_swing": 0.23,
+    "measured_reduction_vs_long_horizon": 4.44,
+    "theoretical_combo": 42.43,
+    "theoretical_reduction_vs_swing": 2.91,
+    "theoretical_reduction_vs_long_horizon": 7.12,
+    "diversification_ratio": 0.894
+   },
+   "verdict": "REAL"
+  },
+  "swing|mm50_tri": {
+   "weeks": [
+    "2019-01-11",
+    "2024-06-28"
+   ],
+   "n_weeks": 286,
+   "pearson": 0.667,
+   "pearson_ci95": [
+    0.497,
+    0.793
+   ],
+   "spearman": 0.627,
+   "spearman_ci95": [
+    0.521,
+    0.716
+   ],
+   "down_n500": {
+    "n_down_weeks": 36,
+    "pearson": 0.647,
+    "pearson_ci95": [
+     -0.076,
+     0.878
+    ],
+    "spearman": 0.503,
+    "spearman_ci95": [
+     0.034,
+     0.772
+    ],
+    "correlation_rises_in_selloffs": false
+   },
+   "down_mm50": {
+    "n_down_weeks": 39,
+    "pearson": 0.626,
+    "pearson_ci95": [
+     -0.112,
+     0.872
+    ],
+    "spearman": 0.417,
+    "spearman_ci95": [
+     -0.025,
+     0.765
+    ],
+    "correlation_rises_in_selloffs": false
+   },
+   "dd156_p95": {
+    "swing": 45.26,
+    "mm50_tri": 37.96,
+    "combo_50_50": 39.91,
+    "measured_reduction_vs_swing": 5.36,
+    "measured_reduction_vs_mm50_tri": -1.95,
+    "theoretical_combo": 38.0,
+    "theoretical_reduction_vs_swing": 7.27,
+    "theoretical_reduction_vs_mm50_tri": -0.04,
+    "diversification_ratio": 0.913
+   },
+   "verdict": "NONE"
+  },
+  "swing|mix_60_40": {
+   "weeks": [
+    "2019-01-11",
+    "2024-06-28"
+   ],
+   "n_weeks": 286,
+   "pearson": 0.659,
+   "pearson_ci95": [
+    0.494,
+    0.787
+   ],
+   "spearman": 0.626,
+   "spearman_ci95": [
+    0.521,
+    0.719
+   ],
+   "down_n500": {
+    "n_down_weeks": 36,
+    "pearson": 0.614,
+    "pearson_ci95": [
+     -0.105,
+     0.871
+    ],
+    "spearman": 0.483,
+    "spearman_ci95": [
+     0.045,
+     0.752
+    ],
+    "correlation_rises_in_selloffs": false
+   },
+   "down_mm50": {
+    "n_down_weeks": 39,
+    "pearson": 0.6,
+    "pearson_ci95": [
+     -0.139,
+     0.869
+    ],
+    "spearman": 0.41,
+    "spearman_ci95": [
+     -0.01,
+     0.74
+    ],
+    "correlation_rises_in_selloffs": false
+   },
+   "dd156_p95": {
+    "swing": 45.09,
+    "mix_60_40": 23.05,
+    "combo_50_50": 33.0,
+    "measured_reduction_vs_swing": 12.09,
+    "measured_reduction_vs_mix_60_40": -9.96,
+    "theoretical_combo": 31.27,
+    "theoretical_reduction_vs_swing": 13.82,
+    "theoretical_reduction_vs_mix_60_40": -8.23,
+    "diversification_ratio": 0.918
+   },
+   "verdict": "NONE"
+  },
+  "0001|long_horizon": {
+   "weeks": [
+    "2017-09-22",
+    "2024-06-28"
+   ],
+   "n_weeks": 354,
+   "pearson": 0.82,
+   "pearson_ci95": [
+    0.762,
+    0.865
+   ],
+   "spearman": 0.78,
+   "spearman_ci95": [
+    0.71,
+    0.838
+   ],
+   "down_n500": {
+    "n_down_weeks": 45,
+    "pearson": 0.735,
+    "pearson_ci95": [
+     0.568,
+     0.849
+    ],
+    "spearman": 0.722,
+    "spearman_ci95": [
+     0.483,
+     0.846
+    ],
+    "correlation_rises_in_selloffs": false
+   },
+   "down_mm50": {
+    "n_down_weeks": 51,
+    "pearson": 0.698,
+    "pearson_ci95": [
+     0.479,
+     0.825
+    ],
+    "spearman": 0.691,
+    "spearman_ci95": [
+     0.471,
+     0.829
+    ],
+    "correlation_rises_in_selloffs": false
+   },
+   "dd156_p95": {
+    "0001": 40.43,
+    "long_horizon": 50.26,
+    "combo_50_50": 44.0,
+    "measured_reduction_vs_0001": -3.57,
+    "measured_reduction_vs_long_horizon": 6.25,
+    "theoretical_combo": 43.28,
+    "theoretical_reduction_vs_0001": -2.86,
+    "theoretical_reduction_vs_long_horizon": 6.97,
+    "diversification_ratio": 0.955
+   },
+   "verdict": "NONE"
+  },
+  "0001|mm50_tri": {
+   "weeks": [
+    "2017-01-13",
+    "2024-06-28"
+   ],
+   "n_weeks": 390,
+   "pearson": 0.845,
+   "pearson_ci95": [
+    0.773,
+    0.894
+   ],
+   "spearman": 0.801,
+   "spearman_ci95": [
+    0.71,
+    0.866
+   ],
+   "down_n500": {
+    "n_down_weeks": 46,
+    "pearson": 0.803,
+    "pearson_ci95": [
+     0.562,
+     0.894
+    ],
+    "spearman": 0.722,
+    "spearman_ci95": [
+     0.466,
+     0.869
+    ],
+    "correlation_rises_in_selloffs": false
+   },
+   "down_mm50": {
+    "n_down_weeks": 53,
+    "pearson": 0.75,
+    "pearson_ci95": [
+     0.47,
+     0.858
+    ],
+    "spearman": 0.591,
+    "spearman_ci95": [
+     0.32,
+     0.784
+    ],
+    "correlation_rises_in_selloffs": false
+   },
+   "dd156_p95": {
+    "0001": 39.61,
+    "mm50_tri": 38.09,
+    "combo_50_50": 38.08,
+    "measured_reduction_vs_0001": 1.53,
+    "measured_reduction_vs_mm50_tri": 0.01,
+    "theoretical_combo": 37.32,
+    "theoretical_reduction_vs_0001": 2.3,
+    "theoretical_reduction_vs_mm50_tri": 0.77,
+    "diversification_ratio": 0.96
+   },
+   "verdict": "REAL"
+  },
+  "0001|mix_60_40": {
+   "weeks": [
+    "2017-01-13",
+    "2024-06-28"
+   ],
+   "n_weeks": 390,
+   "pearson": 0.841,
+   "pearson_ci95": [
+    0.769,
+    0.891
+   ],
+   "spearman": 0.798,
+   "spearman_ci95": [
+    0.704,
+    0.863
+   ],
+   "down_n500": {
+    "n_down_weeks": 46,
+    "pearson": 0.788,
+    "pearson_ci95": [
+     0.545,
+     0.893
+    ],
+    "spearman": 0.709,
+    "spearman_ci95": [
+     0.446,
+     0.867
+    ],
+    "correlation_rises_in_selloffs": false
+   },
+   "down_mm50": {
+    "n_down_weeks": 53,
+    "pearson": 0.738,
+    "pearson_ci95": [
+     0.458,
+     0.862
+    ],
+    "spearman": 0.591,
+    "spearman_ci95": [
+     0.31,
+     0.785
+    ],
+    "correlation_rises_in_selloffs": false
+   },
+   "dd156_p95": {
+    "0001": 39.33,
+    "mix_60_40": 22.98,
+    "combo_50_50": 30.81,
+    "measured_reduction_vs_0001": 8.52,
+    "measured_reduction_vs_mix_60_40": -7.83,
+    "theoretical_combo": 29.98,
+    "theoretical_reduction_vs_0001": 9.35,
+    "theoretical_reduction_vs_mix_60_40": -7.0,
+    "diversification_ratio": 0.962
+   },
+   "verdict": "NONE"
+  },
+  "long_horizon|mm50_tri": {
+   "weeks": [
+    "2017-09-22",
+    "2024-06-28"
+   ],
+   "n_weeks": 354,
+   "pearson": 0.775,
+   "pearson_ci95": [
+    0.713,
+    0.822
+   ],
+   "spearman": 0.728,
+   "spearman_ci95": [
+    0.646,
+    0.793
+   ],
+   "down_n500": {
+    "n_down_weeks": 45,
+    "pearson": 0.732,
+    "pearson_ci95": [
+     0.545,
+     0.83
+    ],
+    "spearman": 0.633,
+    "spearman_ci95": [
+     0.379,
+     0.793
+    ],
+    "correlation_rises_in_selloffs": false
+   },
+   "down_mm50": {
+    "n_down_weeks": 51,
+    "pearson": 0.666,
+    "pearson_ci95": [
+     0.412,
+     0.795
+    ],
+    "spearman": 0.509,
+    "spearman_ci95": [
+     0.197,
+     0.739
+    ],
+    "correlation_rises_in_selloffs": false
+   },
+   "dd156_p95": {
+    "long_horizon": 51.0,
+    "mm50_tri": 40.38,
+    "combo_50_50": 44.13,
+    "measured_reduction_vs_long_horizon": 6.87,
+    "measured_reduction_vs_mm50_tri": -3.75,
+    "theoretical_combo": 43.11,
+    "theoretical_reduction_vs_long_horizon": 7.89,
+    "theoretical_reduction_vs_mm50_tri": -2.73,
+    "diversification_ratio": 0.944
+   },
+   "verdict": "NONE"
+  },
+  "long_horizon|mix_60_40": {
+   "weeks": [
+    "2017-09-22",
+    "2024-06-28"
+   ],
+   "n_weeks": 354,
+   "pearson": 0.769,
+   "pearson_ci95": [
+    0.71,
+    0.816
+   ],
+   "spearman": 0.725,
+   "spearman_ci95": [
+    0.643,
+    0.79
+   ],
+   "down_n500": {
+    "n_down_weeks": 45,
+    "pearson": 0.707,
+    "pearson_ci95": [
+     0.499,
+     0.814
+    ],
+    "spearman": 0.607,
+    "spearman_ci95": [
+     0.36,
+     0.773
+    ],
+    "correlation_rises_in_selloffs": false
+   },
+   "down_mm50": {
+    "n_down_weeks": 51,
+    "pearson": 0.65,
+    "pearson_ci95": [
+     0.363,
+     0.788
+    ],
+    "spearman": 0.512,
+    "spearman_ci95": [
+     0.207,
+     0.732
+    ],
+    "correlation_rises_in_selloffs": false
+   },
+   "dd156_p95": {
+    "long_horizon": 50.89,
+    "mix_60_40": 24.31,
+    "combo_50_50": 37.24,
+    "measured_reduction_vs_long_horizon": 13.64,
+    "measured_reduction_vs_mix_60_40": -12.93,
+    "theoretical_combo": 35.69,
+    "theoretical_reduction_vs_long_horizon": 15.2,
+    "theoretical_reduction_vs_mix_60_40": -11.38,
+    "diversification_ratio": 0.949
+   },
+   "verdict": "NONE"
+  },
+  "mm50_tri|mix_60_40": {
+   "weeks": [
+    "2017-01-13",
+    "2024-06-28"
+   ],
+   "n_weeks": 390,
+   "pearson": 0.998,
+   "pearson_ci95": [
+    0.997,
+    0.998
+   ],
+   "spearman": 0.999,
+   "spearman_ci95": [
+    0.998,
+    0.999
+   ],
+   "down_n500": {
+    "n_down_weeks": 46,
+    "pearson": 0.992,
+    "pearson_ci95": [
+     0.985,
+     0.996
+    ],
+    "spearman": 0.987,
+    "spearman_ci95": [
+     0.962,
+     0.994
+    ],
+    "correlation_rises_in_selloffs": false
+   },
+   "down_mm50": {
+    "n_down_weeks": 53,
+    "pearson": 0.99,
+    "pearson_ci95": [
+     0.976,
+     0.995
+    ],
+    "spearman": 0.975,
+    "spearman_ci95": [
+     0.944,
+     0.986
+    ],
+    "correlation_rises_in_selloffs": false
+   },
+   "dd156_p95": {
+    "mm50_tri": 38.65,
+    "mix_60_40": 23.42,
+    "combo_50_50": 31.35,
+    "measured_reduction_vs_mm50_tri": 7.29,
+    "measured_reduction_vs_mix_60_40": -7.94,
+    "theoretical_combo": 31.02,
+    "theoretical_reduction_vs_mm50_tri": 7.63,
+    "theoretical_reduction_vs_mix_60_40": -7.6,
+    "diversification_ratio": 1.0
+   },
+   "verdict": "NONE"
+  }
+ },
+ "part4_reversal_bound": {
+  "1w": {
+   "n_periods": 286,
+   "first": "2019-01-04",
+   "last_formation": "2024-06-21",
+   "last_period_end": "2024-06-28",
+   "mean_names": 496.7,
+   "turnover_bot_mean": 0.873,
+   "turnover_top_mean": 0.867,
+   "leg_side_cost_bot": 0.312,
+   "leg_side_cost_top": 0.299,
+   "annual_turnover_per_leg": 45.43,
+   "spread_gross": {
+    "mean_per_period_pct": 0.063,
+    "t": 0.5,
+    "ci95_mean_pct": [
+     -0.236,
+     0.363
+    ],
+    "annual_gross_pct": 3.28,
+    "annual_cost_pct": 55.27,
+    "annual_tax_pct": 0.0,
+    "annual_net_pct": -51.99,
+    "clears_friction": false
+   },
+   "long_only_gross": {
+    "mean_per_period_pct": -0.054,
+    "t": -0.65,
+    "ci95_mean_pct": [
+     -0.272,
+     0.123
+    ],
+    "annual_gross_pct": -2.79,
+    "annual_cost_pct": 28.22,
+    "annual_tax_pct": 0.0,
+    "annual_net_pct": -31.01,
+    "clears_friction": false
+   },
+   "spread_trad": {
+    "mean_per_period_pct": 0.301,
+    "t": 2.5,
+    "ci95_mean_pct": [
+     0.018,
+     0.577
+    ],
+    "annual_gross_pct": 15.64,
+    "annual_cost_pct": 55.27,
+    "annual_tax_pct": 0.0,
+    "annual_net_pct": -39.63,
+    "clears_friction": false
+   },
+   "long_only_trad": {
+    "mean_per_period_pct": -0.027,
+    "t": -0.34,
+    "ci95_mean_pct": [
+     -0.232,
+     0.142
+    ],
+    "annual_gross_pct": -1.39,
+    "annual_cost_pct": 28.22,
+    "annual_tax_pct": 0.0,
+    "annual_net_pct": -29.61,
+    "clears_friction": false
+   },
+   "corr_spread_vs_0001_book": 0.209,
+   "corr_spread_vs_0001_ranker_spread": -0.032,
+   "n_ranker_periods": 286
+  },
+  "1m": {
+   "n_periods": 65,
+   "first": "2019-01-31",
+   "last_formation": "2024-05-31",
+   "last_period_end": "2024-06-28",
+   "mean_names": 496.4,
+   "turnover_bot_mean": 0.881,
+   "turnover_top_mean": 0.87,
+   "leg_side_cost_bot": 0.323,
+   "leg_side_cost_top": 0.278,
+   "annual_turnover_per_leg": 10.6,
+   "spread_gross": {
+    "mean_per_period_pct": -0.166,
+    "t": -0.25,
+    "ci95_mean_pct": [
+     -1.226,
+     1.035
+    ],
+    "annual_gross_pct": -1.99,
+    "annual_cost_pct": 12.65,
+    "annual_tax_pct": 0.0,
+    "annual_net_pct": -14.64,
+    "clears_friction": false
+   },
+   "long_only_gross": {
+    "mean_per_period_pct": 0.077,
+    "t": 0.18,
+    "ci95_mean_pct": [
+     -0.654,
+     0.862
+    ],
+    "annual_gross_pct": 0.92,
+    "annual_cost_pct": 6.81,
+    "annual_tax_pct": 0.0,
+    "annual_net_pct": -5.89,
+    "clears_friction": false
+   },
+   "spread_trad": {
+    "mean_per_period_pct": -0.103,
+    "t": -0.16,
+    "ci95_mean_pct": [
+     -1.095,
+     1.031
+    ],
+    "annual_gross_pct": -1.24,
+    "annual_cost_pct": 12.65,
+    "annual_tax_pct": 0.0,
+    "annual_net_pct": -13.89,
+    "clears_friction": false
+   },
+   "long_only_trad": {
+    "mean_per_period_pct": 0.022,
+    "t": 0.05,
+    "ci95_mean_pct": [
+     -0.634,
+     0.764
+    ],
+    "annual_gross_pct": 0.26,
+    "annual_cost_pct": 6.81,
+    "annual_tax_pct": 0.0,
+    "annual_net_pct": -6.55,
+    "clears_friction": false
+   },
+   "corr_spread_vs_0001_book": 0.397,
+   "corr_spread_vs_0001_ranker_spread": -0.412,
+   "n_ranker_periods": 65
+  }
+ },
+ "inputs_sha256": {
+  "reversal_1m.csv": "3a14af4b459b1c66",
+  "reversal_1w.csv": "ef3bf8a2847a82e1",
+  "trades_0001.csv": "f2c0636e8c22573d",
+  "trades_blend_vt11.csv": "129ada601b595b04",
+  "trades_swing.csv": "a23fa5078ddea0ad",
+  "weekly_returns.csv": "b8517d10a9109752"
+ }
+}

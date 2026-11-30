@@ -649,6 +649,7 @@ def backtest(P, mem, *, cost_off: bool = False, ledger: list | None = None,
              stale_absent_days: int = 0, demerger_events: dict | None = None,
              ca_hold_drop: float = 0.0, ca_reviewed=None, position_log: list | None = None,
              event_log: list | None = None, entry_size_scale_by_week: dict | None = None,
+             log_fills: bool = False,
              min_rr_at_fill: float | None = None, whole_shares: bool = False,
              quarantine: dict | None = None):
     """W89's weekly engine with ONE change: fillable candidates are attempted strongest-CRS-first.
@@ -678,6 +679,10 @@ def backtest(P, mem, *, cost_off: bool = False, ledger: list | None = None,
     because `curve` recorded what the book was worth each day and nothing recorded what it HELD, so
     no weights/concentration/marginal-risk question was answerable from a committed artifact.
 
+    log_fills: with `event_log`, ALSO append a `fill` event (the exact entry, original shares, initial stop, risk
+    basis and ADV tier) and an `exit` event (the exact final exit price) per trade — the ledger rounds both to
+    2 dp, which cannot support the call-record accounting check (owner 2026-11-29). Observation only; off by
+    default, so every existing event stream (the Rs 10L book's) is unchanged.
     event_log: an optional list the caller owns. When given, one row is APPENDED per management event —
     `partial_book` (a tp1/tp2 tranche, the pattern tranche, or the runner cap), `stop_ratchet` (lock-in
     or chandelier), `trail_update` (the 20-SMA trail moving) and `halt` (a corporate-action freeze) —
@@ -755,7 +760,7 @@ def backtest(P, mem, *, cost_off: bool = False, ledger: list | None = None,
     _ev_seq = [0]
 
     def _emit(tkr: str, p_: dict, kind: str, *, date, price=None, fraction=None,
-              stop_before=None, stop_after=None, reason: str | None = None) -> None:
+              stop_before=None, stop_after=None, reason: str | None = None, extra: dict | None = None) -> None:
         if event_log is None:
             return
         _ev_seq[0] += 1
@@ -774,6 +779,7 @@ def backtest(P, mem, *, cost_off: bool = False, ledger: list | None = None,
             "frac_left_after": round(float(p_.get("frac_left", float("nan"))), 6),
             "shares_after": round(float(p_.get("sh", float("nan"))), 4),
             "reason_code": reason,
+            **(extra or {}),
         })
     _ca_reviewed = frozenset(ca_reviewed or ())
     # B-1 NAV-mark selector, bound once (gate OFF => the frozen entry-price mark, byte-identical).
@@ -810,6 +816,7 @@ def backtest(P, mem, *, cost_off: bool = False, ledger: list | None = None,
                                             net_pnl=round(float(p["proceeds"] - p["cash_out"]), 2),
                                             stt_paid=round(float(p["stt"]), 2),
                                             stale_absent_sessions=int(p["absent_run"]))
+                            log_fills and _emit(t, p, "exit", date=d, price=px, fraction=p.get("frac_left"), reason="exit")
                             ledger.append(p["rec"])
                         del op[t]
                 continue
@@ -909,6 +916,7 @@ def backtest(P, mem, *, cost_off: bool = False, ledger: list | None = None,
                                         held_weeks=p["weeks"], R=round(float(R), 3),
                                         net_pnl=round(float(p["proceeds"] - p["cash_out"]), 2),
                                         stt_paid=round(float(p["stt"]), 2))
+                        log_fills and _emit(t, p, "exit", date=d, price=px, fraction=p.get("frac_left"), reason="exit")
                         ledger.append(p["rec"])
                     del op[t]
                     continue
@@ -942,6 +950,7 @@ def backtest(P, mem, *, cost_off: bool = False, ledger: list | None = None,
                                         held_weeks=p["weeks"], R=round(float(R), 3),
                                         net_pnl=round(float(p["proceeds"] - p["cash_out"]), 2),
                                         stt_paid=round(float(p["stt"]), 2))
+                        log_fills and _emit(t, p, "exit", date=d, price=px, fraction=p.get("frac_left"), reason="exit")
                         ledger.append(p["rec"])
                     del op[t]; continue
             # OWNER HARD STOP (2026-07-16): a REAL standing stop order. The engine's default checks the
@@ -970,6 +979,7 @@ def backtest(P, mem, *, cost_off: bool = False, ledger: list | None = None,
                                         held_weeks=p["weeks"], R=round(float(_R), 3),
                                         net_pnl=round(float(p["proceeds"] - p["cash_out"]), 2),
                                         stt_paid=round(float(p["stt"]), 2))
+                        log_fills and _emit(t, p, "exit", date=d, price=_hit, fraction=p.get("frac_left"), reason="exit")
                         ledger.append(p["rec"])
                     del op[t]; continue
 
@@ -1000,6 +1010,7 @@ def backtest(P, mem, *, cost_off: bool = False, ledger: list | None = None,
                                         held_weeks=p["weeks"], R=round(float(_R), 3),
                                         net_pnl=round(float(p["proceeds"] - p["cash_out"]), 2),
                                         stt_paid=round(float(p["stt"]), 2))
+                        log_fills and _emit(t, p, "exit", date=d, price=_hit, fraction=p.get("frac_left"), reason="exit")
                         ledger.append(p["rec"])
                     del op[t]; continue
 
@@ -1055,6 +1066,7 @@ def backtest(P, mem, *, cost_off: bool = False, ledger: list | None = None,
                                         reason="targets", held_weeks=p["weeks"], R=round(float(p["realized_r"]), 3),
                                         net_pnl=round(float(p["proceeds"] - p["cash_out"]), 2),
                                         stt_paid=round(float(p["stt"]), 2))
+                        log_fills and _emit(t, p, "exit", date=d, price=p["en"] + scaled_exit["tp2_r"] * p["risk0"], fraction=p.get("frac_left"), reason="exit")
                         ledger.append(p["rec"])
                     del op[t]; continue
 
@@ -1414,6 +1426,10 @@ def backtest(P, mem, *, cost_off: bool = False, ledger: list | None = None,
                         _ca_entry[id(op[t])] = d                     # B′ / hold: held INTO a date only if entered before it
                     if event_log is not None:
                         _ev_entry[id(op[t])] = str(pd.Timestamp(d).date())
+                        # call-record accounting (owner 2026-11-29): the EXACT fill the ledger rounds to 2 dp
+                        if log_fills:
+                            _emit(t, op[t], "fill", date=d, price=en, fraction=1.0, stop_after=st, reason="fill",
+                                  extra={"risk0": round(float(_risk0), 6), "adv20": float(s["adv20"][i])})
                     rp = sh * (en - st) / sizing_eq * 100      # risk as % of SIZING equity
                     # The notional cap legitimately UNDER-sizes (that is what a cap does), so the strict
                     # sizing invariant only applies when uncapped. Capped, risk may only be REDUCED —
@@ -1477,6 +1493,7 @@ def backtest(P, mem, *, cost_off: bool = False, ledger: list | None = None,
                                 held_weeks=p["weeks"], R=round(float(R), 3),
                                 net_pnl=round(float(mark - p["cash_out"]), 2),
                                 stt_paid=round(float(p["stt"] + xp * STT_PCT), 2))
+                log_fills and _emit(t, p, "exit", date=P[t]["dates"][i], price=ex, fraction=p.get("frac_left"), reason="exit")
                 ledger.append(p["rec"])
     e = pd.Series(dict(curve)).sort_index()
     r = e.pct_change().dropna()

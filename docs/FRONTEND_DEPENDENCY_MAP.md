@@ -79,6 +79,8 @@ flowchart LR
 | `useTrades` | `fetchTrades` | `GET /api/trades` | `trades.py` | paper_trades.json |
 | `useTradeStats` | `fetchTradeStats` | `GET /api/trades/stats` | `trades.py` | paper_trades.json |
 | `useSignals` | `fetchSignals` | `GET /api/signals` | `signals.py` | signals_today.json, paper_portfolio.json, models/long_horizon/config.json |
+| `useIssuedCalls` | `fetchIssuedCalls` | `GET /api/signals/issued-calls` | `signals.py` | issued_calls.json (written by `scripts/issued_calls.py`; rows, risk_summary, breakdowns, equity_curve); `book_10l*` fields stripped for members unless the Rs 10L book is public |
+| `useBook10l` | `fetchBook10l` | `GET /api/research/book-10l` | `research.py` | paper_trades_10l.jsonl, paper_portfolio_weekly.json, portfolio_history_weekly.csv, forward/benchmark_60_40/ledger.jsonl; owner-only (`{visible:false}` for members) unless `BOOK_10L_PUBLIC` and at least 10 scan-recorded closed trades |
 | `useSignalHistory` | `fetchSignalHistory` | `GET /api/signals/history` | `signals.py` | signals_today.json, signals_history.json ✅, signal_analytics.json ✅ |
 | `useNavHistory` | `fetchNavHistory` | `GET /api/portfolio/nav-history` | `portfolio.py` | `nav_history` DB (per-user) |
 | `usePaperHistory` | `fetchPaperHistory` | `GET /api/portfolio/paper-history` | `portfolio.py` | paper_ledger_history.csv |
@@ -117,7 +119,12 @@ Routes from `App.js` (all under `ProtectedAppLayout`). Legend: ✅ live now (pap
 │   └─ AllocCard        → useOverview()/usePaperPositions()                     → /api/positions→paper_portfolio.json  ✅
 ├─ Positions tab       → usePaperPositions() (paper) | useKiteHoldings() (live) → /api/positions→paper_portfolio.json  ✅
 ├─ Closed Trades tab   → useTrades() + RealizedStrip + MonthlyPnl              → /api/trades→paper_trades.json  ⏳(0 until an exit)
-└─ Activity tab        → usePaperPositions() + useTrades()                      → /api/positions + /api/trades  ✅/⏳
+├─ Activity tab        → usePaperPositions() + useTrades()                      → /api/positions + /api/trades  ✅/⏳
+└─ Paper view: Book10lPanel → useBook10l({enabled: isPaper})                      → /api/research/book-10l  (owner-only)
+
+/premove · ResearchV7   (the Research page; /research redirects here; ResearchBlocks.jsx + ResearchCharts.jsx)
+├─ Calls table, risk summary, breakdowns, equity curve → useIssuedCalls()          → /api/signals/issued-calls→issued_calls.json  ✅ (shared)
+└─ Book10lPanel (Rs 10L book + 60/40 benchmark)        → useBook10l()              → /api/research/book-10l  (owner-only unless public)
 
 /orders · OrdersV2         → useKiteOrders()                                    → /api/kite/orders        🔌
 /funds · FundsV2           → useRawMargins()                                    → /api/kite/margins       🔌

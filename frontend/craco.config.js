@@ -32,6 +32,18 @@ let webpackConfig = {
       },
     },
   },
+  // Jest resolves the same '@/…' alias as webpack (render tests import pages and components by it).
+  jest: {
+    configure: {
+      moduleNameMapper: {
+        '^@/(.*)$': '<rootDir>/src/$1',
+        // react-router v7 ships package "exports" only, which CRA's Jest resolver ignores: point at the CJS builds
+        '^react-router-dom$': '<rootDir>/node_modules/react-router-dom/dist/index.js',
+        '^react-router$': '<rootDir>/node_modules/react-router/dist/development/index.js',
+        '^react-router/dom$': '<rootDir>/node_modules/react-router/dist/development/dom-export.js',
+      },
+    },
+  },
   webpack: {
     alias: {
       '@': path.resolve(__dirname, 'src'),

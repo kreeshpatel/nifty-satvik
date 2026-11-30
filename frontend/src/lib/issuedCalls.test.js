@@ -100,3 +100,40 @@ describe('issued calls — ordering and filters', () => {
     expect(rows.filter((r) => matchesFilter(r, 'all'))).toHaveLength(5);
   });
 });
+
+describe('research design helpers', () => {
+  const { sessionsLeft, thisWeek, statusChips, todayIST } = require('./issuedCalls');
+  const { rBins } = require('../components/research/ResearchCharts');
+
+  test('sessions left counts the window sessions not yet past, today included', () => {
+    const r = { window_sessions: ['2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04'] };
+    expect(sessionsLeft(r, '2026-11-29')).toBe(5);
+    expect(sessionsLeft(r, '2026-12-02')).toBe(3);
+    expect(sessionsLeft(r, '2026-12-05')).toBe(0);
+    expect(sessionsLeft({}, '2026-12-02')).toBeNull();
+    expect(todayIST(new Date('2026-11-29T20:00:00Z'))).toBe('2026-11-30');   // 01:30 IST next day
+  });
+
+  test('this week lists WINDOW_OPEN rows by symbol', () => {
+    expect(thisWeek([{ ticker: 'Z', state: 'WINDOW_OPEN' }, { ticker: 'A', state: 'FILLED' }, { ticker: 'B', state: 'WINDOW_OPEN' }])
+      .map((r) => r.ticker)).toEqual(['B', 'Z']);
+  });
+
+  test('status chips carry a label and a one-line tooltip', () => {
+    const chips = statusChips({ state: 'NOT_FILLED', not_filled_reason: 'outside_band', vendor_data_quarantined: true,
+      corporate_action_pending: true, book_10l: [{ trade_id: 'x', exit_recorded: false }] });
+    expect(chips.map((c) => c.label)).toEqual(['Not filled: outside band', 'Corporate action pending',
+      'Vendor data quarantined', 'Exit not recorded']);
+    chips.forEach((c) => expect(c.tip.length).toBeGreaterThan(10));
+    expect(statusChips({ state: 'FILLED' })).toEqual([]);
+  });
+
+  test('R bins separate closed and open calls and leave CA-pending out', () => {
+    const b = rBins([{ state: 'EXITED', r_now: -1.2 }, { state: 'FILLED', r_now: 0.3 }, { state: 'FILLED', r_now: 0.4 },
+      { state: 'FILLED', r_now: 9, corporate_action_pending: true }, { state: 'NOT_FILLED' }]);
+    expect(b.reduce((s, x) => s + x.closed, 0)).toBe(1);
+    expect(b.reduce((s, x) => s + x.open, 0)).toBe(2);
+    expect(b[0].from).toBe(-1.5);
+    expect(rBins([])).toEqual([]);
+  });
+});

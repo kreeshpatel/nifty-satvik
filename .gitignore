@@ -100,6 +100,10 @@ results/*
 !results/issued_calls.json
 # The Rs 10L paper book's closed trades, append-only (scripts/paper_trades_10l.py), 2026-11-28. Same trap.
 !results/paper_trades_10l.jsonl
+# Every tranche of every call-record trade (scripts/call_tranches.py), written by the cron, 2026-11-29. Same trap.
+!results/call_tranches.json
+# Append-only lifecycle notes beside the status (pipelines/lifecycle/notes.py), 2026-11-29. Same trap.
+!results/lifecycle_notes.jsonl
 # GENUINE_MOVE hold releases (live 2026-11-29) and the corporate-action engine audit: append-only.
 !results/ca_events.jsonl
 !results/ca_shadow.json

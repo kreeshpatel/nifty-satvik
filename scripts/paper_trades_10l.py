@@ -197,8 +197,14 @@ def rows_from_archives(archive_dir: Path, current_portfolio: dict, ledger: list[
 
 def trades_current(path: Path) -> dict[str, dict]:
     """{trade_id: trade} with every later restatement's `new` values applied (the file itself is untouched)."""
+    return current_from_lines(read_lines(path))
+
+
+def current_from_lines(lines: list[dict]) -> dict[str, dict]:
+    """trades_current over already-read lines (the dashboard reads the file over the network). Annotation lines
+    never change a trade."""
     out: dict[str, dict] = {}
-    for r in read_lines(path):
+    for r in lines or []:
         if r.get("kind", "trade") == "trade":
             out.setdefault(r["trade_id"], dict(r))
         elif r.get("kind") == "restatement" and r["trade_id"] in out:
@@ -206,6 +212,31 @@ def trades_current(path: Path) -> dict[str, dict]:
             if (r.get("new") or {}).get("exit_price") is not None and out[r["trade_id"]].get("exit_reason") == EXIT_UNKNOWN:
                 out[r["trade_id"]]["exit_reason"] = (r.get("new") or {}).get("exit_reason")
     return out
+
+
+# ── annotations: append-only notes on a trade or an open position; they never change its numbers ─────
+ANNOTATION_CODES = ("vendor_price_entry",)
+
+
+def annotations_from_lines(lines: list[dict]) -> list[dict]:
+    return [r for r in lines or [] if r.get("kind") == "annotation"]
+
+
+def annotate(path: Path, *, trade_id: str, ticker: str, entry_date: str, code: str, note: str, evidence: dict,
+             as_of: str) -> bool:
+    """Append one annotation line (never rewrites). A second identical (trade_id, code) annotation is a no-op.
+
+    `trade_id` follows the trade lines' TICKER:entry_date form, so an annotation can name a position that is
+    still open (it has no trade line yet)."""
+    if code not in ANNOTATION_CODES:
+        raise ValueError(f"unknown annotation code {code!r}")
+    if any(a.get("trade_id") == trade_id and a.get("code") == code for a in annotations_from_lines(read_lines(path))):
+        return False
+    line = {"kind": "annotation", "schema_version": SCHEMA_VERSION, "trade_id": trade_id, "ticker": ticker,
+            "entry_date": entry_date, "code": code, "note": note, "evidence": evidence, "written_as_of": as_of}
+    with open(path, "a", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(line, sort_keys=True, default=str) + "\n")
+    return True
 
 
 def write_from_scan(sd: Path, led_paper: list[dict], as_of: str) -> dict:

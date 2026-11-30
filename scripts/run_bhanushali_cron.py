@@ -444,6 +444,8 @@ def run_ca_engine_pass(sd: Path, ohlcv: dict, envelope: dict, portfolio: dict, g
     except Exception as exc:  # noqa: BLE001 - a shadow pass must never withhold the live book
         print(f"::warning::ca_engine shadow pass FAILED ({type(exc).__name__}: {exc})", flush=True)
         return None
+
+
 def write_issued_calls(sd: Path, envelope: dict, sig_hist: list, generated_at: str, P: dict, plog: list) -> bool:
     """Write results/issued_calls.json — every published buy card and what became of it (2026-11-28).
 
@@ -477,6 +479,63 @@ def write_paper_trades(sd: Path, led_paper: list, generated_at: str) -> bool:
     except Exception as exc:  # noqa: BLE001 - a reporting record must not withhold the live book
         print(f"::warning::paper-trades record FAILED ({type(exc).__name__}: {exc}) - "
               "results/paper_trades_10l.jsonl not appended this week", flush=True)
+        return False
+
+
+def write_call_tranches(sd: Path, led_all: list, elog_all: list, open_positions: dict, P: dict,
+                        generated_at: str) -> bool:
+    """results/call_tranches.json: every tranche of every call-record trade (owner 2026-11-29). Reporting only;
+    a failure prints a warning, scan_health reports it AMBER, and the scan continues."""
+    try:
+        from call_tranches import write_from_scan
+        rec = write_from_scan(sd, led_all, elog_all, open_positions, P, generated_at)
+        print(f"call tranches: {len(rec['trades'])} trades | closes {rec['close_source_counts']}"
+              + (f" | bhavcopy unavailable: {rec['bhavcopy_unavailable']}" if rec.get("bhavcopy_unavailable") else ""),
+              flush=True)
+        return True
+    except Exception as exc:  # noqa: BLE001 - a reporting record must not withhold the live book
+        print(f"::warning::call-tranches record FAILED ({type(exc).__name__}: {exc}) - "
+              "results/call_tranches.json not written this week", flush=True)
+        return False
+
+
+def refresh_dividends(sd: Path, envelope: dict, generated_at: str) -> bool:
+    """Append new dividends for issued-call names from the NSE corporate-actions listing (owner 2026-11-29),
+    before the issued-calls record reads them. Display only; never aborts."""
+    try:
+        import json as _json
+        from dividends_feed import refresh
+        rec = Path(sd) / "issued_calls.json"
+        syms = {r["ticker"] for r in (_json.loads(rec.read_text(encoding="utf-8")).get("rows") or [])} if rec.exists() else set()
+        syms |= {s.get("ticker") for s in (envelope or {}).get("signals") or [] if s.get("ticker")}
+        res = refresh(syms, "2026-06-25", generated_at, retrieved=generated_at)
+        print(f"dividends: {res['appended']} appended" + (f" | {res['unavailable']}" if res["unavailable"] else ""), flush=True)
+        return res["unavailable"] is None
+    except Exception as exc:  # noqa: BLE001
+        print(f"::warning::dividend refresh FAILED ({type(exc).__name__}: {exc})", flush=True)
+        return False
+
+
+MIDCAP150_TRI = ROOT / "diagnostics" / "research" / "benchmarks" / "tri" / "nifty_midcap_150_tri.csv"
+
+
+def update_midcap150_tri(path: Path = None) -> bool:
+    """Top up the Nifty Midcap 150 TRI (the Research page's benchmark) from niftyindices.com, append-only and
+    incremental, BEFORE the issued-calls record reads it (owner 2026-11-29). Reuses the lifecycle fetcher.
+    Display-only input: the engine never reads it. Never aborts; scan_health flags it AMBER when stale."""
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "update_records", ROOT / "pipelines" / "lifecycle" / "update_records.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        s = mod.update_tri(path or MIDCAP150_TRI, "NIFTY MIDCAP 150")
+        last = s.index.max().strftime("%Y-%m-%d") if len(s) else None
+        print(f"midcap 150 TRI: last row {last}", flush=True)
+        return last is not None
+    except Exception as exc:  # noqa: BLE001 - a benchmark gap must not withhold the live book
+        print(f"::warning::midcap 150 TRI top-up FAILED ({type(exc).__name__}: {exc}) - excess returns use the last "
+              "committed row", flush=True)
         return False
 
 
@@ -1637,9 +1696,12 @@ def main(argv=None) -> int:
     # ── UNCAPPED signal ledger — every A signal tracked (cash never runs out), so a name is followed
     #    week to week regardless of what ₹10L could afford. This drives the SIGNALS page.
     led_all: list = []
+    # Owner 2026-11-29: the call record's tranches (every partial book, the exact fill and exit, stop0, sh0) for
+    # results/call_tranches.json. OBSERVATION ONLY — appended to a list the engine never reads back.
+    elog_all: list = []
     out_all = R94.backtest(P, mem, ledger=led_all, start=args.start, return_state=True, uncapped=True,
                            a_grade=a_set, **LIVE_DISCIPLINE, **LIVE_EXIT, **LIVE_STALENESS,
-                           demerger_events=ca_events, **ca_hold)
+                           demerger_events=ca_events, **ca_hold, event_log=elog_all, log_fills=True)
     # ── base-swing WATCHED arm (forward/prereg_swing.md §2) — ALL grades (no a_grade filter), same
     #    ₹10L cash gate and the same LIVE_* discipline as the traded book. Logged, NEVER traded and
     #    NEVER surfaced: the owner rule above forbids showing Grade B, so this result is deliberately
@@ -1716,6 +1778,9 @@ def main(argv=None) -> int:
     (sd / "signals_history_weekly.json").write_text(json.dumps(sig_hist, indent=2, default=str), encoding="utf-8")
     write_stop_record(sd / STOP_RECORD_FILE, lambda: stop_record_rows(P, out_all, led_all, generated_at))
     write_paper_trades(sd, led_paper, generated_at)            # first: the issued-calls record joins it
+    write_call_tranches(sd, led_all, elog_all, out_all.get("open_positions") or {}, P, generated_at)
+    update_midcap150_tri()                                      # the record's benchmark, before it is read
+    refresh_dividends(sd, envelope, generated_at)              # total return per call, before it is read
     write_issued_calls(sd, envelope, sig_hist, generated_at, P, plog)
     (sd / "signal_analytics_weekly.json").write_text(json.dumps(analytics, indent=2, default=str), encoding="utf-8")
     (sd / "paper_portfolio_weekly.json").write_text(json.dumps(portfolio, indent=2, default=str), encoding="utf-8")

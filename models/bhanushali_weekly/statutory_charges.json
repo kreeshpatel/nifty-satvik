@@ -1,0 +1,24 @@
+{
+  "_doc": "Statutory and depository charges on Indian equity DELIVERY trades that the engine's cost model (scripts/run_bhanushali_sixstep.py:_cost_leg: brokerage 0.03% + STT 0.10% per leg + ADV-tiered slippage) omits. Applied at display only (scripts/call_metrics.py:statutory_adjustment); the engine never reads this file. Owner decision 2026-11-29 (option b): headline net = net of ALL charges.",
+  "as_of": "2026-11-29",
+  "exchange_txn_pct": 0.00307,
+  "sebi_fee_pct": 0.0001,
+  "ipft_pct": 0.0001,
+  "stamp_duty_buy_pct": 0.015,
+  "gst_pct": 18.0,
+  "gst_on": [
+    "brokerage",
+    "exchange_txn",
+    "sebi_fee",
+    "ipft"
+  ],
+  "dp_charge_per_sell_inr": 15.34,
+  "sources": {
+    "exchange_txn_pct": "NSE equity cash transaction charge Rs 307 per crore of turnover per side = 0.00307%, effective 2026-03-01, NSE circular FA73061 (2026-02-27); rate confirmed by the owner 2026-11-29.",
+    "sebi_fee_pct": "SEBI turnover fee Rs 10 per crore = 0.0001% (NSE investor page 'SEBI turnover fees, STT and other levies').",
+    "ipft_pct": "NSE Investor Protection Fund Trust Rs 10 per crore = 0.0001% (Rupeezy support article).",
+    "stamp_duty_buy_pct": "Indian Stamp Act as amended 2020: 0.015% of the buy value on delivery, collected by the clearing corporation since 2020-07-01 (NSE investor page).",
+    "gst_pct": "GST 18% on brokerage, exchange transaction charges and SEBI turnover fees (NSE investor page).",
+    "dp_charge_per_sell_inr": "Depository charge per scrip per sell day: Rs 15.34 incl. GST (CDSL Rs 3.5 + broker Rs 9.5 + GST), Zerodha pricing page; broker-specific."
+  }
+}
