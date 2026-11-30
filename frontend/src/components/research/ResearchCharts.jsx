@@ -79,8 +79,7 @@ export function RCurve({ curve }) {
   if (!series.length) return <p className="d7-empty">No filled calls yet.</p>;
   return (
     <figure className="d7-fig">
-      <p className="d7-sub2" data-testid="curve-dd">Cumulative <b data-num>{rTxt(curve.final_r)}</b> · max drawdown (closed calls only) <b data-num>{rTxt(curve.max_dd_closed_r ?? curve.max_dd_r)}</b> · from peak now <b data-num>{rTxt(curve.current_dd_r)}</b> · {curve.n_closed} closed, {curve.n_open} open (marked)</p>
-      <p className="d7-sub2" data-testid="curve-dd-note">Full drawdown with open calls marked daily from the 5 Dec 2026 scan.</p>
+      <p className="d7-sub2" data-testid="curve-dd">Closed calls: <b data-num>{rTxt(curve.closed_total_r)}</b> total (n {curve.n_closed}) · open calls marked: <b data-num>{rTxt(curve.open_marked_r)}</b> (n {curve.n_open}) · closed calls skew to losers early (stops exit fast, winners run); drawdown appears once the 5 Dec 2026 scan supplies daily marks.</p>
       <LwChart series={series} height={220} monthTicks label="Call record: cumulative net R, equal risk per call" priceFormat={{ type: 'price', precision: 1, minMove: 0.1 }} />
       <figcaption className="d7-sub2">
         In R, not rupees: the call record holds every card at ₹2L, often 15 or more at once, so a ₹10L base overstated its swings.

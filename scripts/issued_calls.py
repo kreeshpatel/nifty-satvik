@@ -67,7 +67,9 @@ OUTCOME_FIELDS = ("state", "not_filled_reason", "not_filled_detail", "entry_date
                   # display-only, re-derived every run from the frozen issued fields / this scan's quarantine record
                   "no_chase_price", "vendor_data_quarantined", "window_sessions",
                   # the card's own BUY band and no-chase level (display; the engine's fill band stays band_low/high)
-                  "buy_zone_low", "buy_zone_high", "no_chase_above", "sessions_left") + CM.FIELDS
+                  "buy_zone_low", "buy_zone_high", "no_chase_above", "sessions_left",
+                  # an engine CA hold that the owner reviewed as NOT a corporate action (data/corporate_action_reviews.csv)
+                  "ca_hold_reviewed") + CM.FIELDS
 
 
 # ── inputs ────────────────────────────────────────────────────────────────────────────────────────────
@@ -235,7 +237,8 @@ def build_rows(snapshots: list[tuple[str, dict]], ledger: list[dict], as_of: str
                book_10l: set[tuple[str, str]] | None = None,
                paper_trades: dict[str, dict] | None = None,
                quarantined: set[str] | None = None,
-               tri: list[tuple[str, float]] | None = None) -> list[dict]:
+               tri: list[tuple[str, float]] | None = None,
+               reviewed: set[tuple[str, str]] | None = None) -> list[dict]:
     """One row per issued card. Pure: every input is passed in.
 
     snapshots  [(label, envelope)] in chronological order (archives, then the scan's own envelope)
@@ -310,14 +313,37 @@ def build_rows(snapshots: list[tuple[str, dict]], ledger: list[dict], as_of: str
                 row["total_return_pct"] = round(pr + dps / fp * 100.0, 2)
             row["sessions"] = len(_sessions(ed, end))
             if not closed and card["ticker"] in ca_pending:
-                row["corporate_action_pending"] = True
-                row["ca_hold"] = ca_pending[card["ticker"]]
+                hold = ca_pending[card["ticker"]]
+                row["ca_hold"] = hold
+                key_r = (card["ticker"], str((hold or {}).get("date") or "")[:10])
+                if key_r in (reviewed or set()):
+                    # reviewed as NOT a corporate action (owner, e.g. APLAPOLLO 2026-11-23, PR #224): the hold is
+                    # resolved, so the call counts in every average even if the last scan's flag is still set
+                    row["corporate_action_pending"] = False
+                    row["ca_hold_reviewed"] = {"date": key_r[1], "verdict": "GENUINE_MOVE",
+                                               "source": "data/corporate_action_reviews.csv"}
+                else:
+                    row["corporate_action_pending"] = True
         row.update(CM.call_fields(row, fill, as_of, tri or []))
         row["grade"], row["sector"] = card.get("grade") or grades.get(key), _sector(card["ticker"])
         _join_book_10l(row, book_10l, paper_trades)
         rows.append(row)
     rows.sort(key=lambda r: (r["issued_date"], r["ticker"]))
     return rows
+
+
+REVIEWS_FILE = ROOT / "data" / "corporate_action_reviews.csv"
+
+
+def load_reviewed(path: Path = REVIEWS_FILE) -> set[tuple[str, str]]:
+    """{(symbol, date)} holds the owner reviewed as NOT a corporate action (verdict GENUINE_MOVE). Missing file: none."""
+    try:
+        import pandas as pd
+        df = pd.read_csv(path, comment="#", dtype=str)
+        return {(str(r["symbol"]).strip(), str(r["date"]).strip()[:10]) for _, r in df.iterrows()
+                if str(r.get("verdict", "")).strip() == "GENUINE_MOVE"}
+    except Exception:  # noqa: BLE001
+        return set()
 
 
 def _sector(ticker: str) -> str | None:
@@ -488,7 +514,7 @@ def write_from_scan(sd: Path, envelope: dict, sig_hist: list, generated_at: str,
     rec = build_record(snaps, sig_hist, generated_at, prior, opens=opens, dividends=load_dividends(),
                        ca_pending=_ca_pending(envelope), book_10l=book, paper_trades=_paper_trades(sd),
                        quarantined=quarantined_names(sd, envelope), tri=CM.load_tri(), bench_6040=_bench_6040(),
-                       tranches=_tranches(sd))
+                       tranches=_tranches(sd), reviewed=load_reviewed())
     write_record(Path(sd) / OUT_FILE, rec)
     return rec
 
@@ -563,7 +589,7 @@ def main(argv=None) -> int:
                        ca_pending=_ca_pending(current),
                        book_10l=_book_10l_from_position_log(sd / "brain" / "position_log.csv.gz"),
                        paper_trades=_paper_trades(sd), quarantined=quarantined_names(sd, current),
-                       tri=CM.load_tri(), bench_6040=_bench_6040(), tranches=_tranches(sd))
+                       tri=CM.load_tri(), bench_6040=_bench_6040(), tranches=_tranches(sd), reviewed=load_reviewed())
     write_record(sd / OUT_FILE, rec)
     s = rec["summary"]
     print(f"issued calls -> {sd / OUT_FILE}: issued {s['issued']} | filled {s['filled']} "
