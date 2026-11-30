@@ -1,0 +1,96 @@
+name: ca-confirm-event
+
+# Cloud copy of the owner's one-off corporate-action confirmation (owner 2026-11-30, roadmap System 9:
+# no laptop dependency). It runs scripts/ca_confirm_event.py, which must pass ALL THREE checks - the NSE
+# bhavcopy ex-date opening gap within +-20% of the announced factor, the NSE corporate-actions listing, and
+# the exchange's own corporate-action record (bc file). Only then does it declare the approved-restatement
+# line on a branch and open the restatement PR. It never merges: the owner (or the orchestrating session, on
+# the owner's named authorisation) merges after green CI.
+#
+# Whichever runs first wins: this workflow and the laptop scheduled task both exit when a restatement PR
+# for the trade key already exists (open or merged), or when the amendment is already on main.
+on:
+  schedule:
+    - cron: "30 1 1 12 *"        # 2026-12-01 01:30 UTC (TECHM 1:1 bonus, ex 2026-11-30); guarded to 2026 below
+  workflow_dispatch:
+    inputs:
+      symbol:   {description: "NSE symbol", default: "TECHM"}
+      ex_date:  {description: "ex-date YYYY-MM-DD", default: "2026-11-30"}
+      ratio:    {description: 'bonus "a:b" or split "FV x->y"', default: "1:1"}
+      trade_key: {description: "history key", default: "TECHM|2026-10-19"}
+
+concurrency:
+  group: ca-confirm-event
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  confirm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SYMBOL: ${{ github.event.inputs.symbol || 'TECHM' }}
+      EX_DATE: ${{ github.event.inputs.ex_date || '2026-11-30' }}
+      RATIO: ${{ github.event.inputs.ratio || '1:1' }}
+      TRADE_KEY: ${{ github.event.inputs.trade_key || 'TECHM|2026-10-19' }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Year guard (the schedule fires every 1 December)
+        if: github.event_name == 'schedule'
+        run: |
+          [ "$(date -u +%Y)" = "2026" ] || { echo "not 2026 - nothing to confirm"; echo "SKIP=1" >> "$GITHUB_ENV"; }
+      - uses: actions/checkout@v5
+        if: env.SKIP != '1'
+      - name: Exit if the restatement already exists (the other runner won)
+        if: env.SKIP != '1'
+        run: |
+          if python3 -c "import json,sys,os; d=json.load(open('results/forward_record/amendments.json')); sys.exit(0 if os.environ['TRADE_KEY'] in d else 1)"; then
+            echo "amendment for $TRADE_KEY already on main - exiting"; echo "SKIP=1" >> "$GITHUB_ENV"; exit 0
+          fi
+          n=$(gh pr list --repo "$GITHUB_REPOSITORY" --state all --search "$SYMBOL restatement in:title" --json number --jq length)
+          if [ "$n" != "0" ]; then echo "a $SYMBOL restatement PR already exists - exiting"; echo "SKIP=1" >> "$GITHUB_ENV"; fi
+      - uses: actions/setup-python@v6
+        if: env.SKIP != '1'
+        with: {python-version: "3.12", cache: pip, cache-dependency-path: pyproject.toml}
+      - name: Install
+        if: env.SKIP != '1'
+        run: python -m pip install --upgrade pip && pip install -e ".[dev]"
+      - name: Confirm (all three checks)
+        if: env.SKIP != '1'
+        id: confirm
+        run: |
+          set +e
+          python scripts/ca_confirm_event.py --symbol "$SYMBOL" --ex-date "$EX_DATE" --ratio "$RATIO" \
+            --trade-key "$TRADE_KEY" --declare | tee confirm.log
+          rc=${PIPESTATUS[0]}
+          { echo '### ca_confirm_event'; echo '```'; cat confirm.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          exit 0
+      - name: Not confirmed - report which check failed, change nothing
+        if: env.SKIP != '1' && steps.confirm.outputs.rc != '0'
+        run: |
+          line=$(grep '^CHECKS' confirm.log || echo "CHECKS line missing (data not yet published?)")
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "ca-confirm: $SYMBOL ex $EX_DATE NOT CONFIRMED" \
+            --body "$line. No restatement declared, nothing merged. Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          exit 1
+      - name: Confirmed - branch, commit, open the restatement PR (never merged here)
+        if: env.SKIP != '1' && steps.confirm.outputs.rc == '0'
+        run: |
+          br="prod-fix/${SYMBOL,,}-restatement-ci"
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$br"
+          git add results/forward_record/amendments.json
+          git commit -m "prod-fix(ca): $SYMBOL $RATIO ex $EX_DATE - approved restatement (ca-confirm-event workflow)" \
+                     -m "$(grep '^CHECKS' confirm.log). Declared by scripts/ca_confirm_event.py --declare. The data/corporate_actions_post_harvest.csv register row is added by the reviewer before merge."
+          git push -u origin "$br"
+          body="All three checks passed: $(grep '^CHECKS' confirm.log). See the run summary for the gap numbers and the adjusted position: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if ! gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$br" \
+               --title "prod-fix(ca): $SYMBOL $RATIO ex $EX_DATE - approved restatement" --body "$body"; then
+            # The repo setting "Allow GitHub Actions to create pull requests" is off: leave the branch and say so.
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "ca-confirm: $SYMBOL confirmed - open the PR from $br" \
+              --body "$body. Actions may not open PRs in this repo; open it from $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$br"
+          fi
