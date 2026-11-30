@@ -113,3 +113,12 @@ def test_realised_tax_splits_short_and_long_term_and_sets_off_in_order() -> None
     assert x["stcl_available"] == 100 and x["tax_value_if_offset"] == round(100 * 0.20 * 1.04)
     assert x["exit_unknown"] == ["D"] and "CONFIRM WITH CA" in x["caveat"]
     assert research.tax_rates()["stcg"] == 0.20 and research.tax_rates()["ltcg"] == 0.125
+
+
+def test_days_held_are_nse_sessions_not_weeks_times_five() -> None:
+    from services.sessions import sessions_held
+    # TECHM entered 2026-10-19; to 2026-11-27 inclusive. NSE holidays in that span are skipped, a special
+    # Sunday session (2026-11-08) counts; weeks x 5 would say 30, calendar days 40.
+    n = sessions_held("2026-10-19", "2026-11-27")
+    assert n == 28
+    assert sessions_held(None) is None

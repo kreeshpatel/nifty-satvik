@@ -65,7 +65,9 @@ OUTCOME_FIELDS = ("state", "not_filled_reason", "not_filled_detail", "entry_date
                   "exit_reason", "last_price", "price_return_pct", "dividends_ps", "total_return_pct",
                   "r_multiple", "sessions", "corporate_action_pending", "ca_hold", "book_10l_held", "book_10l", "book_10l_exit_unrecorded",
                   # display-only, re-derived every run from the frozen issued fields / this scan's quarantine record
-                  "no_chase_price", "vendor_data_quarantined", "window_sessions") + CM.FIELDS
+                  "no_chase_price", "vendor_data_quarantined", "window_sessions",
+                  # the card's own BUY band and no-chase level (display; the engine's fill band stays band_low/high)
+                  "buy_zone_low", "buy_zone_high", "no_chase_above", "sessions_left") + CM.FIELDS
 
 
 # ── inputs ────────────────────────────────────────────────────────────────────────────────────────────
@@ -254,6 +256,9 @@ def build_rows(snapshots: list[tuple[str, dict]], ledger: list[dict], as_of: str
     # grade from any published copy of the card (a row re-issued from the prior record carries none)
     grades = {f"{c.get('ticker')}:{c.get('signal_date')}": c.get("grade") for _, env in snapshots
               for c in (env or {}).get("signals") or [] if isinstance(c, dict) and c.get("grade")}
+    # the card's buy zone and no-chase level from any published copy (the prior-record pseudo-card carries none)
+    zones = {f"{c.get('ticker')}:{c.get('signal_date')}": c for _, env in snapshots
+             for c in (env or {}).get("signals") or [] if isinstance(c, dict) and c.get("buy_zone_low") is not None}
     for key, (card, first) in issued_cards(snapshots).items():
         w0, w1 = _window(card)
         row = {
@@ -266,6 +271,9 @@ def build_rows(snapshots: list[tuple[str, dict]], ledger: list[dict], as_of: str
         }
         row.update({k: None for k in OUTCOME_FIELDS})
         row["corporate_action_pending"] = False
+        z = zones.get(key) or {}
+        row["buy_zone_low"], row["buy_zone_high"] = z.get("buy_zone_low"), z.get("buy_zone_high")
+        row["no_chase_above"] = z.get("no_chase_above")
         row["no_chase_price"] = no_chase_price(card)
         row["vendor_data_quarantined"] = card["ticker"] in quarantined
         fill = _match_fill(card, ledger, w0, w1)
@@ -274,6 +282,7 @@ def build_rows(snapshots: list[tuple[str, dict]], ledger: list[dict], as_of: str
                 row["state"] = "WINDOW_OPEN"
                 # the window's NSE sessions, so the page can count those still ahead without its own calendar
                 row["window_sessions"] = [d.isoformat() for d in _sessions(w0, w1)]
+                row["sessions_left"] = len([d for d in row["window_sessions"] if d > as_of])
             else:
                 row["state"] = "NOT_FILLED"
                 row["not_filled_reason"] = classify_not_filled(card, opens.get(card["ticker"]), w0, w1)
@@ -423,6 +432,9 @@ def build_record(snapshots, ledger, as_of, prior_rows=None, bench_6040=None, tra
             "total_return_pct": "price return + cash dividends per share with ex-date in (entry, exit-or-as_of], / fill price",
             "sessions": "NSE sessions from entry to exit (or as_of), both inclusive",
             "no_chase_price": "the highest open the no-chase rule accepts: the card's 44-week SMA x (1 + 20%); display only",
+            "buy_zone_low": "the card's buy band (buy_zone_low..buy_zone_high), as printed on the card; cards before 2026-08-12 carry none",
+            "no_chase_above": "the card's no-chase level, as printed on the card",
+            "sessions_left": "WINDOW_OPEN rows: NSE sessions of the buy window after the record's as-of date",
             "window_sessions": "WINDOW_OPEN rows only: the buy window's NSE sessions (the page counts those not yet past)",
             "vendor_data_quarantined": "the name is in this scan's vendor-data quarantine (data_quarantine.json or the scan's suspect list)",
             "averages": "over FILLED and EXITED calls only; corporate-action-pending calls excluded",

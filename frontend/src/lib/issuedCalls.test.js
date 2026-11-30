@@ -122,7 +122,7 @@ describe('research design helpers', () => {
   test('status chips carry a label and a one-line tooltip', () => {
     const chips = statusChips({ state: 'NOT_FILLED', not_filled_reason: 'outside_band', vendor_data_quarantined: true,
       corporate_action_pending: true, book_10l: [{ trade_id: 'x', exit_recorded: false }] });
-    expect(chips.map((c) => c.label)).toEqual(['Not filled: price stayed outside the band', 'Corporate action pending',
+    expect(chips.map((c) => c.label)).toEqual(['Not filled: outside band', 'Corporate action pending',
       'Vendor data quarantined', 'Exit not recorded']);
     chips.forEach((c) => expect(c.tip.length).toBeGreaterThan(10));
     expect(statusChips({ state: 'FILLED' })).toEqual([]);

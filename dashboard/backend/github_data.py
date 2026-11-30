@@ -96,6 +96,10 @@ def _fetch_remote(path: str) -> str | None:
 
 def fetch_github_file(path: str) -> str | None:
     """results/* → GitHub-first (30s cache) then local; else local-first then GitHub."""
+    # NQ_RESULTS_LOCAL_FIRST=1: preview/verification of an unmerged branch reads the checkout's own results
+    # (GitHub main would otherwise mask the branch's data). Unset in production: behaviour unchanged.
+    if path.startswith("results/") and os.environ.get("NQ_RESULTS_LOCAL_FIRST") == "1":
+        return _read_local(path) or _fetch_remote(path)
     if path.startswith("results/"):
         now = time.time()
         hit = _results_cache.get(path)

@@ -11,6 +11,7 @@
  */
 import { Link } from 'react-router-dom';
 import { sessionsLeft } from '@/lib/issuedCalls';
+import { buyBand } from '@/lib/buyBand';
 
 const MINUS = '−';
 const n = (v) => (v == null || v === '' || Number.isNaN(Number(v)) ? null : Number(v));
@@ -48,13 +49,13 @@ export function ThisWeekCalls({ rows, loading, asOf, today }) {
             <th scope="col"><span className="sr-only">Card</span></th>
           </tr></thead>
           <tbody>{rows.map((r) => {
-            const left = sessionsLeft(r, today);
+            const left = sessionsLeft(r, today) ?? r.sessions_left ?? null;
             return (
               <tr key={r.id} className="d7-static">
                 <th scope="row"><Link to={`/stock/${encodeURIComponent(r.ticker)}`}>{r.ticker}</Link></th>
-                <td className="r" data-num>{fmt(r.band_low)}–{fmt(r.band_high)}</td>
+                <td className="r" data-num data-testid="buy-band">{buyBand(r, fmt)}</td>
                 <td className="r down" data-num>{fmt(r.stop)}</td>
-                <td className="r" data-num>{fmt(r.no_chase_price)}</td>
+                <td className="r" data-num data-testid="no-chase">{fmt(r.no_chase_above ?? r.no_chase_price)}</td>
                 <td className="r" data-num>{left == null ? '—' : left}<span className="d7-qty">until {dmy(r.buy_window_end)}</span></td>
                 <td><Link className="d7-link" to="/this-week" aria-label={`Open the ${r.ticker} card`}>Card →</Link></td>
               </tr>

@@ -1241,7 +1241,7 @@ function ClosedCard({ trades, isLoading }) {
                 <span className="pv3-cl-sym">{t.ticker}</span>
                 <span className={`pv3-cl-rsn ${r[1]}`}>{r[0]}</span>
                 <span className="pv3-cl-held pv3-t-num-small pv3-dim">
-                  {t.hold_days != null ? `${Math.round(t.hold_days)}d` : '—'}
+                  {t.hold_days != null ? `${Math.round(t.hold_days)} sess.` : '—'}
                 </span>
                 <span className={`pv3-cl-pnl pv3-t-num-small ${retPct == null ? '' : retPct >= 0 ? 'num-bull' : 'num-bear'}`}>
                   {retPct != null ? fmtPct(retPct) : '—'}
@@ -1395,7 +1395,7 @@ function PositionsTable({ holdings, isLoading, caIndex, notes = [] }) {
             <div className="pv3-td pv3-td-r tabular-nums" style={{ color: r.pnl >= 0 ? 'var(--bull)' : 'var(--bear)' }}>
               <div className="pv3-pcol"><span className="pv3-pnl-v">{fmtSignedINR(r.pnl)}</span><span className="pv3-pnl-p">{fmtPct(r.pnlPct)}</span></div>
             </div>
-            <div className="pv3-td pv3-td-r tabular-nums" style={{ color: 'var(--text-3)' }}>{r.days != null ? `${r.days}d` : '—'}</div>
+            <div className="pv3-td pv3-td-r tabular-nums" style={{ color: 'var(--text-3)' }}>{r.days != null ? `${r.days} sess.` : '—'}</div>
             <div className="pv3-td pv3-td-r tabular-nums" style={{ color: 'var(--bear)' }}>{r.stop ? fmtNum(r.stop) : '—'}</div>
             <div className="pv3-td pv3-td-r tabular-nums" style={{ color: 'var(--bull)' }}>{r.target ? fmtNum(r.target) : '—'}</div>
             <div className="pv3-td pv3-td-r tabular-nums">{r.rr != null ? r.rr.toFixed(2) : '—'}</div>
@@ -1439,7 +1439,7 @@ function ClosedTradesTable({ trades, isLoading }) {
               <div className="pv3-td pv3-td-name"><Logo sym={t.ticker} size={32} radius={8} /><div className="pv3-td-name-sym">{t.ticker}</div></div>
               <div className="pv3-td pv3-td-r tabular-nums" style={{ color: 'var(--text-3)' }}>{String(t.entry_date || '').slice(0, 10)}</div>
               <div className="pv3-td pv3-td-r tabular-nums" style={{ color: 'var(--text-3)' }}>{String(t.exit_date || '').slice(0, 10)}</div>
-              <div className="pv3-td pv3-td-r tabular-nums" style={{ color: 'var(--text-3)' }}>{t.hold_days != null ? `${Math.round(t.hold_days)}d` : '—'}</div>
+              <div className="pv3-td pv3-td-r tabular-nums" style={{ color: 'var(--text-3)' }}>{t.hold_days != null ? `${Math.round(t.hold_days)} sess.` : '—'}</div>
               <div className="pv3-td pv3-td-r tabular-nums" style={{ color: 'var(--text-3)' }}>{fmtNum(t.entry_price)}</div>
               <div className="pv3-td pv3-td-r tabular-nums">{fmtNum(t.exit_price)}</div>
               <div className="pv3-td pv3-td-c"><span className={`pv3-cl-rsn ${tone}`}>{lbl}</span></div>

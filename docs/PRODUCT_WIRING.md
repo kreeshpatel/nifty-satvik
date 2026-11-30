@@ -27,8 +27,8 @@ Written by the weekly scanner (Saturday).
 | `bought_date` | ACTIVE,HIT_STOP,HIT_TARGET | ✓ | · | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | **5** |
 | `buy_window` | FRESH | · | · | · | ✓ | · | · | · | · | · | · | · | · | **1** |
 | `buy_window_until` | FRESH | · | · | · | ✓ | ✓ | · | · | ✓ | · | · | · | · | **3** |
-| `buy_zone_high` | FRESH | · | · | · | · | · | ✓ | · | · | · | · | · | · | **1** |
-| `buy_zone_low` | FRESH | · | · | · | · | · | ✓ | · | · | · | · | · | · | **1** |
+| `buy_zone_high` | FRESH | · | · | · | · | ✓ | ✓ | · | · | · | · | · | · | **2** |
+| `buy_zone_low` | FRESH | · | · | · | · | ✓ | ✓ | · | · | · | · | · | · | **2** |
 | `ca_hold` | ACTIVE | · | · | · | · | ✓ | · | · | · | · | · | · | · | **1** |
 | `close` | ACTIVE,FRESH,HIT_STOP,HIT_TARGET | ✓ | · | ✓ | ✓ | · | ✓ | · | ✓ | ✓ | ✓ | ✓ | · | **8** |
 | `corporate_actions` | ACTIVE | · | ✓ | · | ✓ | · | · | · | · | · | ✓ | · | · | **3** |
@@ -45,7 +45,7 @@ Written by the weekly scanner (Saturday).
 | `fill_price` | ACTIVE,HIT_STOP,HIT_TARGET | · | · | · | ✓ | ✓ | · | · | · | · | · | · | · | **2** |
 | `grade` | ACTIVE,FRESH,HIT_STOP,HIT_TARGET | · | · | · | · | ✓ | · | · | ✓ | · | · | · | · | **2** |
 | `hold_days` | ACTIVE,FRESH,HIT_STOP,HIT_TARGET | · | · | · | · | · | · | · | · | · | ✓ | · | · | **1** |
-| `no_chase_above` | FRESH | · | · | · | ✓ | · | · | · | · | · | · | · | · | **1** |
+| `no_chase_above` | FRESH | · | · | · | ✓ | ✓ | · | · | · | · | · | · | · | **2** |
 | `nq_position_id` | ACTIVE,HIT_STOP,HIT_TARGET | · | · | ✓ | · | · | · | · | · | · | · | · | · | **1** |
 | `pattern` | ACTIVE,FRESH,HIT_STOP,HIT_TARGET | · | ✓ | · | ✓ | · | · | · | · | · | · | · | · | **2** |
 | `qty` | ACTIVE,HIT_STOP,HIT_TARGET | ✓ | ✓ | · | · | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **9** |

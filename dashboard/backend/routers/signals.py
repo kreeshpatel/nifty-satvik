@@ -181,7 +181,8 @@ def _read_json_with_fallback(path: Path, github_path: str, default=None):
     treated as cron-pushed canonical data; everything else is treated
     as deploy-time data living on disk.
     """
-    is_results = github_path.startswith("results/")
+    # NQ_RESULTS_LOCAL_FIRST=1 (branch preview only): treat results/* like any other path, local first.
+    is_results = github_path.startswith("results/") and os.environ.get("NQ_RESULTS_LOCAL_FIRST") != "1"
 
     if is_results:
         # GitHub first — that's where the cron pushed.

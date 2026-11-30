@@ -106,3 +106,27 @@ test('owner page shows the corrected NAV as a labelled line, apart from the offi
   expect(line).toContain('−8.75%');
   expect(line).toContain('Official status stays RED');
 });
+
+test('the CURRENT committed record reaches every block: headline, charts, per-row risk/size/R, buy band, no-chase, sessions', () => {
+  mockIssued = { data: { ...RECORD, book_10l_visible: false, source: 'backend' }, isLoading: false };
+  mockBook = { data: { visible: false } };
+  show();
+  const ac = RECORD.accounting_summary;
+  expect(ac.closed.n).toBeGreaterThan(0);
+  const exp = screen.getByTestId('exp-closed').textContent;
+  expect(exp).not.toContain('—');
+  expect(screen.getByTestId('exp-closed').parentElement.textContent).toContain(`n ${ac.closed.n}`);
+  expect(screen.queryAllByText('No filled calls yet.')).toHaveLength(0);
+  expect(screen.getByRole('img', { name: /Distribution of R across \d+ filled calls/ })).toBeTruthy();
+  // per-row risk at entry / size / R are filled for filled rows
+  const rows = screen.getAllByRole('row').filter((tr) => /lakh|L/.test(tr.textContent || '') && /%/.test(tr.textContent || ''));
+  expect(rows.length).toBeGreaterThan(20);
+  expect(document.body.textContent).toMatch(/₹2\.00 L/);
+  expect(document.body.textContent).toMatch(/benchmark data ends \d{1,2} [A-Z][a-z]{2} \d{2}/);
+  // this week: J&KBANK buy zone, no-chase and sessions left from the card
+  const week = screen.getByRole('region', { name: 'This week’s calls' });
+  const jk = within(week).getByRole('link', { name: 'J&KBANK' }).closest('tr');
+  expect(within(jk).getByTestId('buy-band').textContent).toBe('166.39–168.00');
+  expect(within(jk).getByTestId('no-chase').textContent).toBe('171.38');
+  expect(jk.textContent).toMatch(/[0-5]until/);
+});

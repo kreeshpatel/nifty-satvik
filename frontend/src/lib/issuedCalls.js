@@ -125,6 +125,8 @@ export function sessionsLeft(r, today = todayIST()) {
 export const thisWeek = (rows) => (rows || []).filter((r) => r.state === STATE.WINDOW_OPEN)
   .sort((a, b) => String(a.ticker).localeCompare(String(b.ticker)));
 
+export const NF_SHORT = { outside_band: 'outside band', no_chase_breached: 'no-chase', seats_full: 'no capital', guard_refused: 'guard', unknown: 'reason unknown' };
+
 export const CHIP_TIP = {
   ca: 'Frozen for a corporate-action review (a bonus, split or demerger the price feed may not have adjusted). Left out of every average until it is resolved.',
   quarantine: 'This week the price feed for this name failed our data checks. No new entry is taken from it until the data heals.',
@@ -146,7 +148,8 @@ export function statusChips(r) {
   const out = [];
   if (r.state === STATE.NOT_FILLED) {
     const reason = r.not_filled_reason || 'unknown';
-    out.push({ key: 'nf', label: `Not filled: ${(REASON_LABEL[reason] || REASON_LABEL.unknown).toLowerCase()}`,
+    // short label; the full reason is the tooltip (long labels overflowed the cell)
+    out.push({ key: 'nf', label: `Not filled: ${NF_SHORT[reason] || NF_SHORT.unknown}`,
       tip: r.not_filled_detail || CHIP_TIP.not_filled[reason] || CHIP_TIP.not_filled.unknown, tone: '' });
   }
   if (r.corporate_action_pending) out.push({ key: 'ca', label: 'Corporate action pending', tip: CHIP_TIP.ca, tone: 'warn' });

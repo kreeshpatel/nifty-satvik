@@ -20,6 +20,9 @@
  * (the sparkline is an inline SVG polyline, the same approach DashboardV3 uses).
  */
 import { RecoveryNote } from '@/components/shared/Recovery';
+import { buyBand } from '@/lib/buyBand';
+import useBook10l from '@/hooks/queries/useBook10l';
+import '@/styles/dashboard-v5.css';
 import React, { useMemo } from 'react';
 import { usePaperRef } from '@/hooks/queries/usePaperRef';
 
@@ -87,7 +90,8 @@ function Recommendations({ rows, retention, isLoading }) {
         <div className="pv3-td-name-full tabular-nums">{r.week}{r.grade ? ` · ${r.grade}` : ''}</div>
       </div>
       <div className="pv3-td pv3-td-r tabular-nums">
-        {r.entry_low != null && r.entry_high != null ? `${fmtN(r.entry_low)}–${fmtN(r.entry_high)}` : fmtN(r.entry)}
+        {/* the card's BUY band is buy_zone_low..high; entry_low/high is the signal-week candle (its low is the stop) */}
+        {buyBand(r, fmtN)}
       </div>
       <div className="pv3-td pv3-td-r tabular-nums" style={{ color: 'var(--bear)' }}>{fmtN(r.stop)}</div>
       <div className="pv3-td pv3-td-r tabular-nums" style={{ color: 'var(--bull)' }}>{fmtN(r.target)}</div>
@@ -157,6 +161,9 @@ function Recommendations({ rows, retention, isLoading }) {
 
 export default function PaperRefRecord() {
   const { data, isLoading, isError } = usePaperRef();
+  // the ₹10L book's OWN closed trades (results/paper_trades_10l.jsonl), not the call record's count
+  const book10l = useBook10l();
+  const ownClosed = book10l.data?.summary?.closed;
 
   const s = data?.summary || {};
   const positions = data?.positions || [];
@@ -220,7 +227,7 @@ timeZone: 'Asia/Kolkata',       dateStyle: 'medium', timeStyle: 'short',
           ['Since inception', fmtPct(s.since_inception_pct), tone(s.since_inception_pct)],
           ['From peak', fmtPct(s.drawdown_from_peak_pct), tone(s.drawdown_from_peak_pct), s.drawdown_from_peak_pct],
           ['Open', `${s.n_positions ?? 0}`],
-          ['Closed', `${s.total_trades ?? 0}`],
+          ['Closed (₹10L book)', ownClosed != null ? `${ownClosed}` : '—'],
           ['Cash', fmtL(s.cash)],
         ].map(([label, value, cls, dd]) => (
           <div className="pv3-stat" key={label}>
@@ -262,7 +269,11 @@ timeZone: 'Asia/Kolkata',       dateStyle: 'medium', timeStyle: 'short',
         ) : positions.map((p) => (
           <React.Fragment key={p.ticker}>
             <div className="pv3-td">
-              <div className="pv3-td-name-sym">{p.ticker}</div>
+              <div className="pv3-td-name-sym">{p.ticker}{p.corporate_action_pending && (
+                <span className="d7-chip warn pv3-note-chip" tabIndex={0} data-testid="ca-chip"
+                  data-tip="Frozen for a corporate-action review: the price feed's move may be an unadjusted bonus or split. The return shown is the vendor's until the review resolves it."
+                  aria-label="Corporate action pending. Frozen for a corporate-action review.">Corporate action pending</span>
+              )}</div>
               <div className="pv3-td-name-full tabular-nums">{p.entry_date}</div>
             </div>
             <div className="pv3-td pv3-td-r tabular-nums">{fmtN(p.entry_price)}</div>
@@ -272,7 +283,7 @@ timeZone: 'Asia/Kolkata',       dateStyle: 'medium', timeStyle: 'short',
               {fmtPct(p.unrealised_pnl_pct)}
             </div>
             <div className={`pv3-td pv3-td-r tabular-nums ${tone(p.unrealised_r)}`}>{fmtR(p.unrealised_r)}</div>
-            <div className="pv3-td pv3-td-r tabular-nums">{p.days_held}d</div>
+            <div className="pv3-td pv3-td-r tabular-nums" title="NSE trading sessions held">{p.days_held != null ? `${p.days_held} sess.` : '—'}</div>
           </React.Fragment>
         ))}
       </div>
