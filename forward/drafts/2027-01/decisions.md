@@ -54,3 +54,41 @@ slightly optimistic.
   [measured on 0.39 years of forward data; a backtest's own figure is 0.041% x 20% x its trades per year]
 - The Research page's headline is now net of all charges (owner option b). The engine itself is unchanged, so
   its backtests remain optimistic by this amount.
+
+## January item: the engine's fill band vs the card's buy zone (added 2026-11-30, owner)
+
+**Question.** The engine fills anywhere in its fill band, from the signal-week candle low (`entry_low`, which is also
+the stop on 35 of 39 filled cards) up to `entry_high`. The card tells members to buy only inside its printed buy zone
+(`buy_zone_low..buy_zone_high`). Should the engine's fill band be narrowed to the card's buy zone? That would be a
+live-behaviour change, so it needs the owner's explicit go-ahead.
+
+**Evidence so far** (fill-band audit 2026-11-30, report only; script in the session scratchpad, numbers from
+`results/issued_calls.json` and the Rs 10L records) [measured]:
+
+- Call record, 39 fills:
+  - 18 inside the card's buy zone;
+  - **13 below it** (between the fill-band low and `buy_zone_low`);
+  - 3 just above it (within 0.1-1.2% of `buy_zone_high`);
+  - 5 on cards that predate the buy zone (2026-07-24 and 07-31).
+  - **0 below the card stop.**
+- The 13 below-zone fills sum to -14.96R (mean -1.15R), mixing closed and open marks; without the two open
+  corporate-action names (TECHM, APLAPOLLO) the sum is -4.41R over 11.
+- Rs 10L book, 16 fills: 2 inside, 4 below, 1 above, 1 with no zone, 8 with no matching card. Too few to read.
+
+**The comparison to run once at least 40 call-record calls have closed** (the readiness gate,
+`scripts/bhanushali_review_scorecard.py` READY_CLOSED), before any change:
+
+- average **net R** of closed fills **inside** the buy zone vs **below** it;
+- each with its 90% percentile-bootstrap interval (10,000 resamples, seed 20261129, `scripts/call_metrics.py`
+  `bootstrap_mean_ci`), and the difference with its own interval;
+- open calls excluded, corporate-action-pending calls excluded, and pre-2026-08-12 cards (no buy zone) excluded;
+- the counts per class stated beside the means.
+
+**Decision rule** (to be fixed before the comparison is run):
+
+- If below-zone fills are worse by an interval that excludes 0, propose narrowing the fill band to the buy zone as a
+  live change.
+- Otherwise, leave it and re-test at the next quarterly review.
+
+This is a measurement on the forward record, not a trial. The proposal itself would be one live change requiring the
+owner's word.

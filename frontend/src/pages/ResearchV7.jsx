@@ -76,6 +76,7 @@ export default function ResearchV7() {
   const s = useMemo(() => summarize(rows), [rows]);
   const latestWeek = rows[0]?.issued_date;
   const week = useMemo(() => thisWeek(rows), [rows]);
+  const caNames = useMemo(() => [...new Set(rows.filter((r) => r.corporate_action_pending && (r.state === STATE.FILLED || r.state === STATE.EXITED)).map((r) => r.ticker))].sort(), [rows]);
   const showBook = q.data?.book_10l_visible !== false;
   const failed = q.data?.source === 'fallback';
   const shown = rows.filter((r) => matchesFilter(r, view))
@@ -115,7 +116,7 @@ export default function ResearchV7() {
           <RDistribution rows={rows} />
         </section>
         <section className="d7-panel" aria-labelledby="curve-h">
-          <header className="d7-panel-head"><h2 id="curve-h">Call record in R</h2><span className="d7-panel-meta">cumulative net R, equal risk per call</span></header>
+          <header className="d7-panel-head"><h2 id="curve-h">Call record in R</h2><span className="d7-panel-meta">cumulative net R, equal risk per call{caNames.length ? ` · corporate-action-pending calls (${caNames.join(', ')}) left out` : ''}</span></header>
           <RCurve curve={q.data?.r_curve} />
         </section>
       </div>

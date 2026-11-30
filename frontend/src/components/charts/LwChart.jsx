@@ -17,7 +17,7 @@ const css = (name, fallback) => {
   return v || fallback;
 };
 
-export default function LwChart({ series = [], height = 280, fill = false, label, priceFormat, timeVisible = false, className }) {
+export default function LwChart({ series = [], height = 280, fill = false, label, priceFormat, timeVisible = false, className, monthTicks = false }) {
   const box = useRef(null);
 
   useEffect(() => {
@@ -35,7 +35,14 @@ export default function LwChart({ series = [], height = 280, fill = false, label
         attributionLogo: false },
       grid: { vertLines: { visible: false }, horzLines: { color: line, style: LineStyle.Solid } },
       rightPriceScale: { borderVisible: false, scaleMargins: { top: 0.12, bottom: 0.08 } },
-      timeScale: { borderVisible: false, timeVisible, fixLeftEdge: true, fixRightEdge: true, lockVisibleTimeRangeOnResize: true },
+      timeScale: { borderVisible: false, timeVisible, fixLeftEdge: true, fixRightEdge: true, lockVisibleTimeRangeOnResize: true,
+        // monthTicks: label month boundaries only (a stray day-of-month tick such as "19" read as a month)
+        ...(monthTicks ? { tickMarkFormatter: (t, type) => {
+          const d = typeof t === 'string' ? new Date(t) : new Date((t.year ? Date.UTC(t.year, t.month - 1, t.day) : t * 1000));
+          if (type === 0) return String(d.getUTCFullYear());
+          if (type === 1) return d.toLocaleString('en-IN', { month: 'short', timeZone: 'UTC' });
+          return '';
+        } } : {}) },
       crosshair: { mode: CrosshairMode.Magnet,
         vertLine: { color: css('--ink-4', '#4C5562'), width: 1, style: LineStyle.Dashed, labelBackgroundColor: css('--n3', '#1F252D') },
         horzLine: { color: css('--ink-4', '#4C5562'), width: 1, style: LineStyle.Dashed, labelBackgroundColor: css('--n3', '#1F252D') } },
@@ -60,7 +67,7 @@ export default function LwChart({ series = [], height = 280, fill = false, label
     const ro = new ResizeObserver(() => chart.applyOptions({ width: el.clientWidth, height: h() }));
     ro.observe(el);
     return () => { ro.disconnect(); chart.remove(); };
-  }, [series, height, fill, priceFormat, timeVisible]);
+  }, [series, height, fill, priceFormat, timeVisible, monthTicks]);
 
   return <div ref={box} className={className} role="img" aria-label={label} style={{ height: fill ? '100%' : height, minHeight: height, width: '100%' }} />;
 }

@@ -113,4 +113,9 @@ def test_r_curve_is_cumulative_net_r_with_drawdown_in_r():
     c = CM.r_curve(rows, "2026-11-13")
     assert [p["r"] for p in c["points"]] == [0.0, -1.0, 1.5, 0.0, 0.5]
     assert c["max_dd_r"] == -1.5 and c["current_dd_r"] == -1.0 and c["n_closed"] == 3 and c["n_open"] == 1
+    # closed calls only: 0 -> -1.0 -> +1.5 -> 0.0 gives -1.5; the CA-pending open call is excluded and counted
+    assert c["max_dd_closed_r"] == -1.5 and c["excluded_ca_pending"] == 1
+    late = CM.r_curve([dict(state="EXITED", entry_date="2026-11-02", exit_date="2026-11-06", r_net=-3.0),
+                       dict(state="FILLED", entry_date="2026-11-02", r_net=5.0)], "2026-11-13")
+    assert late["max_dd_closed_r"] == -3.0 and late["final_r"] == 2.0
     assert CM.r_curve([], "2026-11-13")["points"] == []

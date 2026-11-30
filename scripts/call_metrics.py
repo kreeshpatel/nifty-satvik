@@ -499,7 +499,13 @@ def r_curve(rows: list[dict], as_of: str) -> dict:
     peak, mdd = 0.0, 0.0
     for p in pts:
         peak = max(peak, p["r"]); mdd = min(mdd, p["r"] - peak)
-    return {"start": start, "points": pts, "max_dd_r": round(mdd, 3), "current_dd_r": round(pts[-1]["r"] - peak, 3),
+    # closed calls only: open calls appear only on the as-of date, so a drawdown that mixes them in is an artefact
+    # (closed losers booked on their exit dates, open winners all at once) until daily marks exist (owner 2026-11-30)
+    cpeak, cmdd = 0.0, 0.0
+    for p in pts[:-1]:
+        cpeak = max(cpeak, p["r"]); cmdd = min(cmdd, p["r"] - cpeak)
+    return {"start": start, "points": pts, "max_dd_r": round(mdd, 3), "max_dd_closed_r": round(cmdd, 3),
+            "excluded_ca_pending": sum(1 for r in rows if r.get("state") in ("FILLED", "EXITED") and r.get("corporate_action_pending")), "current_dd_r": round(pts[-1]["r"] - peak, 3),
             "final_r": pts[-1]["r"], "n_closed": sum(r["state"] == "EXITED" for r in sc),
             "n_open": sum(r["state"] == "FILLED" for r in sc),
             "method": "cumulative net R, equal risk per call: closed at final net R on the exit date, open marked at the "

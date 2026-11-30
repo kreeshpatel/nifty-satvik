@@ -91,7 +91,9 @@ test('recovery line beside the curve drawdown, the explainer, and the owner tax 
   show();
   // the call-record curve is in R: drawdown in R, no % drawdown and no recovery line (owner 2026-11-30)
   const dd = screen.getByTestId('curve-dd').textContent;
-  expect(dd).toContain(`max drawdown ${RECORD.r_curve.max_dd_r < 0 ? '−' : ''}${Math.abs(RECORD.r_curve.max_dd_r).toFixed(1)}R`);
+  expect(dd).toContain(`max drawdown (closed calls only) ${RECORD.r_curve.max_dd_closed_r < 0 ? '−' : ''}${Math.abs(RECORD.r_curve.max_dd_closed_r).toFixed(1)}R`);
+  expect(screen.getByTestId('curve-dd-note').textContent).toBe('Full drawdown with open calls marked daily from the 5 Dec 2026 scan.');
+  expect(screen.getByRole('region', { name: 'Call record in R' }).textContent).toContain('corporate-action-pending calls (APLAPOLLO, TECHM) left out');
   expect(dd).not.toMatch(/Recovery needed|%/);
   expect(screen.getByRole('region', { name: 'Benchmarks' }).textContent).toContain('Benchmarks, not comparable in R');
   expect(screen.getByTestId('tax-caveat').textContent).toBe('Paper book, illustrative: your actual tax position depends on your real trades and gains. CONFIRM WITH CA.');
