@@ -107,12 +107,9 @@ def get_positions(user: User = Depends(get_current_user)):
         positions = []
         for ticker, pos in state.get("positions", {}).items():
             entry_date = pos.get("entry_date", "")
-            hold_days = 0
-            if entry_date:
-                try:
-                    hold_days = (datetime.now() - datetime.fromisoformat(entry_date)).days
-                except ValueError:
-                    pass
+            # NSE trading sessions held (owner 2026-11-30), not calendar days
+            from services.sessions import sessions_held
+            hold_days = sessions_held(entry_date) or 0
 
             current = pos.get("current_price", pos.get("entry_price", 0))
             stop = pos.get("atr_stop", 0)
@@ -446,6 +443,12 @@ def get_paper_reference_book(user: User = Depends(get_current_user)):
     # ── open positions, with unrealised R derived from the book's own stop ─────
     positions = []
     raw_positions = book.get("positions")
+    from services.sessions import sessions_held
+    # corporate-action holds: the issued-calls record marks a held name frozen for a CA review (TECHM, APLAPOLLO)
+    _ic = fetch_github_json("results/issued_calls.json") or {}
+    _ca = {r.get("ticker"): r.get("ca_hold") or {} for r in (_ic.get("rows") or [])
+           if isinstance(r, dict) and r.get("corporate_action_pending")}
+    _asof = str(as_of)[:10] if as_of else None
     if isinstance(raw_positions, dict):
         for ticker, p in raw_positions.items():
             if not isinstance(p, dict):
@@ -468,7 +471,10 @@ def get_paper_reference_book(user: User = Depends(get_current_user)):
                 "unrealised_pnl_pct": round(_f(p.get("unrealised_pnl_pct")), 2),
                 # R is capital-independent and is how the book is judged internally.
                 "unrealised_r": round((cur - entry) / risk, 2) if risk > 0 else None,
-                "days_held": int(_f(p.get("days_held"))),
+                # NSE sessions from the entry to the book's re-price date (was weeks x 5 from the cron)
+                "days_held": sessions_held(p.get("entry_date"), _asof),
+                "corporate_action_pending": ticker in _ca,
+                "ca_hold": _ca.get(ticker) or None,
             })
     positions.sort(key=lambda r: (r["entry_date"] or "", r["ticker"]))
 
@@ -623,6 +629,9 @@ def _paper_recommendations(book: dict, today: str) -> tuple[list[dict], dict]:
             "entry": round(_num(sig.get("entry")), 2) if sig.get("entry") is not None else None,
             "entry_low": round(_num(sig.get("entry_low")), 2) if sig.get("entry_low") is not None else None,
             "entry_high": round(_num(sig.get("entry_high")), 2) if sig.get("entry_high") is not None else None,
+            # the card's BUY band (what the card prints); entry_low/high is the signal-week candle
+            "buy_zone_low": round(_num(sig.get("buy_zone_low")), 2) if sig.get("buy_zone_low") is not None else None,
+            "buy_zone_high": round(_num(sig.get("buy_zone_high")), 2) if sig.get("buy_zone_high") is not None else None,
             "stop": round(_num(sig.get("stop")), 2) if sig.get("stop") is not None else None,
             "target": round(_num(sig.get("target")), 2) if sig.get("target") is not None else None,
             "grade": sig.get("grade"),

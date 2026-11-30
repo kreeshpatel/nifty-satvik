@@ -9,7 +9,8 @@
 # `amount` is rupees per share, summed when one record carries several (e.g. special + final).
 # SOURCE. NSE corporate-actions API, GET https://www.nseindia.com/api/corporates-corporateActions
 # ?index=equities&from_date=01-07-2026&to_date=31-12-2026, retrieved 2026-11-28 (1,471 records, HTTP 200).
-# REFRESH by re-running that query for names added to the issued record; the weekly cron cannot reach NSE.
+# REFRESH: since 2026-11-29 the weekly cron appends new rows itself (scripts/dividends_feed.py, append-only;
+# rows above this date were the manual pull). If NSE refuses the request the file is left as it was.
 #
 symbol,ex_date,amount,subject,record_date,source
 TECHM,2026-07-03,36.0,"Dividend - Rs 36 Per Share",03-Jul-2026,NSE corporates-corporateActions 2026-11-28

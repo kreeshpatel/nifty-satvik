@@ -17,6 +17,12 @@ from config import get_sector
 from database import User
 from github_data import fetch_github_csv, fetch_github_file, fetch_github_json
 
+def _sessions_or(entry, exit_, fallback):
+    from services.sessions import sessions_held
+    n = sessions_held(entry, str(exit_)[:10] if exit_ else None) if entry and exit_ else None
+    return n if n is not None else fallback
+
+
 router = APIRouter(tags=["trades"])
 
 # In-memory stats cache — trade stats don't change often, avoid recomputing per request
@@ -54,7 +60,9 @@ def _load_trades():
                 "exit_price": t.get("exit", t.get("sell_price")),
                 "return_pct": t.get("net_pct", t.get("return_pct")),
                 "net_pnl": t.get("net_pnl", t.get("pnl")),
-                "hold_days": t.get("hold_days", t.get("days_held")),
+                # NSE sessions from entry to exit (owner 2026-11-30); the stored figure was weeks x 5
+                "hold_days": _sessions_or(t.get("entry_date", t.get("buy_date")), t.get("exit_date", t.get("sell_date")),
+                                          t.get("hold_days", t.get("days_held"))),
                 "exit_reason": t.get("exit_reason", t.get("reason")),
             } for t in rows]))
     except Exception:

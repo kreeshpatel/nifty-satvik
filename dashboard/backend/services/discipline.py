@@ -44,6 +44,18 @@ _BUY_ACTIONABILITY = {"BUY_OPEN", "ACTIONABLE_BUY"}
 _EXIT_STATUS = {"HIT_TARGET", "HIT_STOP", "EXPIRED", "CLOSED", "RESOLVED"}
 
 
+def buy_band(sid: str, snap: dict, zones: dict) -> tuple:
+    """The band a member was told to buy in (owner 2026-11-30): the card's buy_zone_low..buy_zone_high. The frozen
+    snapshot stores entry_low/entry_high, which is the signal-week candle (its low is the stop), so it is never the
+    buy band. Without a card buy zone (older cards), use the snapshot's entry (= the card's buy_zone_low on every
+    card that has one) up to entry_high, the engine's fill ceiling."""
+    if sid in zones:
+        return zones[sid]
+    lo = snap.get("entry")
+    hi = snap.get("entry_high")
+    return (lo, hi) if lo is not None and hi is not None else (None, None)
+
+
 def _sid(sig: dict) -> str | None:
     s = sig.get("signal_id")
     if s:
@@ -91,9 +103,11 @@ def compute_legs(events_by_sig: dict, envelope: dict, snapshots: dict) -> dict:
 
     # ── fidelity + timing: over every buy the user ever recorded ──
     fid_scores, tim_scores = [], []
+    zones = {_sid(s): (s.get("buy_zone_low"), s.get("buy_zone_high")) for s in signals
+             if _sid(s) and s.get("buy_zone_low") is not None and s.get("buy_zone_high") is not None}
     for sid, evs in events_by_sig.items():
         snap = snapshots.get(sid) or {}
-        lo, hi = snap.get("entry_low"), snap.get("entry_high")
+        lo, hi = buy_band(sid, snap, zones)
         sig_date = _date_of(sid)
         for e in evs:
             if e.side != "BUY" or e.corrects_event_id is not None:

@@ -252,6 +252,12 @@ option b):** the judge became its own workflow, `.github/workflows/cron-judge.ym
 scanner completes, with a 30-minute call budget. Instrument unchanged (same script, model, effort, prompt,
 schema, cards, price cache and earnings file); only where and when the step runs moved.
 
+**Note added 2026-11-30 (owner; descriptive only, changes no threshold, input or verdict rule of this pre-registration).**
+The judge's `entry_zone` (nq/paper/judge.py: `[card.entry_low, card.entry_high]`) is the **signal-week candle**,
+whose low is the stop, not the card's printed buy zone (`buy_zone_low..buy_zone_high`, carried on cards from
+2026-08-12; e.g. J&KBANK 2026-11-27: candle 145.25–168.00, buy zone 166.39–168.00). The judge is a sealed experiment,
+so judge.py is left unchanged; any reading of its verdicts should know that the zone it was shown is the candle.
+
 ## OUTCOME
 
 *(appended after the first review read — never above the immutable sections)*

@@ -40,8 +40,11 @@ def build_memo(sig: dict, ctx: dict | None = None) -> dict:
     if status_raw in ("CLOSED", "EXPIRED", "BUY_CLOSED", "STOPPED"):
         decision, do = "REJECTED", "Do not trade — window closed / invalidated."
     elif grade == "A" and status_raw in ("ACTIVE", "FRESH", "BUY", "OPEN", ""):
-        decision, do = "APPROVED", (f"Execute — buy in the band [{sig.get('entry_low')}, "
-                                    f"{sig.get('entry_high')}]; fund strongest CRS rank first.")
+        # the card's BUY band (buy_zone_low/high); entry_low/high is the signal-week candle, whose low is the stop
+        lo_b = sig.get("buy_zone_low", sig.get("entry"))
+        hi_b = sig.get("buy_zone_high", sig.get("entry_high"))
+        decision, do = "APPROVED", (f"Execute — buy in the band [{lo_b}, "
+                                    f"{hi_b}]; fund strongest CRS rank first.")
     else:
         decision, do = "WATCHLIST", "Monitor — below the A-grade / actionable bar; do not fund yet."
     return {
@@ -53,7 +56,8 @@ def build_memo(sig: dict, ctx: dict | None = None) -> dict:
                      "crs_rank": sig.get("crs_rank")},
         "risk": {"rating": risk_rating, "stop_width_pct": e2s, "rr_ratio": rr,
                  "max_loss_within_plan": rr is not None},
-        "plan": {"entry_band": [sig.get("entry_low"), sig.get("entry_high")], "entry_ref": entry,
+        "plan": {"entry_band": [sig.get("buy_zone_low", sig.get("entry")), sig.get("buy_zone_high", sig.get("entry_high"))],
+                 "signal_week_range": [sig.get("entry_low"), sig.get("entry_high")], "entry_ref": entry,
                  "stop": stop, "target": target, "exit_plan": sig.get("exit_plan")},
         "status": decision, "do": do,
     }

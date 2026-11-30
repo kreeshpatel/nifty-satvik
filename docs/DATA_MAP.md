@@ -13,6 +13,7 @@ ADR 0011 removed per-user broker links. Since then there are exactly three kinds
 |---|---|---|---|
 | **Shared model output** | weekly-swing signals, regime, sell guidance, backtest, website stats | `/api/signals*`, `/api/backtest/bhanushali`, `/api/landing-stats`, `/api/yahoo/*` | every signed-in user (the last two are public) |
 | **Owner's paper book** | the model's paper portfolio: NAV, positions, trade log, performance metrics | `/api/overview*`, `/api/positions`, `/api/portfolio/nav-history`, `/api/trades*` | **admin only** — members get an empty, zeroed payload by design |
+| **Owner's Rs 10L book record** | the capped Rs 10L paper book's closed trades, open positions, NAV, and the 60/40 forward benchmark beside it (`results/paper_trades_10l.jsonl`, `results/paper_portfolio_weekly.json`, `results/portfolio_history_weekly.csv`, `forward/benchmark_60_40/ledger.jsonl`); the `book_10l*` fields on issued-call rows | `/api/research/book-10l`; `book_10l*` fields of `/api/signals/issued-calls` | **admin only** by default. Members see it only when config `BOOK_10L_PUBLIC` is on (default off) **and** the book holds at least 10 scan-recorded (not back-filled "inferred") closed trades; otherwise `/api/research/book-10l` returns `{visible:false}` and the issued-calls endpoint strips the `book_10l*` fields (`book_10l_visible:false`) |
 | **Per user** | the user's own self-reported fills (the execution ledger) → their holdings, realised P&L, reconciliation vs the model; watchlist; sizing prefs; onboarding flags | `/api/execution/*`, `/api/watchlist*`, `/api/journey*`, sizing prefs | only that user (`user_id` on every row) |
 
 **Rule for the redesign:** a page never mixes the three without labelling them. "Your" numbers
@@ -36,8 +37,8 @@ see an admin-only panel rendered as an empty-looking real figure — hide it or 
 | Research | the book, closed this cycle | `/api/signals` | shared | publish-aware |
 | Track record | headline, equity, cum R, years, exits, trades | `/api/backtest/bhanushali` — **computed from** `research/exports/bhanushali_weekly_rank_0094_trades.csv` | shared | static |
 | Portfolio · Yours | holdings, realised P&L, actions | ledger + quotes + reconciliation | per user | focus |
-| Portfolio · Paper | NAV, curve, metrics, positions, trades | overview / nav-history / positions / trades | **admin only** | publish-aware |
-| Research (merged with History, 2026-11-12) | every issued call and its return since issue | `/api/signals/history` | shared | 15 min stale + focus |
+| Portfolio · Paper | NAV, curve, metrics, positions, trades; embeds the Rs 10L book panel | overview / nav-history / positions / trades; `/api/research/book-10l` | **admin only** | publish-aware |
+| Research (merged with History, 2026-11-12) | every issued call and its return since issue, risk-aware measures (§5a), breakdowns, equity curve vs benchmarks | `/api/signals/issued-calls` (calls, risk summary, breakdowns, curve: shared); `/api/research/book-10l` (Rs 10L book and 60/40 benchmark: admin-only unless public, §1) | shared / admin-only | 15 min stale + focus |
 
 ## 3. Math findings
 
@@ -106,6 +107,38 @@ losers (stops exit within days, winners run for weeks), so the page always shows
 all-calls figures together (live: all −2.5%, open +8.7%, closed −7.5%, 15 / 55 positive).
 `status` is `HIT_STOP` for every closed call whatever the exit, so outcomes are labelled from
 `exit_reason` (stop · stop_part · sma_break), not from `status`.
+
+## 5a. Research page — risk-aware measures (2026-11-29)
+
+`scripts/issued_calls.py` adds display-only measures to every issued call through `scripts/call_metrics.py`
+(no engine input changes; everything is re-derived each run from committed artifacts). It also reads
+`results/data_quarantine.json` (`quarantined_names`) to flag `vendor_data_quarantined`, the Nifty Midcap 150 TRI
+(`diagnostics/research/benchmarks/tri/nifty_midcap_150_tri.csv`), and the 60/40 forward ledger
+(`forward/benchmark_60_40/ledger.jsonl`). New row fields: `no_chase_price`, `vendor_data_quarantined`,
+`window_sessions`, `stop0`, `risk_at_entry_pct`, `shares`, `size_inr`, `size_pct_book`, `r_now`,
+`r_partials_unrecorded`, `pnl_inr`, `pnl_basis`, `bench_return_pct`, `excess_return_pct`, `bench_through`,
+`sector`, `grade`. New record keys: `risk_summary`, `breakdowns`, `equity_curve`.
+
+- **Sizing.** The call record is the uncapped signal ledger sized on a fixed Rs 10L base, not a compounding
+  book: shares = min(2% risk / (entry - stop0), 20% notional / entry).
+- **stop0.** The initial stop, max(card stop, entry x 0.90): the card stop is the signal-week low and the engine
+  floors risk at 10%. The ledger does not persist it, so it is re-derived.
+- **R.** Closed calls use the ledger's `r_multiple` (it already includes partial exits). Open calls are marked at
+  the latest close; if the close is at or above +2R the +2R tranche (40% at exactly +2R) is assumed booked, so
+  R = 0.40 x 2 + 0.60 x (close - entry) / risk0. Otherwise R is the plain mark and the row is flagged
+  `r_partials_unrecorded`, because the ledger does not record partial exits of open trades.
+- **P&L basis.** Closed: the ledger's `net_pnl`, after costs. Open: shares x (close - entry), before costs
+  (`pnl_basis` says which).
+- **Benchmark.** Nifty Midcap 150 TRI from the fill date to the exit date (or the record's as-of date for open
+  calls). A window ending after the TRI's last date (`bench_through`) has `bench_return_pct` and
+  `excess_return_pct` null rather than a clipped value.
+- **Uncertainty.** Expectancy (mean R) carries a 90% percentile bootstrap interval, 10,000 resamples, seed
+  20261129. Corporate-action-pending calls are excluded from scored aggregates.
+- **Readiness.** `risk_summary.too_early` is true while fewer than 40 calls are closed (`ready_closed` = 40, the
+  swing scorecard's READY_CLOSED); the page labels the statistics accordingly.
+- **Equity curve.** Cumulative P&L on the Rs 10L base indexed to 100 at the first entry: a step curve with
+  realised P&L booked on each exit date and open calls marked at the latest close. The TRI is indexed on the same
+  start; the 60/40 forward record starts at the call record's level on its own first Friday.
 
 ## 6. Company page (2026-11-12)
 

@@ -21,7 +21,7 @@ from slowapi.errors import RateLimitExceeded
 from slowapi.middleware import SlowAPIMiddleware
 
 from ws_manager import WSManager
-from routers import overview, positions, signals, backtest, trades, kite, yahoo_finance, admin, access_requests, landing_stats, watchlist, holdings, hdfc, hdfc_market_data, execution, journey
+from routers import overview, positions, signals, backtest, trades, kite, yahoo_finance, admin, access_requests, landing_stats, watchlist, holdings, hdfc, hdfc_market_data, execution, journey, research
 from config import INITIAL_CAPITAL
 from github_data import fetch_github_json
 from database import init_db, SessionLocal
@@ -296,6 +296,7 @@ app.include_router(watchlist.router, prefix="/api")
 app.include_router(holdings.router, prefix="/api")
 app.include_router(execution.router, prefix="/api")
 app.include_router(journey.router, prefix="/api")
+app.include_router(research.router, prefix="/api")
 app.include_router(hdfc.router, prefix="/api")
 app.include_router(hdfc_market_data.router, prefix="/api")
 

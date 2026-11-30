@@ -206,3 +206,64 @@ def test_a_released_ca_hold_unpends_the_row_and_its_return_enters_the_averages()
     assert c["corporate_action_pending"] is False and c["ca_hold"] is None
     assert c["state"] == "EXITED" and c["price_return_pct"] == -52.0 and c["r_multiple"] == -5.2
     assert second["summary"]["n_in_averages"] == 2               # A and now C
+
+
+def test_no_chase_price_is_the_card_sma_times_the_cap_and_matches_the_classifier():
+    # entry 100 at 10% over the SMA -> SMA 90.909...; cap 20% -> 109.09
+    assert IC.no_chase_price({"entry": 100.0, "ext_pct_over_sma44": 10.0}) == 109.09
+    assert IC.no_chase_price({"entry": 100.0, "ext_pct_over_sma44": None}) is None
+    rows = _rows()
+    assert rows["D"]["no_chase_price"] == round(50.0 / 1.10 * 1.20, 2)
+    # an open just above the displayed level is the one the classifier calls no_chase_breached
+    lvl = rows["B"]["no_chase_price"]
+    assert IC.classify_not_filled(W1["signals"][1], [("2026-11-16", lvl + 0.02)], "2026-11-16", "2026-11-20") \
+        == "no_chase_breached"
+    assert IC.classify_not_filled(W1["signals"][1], [("2026-11-16", lvl - 0.02)], "2026-11-16", "2026-11-20") \
+        == "guard_refused"
+
+
+def test_vendor_quarantine_flag_reads_the_quarantine_record_and_the_scan_suspects(tmp_path):
+    (tmp_path / "data_quarantine.json").write_text(json.dumps(
+        {"quarantined": [{"ticker": "B", "action": "excluded_from_new_signals"}]}), encoding="utf-8")
+    names = IC.quarantined_names(tmp_path, {"quarantined": ["D"]})
+    assert names == {"B", "D"}
+    assert IC.quarantined_names(tmp_path / "missing") == set()
+    rows = {r["ticker"]: r for r in IC.build_rows([("w1", W1), ("w2", W2)], LEDGER, "2026-11-20", quarantined=names)}
+    assert rows["B"]["vendor_data_quarantined"] and rows["D"]["vendor_data_quarantined"]
+    assert not rows["A"]["vendor_data_quarantined"]
+
+
+def test_display_fields_do_not_change_the_summary():
+    base = IC.summarize(list(_rows().values()))
+    flagged = IC.summarize(list(_rows(quarantined={"A", "B"}).values()))
+    assert base == flagged
+
+
+def test_window_open_rows_list_their_nse_sessions():
+    rows = _rows()
+    # NSE calendar, not weekdays: 2026-11-24 is an exchange holiday
+    assert rows["D"]["window_sessions"] == ["2026-11-23", "2026-11-25", "2026-11-26", "2026-11-27"]
+    assert rows["A"]["window_sessions"] is None and rows["B"]["window_sessions"] is None
+
+
+def test_annotation_is_append_only_and_never_changes_a_trade(tmp_path):
+    import paper_trades_10l as PT
+    f = tmp_path / "pt.jsonl"
+    PT.append(f, [{"trade_id": "A:2026-01-05", "ticker": "A", "entry": 10.0, "exit_price": 11.0, "provenance": "inferred"}], "2026-01-10")
+    before = f.read_text(encoding="utf-8")
+    kw = dict(trade_id="A:2026-01-05", ticker="A", entry_date="2026-01-05", code="vendor_price_entry", note="n", evidence={}, as_of="2026-01-11")
+    assert PT.annotate(f, **kw) is True and PT.annotate(f, **kw) is False        # idempotent
+    after = f.read_text(encoding="utf-8")
+    assert after.startswith(before) and after.count("\n") == before.count("\n") + 1
+    assert PT.trades_current(f)["A:2026-01-05"]["exit_price"] == 11.0
+    assert [a["code"] for a in PT.annotations_from_lines(PT.read_lines(f))] == ["vendor_price_entry"]
+    with pytest.raises(ValueError):
+        PT.annotate(f, **{**kw, "code": "made_up"})
+
+
+def test_committed_graphite_annotation_is_present():
+    import paper_trades_10l as PT
+    notes = PT.annotations_from_lines(PT.read_lines(ROOT / "results" / "paper_trades_10l.jsonl"))
+    g = [a for a in notes if a["trade_id"] == "GRAPHITE:2026-11-20"]
+    assert len(g) == 1 and "halved price" in g[0]["note"]
+    assert g[0]["evidence"]["ticket_pre_error"] > g[0]["evidence"]["cash"] >= g[0]["evidence"]["ticket_vendor"]

@@ -325,6 +325,16 @@ export const fetchIssuedCalls = async () => {
   return { as_of: null, summary: {}, rows: [], source: 'fallback' };
 };
 
+// The ₹10L paper book's record and the 60/40 forward benchmark (owner-only unless made public).
+// Any failure reads as "not visible": the panels then simply do not render.
+export const fetchBook10l = async () => {
+  try {
+    const data = await authJson(`${API}/api/research/book-10l`);
+    if (data) return data;
+  } catch {}
+  return { visible: false, source: 'fallback' };
+};
+
 export const fetchSignalHistory = async (model = 'bhanushali') => {
   try {
     const data = await authJson(`${API}/api/signals/history?model=${model}`);
