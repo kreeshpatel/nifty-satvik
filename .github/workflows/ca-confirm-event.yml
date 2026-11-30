@@ -84,7 +84,7 @@ jobs:
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$br"
           git add results/forward_record/amendments.json
-          git commit -m "prod-fix(ca): $SYMBOL $RATIO ex $EX_DATE - approved restatement (ca-confirm-event workflow)" \
+          git commit -m "chore(ca-confirm): $SYMBOL $RATIO ex $EX_DATE approved restatement" \
                      -m "$(grep '^CHECKS' confirm.log). Declared by scripts/ca_confirm_event.py --declare. The data/corporate_actions_post_harvest.csv register row is added by the reviewer before merge."
           git push -u origin "$br"
           body="All three checks passed: $(grep '^CHECKS' confirm.log). See the run summary for the gap numbers and the adjusted position: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
