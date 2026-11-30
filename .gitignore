@@ -29,6 +29,9 @@ dashboard/backend/.env
 !data/fundamentals_pit_depth.pkl
 !data/nifty500_official_20250720.csv
 !data/nifty500_membership.csv
+# CANDIDATE rebuilt PIT membership (press-release roll from the 2025-07-20 official list). No engine, study or
+# test reads it until the owner decides; producer pipelines/build/build_nifty500_membership_rebuilt.py.
+!data/nifty500_membership_rebuilt.parquet
 !data/problem_sector_map.json
 !data/corporate_actions_demergers.csv
 # The COMPLETE demerger register (all 37 events, descriptive). Distinct from the prescriptive
@@ -106,6 +109,7 @@ results/*
 !results/lifecycle_notes.jsonl
 # GENUINE_MOVE hold releases (live 2026-11-29) and the corporate-action engine audit: append-only.
 !results/ca_events.jsonl
+!results/ca_shadow.json
 # The append-only forward record (ADR-0018): frozen ledger, weekly audit, drift log, amendments.
 # Whitelisted up front, before the record is switched on, so the first seeded ledger cannot be a
 # silent `git add` no-op.

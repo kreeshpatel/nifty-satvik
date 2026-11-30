@@ -256,3 +256,43 @@ def write_quarantine_record(path, record: dict) -> None:
     """Persist this scan's quarantine record (overwritten every run: an empty ``quarantined`` list is
     itself the statement that nothing was set aside this week)."""
     Path(path).write_text(json.dumps(record, indent=2, default=str), encoding="utf-8")
+
+
+# ------------------------------------------------------------------------ vendor vs exchange (ca_engine, 2026-11-29)
+def vendor_exchange_record(decisions) -> list[dict]:
+    """Quarantine entries for ca_engine VENDOR_ERROR decisions, in this module's record format.
+
+    A vendor series that disagrees with the exchange bhavcopy by > 1% while the exchange shows no adjustment is
+    a vendor defect (TECHM 2026-11-17..27: the vendor halved its history 11 days before the 2026-11-30 bonus
+    ex-date). The rows are set aside here and priced from the bhavcopy (``price_from_exchange``) until the vendor
+    agrees within 1% for 5 sessions (``nq.data.ca_engine.vendor_release``). Prices are never edited by hand."""
+    out = []
+    for d in decisions:
+        if getattr(d, "rule", None) != "VENDOR_ERROR":
+            continue
+        out.append({"ticker": d.symbol, "held": None, "class": "vendor_exchange_mismatch",
+                    "kinds": ["vendor_exchange_mismatch"], "reason": d.note,
+                    "sessions": list(d.sources.get("sessions") or [d.date]),
+                    "action": "priced_from_exchange_bhavcopy", "self_heal_attempted": False})
+    return out
+
+
+def price_from_exchange(vendor: pd.DataFrame, bhav_rows: pd.DataFrame, sessions) -> pd.DataFrame:
+    """The vendor frame with Open/High/Low/Close/Volume replaced by the exchange's values on ``sessions``.
+
+    ``bhav_rows``: one symbol's nq.data.bhavcopy rows (date, open, high, low, close, volume). Sessions the
+    exchange file lacks are left as they were and listed in ``attrs['unpriced_sessions']``."""
+    out = vendor.copy()
+    b = bhav_rows.set_index(pd.to_datetime(bhav_rows["date"]).dt.normalize())
+    idx = pd.DatetimeIndex(out.index).normalize()
+    missing = []
+    for s in pd.to_datetime(list(sessions)).normalize():
+        if s not in b.index:
+            missing.append(str(s.date()))
+            continue
+        rows = idx == s
+        for col, src in (("Open", "open"), ("High", "high"), ("Low", "low"), ("Close", "close"), ("Volume", "volume")):
+            if col in out.columns:
+                out.loc[rows, col] = float(b.loc[s, src])
+    out.attrs["unpriced_sessions"] = missing
+    return out

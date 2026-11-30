@@ -230,7 +230,8 @@ jobs:
           opt results/sentiment_forward.jsonl   # weekly market-sentiment reading; research only
           opt results/degenerate_stops.json      # degenerate-stop guard record, written every scan (amendment 2026-11-17)
           opt results/stop_record_weekly.json    # engine stop / exit trigger / fill per trade (PR #216), written every scan
-          opt results/ca_events.jsonl           # GENUINE_MOVE hold releases (live) + corporate-action audit, append-only
+          opt results/ca_events.jsonl           # GENUINE_MOVE hold releases (live) + corporate-action audit (shadow), append-only
+          opt results/ca_shadow.json            # corporate-action engine per-scan summary, read by scan health
           opt diagnostics/research/benchmarks/tri/nifty_midcap150_momentum_50_tri.csv   # benchmark TRI top-up
           opt diagnostics/research/benchmarks/tri/nifty_midcap_150_tri.csv              # Research benchmark (cron top-up)
           opt results/call_tranches.json                                                # call-record tranches (owner 2026-11-29)

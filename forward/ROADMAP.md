@@ -1,0 +1,65 @@
+# Nifty Satvik — roadmap (the living plan)
+
+**How to use this file.** Every task's goal line names the roadmap item it serves, and the PR that does the work updates
+that item's status here, in the same PR. Status: **TODO** · **IN PROGRESS** · **DONE** · **BLOCKED**. Links are to the PRs
+that moved the item. Created 2026-11-30 from the owner's plan; statuses filled from PRs #209–#232 (merged) and #225 (open).
+
+The mission, the verification rules and the live-change go-ahead rule are in [`CLAUDE.md`](../CLAUDE.md). Nothing here
+changes live behaviour by being written down: each live change still needs the owner's explicit go-ahead.
+
+---
+
+## Systems
+
+| # | system | scope | status | PRs |
+|---|---|---|---|---|
+| 1 | **Data platform** | exchange-first prices, corporate-action engine, XBRL, events, membership, surveillance, benchmarks, calendar, two-source checks, freshness alarms | **IN PROGRESS** | NSE XBRL results [#217](https://github.com/kreeshpatel/nifty-satvik/pull/217); Phase 0 panels and events [#218](https://github.com/kreeshpatel/nifty-satvik/pull/218), [#219](https://github.com/kreeshpatel/nifty-satvik/pull/219); readiness audit v2 [#213](https://github.com/kreeshpatel/nifty-satvik/pull/213); stop record [#216](https://github.com/kreeshpatel/nifty-satvik/pull/216), [#223](https://github.com/kreeshpatel/nifty-satvik/pull/223); bhavcopy feed and CA engine (shadow) [#225](https://github.com/kreeshpatel/nifty-satvik/pull/225); GENUINE_MOVE release live [#226](https://github.com/kreeshpatel/nifty-satvik/pull/226), [#227](https://github.com/kreeshpatel/nifty-satvik/pull/227); APLAPOLLO review [#224](https://github.com/kreeshpatel/nifty-satvik/pull/224) |
+| 2 | **Research lab** | measurement harness, replicas, artifact checks, the exploration lane | **IN PROGRESS** | research record [#220](https://github.com/kreeshpatel/nifty-satvik/pull/220); sizing/stop stress [#211](https://github.com/kreeshpatel/nifty-satvik/pull/211); robustness and diversification [#231](https://github.com/kreeshpatel/nifty-satvik/pull/231); renamed-ticker check in verify-before-report [#230](https://github.com/kreeshpatel/nifty-satvik/pull/230); exploration-lane draft in the January pack [#221](https://github.com/kreeshpatel/nifty-satvik/pull/221) |
+| 3 | **Alpha model** | company engine 0153 (L1 earnings trend, L5 crash risk, L2/L3 surprise and seasonality, L4 spill-over) | **IN PROGRESS** (Phase 0 done; pre-registration awaits signature in January) | [#218](https://github.com/kreeshpatel/nifty-satvik/pull/218), [#219](https://github.com/kreeshpatel/nifty-satvik/pull/219), [#221](https://github.com/kreeshpatel/nifty-satvik/pull/221) |
+| 4 | **Sizing engine** | size = min(risk budget / stop distance, 20% notional cap, liquidity cap, cluster headroom) × confidence in edge | **TODO** | measurement inputs: [#211](https://github.com/kreeshpatel/nifty-satvik/pull/211), [#231](https://github.com/kreeshpatel/nifty-satvik/pull/231) |
+| 5 | **Portfolio constructor** | 20–30 names, cluster/sector caps, hysteresis, tax-aware selling, arbitrage cash | **TODO** | tax inputs: [#212](https://github.com/kreeshpatel/nifty-satvik/pull/212), [#214](https://github.com/kreeshpatel/nifty-satvik/pull/214), [#215](https://github.com/kreeshpatel/nifty-satvik/pull/215); 60/40 forward record [#219](https://github.com/kreeshpatel/nifty-satvik/pull/219) |
+| 6 | **Risk manager** | minimum stop distance in ATR, gap-risk budget, drawdown governor 0154, exposure share by p95 drawdown | **IN PROGRESS** (degenerate-stop guard live) | [#209](https://github.com/kreeshpatel/nifty-satvik/pull/209), [#210](https://github.com/kreeshpatel/nifty-satvik/pull/210) |
+| 7 | **Execution** | buy-zone orders, pre-trade surveillance / T2T / price-limit checks, broker API with fill capture, slippage tracking | **TODO** | — |
+| 8 | **Accounting & tax** | lot-level tax, statutory charges, trade-accounting standard, after-tax NAV | **IN PROGRESS** | tax lot engine [#212](https://github.com/kreeshpatel/nifty-satvik/pull/212); trade-accounting standard and ₹10L book [#229](https://github.com/kreeshpatel/nifty-satvik/pull/229); issued-calls record [#222](https://github.com/kreeshpatel/nifty-satvik/pull/222), [#232](https://github.com/kreeshpatel/nifty-satvik/pull/232) |
+| 9 | **Monitoring** | cloud scheduling, no laptop dependency, scan health | **IN PROGRESS** (scan health exists; some scheduled checks still run on the laptop) | committed-output check [#223](https://github.com/kreeshpatel/nifty-satvik/pull/223); stop-record health line [#216](https://github.com/kreeshpatel/nifty-satvik/pull/216) |
+| 10 | **Governance** | owner approval enforced by branch protection / CODEOWNERS, one orchestrating session, zero tolerated red tests | **IN PROGRESS** (rule written; not yet enforced by GitHub) | live-change go-ahead rule [#228](https://github.com/kreeshpatel/nifty-satvik/pull/228) |
+| 11 | **Member product & compliance** | the SEBI Research Analyst question with a lawyer before any paid calls | **TODO** (owner) | Research and portfolio pages [#229](https://github.com/kreeshpatel/nifty-satvik/pull/229), [#232](https://github.com/kreeshpatel/nifty-satvik/pull/232) |
+
+---
+
+## P0 — now
+
+| item | owner of the action | status | PRs / notes |
+|---|---|---|---|
+| SEBI Research Analyst question to a lawyer | owner | **TODO** | needed before any paid calls (system 11) |
+| Branch protection + CODEOWNERS on live paths | owner (repo settings) + Claude (CODEOWNERS file) | **TODO** | today the rule is prose only ([#228](https://github.com/kreeshpatel/nifty-satvik/pull/228)); #222 was merged from outside the working sessions on 2026-11-29 |
+| Fix the 3 failing `test_scheduler_health` tests | Claude | **TODO** | zero tolerated red tests (system 10) |
+| Confirm pre-trade checks refuse ASM/GSM, trade-to-trade and price-limit-locked names | Claude | **TODO** | system 7 |
+| Move scheduled checks off the laptop | Claude + owner | **TODO** | the TECHM 2026-12-01 confirm task is a laptop scheduled task (system 9) |
+
+## P1 — before January
+
+| item | status | PRs / notes |
+|---|---|---|
+| Exchange prices as the primary source (own plan; live-behaviour decision) | **TODO** | bhavcopy feed in [#225](https://github.com/kreeshpatel/nifty-satvik/pull/225); vendor vs exchange: only TECHM was > 1% off in 2026-11-17..27 |
+| Corporate-action engine: 4 clean shadow weeks | **IN PROGRESS** | [#225](https://github.com/kreeshpatel/nifty-satvik/pull/225) merged in SHADOW mode 2026-11-30 (replay recall 99.64%, 0 false auto-applies; PROVISIONAL off); shadow week 1 = the 2026-12-05 scan, auto only on the owner's word at the January review; GENUINE_MOVE release live [#226](https://github.com/kreeshpatel/nifty-satvik/pull/226) + [#227](https://github.com/kreeshpatel/nifty-satvik/pull/227); TECHM 1:1 bonus confirmed and restated [#235](https://github.com/kreeshpatel/nifty-satvik/pull/235) |
+| Sizing-gap measurement: risk-based vs fixed ₹2L on existing books, incl. finding 0131's trade-off | **TODO** | inputs in [#211](https://github.com/kreeshpatel/nifty-satvik/pull/211), [#231](https://github.com/kreeshpatel/nifty-satvik/pull/231) |
+| Cluster-concentration measurement with the PIT peer clusters | **TODO** | clusters built in Phase 0 [#218](https://github.com/kreeshpatel/nifty-satvik/pull/218) |
+| TRI feed, holiday calendar 2027, dividends automated | **IN PROGRESS** | holiday calendar: NSE had not published 2027 on 2026-11-28; scan health goes AMBER from 2026-12-01 |
+
+## P2 — January to March (pre-registered)
+
+| item | status | PRs / notes |
+|---|---|---|
+| Company engine L1, L5, L2/L3, L4 | **BLOCKED** (pre-registration 0153 awaits the owner's signature at the January review) | [#218](https://github.com/kreeshpatel/nifty-satvik/pull/218), [#221](https://github.com/kreeshpatel/nifty-satvik/pull/221) |
+| Sizing engine and drawdown governor as trials | **TODO** | |
+| Fill-band and minimum-stop questions | **TODO** | |
+| Statutory charges into the engine | **TODO** | |
+
+## P3 — before real money
+
+| item | status | PRs / notes |
+|---|---|---|
+| Broker integration with fill capture | **TODO** | system 7 |
+| 26 weeks of paper on the final design | **TODO** | |
+| After-tax comparison vs 60/40 at a quarterly review | **IN PROGRESS** (the 60/40 forward record has run since 2026-11-27) | [#219](https://github.com/kreeshpatel/nifty-satvik/pull/219), [#221](https://github.com/kreeshpatel/nifty-satvik/pull/221) |

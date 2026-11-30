@@ -1,0 +1,83 @@
+{
+ "window": [
+  "2019-01-01",
+  "2026-06-24"
+ ],
+ "hold_candidates": 5537,
+ "rule_226": {
+  "released": 3435,
+  "wrongly_released_real_corporate_actions": 26,
+  "wrong_list": [
+   "4THDIM 2023-01-23 Face Value Split (Sub-Division) - From Rs 10/- Per",
+   "AMIORG 2025-04-25 Face Value Split (Sub-Division) - From Rs 10/- Per",
+   "CENTURYTEX 2019-10-11 Demerger",
+   "COSMOFILMS 2022-06-16 Bonus 1:2",
+   "EXCEL 2022-09-28 Face Value Split (Sub-Division) - From Rs 10/- Per",
+   "FAIRCHEM 2020-08-21 Demerger",
+   "GODHA 2022-01-20 Bonus 1:1",
+   "GODHA 2022-03-24 Face Value Split (Sub-Division) - From Rs 10/- Per",
+   "GUJGASLTD 2019-01-15 Face Value Split (Sub-Division) - From Rs 10/- Per",
+   "HSIL 2019-08-19 Demerger",
+   "INFIBEAM 2021-03-18 Bonus 1:1",
+   "INFIBEAM 2022-03-14 Bonus 1:1",
+   "INFIBEAM 2025-06-26 Rights 67:267 @ Premium Rs 9/-",
+   "KARDA 2020-07-02 Face Value Split (Sub-Division) - From Rs 10/- Per",
+   "KARDA 2021-08-12 Bonus 4:1",
+   "KBCGLOBAL 2025-04-04 Bonus 1:1",
+   "KPIT 2019-01-24 Composite Scheme Of Arrangement",
+   "MINDAIND 2022-07-07 Bonus 1:1",
+   "MOTHERSUMI 2022-01-14 Demerger",
+   "NXTDIGITAL 2022-11-22 Demerger",
+   "SONAMCLOCK 2022-07-14 Bonus 1:1",
+   "SUVENPHAR 2020-09-25 Bonus 1:1",
+   "TATAMOTORS 2025-10-14 Demerger",
+   "TIDEWATER 2021-07-26 Face Value Split (Sub-Division) - From Rs 5/- Per ",
+   "TIPSINDLTD 2023-04-21 Face Value Split (Sub-Division) - From Rs 10/- Per",
+   "YAARI 2022-09-01 Demerger"
+  ],
+  "near_event_within_30_sessions": 15,
+  "near_list": [
+   "AJOONI 2022-09-21",
+   "ARCHIDPLY 2020-03-23",
+   "BANCOINDIA 2025-02-10",
+   "BHARATRAS 2026-01-20",
+   "DEVIT 2022-12-23",
+   "HINDPETRO 2024-06-04",
+   "IIFL 2024-03-05",
+   "IIFL 2024-03-06",
+   "JETFREIGHT 2023-02-14",
+   "LIBAS 2021-08-23",
+   "OSWALSEEDS 2024-03-13",
+   "RAJMET 2023-01-04",
+   "RMDRIP 2026-02-25",
+   "RMDRIP 2026-02-26",
+   "SRPL 2023-08-25"
+  ]
+ },
+ "rule_227": {
+  "released": 3407,
+  "wrongly_released_real_corporate_actions": 0,
+  "wrong_list": [],
+  "near_event_within_30_sessions": 15,
+  "near_list": [
+   "AJOONI 2022-09-21",
+   "ARCHIDPLY 2020-03-23",
+   "BANCOINDIA 2025-02-10",
+   "BHARATRAS 2026-01-20",
+   "DEVIT 2022-12-23",
+   "HINDPETRO 2024-06-04",
+   "IIFL 2024-03-05",
+   "IIFL 2024-03-06",
+   "JETFREIGHT 2023-02-14",
+   "LIBAS 2021-08-23",
+   "OSWALSEEDS 2024-03-13",
+   "RAJMET 2023-01-04",
+   "RMDRIP 2026-02-25",
+   "RMDRIP 2026-02-26",
+   "SRPL 2023-08-25"
+  ]
+ },
+ "monotonic_227_subset_of_226": true,
+ "released_by_226_not_227": 28,
+ "released_by_227_not_226": []
+}

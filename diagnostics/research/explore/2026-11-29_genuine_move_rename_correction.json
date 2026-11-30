@@ -1,0 +1,10 @@
+{
+ "correction": "The claim '0 of 3,573 GENUINE_MOVE releases were real corporate actions' (PR #225 and #226 descriptions, 2026-11-29) was wrong. Its check matched announcements by NSE's CURRENT ticker; NSE reports events under the current ticker (HEG's 2026-09-07 demerger is listed as HEGAM, renamed 2026-09-22). With announcements mapped to the ticker in force on the ex-date (NSE symbolchange.csv), the listing-only rule as merged in #226 would have released 26 drop days that WERE the corporate action (the event on the drop session). With the rename/exchange-record fix (PR #227) the count is 0.",
+ "releases_listing_only_current_tickers": 3573,
+ "releases_with_point_in_time_tickers": 3547,
+ "wrongly_released_by_the_826_rule_unique_symbol_days": 26,
+ "examples": ["TATAMOTORS 2025-10-14 Demerger", "MOTHERSUMI 2022-01-14 Demerger", "CENTURYTEX 2019-10-11 Demerger", "HSIL 2019-08-19 Demerger", "NXTDIGITAL 2022-11-22 Demerger", "KPIT 2019-01-24 Composite Scheme", "INFIBEAM 2021-03-18 Bonus 1:1", "TIDEWATER 2021-07-26 Bonus 1:1 + FV split", "GUJGASLTD 2019-01-15 FV split", "MINDAIND 2022-07-07 Bonus 1:1"],
+ "share_count_events_on_renamed_tickers_2019_2026": 48,
+ "with_fix_pr_227_wrongly_released": 0,
+ "replay_effect": "observable bonus/split events 536 -> 553 (unobservable 24 -> 7); recall 551/553 = 99.64% (2021-26: 498/500 = 99.60%), 0 false AUTO_APPLY"
+}
