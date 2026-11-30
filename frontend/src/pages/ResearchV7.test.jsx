@@ -89,8 +89,11 @@ test('recovery line beside the curve drawdown, the explainer, and the owner tax 
   mockBook = { data: { ...BOOK, tax_fy: { fy: 'FY2026-27', stcl: 111292, stcg: 0, ltcl: 0, ltcg: 0, stcl_available: 111292, ltcl_available: 0,
     tax_value_if_offset: 23149, tax_saved_this_fy: 0, rates: { stcg: 0.2, ltcg: 0.125, cess: 0.04 }, exit_unknown: ['X'], source: 's', caveat: 'CONFIRM WITH CA.' } } };
   show();
-  expect(screen.getByTestId('curve-dd').textContent).toMatch(/Recovery needed: \+\d+\.\d%/);
-  expect(screen.getByRole('table', { name: 'Gain needed to recover from a drawdown' }).textContent).toContain('+11.1%');
+  // the call-record curve is in R: drawdown in R, no % drawdown and no recovery line (owner 2026-11-30)
+  const dd = screen.getByTestId('curve-dd').textContent;
+  expect(dd).toContain(`max drawdown ${RECORD.r_curve.max_dd_r < 0 ? '−' : ''}${Math.abs(RECORD.r_curve.max_dd_r).toFixed(1)}R`);
+  expect(dd).not.toMatch(/Recovery needed|%/);
+  expect(screen.getByRole('region', { name: 'Benchmarks' }).textContent).toContain('Benchmarks, not comparable in R');
   expect(screen.getByTestId('tax-caveat').textContent).toBe('Paper book, illustrative: your actual tax position depends on your real trades and gains. CONFIRM WITH CA.');
   expect(screen.getByTestId('tax-fy').textContent).toContain('₹23,149');
 });

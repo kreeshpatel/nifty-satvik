@@ -273,6 +273,62 @@
     ],
     "sector_note": "sector is a static label (config.py SECTOR_MAP), not point-in-time"
   },
+  "r_curve": {
+    "start": "2026-07-27",
+    "points": [
+      {
+        "date": "2026-07-27",
+        "r": 0.0
+      },
+      {
+        "date": "2026-08-03",
+        "r": -0.818
+      },
+      {
+        "date": "2026-08-17",
+        "r": -2.718
+      },
+      {
+        "date": "2026-08-24",
+        "r": -5.494
+      },
+      {
+        "date": "2026-09-15",
+        "r": -7.383
+      },
+      {
+        "date": "2026-09-28",
+        "r": -15.415
+      },
+      {
+        "date": "2026-10-05",
+        "r": -24.031
+      },
+      {
+        "date": "2026-10-12",
+        "r": -28.198
+      },
+      {
+        "date": "2026-10-19",
+        "r": -30.475
+      },
+      {
+        "date": "2026-10-26",
+        "r": -33.085
+      },
+      {
+        "date": "2026-11-27",
+        "r": -11.909,
+        "marked": true
+      }
+    ],
+    "max_dd_r": -33.085,
+    "current_dd_r": -11.909,
+    "final_r": -11.909,
+    "n_closed": 22,
+    "n_open": 15,
+    "method": "cumulative net R, equal risk per call: closed at final net R on the exit date, open marked at the latest close on the as-of date; corporate-action-pending calls left out"
+  },
   "equity_curve": {
     "start": "2026-07-27",
     "record": [

@@ -55,7 +55,9 @@ def _integrity(sig: dict) -> str:
         return "QUARANTINED"
     if not (e > 0 and s > 0 and e > s):
         return "QUARANTINED"
-    lo, hi = sig.get("entry_low"), sig.get("entry_high")
+    # the card's BUY band (owner 2026-11-30); entry_low/high is the signal-week candle. Older cards: entry..entry_high
+    lo = sig.get("buy_zone_low") if sig.get("buy_zone_low") is not None else sig.get("entry")
+    hi = sig.get("buy_zone_high") if sig.get("buy_zone_high") is not None else sig.get("entry_high")
     if lo is not None and hi is not None:
         try:
             if not (float(lo) > 0 and float(hi) >= float(lo)):
@@ -112,6 +114,9 @@ def get_snapshot(db, signal_id: str) -> dict | None:
         "signal_id": row.signal_id, "ticker": row.ticker, "signal_date": row.signal_date,
         "entry": row.entry, "stop": row.stop, "target": row.target,
         "entry_low": row.entry_low, "entry_high": row.entry_high,
+        # the buy band a member is shown: entry (= the card's buy_zone_low) up to entry_high (the fill ceiling);
+        # the frozen row has no buy-zone columns, and entry_low (the candle low, = the stop) is not a buy price
+        "buy_band": [row.entry, row.entry_high] if row.entry_high is not None else [row.entry, row.entry],
         "exit_plan": json.loads(row.exit_plan_json) if row.exit_plan_json else None,
         "actionability": row.actionability, "generated_at": row.generated_at,
         "status": row.status, "content_hash": row.content_hash, "prev_hash": row.prev_hash,

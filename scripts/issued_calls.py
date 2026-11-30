@@ -446,6 +446,7 @@ def build_record(snapshots, ledger, as_of, prior_rows=None, bench_6040=None, tra
                        "engine_cost_model": "scripts/run_bhanushali_sixstep.py:_cost_leg"},
         "accounting_summary": CM.accounting_summary(rows),
         "breakdowns": CM.breakdowns(rows),
+        "r_curve": CM.r_curve(rows, as_of),
         "equity_curve": CM.daily_curve(rows, tr_by_id, as_of, tri, bench_6040 or [])
                         or {**CM.equity_curve(rows, as_of, tri, bench_6040 or []), "daily": False},
         "rows": rows,

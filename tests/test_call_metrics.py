@@ -102,3 +102,15 @@ def test_loss_overshoot_is_measured_from_the_closed_losses():
     assert o["overshoot_r"] == round(-1.0 - o["avg_loss_r"], 3)
     assert o["n_stop_exits"] == 2 and o["avg_stop_exit_r"] == -1.3 and o["stop_gap_cost_r"] == 0.3
     assert CM.loss_overshoot([])["overshoot_r"] is None
+
+
+def test_r_curve_is_cumulative_net_r_with_drawdown_in_r():
+    rows = [dict(state="EXITED", entry_date="2026-11-02", exit_date="2026-11-06", r_net=-1.0),
+            dict(state="EXITED", entry_date="2026-11-02", exit_date="2026-11-09", r_net=2.5),
+            dict(state="EXITED", entry_date="2026-11-03", exit_date="2026-11-10", r_net=-1.5),
+            dict(state="FILLED", entry_date="2026-11-04", r_net=0.5),
+            dict(state="FILLED", entry_date="2026-11-04", r_net=9.0, corporate_action_pending=True)]
+    c = CM.r_curve(rows, "2026-11-13")
+    assert [p["r"] for p in c["points"]] == [0.0, -1.0, 1.5, 0.0, 0.5]
+    assert c["max_dd_r"] == -1.5 and c["current_dd_r"] == -1.0 and c["n_closed"] == 3 and c["n_open"] == 1
+    assert CM.r_curve([], "2026-11-13")["points"] == []

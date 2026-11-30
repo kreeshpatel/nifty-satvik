@@ -7,7 +7,6 @@
  */
 import { useMemo } from 'react';
 import LwChart from '@/components/charts/LwChart';
-import { RecoveryNote, RecoveryExplainer } from '@/components/shared/Recovery';
 
 const BIN = 0.5;
 
@@ -59,33 +58,52 @@ const css = (v, f) => (typeof window === 'undefined' ? f : getComputedStyle(docu
 const uniq = (pts) => Object.values(Object.fromEntries((pts || []).map((p) => [p.date, { time: p.date, value: p.value }])))
   .sort((a, b) => (a.time < b.time ? -1 : 1));
 
-/** Max and current drawdown of an indexed curve, in percent (negative or 0). */
+/** Max and current drawdown of an indexed curve, in percent (negative or 0). Used for capital books only. */
 export function drawdowns(points) {
   let peak = -Infinity, max = 0, now = 0;
   (points || []).forEach((p) => { peak = Math.max(peak, p.value); now = (p.value / peak - 1) * 100; max = Math.min(max, now); });
   return { max, now };
 }
 
-export function RecordCurve({ curve }) {
-  const series = useMemo(() => {
-    if (!curve?.record?.length) return [];
-    return [
-      { type: 'line', title: 'Call record', data: uniq(curve.record), color: css('--acc', '#F0B429') },
-      ...(curve.tri?.length ? [{ type: 'line', title: 'Midcap 150 TRI', data: uniq(curve.tri), color: css('--ink-3', '#7A8494'), width: 1 }] : []),
-      ...(curve.bench_6040?.length ? [{ type: 'line', title: '60/40', data: uniq(curve.bench_6040), color: css('--up', '#20C4A0'), width: 1, dashed: true }] : []),
-    ];
-  }, [curve]);
+const rTxt = (v) => (v == null ? '—' : `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(1)}R`);
+
+/**
+ * The call record in R (owner 2026-11-30): cumulative net R, equal risk per call. Not a rupee NAV: the call record
+ * holds every card at ₹2L, often 15+ at once, so a ₹10L base overstated its swings.
+ */
+export function RCurve({ curve }) {
+  const series = useMemo(() => (curve?.points?.length
+    ? [{ type: 'line', title: 'Call record, cumulative net R', color: css('--acc', '#F0B429'),
+        data: Object.values(Object.fromEntries(curve.points.map((p) => [p.date, { time: p.date, value: p.r }]))).sort((x, y) => (x.time < y.time ? -1 : 1)) }]
+    : []), [curve]);
   if (!series.length) return <p className="d7-empty">No filled calls yet.</p>;
-  const dd = drawdowns(curve.record);
   return (
     <figure className="d7-fig">
-      <p className="d7-sub2" data-testid="curve-dd">Max drawdown <b data-num>{dd.max.toFixed(1)}%</b> <RecoveryNote drawdownPct={dd.max} /> · from peak now <b data-num>{dd.now.toFixed(1)}%</b> <RecoveryNote drawdownPct={dd.now} /></p>
-      <LwChart series={series} height={220} label="Call record at engine sizing versus the Nifty Midcap 150 TRI and the 60/40 forward record, indexed to 100" priceFormat={{ type: 'price', precision: 1, minMove: 0.1 }} />
+      <p className="d7-sub2" data-testid="curve-dd">Cumulative <b data-num>{rTxt(curve.final_r)}</b> · max drawdown <b data-num>{rTxt(curve.max_dd_r)}</b> · from peak now <b data-num>{rTxt(curve.current_dd_r)}</b> · {curve.n_closed} closed, {curve.n_open} open (marked)</p>
+      <LwChart series={series} height={220} label="Call record: cumulative net R, equal risk per call" priceFormat={{ type: 'price', precision: 1, minMove: 0.1 }} />
       <figcaption className="d7-sub2">
-        Indexed to 100 at the first call’s entry. {curve.daily ? `Marked daily (closes: ${(curve.close_sources || []).join(', ')}; panel = labelled fallback when NSE refused)` : 'Steps at each exit; open calls marked at the latest close (daily marks start with the 5 Dec 2026 scan)'}; uncapped on a ₹10L base.
-        TRI through {curve.tri_through || '—'}. 60/40 forward record only from its own start{curve.bench_6040_start ? ` (${curve.bench_6040_start})` : ''}, at the call record’s level that day.
+        In R, not rupees: the call record holds every card at ₹2L, often 15 or more at once, so a ₹10L base overstated its swings.
+        Closed calls at their final net R on the exit date; open calls marked at the latest close.
       </figcaption>
-      <RecoveryExplainer />
+    </figure>
+  );
+}
+
+/** Benchmarks on their own axis, indexed to 100 — they are capital returns and cannot be compared with R. */
+export function BenchmarksPanel({ curve }) {
+  const series = useMemo(() => {
+    if (!curve) return [];
+    const re = (pts) => { const b = pts?.[0]?.value; return b ? pts.map((p) => ({ date: p.date, value: (p.value / b) * 100 })) : []; };
+    return [
+      ...(curve.tri?.length ? [{ type: 'line', title: 'Midcap 150 TRI', data: uniq(re(curve.tri)), color: css('--ink-3', '#7A8494'), width: 1 }] : []),
+      ...(curve.bench_6040?.length ? [{ type: 'line', title: '60/40 forward', data: uniq(re(curve.bench_6040)), color: css('--up', '#20C4A0'), width: 1, dashed: true }] : []),
+    ];
+  }, [curve]);
+  if (!series.length) return <p className="d7-empty">No benchmark data yet.</p>;
+  return (
+    <figure className="d7-fig">
+      <LwChart series={series} height={140} label="Benchmarks indexed to 100: Nifty Midcap 150 TRI and the 60/40 forward record" priceFormat={{ type: 'price', precision: 1, minMove: 0.1 }} />
+      <figcaption className="d7-sub2">Benchmarks, not comparable in R. Each line = 100 at its own first point: the TRI from the first call’s entry (through {curve.tri_through || '—'}), the 60/40 from its own start{curve.bench_6040_start ? ` (${curve.bench_6040_start})` : ''}.</figcaption>
     </figure>
   );
 }

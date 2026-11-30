@@ -472,3 +472,35 @@ def daily_curve(rows: list[dict], tranches: dict[str, dict], as_of: str, tri, be
             "bench_6040": b_pts, "bench_6040_start": b[0]["friday"] if b else None, "daily": True,
             "close_sources": src, "excluded_open_unrecorded": 0,
             "method": "daily: realised tranches net of engine costs + remaining shares at each close; Rs 10L base, uncapped"}
+
+
+def r_curve(rows: list[dict], as_of: str) -> dict:
+    """The call record's curve in R (owner 2026-11-30): cumulative NET R with equal risk per call. Closed calls add
+    their final net R on the exit date; open calls are marked at the latest close (their current net R) on the
+    as-of date. Corporate-action-pending calls are left out. A rupee NAV on a Rs 10L base overstated the swings:
+    the call record holds every card at Rs 2L, often 15+ at once, so the record is not a capital book."""
+    sc = [r for r in rows if r.get("state") in ("FILLED", "EXITED") and not r.get("corporate_action_pending")]
+    rv = lambda r: r.get("r_net") if r.get("r_net") is not None else r.get("r_now")  # noqa: E731
+    sc = [r for r in sc if rv(r) is not None]
+    if not sc:
+        return {"start": None, "points": [], "max_dd_r": None, "current_dd_r": None, "n_closed": 0, "n_open": 0}
+    start = min(r["entry_date"] for r in sc)
+    ev: dict[str, float] = {}
+    for r in sc:
+        if r["state"] == "EXITED":
+            d = r.get("exit_date") or as_of
+            ev[d] = ev.get(d, 0.0) + float(rv(r))
+    open_r = sum(float(rv(r)) for r in sc if r["state"] == "FILLED")
+    cum, pts = 0.0, [{"date": start, "r": 0.0}]
+    for d in sorted(ev):
+        cum += ev[d]
+        pts.append({"date": d, "r": round(cum, 3)})
+    pts.append({"date": as_of, "r": round(cum + open_r, 3), "marked": True})
+    peak, mdd = 0.0, 0.0
+    for p in pts:
+        peak = max(peak, p["r"]); mdd = min(mdd, p["r"] - peak)
+    return {"start": start, "points": pts, "max_dd_r": round(mdd, 3), "current_dd_r": round(pts[-1]["r"] - peak, 3),
+            "final_r": pts[-1]["r"], "n_closed": sum(r["state"] == "EXITED" for r in sc),
+            "n_open": sum(r["state"] == "FILLED" for r in sc),
+            "method": "cumulative net R, equal risk per call: closed at final net R on the exit date, open marked at the "
+                      "latest close on the as-of date; corporate-action-pending calls left out"}

@@ -19,7 +19,7 @@ import { Link } from 'react-router-dom';
 import useIssuedCalls from '@/hooks/queries/useIssuedCalls';
 import useBook10l from '@/hooks/queries/useBook10l';
 import { ThisWeekCalls, CallRecordPanel, Book10lPanel, StatusChips, Definitions } from '@/components/research/ResearchBlocks';
-import { RDistribution, RecordCurve, Breakdowns } from '@/components/research/ResearchCharts';
+import { RDistribution, RCurve, BenchmarksPanel, Breakdowns } from '@/components/research/ResearchCharts';
 import { DISCLAIMER } from '@/lib/signalCopy';
 import { STATE, FILTERS, outcome, returnCell, summarize, sortRows, matchesFilter, bookLabel, unrecordedExits, statusChips, thisWeek } from '@/lib/issuedCalls';
 import '@/styles/dashboard-v5.css';
@@ -115,10 +115,14 @@ export default function ResearchV7() {
           <RDistribution rows={rows} />
         </section>
         <section className="d7-panel" aria-labelledby="curve-h">
-          <header className="d7-panel-head"><h2 id="curve-h">Call record at engine sizing</h2><span className="d7-panel-meta">vs Midcap 150 TRI and 60/40, = 100 at the first entry</span></header>
-          <RecordCurve curve={q.data?.equity_curve} />
+          <header className="d7-panel-head"><h2 id="curve-h">Call record in R</h2><span className="d7-panel-meta">cumulative net R, equal risk per call</span></header>
+          <RCurve curve={q.data?.r_curve} />
         </section>
       </div>
+      <section className="d7-panel d7-bench-panel" aria-labelledby="bm-h">
+        <header className="d7-panel-head"><h2 id="bm-h">Benchmarks</h2><span className="d7-panel-meta">indexed to 100 · not comparable in R</span></header>
+        <BenchmarksPanel curve={q.data?.equity_curve} />
+      </section>
 
       <section className="d7-panel" aria-labelledby="calls-h">
         <header className="d7-panel-head">
