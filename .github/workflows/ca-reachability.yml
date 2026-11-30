@@ -1,0 +1,21 @@
+name: ca-reachability-probe
+# Owner request 2026-11-29: can a GitHub Actions runner reach the corporate-action engine's sources?
+# Read-only probe; no secrets; no commit. Runs on demand and on a push to the ca-engine branch that edits it.
+on:
+  workflow_dispatch:
+  push:
+    branches: [prod-fix/ca-engine]
+    paths: [".github/workflows/ca-reachability.yml", "scripts/ca_reachability_probe.py"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests yfinance
+      - run: python scripts/ca_reachability_probe.py

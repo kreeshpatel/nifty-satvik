@@ -1,6 +1,10 @@
 {
-  "_doc": "Corporate-action engine policy, owner-editable. genuine_move_release: live | shadow | off. LIVE from 2026-11-29 by owner decision (nq/data/genuine_move.py): a held position's corporate-action hold is released automatically when the vendor fell more than 15% close-to-close, the vendor and NSE bhavcopy closes agree within 1%, and no share-count-changing event is announced within 10 sessions. Everything else in the corporate-action engine (PR #225) stays SHADOW.",
+  "_doc": "Corporate-action engine policy (nq/data/ca_engine.py, nq/data/genuine_move.py). Owner-editable. mode: off | shadow | auto - SHADOW decides and logs to results/ca_events.jsonl and applies nothing; only the owner switches to auto (decision 2026-11-29: at the January 2027 review). genuine_move_release: live | shadow | off - LIVE from 2026-11-29 (PR #226): a corporate-action hold is released automatically when the vendor fell more than 15% close-to-close, the vendor and NSE bhavcopy closes agree within 1%, and no share-count-changing event is announced within 10 sessions.",
   "genuine_move_release": "live",
   "mode": "shadow",
-  "provisional": false
+  "auto_apply": true,
+  "provisional": false,
+  "_provisional_doc": "OFF by evidence (2026-11-29): NSE files publish no adjusted factor, so PROVISIONAL would rest on the raw ex-date gap alone; the 2019-2026 replay gave 1,558 false positives on that path. With both announcement sources down the engine HOLDs instead. Owner decision.",
+  "vendor_error_quarantine": true,
+  "dividend_credit": true
 }

@@ -1,0 +1,73 @@
+{
+ "holds_total": 350,
+ "listing_extension": "listing 1501 rows; bc file 106/112 PR zips, 1458 EQ rows",
+ "by_period": {
+  "live_record_2026H2": {
+   "holds": 27,
+   "months": 4.83,
+   "exposed_held": 1,
+   "exposed_carded": 0,
+   "owner_questions_per_month": 0.207,
+   "exposed_by_year": {
+    "2026": 1
+   },
+   "exposed_by_kind": {
+    "DEMERGER": 1
+   },
+   "all_by_year": {
+    "2026": 27
+   },
+   "all_by_kind": {
+    "DEMERGER": 7,
+    "RIGHTS": 18,
+    "SCHEME": 2
+   }
+  },
+  "not_countable_2024H2_2026H1": {
+   "holds": 128,
+   "months": 24.0,
+   "exposed_held": 0,
+   "exposed_carded": 0,
+   "owner_questions_per_month": 0.0,
+   "exposed_by_year": {},
+   "exposed_by_kind": {},
+   "all_by_year": {
+    "2024": 33,
+    "2025": 73,
+    "2026": 22
+   },
+   "all_by_kind": {
+    "DEMERGER": 28,
+    "RIGHTS": 99,
+    "SCHEME": 1
+   }
+  },
+  "proxy_backtest_2019_2024H1": {
+   "holds": 195,
+   "months": 66.0,
+   "exposed_held": 0,
+   "exposed_carded": 0,
+   "owner_questions_per_month": 0.0,
+   "exposed_by_year": {},
+   "exposed_by_kind": {},
+   "all_by_year": {
+    "2019": 27,
+    "2020": 31,
+    "2021": 29,
+    "2022": 35,
+    "2023": 44,
+    "2024": 29
+   },
+   "all_by_kind": {
+    "BONUS": 2,
+    "CAPITAL_REDUCTION": 1,
+    "DEMERGER": 55,
+    "RIGHTS": 132,
+    "SCHEME": 5
+   }
+  }
+ },
+ "exposed_list": [
+  "HEG 2026-09-07 DEMERGER (held): Demerger"
+ ]
+}
