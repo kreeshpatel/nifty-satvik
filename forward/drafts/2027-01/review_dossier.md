@@ -68,6 +68,7 @@ deflated verdict does not change: t 0.44 is far from 3.57.
 | After-tax CAGR standalone, 2019-03..2024-06, open positions taxed by their own holding period | **18.57%** (was 18.82%) | [measured] `diagnostics/research/explore/2026-11-19_after_tax_frontier.json`, `step2_swing_fix` |
 | Live stops = backtested stops | same rule in code (`scripts/run_bhanushali_cron.py:596` → `_record_stop` at `:332`) | [measured] `diagnostics/research/explore/2026-11-19_stop_conformance_and_fall_discriminator.md`, Part 1 |
 | Stop domain | **closed for this book by owner rule (screen #25 bound)**, §6 | same file |
+| Start-date sensitivity | The swing engine started in 2017 scores **Sharpe 1.70** on 2019–2024, against the live book's **1.03** on the same dates (PR #231). The 5-seat book's results are dominated by path, which supports paper-only. | [measured] `diagnostics/research/explore/2026-11-29_robustness_diversification.json`, `part2_is_oos` |
 
 The swing permutation p uses the placebos that failed the Amendment 1 baseline test, but the p-value is a different
 statistic: the share of placebo seeds whose Sharpe is at least the strategy's. Amendment 1's error sat in the baseline,
