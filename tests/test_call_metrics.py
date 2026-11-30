@@ -115,7 +115,33 @@ def test_r_curve_is_cumulative_net_r_with_drawdown_in_r():
     assert c["max_dd_r"] == -1.5 and c["current_dd_r"] == -1.0 and c["n_closed"] == 3 and c["n_open"] == 1
     # closed calls only: 0 -> -1.0 -> +1.5 -> 0.0 gives -1.5; the CA-pending open call is excluded and counted
     assert c["max_dd_closed_r"] == -1.5 and c["excluded_ca_pending"] == 1
+    assert c["closed_total_r"] == 0.0 and c["open_marked_r"] == 0.5
     late = CM.r_curve([dict(state="EXITED", entry_date="2026-11-02", exit_date="2026-11-06", r_net=-3.0),
                        dict(state="FILLED", entry_date="2026-11-02", r_net=5.0)], "2026-11-13")
     assert late["max_dd_closed_r"] == -3.0 and late["final_r"] == 2.0
     assert CM.r_curve([], "2026-11-13")["points"] == []
+
+
+
+def test_a_reviewed_hold_is_included_everywhere():
+    """Owner 2026-11-30: a hold reviewed as NOT a corporate action (data/corporate_action_reviews.csv, GENUINE_MOVE)
+    counts in every average, the histogram and the curve, even while the scan's ca_hold flag is still set."""
+    import issued_calls as IC
+    w1 = {"generated_at": "2026-11-13", "signals": [
+        dict(ticker="A", signal_date="2026-11-13", buy_window_until="2026-11-20", entry_low=90.0, entry_high=110.0, entry=100.0,
+             stop=90.0, target=120.0, ext_pct_over_sma44=10.0, tier="signal", status="FRESH", grade="A"),
+        dict(ticker="B", signal_date="2026-11-13", buy_window_until="2026-11-20", entry_low=90.0, entry_high=110.0, entry=100.0,
+             stop=90.0, target=120.0, ext_pct_over_sma44=10.0, tier="signal", status="FRESH", grade="A")]}
+    w2 = {"generated_at": "2026-11-27", "signals": [
+        {"ticker": "A", "status": "ACTIVE", "signal_date": "2026-11-16", "tier": "signal", "ca_hold": {"date": "2026-11-23", "leg": "close"}},
+        {"ticker": "B", "status": "ACTIVE", "signal_date": "2026-11-16", "tier": "signal", "ca_hold": {"date": "2026-11-19", "leg": "open"}}]}
+    led = [{"ticker": t, "signal_date": "2026-11-16", "status": "ACTIVE", "entry": 100.0, "current_price": 80.0,
+            "close_price": 80.0, "stop": 90.0} for t in ("A", "B")]
+    rows = {r["ticker"]: r for r in IC.build_rows([("w1", w1), ("w2", w2)], led, "2026-11-27",
+                                                    ca_pending=IC._ca_pending(w2), reviewed={("A", "2026-11-23")})}
+    assert rows["A"]["corporate_action_pending"] is False and rows["A"]["ca_hold_reviewed"]["verdict"] == "GENUINE_MOVE"
+    assert rows["B"]["corporate_action_pending"] is True
+    s = CM.risk_summary(list(rows.values()))
+    assert s["all"]["n"] == 1 and s["ca_pending_excluded"] == 1             # A counts, B (unresolved) does not
+    assert CM.r_curve(list(rows.values()), "2026-11-27")["n_open"] == 1
+    assert ("APLAPOLLO", "2026-11-23") in IC.load_reviewed()

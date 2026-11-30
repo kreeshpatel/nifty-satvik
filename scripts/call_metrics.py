@@ -504,7 +504,11 @@ def r_curve(rows: list[dict], as_of: str) -> dict:
     cpeak, cmdd = 0.0, 0.0
     for p in pts[:-1]:
         cpeak = max(cpeak, p["r"]); cmdd = min(cmdd, p["r"] - cpeak)
+    closed_total = sum(float(rv(r)) for r in sc if r["state"] == "EXITED")
     return {"start": start, "points": pts, "max_dd_r": round(mdd, 3), "max_dd_closed_r": round(cmdd, 3),
+            # owner 2026-11-30: NO drawdown is displayed until daily marks exist (both variants inherit the bias of
+            # closed losers on exit dates vs open calls on one date); the panel shows these two totals instead
+            "closed_total_r": round(closed_total, 3), "open_marked_r": round(open_r, 3),
             "excluded_ca_pending": sum(1 for r in rows if r.get("state") in ("FILLED", "EXITED") and r.get("corporate_action_pending")), "current_dd_r": round(pts[-1]["r"] - peak, 3),
             "final_r": pts[-1]["r"], "n_closed": sum(r["state"] == "EXITED" for r in sc),
             "n_open": sum(r["state"] == "FILLED" for r in sc),

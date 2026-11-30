@@ -89,11 +89,17 @@ test('recovery line beside the curve drawdown, the explainer, and the owner tax 
   mockBook = { data: { ...BOOK, tax_fy: { fy: 'FY2026-27', stcl: 111292, stcg: 0, ltcl: 0, ltcg: 0, stcl_available: 111292, ltcl_available: 0,
     tax_value_if_offset: 23149, tax_saved_this_fy: 0, rates: { stcg: 0.2, ltcg: 0.125, cess: 0.04 }, exit_unknown: ['X'], source: 's', caveat: 'CONFIRM WITH CA.' } } };
   show();
-  // the call-record curve is in R: drawdown in R, no % drawdown and no recovery line (owner 2026-11-30)
+  // the call-record panel shows NO drawdown until daily marks exist (owner 2026-11-30)
   const dd = screen.getByTestId('curve-dd').textContent;
-  expect(dd).toContain(`max drawdown (closed calls only) ${RECORD.r_curve.max_dd_closed_r < 0 ? '−' : ''}${Math.abs(RECORD.r_curve.max_dd_closed_r).toFixed(1)}R`);
-  expect(screen.getByTestId('curve-dd-note').textContent).toBe('Full drawdown with open calls marked daily from the 5 Dec 2026 scan.');
-  expect(screen.getByRole('region', { name: 'Call record in R' }).textContent).toContain('corporate-action-pending calls (APLAPOLLO, TECHM) left out');
+  const rc = RECORD.r_curve;
+  const f = (v) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(1)}R`;
+  expect(dd).toContain(`Closed calls: ${f(rc.closed_total_r)} total (n ${rc.n_closed})`);
+  expect(dd).toContain(`open calls marked: ${f(rc.open_marked_r)} (n ${rc.n_open})`);
+  expect(dd).toContain('drawdown appears once the 5 Dec 2026 scan supplies daily marks');
+  expect(dd).not.toMatch(/max drawdown|Recovery needed|%/);
+  expect(screen.queryByTestId('curve-dd-note')).toBeNull();
+  expect(screen.getByRole('region', { name: 'Benchmarks' }).textContent).toContain('Benchmarks, not comparable in R');
+  expect(screen.getByRole('region', { name: 'Call record in R' }).textContent).toContain('corporate-action-pending calls (TECHM) left out');
   expect(dd).not.toMatch(/Recovery needed|%/);
   expect(screen.getByRole('region', { name: 'Benchmarks' }).textContent).toContain('Benchmarks, not comparable in R');
   expect(screen.getByTestId('tax-caveat').textContent).toBe('Paper book, illustrative: your actual tax position depends on your real trades and gains. CONFIRM WITH CA.');
