@@ -651,7 +651,7 @@ def backtest(P, mem, *, cost_off: bool = False, ledger: list | None = None,
              event_log: list | None = None, entry_size_scale_by_week: dict | None = None,
              log_fills: bool = False,
              min_rr_at_fill: float | None = None, whole_shares: bool = False,
-             quarantine: dict | None = None):
+             quarantine: dict | None = None, pretrade_refusal=None):
     """W89's weekly engine with ONE change: fillable candidates are attempted strongest-CRS-first.
     start/return_state mirror W89's live kwargs (defaults preserve the 0094 run of record).
 
@@ -1338,6 +1338,13 @@ def backtest(P, mem, *, cost_off: bool = False, ledger: list | None = None,
                 continue
             if max_positions and len(op) >= max_positions:     # PHASE-3 sizing: hard concurrent-position cap
                 break
+            # LIVE PRE-TRADE REFUSALS (owner-approved live change 2026-12-02, `live_pretrade_refusal` in
+            # models/bhanushali_weekly/config.json; nq.data.surveillance.PretradeRefusal): no new entry under GSM, long-
+            # term ASM stage >= II or in the trade-to-trade segment, and no fill on a session that opens locked at the
+            # upper price limit. Sessions before the effective date are never refused; missing data fails OPEN. The
+            # order stays live, so a later session in the window may still fill. None (default) => byte-identical.
+            if pretrade_refusal is not None and pretrade_refusal.reason(t, d, P[t], i):
+                continue
             s = P[t]
             en = opn; st = o_["lo"]
             # OWNER SPEC 2026-07-16 — ATR stop. The taught buy-stop (entry at the signal HIGH, stop at the

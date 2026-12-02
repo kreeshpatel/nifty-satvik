@@ -36,6 +36,7 @@
       "no_chase_breached": 1,
       "seats_full": 0,
       "guard_refused": 3,
+      "pretrade_refused": 0,
       "unknown": 1
     }
   },
@@ -1928,7 +1929,7 @@
         "prior_close": 2121.6,
         "price": 1670.0,
         "move_pct": -21.29,
-        "why": "close -21.3% vs the prior close with no registered corporate action \u2014 frozen for review: register the event, or record the move as genuine"
+        "why": "close -21.3% vs the prior close with no registered corporate action — frozen for review: register the event, or record the move as genuine"
       },
       "book_10l_held": true,
       "book_10l": null,
@@ -3838,7 +3839,7 @@
         "prior_close": 1750.0,
         "price": 863.1,
         "move_pct": -50.68,
-        "why": "open -50.7% vs the prior close with no registered corporate action \u2014 frozen for review: register the event, or record the move as genuine"
+        "why": "open -50.7% vs the prior close with no registered corporate action — frozen for review: register the event, or record the move as genuine"
       },
       "book_10l_held": true,
       "book_10l": null,

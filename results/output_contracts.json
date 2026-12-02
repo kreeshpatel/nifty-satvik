@@ -103,6 +103,17 @@
         "results/forward_record/amendments.json"
       ],
       "note": "One-off owner confirmation (2026-11-30): commits only to a PR branch prod-fix/<symbol>-restatement-ci, never to main, and only when all three corporate-action checks pass. No cadence: a missing commit is the normal case (NO_COMMIT, not a breach; must_update is empty)."
+    },
+    {
+      "job": "surveillance-feed",
+      "workflow": "cron-surveillance",
+      "commit_prefix": "chore(surveillance):",
+      "cadence_days": 4,
+      "must_update": [],
+      "must_update_if_produced": [
+        "results/surveillance_record.json"
+      ],
+      "note": "Daily NSE GSM/ASM and band lists for the live pre-trade refusals (owner 2026-12-02). Scan health also reads the record's own dates (AMBER > 2 sessions)."
     }
   ]
 }
