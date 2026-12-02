@@ -1,0 +1,124 @@
+id,file,kind,candidate,verdict_as_reported,sharpe_candidate,sharpe_baseline,window_start,window_end,frequency,alpha_t,skew,kurtosis,source_line,scorable,reason_not_scorable
+0001,research/findings/0001-C4-momentum-horse-race.md,finding,mom_252_21 sole ranker,KILL,0.847,1.067,2017,2026,daily,,,,27,yes,derived from Δ (1.067-0.22); least-negative of 3 arms; window from 2017-21/2022-26 split
+0002,research/findings/0002-conviction-within-top15-ic.md,finding,conviction within top-15,INCONCLUSIVE,,,,,unknown,,,,,no,"rank-IC only, no Sharpe"
+0003,research/findings/0003-kelly-sizing-analysis.md,finding,Kelly sizing,DECIDED (no build),,,,,unknown,,,,,no,analysis; no candidate Sharpe
+0004,research/findings/0004-conviction-sizing-c3.md,finding,conviction-weighted sizing C3,KILL,0.61,0.667,2017-01-01,2026-06-30,daily,,,,20,yes,window via harness baseline_v1
+0005,research/findings/0005-backtest-rigor-audit.md,finding,backtest-rigor audit,AUDIT,,,,,unknown,,,,,no,audit; no candidate
+0006,research/findings/0006-let-winners-run-exits.md,finding,D no_target,UNDERPOWERED,0.805,0.667,2017-01-01,2026-06-30,daily,,,,17,yes,best of 3 arms; later downgraded WEAK-SHADOW; window via baseline_v1
+0007,research/findings/0007-quality-ic-roe.md,finding,ROE/value IC,KILL,,,,,unknown,,,,,no,rank-IC only
+0008,research/findings/0008-randomized-entry-null.md,finding,randomized-entry null,MEASUREMENT,,,,,unknown,,,,,no,null benchmark of base; no candidate arm
+0009,research/findings/0009-base-return-concentration.md,finding,base return concentration,MEASUREMENT,,,,,unknown,,,,,no,per-year base Sharpe only; no candidate
+0010,research/findings/0010-atr-scaled-trailing-exit.md,finding,ATR trailing mult 2.5,UNDERPOWERED,0.808,0.667,2017-01-01,2026-06-30,daily,,,,25,yes,headline arm of 4
+0011,research/findings/0011-residual-momentum.md,finding,residual momentum sole ranker,KILL,0.503,0.667,2017-01-01,2026-06-30,daily,,-0.253,,24,yes,skew reported l.28; window via baseline_v1
+0012,research/findings/0012-residual-blend-veto.md,finding,residual veto-0.10,KILL,,,,,unknown,,,,,no,only dSharpe (+0.076) reported; no baseline Sharpe in file
+0013,research/findings/0013-technical-signal-battery.md,finding,rvol_63 low-vol sole ranker,KILL,1.059,0.667,2017-01-01,2026-06-30,daily,,,,30,yes,max-Sharpe of 4 arms; window via baseline_v1
+0014,research/findings/0014-trend-lowvol-filter.md,finding,trend x low-vol filter keep<=50%,KILL,0.889,0.667,2017-01-01,2026-06-30,daily,,,,16,yes,headline of 2 arms; window via baseline_v1
+0015,research/findings/0015-momentum-lowvol-erc.md,finding,momentum+low-vol ERC,UNDERPOWERED,0.942,0.667,2017-01-01,2026-06-30,daily,,,,20,yes,window via baseline_v1
+0016,research/findings/0016-macro-crossasset-ic.md,finding,macro cross-asset IC,MEASUREMENT,,,,,unknown,,,,,no,rank-IC only
+0017,research/findings/0017-macro-pit-reconfirm.md,finding,macro PIT reconfirm,MEASUREMENT,,,,,unknown,,,,,no,rank-IC only
+0018,research/findings/0018-macro-usd-sensitivity-tilt.md,finding,USD-sensitivity tilt lambda 0.25,KILL,0.96,0.965,2019,2026,daily,,,,18,yes,primary window 2019-2026; max-Sharpe of 2 arms
+0019,research/findings/0019-fundamentals-depth-ic.md,finding,fundamentals depth IC,MEASUREMENT,,,,,unknown,,,,,no,rank-IC only
+0020,research/findings/0020-bhanushali-pullback.md,finding,Bhanushali pullback,MEASUREMENT,,,,,unknown,,,,,no,Sharpe -0.714 reported (l.18) but window not stated in file
+0021,research/findings/0021-hybrid-momentum-pullback-cert.md,finding,hybrid momentum-pullback,UNDERPOWERED,1.091,,2017,2026,daily,,,,23,yes,window from 2017-21/2022-26 slices
+0022,research/findings/0022-bhanushali-faithful-backtest.md,finding,Bhanushali faithful B 44-SMA pullback,MEASUREMENT,-1.61,,2017,2026,daily,,,,34,yes,net; file correction says gross +0.085
+0023,research/findings/0023-bhanushali-corrected-faithful.md,finding,Bhanushali corrected B pullback+vol+3xATR,MEASUREMENT,0.15,,2017,2026,daily,,,,21,yes,NET Sharpe
+0024,research/findings/0024-bhanushali-practitioner.md,finding,Bhanushali practitioner combined NET,MEASUREMENT,0.19,,2017,2026,daily,,,,22,yes,
+0025,research/findings/0025-bhanushali-path1-atr-geometry.md,finding,Path-1 4xATR stop corrected universe,MEASUREMENT,0.397,0.16,2017,2026,daily,,,,14,yes,baseline = candle-low corrected cell
+0026,research/findings/0026-bhanushali-sixstep.md,finding,six-step corrected NET,UNDERPOWERED,0.477,,2017,2026,daily,,,,21,yes,
+0027,research/findings/0027-bhanushali-sixstep-runner-trail.md,finding,0085 runner trail,UNDERPOWERED,0.587,0.477,2017,2026,daily,,,,17,yes,window: same cell as 0084
+0028,research/findings/0028-bhanushali-sixstep-rs-gate.md,finding,0086 RS gate,UNDERPOWERED,0.444,0.587,2017,2026,daily,,,,18,yes,window: same cell as 0084
+0029,research/findings/0029-sixstep-0085-validation-dossier.md,finding,0085 validation dossier,MEASUREMENT,,,,,unknown,,,,,no,dossier of 0085 (row 0027); no new candidate
+0030,research/findings/0030-bhanushali-sixstep-trend-death-exit.md,finding,0087 trend-death exit,KILL,0.268,0.477,2017,2026,daily,,,,20,yes,window: same cell as 0084
+0031,research/findings/0031-bhanushali-weekly-entry.md,finding,0088 weekly entry,KILL,0.215,0.587,2017,2026,daily,,,,20,yes,window: same cell as 0084
+0032,research/findings/0032-bhanushali-weekly-full.md,finding,0089 fully-weekly,UNDERPOWERED,0.626,0.587,2017,2026,daily,,,,19,yes,window: same cell as 0084
+0033,research/findings/0033-bhanushali-weekly-regime.md,finding,0090 regime filter,KILL,0.447,0.626,2017,2026,daily,,,,18,yes,window: same cell as 0089
+0034,research/findings/0034-bhanushali-weekly-sma.md,finding,0091 all-SMA weekly,UNDERPOWERED,0.869,0.626,2017,2026,daily,,,,18,yes,window: same cell as 0089
+0035,research/findings/0035-weekly-tightened-pullback.md,finding,0092 tightened pullback,KILL,0.142,0.869,2017,2026,daily,,,,19,yes,window: same cell as 0091
+0036,research/findings/0036-weekly-slope-qgreen-crs.md,finding,0093 slope+qgreen+CRS (TRI),UNDERPOWERED,0.677,0.869,2017,2026,daily,,,,20,yes,window: same cell as 0091
+0037,research/findings/0037-weekly-crs-nifty50-confirmatory.md,finding,0093 CRS Nifty-50,UNDERPOWERED,0.9,0.869,2017,2026,daily,,,,20,yes,"confirmatory, no new trial"
+0038,research/findings/0038-weekly-crs-rank-fill.md,finding,0094 CRS rank fill,UNDERPOWERED,1.132,0.9,2017,2026,daily,,,,19,yes,shipped per head-to-head rule
+0095,research/findings/0095-voltarget-swing.md,finding,vol-target de-gross on swing,KILL,0.734,1.132,2017,2026,daily,,,,20,yes,
+0096,research/findings/0096-sectorrel-crs-swing.md,finding,sector-relative CRS,KILL,0.46,1.132,2017,2026,daily,,,,20,yes,
+0097,research/findings/0097-volume-thread-nulls.md,finding,volume filter k=0.85,MEASUREMENT,1.125,1.132,2017-01-02,2026-06-29,daily,,,,48,yes,max-Sharpe non-base cell of k-sweep
+0098,research/findings/0098-entry-exit-research-arc.md,finding,entry/exit research arc,MEASUREMENT,,,,,unknown,,,,,no,~20-config exploratory arc; no single candidate headline
+0099,research/findings/0099-swing-p2exit-nocap-blowoff.md,finding,P2 exit no-cap + blow-off,ADOPTED (owner override; fails gate),1.034,1.132,2017,2026,daily,,,,18,yes,
+0100,research/findings/0100-tailhedge-swing.md,finding,OI tail hedge,KILL,1.072,1.132,2017,2026,daily,,,,14,yes,
+0101,research/findings/0101-oi-signal-leadlag-screen.md,finding,OI lead-lag screen,MEASUREMENT,,,,,unknown,,,,,no,IC only
+0102,research/findings/0102-continuous-putladder-swing.md,finding,continuous put ladder,KILL,0.581,1.132,2017,2026,daily,,,,13,yes,
+0103,research/findings/0103-regime-sleeve-switch-learnability.md,finding,regime switch vol-regime,MEASUREMENT,1.0,1.18,2019-09,2026-06,daily,,,,26,yes,OOS walk-forward; best switch; baseline fixed ERC
+0104,research/findings/0104-extcap-tighten-swing.md,finding,ext_cap 0.15,KILL,0.954,1.227,2017,2026,daily,,,,13,yes,window via prereg 0104 l.49
+0105,research/findings/0105-hardstop-swing.md,finding,intraday hard stop,KILL,0.655,1.132,2017,2026,daily,,,,11,yes,
+0106,research/findings/0106-widenstop-swing.md,finding,stop widened +20%,KILL,0.785,1.132,2017,2026,daily,,,,10,yes,
+0107,research/findings/0107-swing-lowvol-blend.md,finding,swing x low-vol ERC blend,MEASUREMENT,1.23,1.15,2017-09,2026-06,daily,,,,20,yes,baseline = swing 0094 on common window
+0108,research/findings/0108-fundamental-growth-filter.md,finding,profit+sales growth filter,KILL,0.595,1.132,2017,2026,daily,,,,11,yes,
+0109,research/findings/0109-disaster-floor-stop.md,finding,disaster floor stop x0.90,KILL,1.061,1.132,2017,2026,daily,,,,11,yes,window resolved from harness 'frozen 0094'
+0110,research/findings/0110-crs-rank-floor.md,finding,absolute CRS rank floor,KILL,0.836,1.132,2017,2026,daily,,,,8,yes,window resolved from harness 'frozen 0094'
+0111,research/findings/0111-selection-model-phase0.md,finding,selection model phase 0-1,MEASUREMENT,,,,,unknown,,,,,no,OOS mean R only
+0112,research/findings/0112-model-selector-swap.md,finding,GBM model selector,KILL,1.035,1.132,2017,2026,daily,,,,11,yes,window resolved from harness 'frozen 0094'
+0113,research/findings/0113-pbo-cscv-audit.md,finding,PBO/CSCV audit,MEASUREMENT,,,,,unknown,,,,,no,family PBO audit; no candidate arm
+0114,research/findings/0114-passive-hurdle.md,finding,passive ETF hurdle,MEASUREMENT,,,,,unknown,,,,,no,after-tax CAGR only
+0115,research/findings/0115-third-sleeve-screen.md,finding,quality ROE third sleeve,MEASUREMENT,0.39,1.15,2017,2026,daily,,,,13,yes,best of 2 candidate sleeves; baseline swing incumbent
+0116,research/findings/0116-context-window-selection.md,finding,context-window selection,KILL,,,,,unknown,,,,,no,label/path signal; no Sharpe
+0117,research/findings/0117-postentry-stage1.md,finding,post-entry stage 1,MEASUREMENT,,,,,unknown,,,,,no,identifiability; Sharpe only for week-anchor robustness check
+0118,research/findings/0118-delivery-label-screen.md,finding,delivery label screen,SCREEN PASS,,,,,unknown,,,,,no,R-based screen; no Sharpe
+0120,research/findings/0120-earnings-calendar-screen.md,finding,earnings calendar screen,SCREEN PASS,,,,,unknown,,,,,no,R-based screen; no Sharpe
+0122,research/findings/0122-ratings-tail-screen.md,finding,ratings tail screen,KILL (coverage),,,,,unknown,,,,,no,coverage kill; no Sharpe
+0123,research/findings/0123-vision-graded-chart-structure.md,finding,vision-graded chart structure,KILL,,,,,unknown,,,,,no,screen; no Sharpe
+0124,research/findings/0124-weinstein-stage-analysis.md,finding,Weinstein stage standalone,KILL,0.259,,2017-01-01,2026-06-29,daily,,,,69,yes,
+0126,research/findings/0126-line-hugger-screen.md,finding,line-hugger screen,KILL,,,,,unknown,,,,,no,screen; no Sharpe
+0127,research/findings/0127-hegclass-activation-bound.md,finding,HEG-class activation bound,FAIL (bound),,,,,unknown,,,,,no,R-based bound; no Sharpe
+0128,research/findings/0128-pead-gate1.md,finding,PEAD gate-1,MEASUREMENT,,,,,unknown,,,,,no,drift spread only
+0129,research/findings/0129-eventsize-activation-bound.md,finding,event-size activation bound,GATE FAIL,,,,,unknown,,,,,no,R-based bound; no Sharpe
+0130,research/findings/0130-sizing-exclusion-bound.md,finding,sizing exclusion bound,MEASUREMENT,,,,,unknown,,,,,no,equity-fraction measure; file states no Sharpe produced
+0131,research/findings/0131-zoo-shadow-book.md,finding,zoo shadow book,MEASUREMENT (stood down),,,,,unknown,,,,,no,only dSharpe -0.2845 reported; no baseline Sharpe in file
+0132,research/findings/0132-supertrend-rs-rsi-daily.md,finding,Supertrend+RS+RSI config G,NO TRIAL,0.362,,2019,2026,daily,,,,258,yes,best faithful daily reduction; baseline_v1 0.667 cited but different window
+0133,research/findings/0133-swing-strategy-survey.md,finding,Supertrend+Pivot (survey survivor),NONE PROMOTABLE,0.518,,2016,2026,daily,,,,65,yes,full continuous window; file flags 2016 rows contaminated
+0134,research/findings/0134-market-state-screen.md,finding,market-state screen,NULL,,,,,unknown,,,,,no,screen; no Sharpe
+0135,research/findings/0135-reactive-gates.md,finding,Nifty 10-mo SMA gate,NO TRIAL,0.416,0.412,2017-01-01,2026-06-30,daily,,,,41,yes,best implementable gate; baseline no-gate
+0136,research/findings/0136-universe-buckets.md,finding,strategy restricted to MID bucket,REFUTED,0.378,0.85,2017,2026,daily,,,,43,yes,baseline = MID bucket buy-and-hold
+0137,research/findings/0137-weekly-quarterly-r1.md,finding,weekly bars + monthly pivot,SUPERSEDED HEADLINE,,,,,unknown,,,,,no,corrected Sharpe 0.850 reported but window not stated in file
+0138,research/findings/0138-validated-rig-readjudication.md,finding,validated-rig candidate,UNDERPOWERED,,,,,unknown,,,,,no,Sharpe 0.955 vs null 0.851 reported but window not stated in file
+0139,research/findings/0139-delivery-accumulation-two-phase.md,finding,delivery accumulation,MEASUREMENT,,,,,unknown,,,,,no,IC/t only
+0140,research/findings/0140-pbo-standing-verdict-output.md,finding,PBO standing verdict,INFRASTRUCTURE,,,,,unknown,,,,,no,no candidate
+0141,research/findings/0141-excursions-null.md,finding,excursions null,MEASUREMENT,,,,,unknown,,,,,no,R/hit rates only
+0142,research/findings/0142-portfolio-risk-decomposition.md,finding,portfolio risk decomposition,MEASUREMENT,,,,,unknown,,,,,no,decomposition of live book; no candidate arm
+0143,research/findings/0143-stop-width-r-denominator.md,finding,stop width R denominator,MEASUREMENT,,,,,unknown,,,,,no,R only
+0144,research/findings/0144-daily-descent-bound.md,finding,daily descent bound,ACTIVATION BOUND (null),,,,,unknown,,,,,no,R-based; no Sharpe
+0145,research/findings/0145-estimation-error-bound.md,finding,estimation-error bound,MEASUREMENT (withheld),,,,,unknown,,,,,no,numbers withheld by file
+0146,research/findings/0146-book-identity.md,finding,book identity,MEASUREMENT,,,,,unknown,,,,,no,provenance audit; no candidate
+0147,research/findings/0147-stop-forensics.md,finding,stop forensics,MEASUREMENT,,,,,unknown,,,,,no,slippage/R only
+0148,research/findings/0148-giveback-ratchet-bound.md,finding,giveback ratchet 2.75->1.5 capped,BOUND RECORDED,1.659,1.67,2019-01-01,2024-06-30,daily,,,,23,yes,derived from Δ (1.67-0.011); base level l.63 (mem=None caveat l.87)
+0149,research/findings/0149-sleeve-allocation-bound.md,finding,sleeve weight fixed 0.50,BOUND RECORDED,1.47,1.501,2019-01-01,2024-06-30,daily,,,,21,yes,best non-control rule; control fixed 0.60
+0150,research/findings/0150-engine-layer-audit.md,finding,Grade A filter-before-rank (D6),MEASUREMENT,1.275,1.025,2019-01-01,2024-06-30,daily,,,,45,yes,
+0151,research/findings/0151-h5-30-sealed-confirm.md,finding,h5-30 caps-off (sealed),KILL,-0.14,-0.41,2024-07-01,2026-06-30,daily,,,,42,yes,medians over 20 paths; sealed slice
+,research/findings/README.md,finding,README index,none,,,,,unknown,,,,,no,"directory index, not a finding"
+0042,diagnostics/research/preregistry/0042-exit-design-validation.md,prereg_open,exit design validation,none,,,,,unknown,,,,,no,pre-registration only; no result
+0043,diagnostics/research/preregistry/0043-bias-variance-operating-point.md,prereg_open,bias-variance operating point,none,,,,,unknown,,,,,no,"registered, awaiting run"
+0044,diagnostics/research/preregistry/0044-deja-vu-sleeve.md,prereg_open,deja-vu sleeve,none,,,,,unknown,,,,,no,"registered, awaiting run"
+0045,diagnostics/research/preregistry/0045-contagion-sleeve.md,prereg_open,contagion sleeve,none,,,,,unknown,,,,,no,"registered, awaiting run"
+0046,diagnostics/research/preregistry/0046-ltr-ranker-engine.md,prereg_open,LTR ranker engine,KILL,,,,,unknown,,,,,no,trade-IR only (v1 short-horizon)
+0047,diagnostics/research/preregistry/0047-let-winners-run.md,prereg_open,let winners run (v1),KEEP,,,,,unknown,,,,,no,trade-IR only (v1 short-horizon)
+0048,diagnostics/research/preregistry/0048-capital-reallocation-rs01.md,prereg_open,capital reallocation RS-01,KILL (inert),,,,,unknown,,,,,no,mechanism never fired; no Sharpe
+0049,diagnostics/research/preregistry/0049-options-oi-newdata-scope.md,prereg_open,options OI new-data scope,none,,,,,unknown,,,,,no,scoping; no result
+0051,diagnostics/research/preregistry/0051-short-horizon-7d-engine.md,prereg_open,7d short-horizon engine,none,,,,,unknown,,,,,no,run pending; Sharpe cited is motivating prior evidence
+0052,diagnostics/research/preregistry/0052-news-safety-veto.md,prereg_open,news safety veto,SHADOW,,,,,unknown,,,,,no,forward shadow; no result
+0053,diagnostics/research/preregistry/0053-claude-reviewer-graduation.md,prereg_open,claude reviewer graduation,SHADOW,,,,,unknown,,,,,no,forward shadow; no result
+0056,diagnostics/research/preregistry/0056-regime-conditional-entry-gate.md,prereg_open,regime-conditional entry gate,none,,,,,unknown,,,,,no,pre-registered; no result
+0058,diagnostics/research/preregistry/0058-7d-horizon-clean-2x2.md,prereg_open,7d horizon clean 2x2,none,,,,,unknown,,,,,no,pre-registered; no result in file
+0059,diagnostics/research/preregistry/0059-deployment-metric-reaudit.md,prereg_open,deployment metric re-audit,none,,,,,unknown,,,,,no,pre-registered; no result
+0060,diagnostics/research/preregistry/0060-exit-vs-benchmark-rr-floor.md,prereg_open,exit vs benchmark RR floor,none,,,,,unknown,,,,,no,not yet run
+0061,diagnostics/research/preregistry/0061-structure-overlay-exp0.md,prereg_open,structure overlay exp0,none,,,,,unknown,,,,,no,precondition probe; no Sharpe result
+0062,diagnostics/research/preregistry/0062-structure-overlay-valid-only.md,prereg_open,structure overlay valid-only,none,,,,,unknown,,,,,no,pre-registered; no result
+0063,diagnostics/research/preregistry/0063-gate-loosening-min-confidence.md,prereg_open,gate loosening min_confidence,none,,,,,unknown,,,,,no,blocked on sign-off; Sharpe cited is from 0058
+0064,diagnostics/research/preregistry/0064-volume-veto-dip.md,prereg_open,volume veto dip,none,,,,,unknown,,,,,no,IC-based pre-reg; no result
+0065,diagnostics/research/preregistry/0065-volume-pullback-tilt.md,prereg_open,volume pullback tilt,none,,,,,unknown,,,,,no,pre-registered; no result
+0066,diagnostics/research/preregistry/0066-v2-long-horizon.md,prereg_open,v2 long horizon,none,,,,,unknown,,,,,no,pre-registered; no result
+0067,diagnostics/research/preregistry/0067-long-horizon-reallocation.md,prereg_open,long-horizon reallocation,none,,,,,unknown,,,,,no,pre-registered; no result
+0068,diagnostics/research/preregistry/0068-vol-target-long-horizon.md,prereg_open,vol-target long horizon,none,,,,,unknown,,,,,no,"registered, awaiting cloud run; no result in file"
+0069,diagnostics/research/preregistry/0069-breadth-position-size.md,prereg_open,breadth position size,KILL,,,,,unknown,,,,,no,only dSharpe CI reported; no Sharpe
+0070,diagnostics/research/preregistry/0070-crash-overlay.md,prereg_open,crash overlay SEMIDEV_AGGR,KILL,,,,,unknown,,,,,no,Sharpe 1.081 reported (l.61) but window end not stated (2017+ only) and OFF baseline Sharpe absent
+0074,diagnostics/research/preregistry/0074-vol-scaled-momentum.md,prereg_open,vol-scaled momentum,none,,,,,unknown,,,,,no,pre-registration only; no result
+0075,diagnostics/research/preregistry/0075-gross-profitability-quality.md,prereg_open,gross profitability quality,none,,,,,unknown,,,,,no,pre-registration only; no result
+0125,diagnostics/research/preregistry/0125-informed-judge-forward.md,prereg_open,informed judge forward,none,,,,,unknown,,,,,no,forward study; sealed; no result
+0152,diagnostics/research/preregistry/0152-min-stop-widen-8pct-confirm.md,prereg_open,min-stop widen 8% confirm,WITHDRAWN,,,,,unknown,,,,,no,unrun; only train ΔSharpe median cited
+0153,diagnostics/research/preregistry/0153-company-engine.md,prereg_open,company engine,DRAFT,,,,,unknown,,,,,no,draft; no result

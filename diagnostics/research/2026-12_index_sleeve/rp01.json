@@ -1,0 +1,28 @@
+{
+ "n_candidates": 123,
+ "n_scorable": 51,
+ "n_not_scorable": 72,
+ "trial_counts": {
+  "ledger_lifetime": 141,
+  "ledger_family": 80,
+  "file_count_preregs": 111
+ },
+ "sharpe_variance_per_period": 0.0009569173793962026,
+ "pass_mark": "DSR > 0.95",
+ "pass": {
+  "ledger_lifetime": {
+   "raw": 0,
+   "haircut": 0
+  },
+  "ledger_family": {
+   "raw": 0,
+   "haircut": 0
+  },
+  "file_count_preregs": {
+   "raw": 0,
+   "haircut": 0
+  }
+ },
+ "t_gt3": 11,
+ "passers_lifetime": []
+}

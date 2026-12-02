@@ -475,7 +475,48 @@ def sizing2() -> dict:
     return out
 
 
+# ================================================================================================ RP-01
+def _date(x: str, end: bool) -> pd.Timestamp:
+    x = str(x).strip()
+    if len(x) == 4:                                   # year only: Jan 1 / Dec 31; 2026 ends at the harness cut 2026-06-30
+        return pd.Timestamp(f"{x}-06-30") if (end and x == "2026") else pd.Timestamp(f"{x}-{'12-31' if end else '01-01'}")
+    return pd.Timestamp(x)
+
+
+def rp01() -> dict:
+    from nq.validation.dsr import deflated_sharpe_ratio, lifetime_n_trials
+    ex = pd.read_csv(OUT_DIR / "rp01_extraction.csv", dtype=str)
+    sc = ex[ex["scorable"].str.strip().str.lower() == "yes"].copy()
+    sc["sr"] = sc["sharpe_candidate"].astype(float)
+    sc["sr_base"] = pd.to_numeric(sc["sharpe_baseline"], errors="coerce")
+    sc["yrs"] = [(_date(b, True) - _date(a, False)).days / 365.25 for a, b in zip(sc.window_start, sc.window_end)]
+    sc["n_obs"] = (sc["yrs"] * 252).round().astype(int)
+    sc["sr_pp"] = sc["sr"] / np.sqrt(252)
+    var = float(sc["sr_pp"].var(ddof=1))
+    sc["sr_h"] = np.where(sc["sr_base"].notna(), sc["sr_base"] + 0.5 * (sc["sr"] - sc["sr_base"]), 0.5 * sc["sr"])
+    N = {"ledger_lifetime": lifetime_n_trials(), "ledger_family": 80, "file_count_preregs": 111}
+    for tag, n in N.items():
+        sc[f"dsr_{tag}"] = [deflated_sharpe_ratio(r / np.sqrt(252), int(k), n_trials=n, sharpe_variance=var,
+                                                  skewness=float(sk) if str(sk) not in ("", "nan") else 0.0)
+                            for r, k, sk in zip(sc.sr, sc.n_obs, sc["skew"].fillna(""))]
+        sc[f"dsr_h_{tag}"] = [deflated_sharpe_ratio(r / np.sqrt(252), int(k), n_trials=n, sharpe_variance=var)
+                              for r, k in zip(sc.sr_h, sc.n_obs)]
+    sc["t_stat"] = sc["sr"] * np.sqrt(sc["yrs"])
+    sc["t_gt3"] = sc["t_stat"] > 3
+    out = {"n_candidates": int(len(ex)), "n_scorable": int(len(sc)), "n_not_scorable": int(len(ex) - len(sc)),
+           "trial_counts": N, "sharpe_variance_per_period": var, "pass_mark": "DSR > 0.95",
+           "pass": {tag: {"raw": int((sc[f"dsr_{tag}"] > 0.95).sum()), "haircut": int((sc[f"dsr_h_{tag}"] > 0.95).sum())}
+                    for tag in N},
+           "t_gt3": int(sc["t_gt3"].sum()),
+           "passers_lifetime": sc.loc[sc["dsr_ledger_lifetime"] > 0.95, ["id", "candidate", "sr", "yrs", "dsr_ledger_lifetime",
+                                                                         "dsr_h_ledger_lifetime", "verdict_as_reported"]].to_dict("records")}
+    sc.to_csv(OUT_DIR / "rp01_scored.csv", index=False)
+    (OUT_DIR / "rp01.json").write_text(json.dumps(out, indent=1, default=str), encoding="utf-8")
+    print(json.dumps(out, indent=1, default=str))
+    return out
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1]
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    {"rp08": rp08, "rp02": rp02, "rp03": rp03, "sizing2": sizing2}[cmd]()
+    {"rp08": rp08, "rp02": rp02, "rp03": rp03, "sizing2": sizing2, "rp01": rp01}[cmd]()
