@@ -309,7 +309,7 @@ def main():
     pxl = pd.read_pickle(PX_LIVE)
     B = build("fills_B_unc.csv", pxb, refs)
     print("B built", len(B))
-    C = build("fills_C.csv", pxb, refs)
+    C = build("fills_C.csv.gz", pxb, refs)
     print("C built", len(C))
     A = build("fills_A.csv", pxl, refs)
     for name, d in (("B", B), ("C", C), ("A", A)):
