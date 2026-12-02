@@ -1,0 +1,838 @@
+{
+ "anchor_date": "2025-07-20",
+ "anchor_members": 500,
+ "events_raw": 1209,
+ "events_resolved": 1147,
+ "effective_dates": 67,
+ "fixes": [
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "BHARATRAS",
+   "action": "add",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "CENTURYTEX",
+   "action": "add",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "FLUOROCHEM",
+   "action": "add",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "FSC",
+   "action": "add",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "GMMPFAUDLR",
+   "action": "add",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "GRSE",
+   "action": "add",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "HATHWAY",
+   "action": "add",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "IIFLWAM",
+   "action": "add",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "INGERRAND",
+   "action": "add",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "IRCTC",
+   "action": "add",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "JTEKTINDIA",
+   "action": "add",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "MAHLIFE",
+   "action": "add",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "NAVNETEDUL",
+   "action": "add",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "SCI",
+   "action": "add",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "SHARDACROP",
+   "action": "add",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "SWSOLAR",
+   "action": "add",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "TATACOMM",
+   "action": "add",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "TATASTLLP",
+   "action": "add",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "TCI",
+   "action": "add",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "VESUVIUS",
+   "action": "add",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "BLISSGVS",
+   "action": "drop",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "DHFL",
+   "action": "drop",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "IBULISL",
+   "action": "drop",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "IFCI",
+   "action": "drop",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "ITDCEM",
+   "action": "drop",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "JISLJALEQS",
+   "action": "drop",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "KENNAMET",
+   "action": "drop",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "KIRLOSENG",
+   "action": "drop",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "LAKSHVILAS",
+   "action": "drop",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "MAGMA",
+   "action": "drop",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "NFL",
+   "action": "drop",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "PARAGMILK",
+   "action": "drop",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "PCJEWELLER",
+   "action": "drop",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "RELCAPITAL",
+   "action": "drop",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "RELINFRA",
+   "action": "drop",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "RPOWER",
+   "action": "drop",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "SHILPAMED",
+   "action": "drop",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "SUNCLAYLTD",
+   "action": "drop",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "TASTYBITE",
+   "action": "drop",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs18022020.pdf",
+   "symbol": "WABAG",
+   "action": "drop",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs12032020.pdf",
+   "symbol": "SHILPAMED",
+   "action": "add",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs12032020.pdf",
+   "symbol": "GAYAPROJ",
+   "action": "drop",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "void",
+   "file": "ind_prs19032020.pdf",
+   "symbol": "ALKYLAMINE",
+   "action": "add",
+   "effective": "2020-03-27",
+   "by": "ind_prs13052020.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "ANURAS",
+   "action": "add",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "BIRET",
+   "action": "add",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "CGPOWER",
+   "action": "add",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "EMBASSY",
+   "action": "add",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "EQUITASBNK",
+   "action": "add",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "FACT",
+   "action": "add",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "HATHWAY",
+   "action": "add",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "HOME-FIRST",
+   "action": "add",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "INDIGOPNTS",
+   "action": "add",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "IRFC",
+   "action": "add",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "JUBLINGREA",
+   "action": "add",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "JUBLPHARMA",
+   "action": "add",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "KALYANKJIL",
+   "action": "add",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "LODHA",
+   "action": "add",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "LXCHEM",
+   "action": "add",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "MASTEK",
+   "action": "add",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "MINDSPACE",
+   "action": "add",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "NAZARA",
+   "action": "add",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "POONAWALLA",
+   "action": "add",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "PRAJIND",
+   "action": "add",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "RAILTEL",
+   "action": "add",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "TATASTLLP",
+   "action": "add",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "TTML",
+   "action": "add",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "JSWDULUX",
+   "action": "drop",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "BALMLAWRIE",
+   "action": "drop",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "BLISSGVS",
+   "action": "drop",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "DCAL",
+   "action": "drop",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "DISHTV",
+   "action": "drop",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "FCONSUMER",
+   "action": "drop",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "GVPIL",
+   "action": "drop",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "GILLETTE",
+   "action": "drop",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "GRSE",
+   "action": "drop",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "GULFOILLUB",
+   "action": "drop",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "HSCL",
+   "action": "drop",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "HUHTAMAKI",
+   "action": "drop",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "JTEKTINDIA",
+   "action": "drop",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "MAHSCOOTER",
+   "action": "drop",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "MAHSEAMLES",
+   "action": "drop",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "MASFIN",
+   "action": "drop",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "RAYMOND",
+   "action": "drop",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "RESPONIND",
+   "action": "drop",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "SHOPERSTOP",
+   "action": "drop",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "TVSHLTD",
+   "action": "drop",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "SWANCORP",
+   "action": "drop",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "TATAINVEST",
+   "action": "drop",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "superseded",
+   "file": "ind_prs23082021.pdf",
+   "symbol": "VSTIND",
+   "action": "drop",
+   "effective": "2021-09-30",
+   "by": "ind_prs15092021.pdf"
+  },
+  {
+   "fix": "revoked",
+   "file": "ind_prs28022024.pdf",
+   "symbol": "IREDA",
+   "action": "add",
+   "effective": "2024-03-28",
+   "by": "ind_prs19032024.pdf"
+  },
+  {
+   "fix": "revoked",
+   "file": "ind_prs28022024.pdf",
+   "symbol": "VGUARD",
+   "action": "drop",
+   "effective": "2024-03-28",
+   "by": "ind_prs19032024.pdf"
+  },
+  {
+   "fix": "revoked",
+   "file": "ind_prs23082024.pdf",
+   "symbol": "IDEA",
+   "action": "drop",
+   "effective": "2024-09-30",
+   "by": "ind_prs25092024.pdf"
+  },
+  {
+   "fix": "duplicate_redated",
+   "file": "ind_prs21022018.pdf",
+   "symbol": "ERIS",
+   "action": "add",
+   "effective": "2018-04-02",
+   "by": "ind_prs06032018.pdf",
+   "kept_effective": "2018-03-13"
+  },
+  {
+   "fix": "duplicate_redated",
+   "file": "ind_prs16022017.pdf",
+   "symbol": "FRETAIL",
+   "action": "add",
+   "effective": "2017-03-31",
+   "by": "ind_prs07032017.pdf",
+   "kept_effective": "2017-03-16"
+  },
+  {
+   "fix": "duplicate_redated",
+   "file": "ind_prs16022017.pdf",
+   "symbol": "MAXINDIA",
+   "action": "add",
+   "effective": "2017-03-31",
+   "by": "ind_prs07032017.pdf",
+   "kept_effective": "2017-03-16"
+  },
+  {
+   "fix": "duplicate_redated",
+   "file": "ind_prs28082017.pdf",
+   "symbol": "MFSL",
+   "action": "add",
+   "effective": "2017-09-29",
+   "by": "ind_prs29082017.pdf",
+   "kept_effective": "2017-09-05"
+  },
+  {
+   "fix": "duplicate_redated",
+   "file": "ind_prs16022017.pdf",
+   "symbol": "MGL",
+   "action": "add",
+   "effective": "2017-03-31",
+   "by": "ind_prs07032017.pdf",
+   "kept_effective": "2017-03-16"
+  },
+  {
+   "fix": "duplicate_redated",
+   "file": "ind_prs16022017.pdf",
+   "symbol": "MYSOREBANK",
+   "action": "drop",
+   "effective": "2017-03-31",
+   "by": "ind_prs07032017.pdf",
+   "kept_effective": "2017-03-16"
+  },
+  {
+   "fix": "duplicate_redated",
+   "file": "ind_prs28082017.pdf",
+   "symbol": "RELCAPITAL",
+   "action": "drop",
+   "effective": "2017-09-29",
+   "by": "ind_prs29082017.pdf",
+   "kept_effective": "2017-09-05"
+  },
+  {
+   "fix": "duplicate_redated",
+   "file": "ind_prs16022017.pdf",
+   "symbol": "SBBJ",
+   "action": "drop",
+   "effective": "2017-03-31",
+   "by": "ind_prs07032017.pdf",
+   "kept_effective": "2017-03-16"
+  },
+  {
+   "fix": "duplicate_redated",
+   "file": "ind_prs16022017.pdf",
+   "symbol": "SBT",
+   "action": "drop",
+   "effective": "2017-03-31",
+   "by": "ind_prs07032017.pdf",
+   "kept_effective": "2017-03-16"
+  },
+  {
+   "fix": "duplicate_redated",
+   "file": "ind_prs21022018.pdf",
+   "symbol": "VIDEOIND",
+   "action": "drop",
+   "effective": "2018-04-02",
+   "by": "ind_prs06032018.pdf",
+   "kept_effective": "2018-03-13"
+  }
+ ],
+ "roll_issues": [],
+ "intervals": 1074,
+ "tickers": 894
+}

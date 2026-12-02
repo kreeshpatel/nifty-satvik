@@ -29,6 +29,9 @@ dashboard/backend/.env
 !data/fundamentals_pit_depth.pkl
 !data/nifty500_official_20250720.csv
 !data/nifty500_membership.csv
+# CANDIDATE rebuilt PIT membership (press-release roll from the 2025-07-20 official list). No engine, study or
+# test reads it until the owner decides; producer pipelines/build/build_nifty500_membership_rebuilt.py.
+!data/nifty500_membership_rebuilt.parquet
 !data/problem_sector_map.json
 !data/corporate_actions_demergers.csv
 # The COMPLETE demerger register (all 37 events, descriptive). Distinct from the prescriptive
