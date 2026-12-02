@@ -22,7 +22,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
+      # SEALED-LOG GUARANTEE (owner 2026-12-02): the scout's checkout holds ONLY skills/, research/ and docs/, so
+      # results/ - where the sealed informed-judge log lives - is never on this runner and no tool can read it.
+      # The prompt's instruction is a second line, not the guarantee. The next step fails the job if results/ exists.
       - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            skills
+            research
+            docs
+          sparse-checkout-cone-mode: true
+      - name: Guard - results/ must not be present
+        run: |
+          if [ -e results ]; then echo "::error::results/ is in the checkout - refusing to run the scout"; exit 1; fi
+          echo "results/ absent: the sealed log cannot be read"
       - name: Scout
         uses: anthropics/claude-code-action@v1
         with:
