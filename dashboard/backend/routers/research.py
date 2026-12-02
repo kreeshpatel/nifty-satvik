@@ -40,6 +40,9 @@ NOTES = "results/lifecycle_notes.jsonl"            # append-only lifecycle notes
 BOOK = "results/paper_portfolio_weekly.json"
 NAV = "results/portfolio_history_weekly.csv"
 BENCH = "forward/benchmark_60_40/ledger.jsonl"
+# Owner-only display: why each live stop happened (diagnostics/research/2026-12_stop_forensics.md). It is shown to the
+# admin only, even when the book itself is public, and it feeds nothing.
+STOP_CAUSES = "diagnostics/research/2026-12_stop_forensics/stop_causes_live.json"
 
 
 def current_trades(lines: list[dict] | None) -> list[dict]:
@@ -218,5 +221,6 @@ def get_book_10l(user: User = Depends(get_current_user)):
         "tax_fy": realised_tax(trades, __import__("datetime").date.today().isoformat(), tax_rates()),
         "excluding_annotated": excluding_annotated(book if isinstance(book, dict) else None, notes,
                                                    float(getattr(config, "INITIAL_CAPITAL", 1_000_000.0))),
+        "stop_causes": (fetch_github_json(STOP_CAUSES) if user.is_admin else None),
         "sources": {"trades": TRADES, "book": BOOK, "nav": NAV, "benchmark": BENCH},
     }

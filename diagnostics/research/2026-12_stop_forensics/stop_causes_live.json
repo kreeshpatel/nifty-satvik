@@ -1,0 +1,760 @@
+{
+ "title": "Why each stop happened",
+ "owner_only": true,
+ "display_only": true,
+ "source": "diagnostics/research/2026-12_stop_forensics.md",
+ "rule": "first that fires: market (market + cluster explain > 60% of the loss) -> stop inside noise (stop < 1 x ATR63) -> gap (gap-through > 0.3R) -> stock-specific",
+ "caveat": "Measurement only. No rule change follows from this table.",
+ "tally": {
+  "market": 16,
+  "gap": 9,
+  "stock-specific": 5,
+  "stop inside noise": 3
+ },
+ "rows": [
+  {
+   "ticker": "CANFINHOME",
+   "entry_date": "2026-07-13",
+   "exit_date": "2026-07-27",
+   "exit_reason": "stop",
+   "r": -2.94,
+   "funded_10l": false,
+   "cause": "gap",
+   "flags": [
+    "gap"
+   ],
+   "stock_return": -0.11,
+   "market_part": -0.015,
+   "cluster_part": 0.008,
+   "share_market_cluster": 0.063,
+   "stop_atr": 1.342,
+   "gap_r": 1.943,
+   "sessions": 10,
+   "other_stops_same_week": 2,
+   "notes": [
+    "results broadcast"
+   ]
+  },
+  {
+   "ticker": "GLENMARK",
+   "entry_date": "2026-07-13",
+   "exit_date": "2026-07-27",
+   "exit_reason": "stop",
+   "r": -0.93,
+   "funded_10l": false,
+   "cause": "market",
+   "flags": [
+    "market"
+   ],
+   "stock_return": -0.031,
+   "market_part": -0.018,
+   "cluster_part": -0.001,
+   "share_market_cluster": 0.603,
+   "stop_atr": 1.086,
+   "gap_r": 0.0,
+   "sessions": 10,
+   "other_stops_same_week": 2,
+   "notes": []
+  },
+  {
+   "ticker": "LINDEINDIA",
+   "entry_date": "2026-07-20",
+   "exit_date": "2026-07-27",
+   "exit_reason": "stop",
+   "r": -2.32,
+   "funded_10l": false,
+   "cause": "stop inside noise",
+   "flags": [
+    "stop inside noise",
+    "gap"
+   ],
+   "stock_return": -0.047,
+   "market_part": -0.009,
+   "cluster_part": -0.013,
+   "share_market_cluster": 0.484,
+   "stop_atr": 0.65,
+   "gap_r": 1.405,
+   "sessions": 5,
+   "other_stops_same_week": 2,
+   "notes": []
+  },
+  {
+   "ticker": "3MINDIA",
+   "entry_date": "2026-07-27",
+   "exit_date": "2026-08-03",
+   "exit_reason": "stop",
+   "r": -0.57,
+   "funded_10l": false,
+   "cause": "stop inside noise",
+   "flags": [
+    "stop inside noise"
+   ],
+   "stock_return": -0.009,
+   "market_part": 0.017,
+   "cluster_part": -0.0,
+   "share_market_cluster": 0.0,
+   "stop_atr": 0.895,
+   "gap_r": 0.0,
+   "sessions": 5,
+   "other_stops_same_week": 0,
+   "notes": []
+  },
+  {
+   "ticker": "DELHIVERY",
+   "entry_date": "2026-07-06",
+   "exit_date": "2026-08-17",
+   "exit_reason": "stop",
+   "r": -1.05,
+   "funded_10l": true,
+   "cause": "stock-specific",
+   "flags": [],
+   "stock_return": -0.102,
+   "market_part": 0.024,
+   "cluster_part": -0.019,
+   "share_market_cluster": 0.0,
+   "stop_atr": 3.44,
+   "gap_r": 0.046,
+   "sessions": 30,
+   "other_stops_same_week": 2,
+   "notes": [
+    "results broadcast",
+    "price-limit hit"
+   ]
+  },
+  {
+   "ticker": "GESHIP",
+   "entry_date": "2026-07-27",
+   "exit_date": "2026-08-17",
+   "exit_reason": "stop",
+   "r": -1.46,
+   "funded_10l": false,
+   "cause": "gap",
+   "flags": [
+    "gap"
+   ],
+   "stock_return": -0.118,
+   "market_part": 0.021,
+   "cluster_part": 0.009,
+   "share_market_cluster": 0.0,
+   "stop_atr": 1.556,
+   "gap_r": 0.732,
+   "sessions": 15,
+   "other_stops_same_week": 2,
+   "notes": [
+    "results broadcast"
+   ]
+  },
+  {
+   "ticker": "NLCINDIA",
+   "entry_date": "2026-07-13",
+   "exit_date": "2026-08-17",
+   "exit_reason": "stop",
+   "r": -1.97,
+   "funded_10l": false,
+   "cause": "gap",
+   "flags": [
+    "gap"
+   ],
+   "stock_return": -0.116,
+   "market_part": 0.013,
+   "cluster_part": -0.014,
+   "share_market_cluster": 0.014,
+   "stop_atr": 1.29,
+   "gap_r": 1.076,
+   "sessions": 25,
+   "other_stops_same_week": 2,
+   "notes": [
+    "results broadcast"
+   ]
+  },
+  {
+   "ticker": "CCL",
+   "entry_date": "2026-08-17",
+   "exit_date": "2026-08-24",
+   "exit_reason": "stop",
+   "r": -2.18,
+   "funded_10l": false,
+   "cause": "stop inside noise",
+   "flags": [
+    "stop inside noise",
+    "gap"
+   ],
+   "stock_return": -0.047,
+   "market_part": -0.0,
+   "cluster_part": -0.005,
+   "share_market_cluster": 0.116,
+   "stop_atr": 0.48,
+   "gap_r": 2.105,
+   "sessions": 5,
+   "other_stops_same_week": 0,
+   "notes": []
+  },
+  {
+   "ticker": "BIOCON",
+   "entry_date": "2026-07-20",
+   "exit_date": "2026-09-07",
+   "exit_reason": "stop",
+   "r": -1.16,
+   "funded_10l": false,
+   "cause": "stock-specific",
+   "flags": [],
+   "stock_return": -0.1,
+   "market_part": 0.007,
+   "cluster_part": -0.007,
+   "share_market_cluster": 0.0,
+   "stop_atr": 3.304,
+   "gap_r": 0.164,
+   "sessions": 35,
+   "other_stops_same_week": 0,
+   "notes": [
+    "results broadcast",
+    "price-limit hit"
+   ]
+  },
+  {
+   "ticker": "HINDZINC",
+   "entry_date": "2026-08-31",
+   "exit_date": "2026-09-15",
+   "exit_reason": "stop",
+   "r": -1.74,
+   "funded_10l": false,
+   "cause": "gap",
+   "flags": [
+    "gap"
+   ],
+   "stock_return": -0.076,
+   "market_part": -0.033,
+   "cluster_part": 0.006,
+   "share_market_cluster": 0.359,
+   "stop_atr": 2.176,
+   "gap_r": 0.339,
+   "sessions": 10,
+   "other_stops_same_week": 0,
+   "notes": []
+  },
+  {
+   "ticker": "NESTLEIND",
+   "entry_date": "2026-07-06",
+   "exit_date": "2026-09-21",
+   "exit_reason": "stop",
+   "r": -1.2,
+   "funded_10l": true,
+   "cause": "market",
+   "flags": [
+    "market"
+   ],
+   "stock_return": -0.062,
+   "market_part": 0.001,
+   "cluster_part": -0.068,
+   "share_market_cluster": 1.0,
+   "stop_atr": 2.375,
+   "gap_r": 0.198,
+   "sessions": 54,
+   "other_stops_same_week": 0,
+   "notes": [
+    "results broadcast",
+    "price-limit hit"
+   ]
+  },
+  {
+   "ticker": "ANGELONE",
+   "entry_date": "2026-09-14",
+   "exit_date": "2026-09-28",
+   "exit_reason": "stop",
+   "r": -1.15,
+   "funded_10l": false,
+   "cause": "stock-specific",
+   "flags": [],
+   "stock_return": -0.065,
+   "market_part": -0.029,
+   "cluster_part": -0.002,
+   "share_market_cluster": 0.48,
+   "stop_atr": 1.632,
+   "gap_r": 0.252,
+   "sessions": 9,
+   "other_stops_same_week": 3,
+   "notes": [
+    "price-limit hit"
+   ]
+  },
+  {
+   "ticker": "CHOLAFIN",
+   "entry_date": "2026-09-14",
+   "exit_date": "2026-09-28",
+   "exit_reason": "stop",
+   "r": -4.53,
+   "funded_10l": true,
+   "cause": "gap",
+   "flags": [
+    "gap"
+   ],
+   "stock_return": -0.103,
+   "market_part": -0.027,
+   "cluster_part": 0.005,
+   "share_market_cluster": 0.219,
+   "stop_atr": 1.083,
+   "gap_r": 2.758,
+   "sessions": 9,
+   "other_stops_same_week": 3,
+   "notes": []
+  },
+  {
+   "ticker": "HINDALCO",
+   "entry_date": "2026-08-11",
+   "exit_date": "2026-09-28",
+   "exit_reason": "stop",
+   "r": -1.13,
+   "funded_10l": false,
+   "cause": "stock-specific",
+   "flags": [],
+   "stock_return": -0.047,
+   "market_part": -0.031,
+   "cluster_part": 0.019,
+   "share_market_cluster": 0.234,
+   "stop_atr": 1.47,
+   "gap_r": 0.239,
+   "sessions": 33,
+   "other_stops_same_week": 3,
+   "notes": [
+    "price-limit hit"
+   ]
+  },
+  {
+   "ticker": "LTF",
+   "entry_date": "2026-07-09",
+   "exit_date": "2026-09-28",
+   "exit_reason": "stop",
+   "r": -1.85,
+   "funded_10l": false,
+   "cause": "gap",
+   "flags": [
+    "gap"
+   ],
+   "stock_return": -0.102,
+   "market_part": -0.004,
+   "cluster_part": -0.012,
+   "share_market_cluster": 0.157,
+   "stop_atr": 1.845,
+   "gap_r": 0.855,
+   "sessions": 56,
+   "other_stops_same_week": 3,
+   "notes": [
+    "results broadcast",
+    "price-limit hit"
+   ]
+  },
+  {
+   "ticker": "ABCAPITAL",
+   "entry_date": "2026-09-21",
+   "exit_date": "2026-10-05",
+   "exit_reason": "stop",
+   "r": -1.08,
+   "funded_10l": false,
+   "cause": "market",
+   "flags": [
+    "market"
+   ],
+   "stock_return": -0.046,
+   "market_part": -0.096,
+   "cluster_part": 0.006,
+   "share_market_cluster": 1.0,
+   "stop_atr": 1.54,
+   "gap_r": 0.128,
+   "sessions": 9,
+   "other_stops_same_week": 5,
+   "notes": [
+    "price-limit hit"
+   ]
+  },
+  {
+   "ticker": "ASTERDM",
+   "entry_date": "2026-09-07",
+   "exit_date": "2026-10-05",
+   "exit_reason": "stop",
+   "r": -1.91,
+   "funded_10l": false,
+   "cause": "gap",
+   "flags": [
+    "gap"
+   ],
+   "stock_return": -0.099,
+   "market_part": -0.031,
+   "cluster_part": 0.05,
+   "share_market_cluster": 0.0,
+   "stop_atr": 1.591,
+   "gap_r": 0.91,
+   "sessions": 18,
+   "other_stops_same_week": 5,
+   "notes": []
+  },
+  {
+   "ticker": "IDFCFIRSTB",
+   "entry_date": "2026-09-07",
+   "exit_date": "2026-10-05",
+   "exit_reason": "stop",
+   "r": -1.46,
+   "funded_10l": false,
+   "cause": "market",
+   "flags": [
+    "market",
+    "gap"
+   ],
+   "stock_return": -0.069,
+   "market_part": -0.086,
+   "cluster_part": -0.008,
+   "share_market_cluster": 1.0,
+   "stop_atr": 2.371,
+   "gap_r": 0.413,
+   "sessions": 18,
+   "other_stops_same_week": 5,
+   "notes": [
+    "price-limit hit"
+   ]
+  },
+  {
+   "ticker": "JSWSTEEL",
+   "entry_date": "2026-08-24",
+   "exit_date": "2026-10-05",
+   "exit_reason": "stop",
+   "r": -1.37,
+   "funded_10l": false,
+   "cause": "market",
+   "flags": [
+    "market",
+    "gap"
+   ],
+   "stock_return": -0.047,
+   "market_part": -0.069,
+   "cluster_part": 0.006,
+   "share_market_cluster": 1.0,
+   "stop_atr": 1.692,
+   "gap_r": 0.402,
+   "sessions": 28,
+   "other_stops_same_week": 5,
+   "notes": []
+  },
+  {
+   "ticker": "MANAPPURAM",
+   "entry_date": "2026-09-28",
+   "exit_date": "2026-10-05",
+   "exit_reason": "stop",
+   "r": -1.15,
+   "funded_10l": false,
+   "cause": "market",
+   "flags": [
+    "market"
+   ],
+   "stock_return": -0.069,
+   "market_part": -0.042,
+   "cluster_part": -0.009,
+   "share_market_cluster": 0.747,
+   "stop_atr": 1.957,
+   "gap_r": 0.103,
+   "sessions": 4,
+   "other_stops_same_week": 5,
+   "notes": [
+    "price-limit hit"
+   ]
+  },
+  {
+   "ticker": "UNIONBANK",
+   "entry_date": "2026-08-10",
+   "exit_date": "2026-10-05",
+   "exit_reason": "stop",
+   "r": -1.2,
+   "funded_10l": false,
+   "cause": "market",
+   "flags": [
+    "market"
+   ],
+   "stock_return": -0.08,
+   "market_part": -0.1,
+   "cluster_part": 0.01,
+   "share_market_cluster": 1.0,
+   "stop_atr": 2.702,
+   "gap_r": 0.197,
+   "sessions": 38,
+   "other_stops_same_week": 5,
+   "notes": [
+    "results broadcast",
+    "price-limit hit"
+   ]
+  },
+  {
+   "ticker": "BANDHANBNK",
+   "entry_date": "2026-09-14",
+   "exit_date": "2026-10-12",
+   "exit_reason": "stop",
+   "r": -1.25,
+   "funded_10l": false,
+   "cause": "market",
+   "flags": [
+    "market"
+   ],
+   "stock_return": -0.106,
+   "market_part": -0.088,
+   "cluster_part": -0.035,
+   "share_market_cluster": 1.0,
+   "stop_atr": 2.403,
+   "gap_r": 0.261,
+   "sessions": 18,
+   "other_stops_same_week": 3,
+   "notes": [
+    "price-limit hit"
+   ]
+  },
+  {
+   "ticker": "IKS",
+   "entry_date": "2026-08-18",
+   "exit_date": "2026-10-12",
+   "exit_reason": "stop",
+   "r": -1.08,
+   "funded_10l": false,
+   "cause": "market",
+   "flags": [
+    "market"
+   ],
+   "stock_return": -0.067,
+   "market_part": -0.063,
+   "cluster_part": -0.0,
+   "share_market_cluster": 0.94,
+   "stop_atr": 2.06,
+   "gap_r": 0.073,
+   "sessions": 37,
+   "other_stops_same_week": 3,
+   "notes": []
+  },
+  {
+   "ticker": "OBEROIRLTY",
+   "entry_date": "2026-09-28",
+   "exit_date": "2026-10-12",
+   "exit_reason": "stop",
+   "r": -1.56,
+   "funded_10l": true,
+   "cause": "gap",
+   "flags": [
+    "gap"
+   ],
+   "stock_return": -0.086,
+   "market_part": -0.042,
+   "cluster_part": -0.001,
+   "share_market_cluster": 0.499,
+   "stop_atr": 1.999,
+   "gap_r": 0.58,
+   "sessions": 9,
+   "other_stops_same_week": 3,
+   "notes": [
+    "price-limit hit"
+   ]
+  },
+  {
+   "ticker": "PHOENIXLTD",
+   "entry_date": "2026-08-24",
+   "exit_date": "2026-10-12",
+   "exit_reason": "stop_part",
+   "r": -0.83,
+   "funded_10l": false,
+   "cause": "market",
+   "flags": [
+    "market",
+    "stop inside noise",
+    "gap"
+   ],
+   "stock_return": -0.058,
+   "market_part": -0.083,
+   "cluster_part": -0.009,
+   "share_market_cluster": 1.0,
+   "stop_atr": 0.778,
+   "gap_r": 1.776,
+   "sessions": 33,
+   "other_stops_same_week": 3,
+   "notes": [
+    "price-limit hit"
+   ]
+  },
+  {
+   "ticker": "POWERINDIA",
+   "entry_date": "2026-09-21",
+   "exit_date": "2026-10-19",
+   "exit_reason": "stop",
+   "r": -1.23,
+   "funded_10l": true,
+   "cause": "market",
+   "flags": [
+    "market"
+   ],
+   "stock_return": -0.107,
+   "market_part": -0.052,
+   "cluster_part": -0.016,
+   "share_market_cluster": 0.638,
+   "stop_atr": 2.444,
+   "gap_r": 0.231,
+   "sessions": 19,
+   "other_stops_same_week": 0,
+   "notes": [
+    "price-limit hit"
+   ]
+  },
+  {
+   "ticker": "AARTIIND",
+   "entry_date": "2026-10-19",
+   "exit_date": "2026-10-26",
+   "exit_reason": "stop",
+   "r": -1.95,
+   "funded_10l": false,
+   "cause": "market",
+   "flags": [
+    "market",
+    "gap"
+   ],
+   "stock_return": -0.15,
+   "market_part": -0.075,
+   "cluster_part": -0.02,
+   "share_market_cluster": 0.631,
+   "stop_atr": 2.606,
+   "gap_r": 0.773,
+   "sessions": 4,
+   "other_stops_same_week": 5,
+   "notes": []
+  },
+  {
+   "ticker": "IIFL",
+   "entry_date": "2026-10-12",
+   "exit_date": "2026-10-26",
+   "exit_reason": "stop",
+   "r": -1.94,
+   "funded_10l": true,
+   "cause": "market",
+   "flags": [
+    "market",
+    "gap"
+   ],
+   "stock_return": -0.127,
+   "market_part": -0.072,
+   "cluster_part": -0.01,
+   "share_market_cluster": 0.645,
+   "stop_atr": 1.794,
+   "gap_r": 0.94,
+   "sessions": 9,
+   "other_stops_same_week": 5,
+   "notes": [
+    "results broadcast"
+   ]
+  },
+  {
+   "ticker": "SAIL",
+   "entry_date": "2026-08-24",
+   "exit_date": "2026-10-26",
+   "exit_reason": "stop_part",
+   "r": 0.03,
+   "funded_10l": false,
+   "cause": "market",
+   "flags": [
+    "market",
+    "stop inside noise",
+    "gap"
+   ],
+   "stock_return": -0.054,
+   "market_part": -0.114,
+   "cluster_part": -0.013,
+   "share_market_cluster": 1.0,
+   "stop_atr": 0.983,
+   "gap_r": 0.75,
+   "sessions": 42,
+   "other_stops_same_week": 5,
+   "notes": [
+    "price-limit hit"
+   ]
+  },
+  {
+   "ticker": "SIEMENS",
+   "entry_date": "2026-07-20",
+   "exit_date": "2026-10-26",
+   "exit_reason": "stop_part",
+   "r": -0.35,
+   "funded_10l": false,
+   "cause": "market",
+   "flags": [
+    "market",
+    "gap"
+   ],
+   "stock_return": -0.117,
+   "market_part": -0.113,
+   "cluster_part": -0.05,
+   "share_market_cluster": 1.0,
+   "stop_atr": 1.851,
+   "gap_r": 0.991,
+   "sessions": 67,
+   "other_stops_same_week": 5,
+   "notes": [
+    "results broadcast",
+    "price-limit hit"
+   ]
+  },
+  {
+   "ticker": "TATATECH",
+   "entry_date": "2026-10-12",
+   "exit_date": "2026-10-26",
+   "exit_reason": "stop_part",
+   "r": -0.53,
+   "funded_10l": false,
+   "cause": "gap",
+   "flags": [
+    "gap"
+   ],
+   "stock_return": -0.093,
+   "market_part": -0.031,
+   "cluster_part": 0.098,
+   "share_market_cluster": 0.0,
+   "stop_atr": 1.104,
+   "gap_r": 1.211,
+   "sessions": 9,
+   "other_stops_same_week": 5,
+   "notes": [
+    "results broadcast"
+   ]
+  },
+  {
+   "ticker": "USHAMART",
+   "entry_date": "2026-08-31",
+   "exit_date": "2026-10-26",
+   "exit_reason": "stop_part",
+   "r": -0.74,
+   "funded_10l": false,
+   "cause": "market",
+   "flags": [
+    "market",
+    "stop inside noise",
+    "gap"
+   ],
+   "stock_return": -0.075,
+   "market_part": -0.149,
+   "cluster_part": 0.021,
+   "share_market_cluster": 1.0,
+   "stop_atr": 0.924,
+   "gap_r": 1.736,
+   "sessions": 37,
+   "other_stops_same_week": 5,
+   "notes": []
+  },
+  {
+   "ticker": "APARINDS",
+   "entry_date": "2026-11-02",
+   "exit_date": "2026-11-09",
+   "exit_reason": "stop",
+   "r": -0.71,
+   "funded_10l": false,
+   "cause": "stock-specific",
+   "flags": [],
+   "stock_return": -0.071,
+   "market_part": 0.084,
+   "cluster_part": 0.015,
+   "share_market_cluster": 0.0,
+   "stop_atr": 2.079,
+   "gap_r": 0.0,
+   "sessions": 5,
+   "other_stops_same_week": 0,
+   "notes": []
+  }
+ ]
+}
