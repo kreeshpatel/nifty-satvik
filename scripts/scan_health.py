@@ -391,6 +391,50 @@ def check_ca_engine(path: Path | None = None) -> CheckResult:
     return CheckResult(name, desc, _worst(fs), True, 1 if fs else 0, fs, note=note)
 
 
+SURV_STALE_SESSIONS = 2
+
+
+def check_surveillance(path: Path | None = None, refusals: Path | None = None, today: str | None = None) -> CheckResult:
+    """The live pre-trade refusals' data (nq/data/surveillance.py, owner 2026-12-02). AMBER when the GSM/ASM lists or
+    the band lists in results/surveillance_record.json are more than SURV_STALE_SESSIONS NSE sessions old, or when
+    this scan's results/pretrade_refusals.json lists a check that failed open (the refusal could not be applied).
+    Fail-open by design, so never RED."""
+    name = "surveillance-feed"
+    desc = f"GSM/ASM and band lists no more than {SURV_STALE_SESSIONS} sessions old; no refusal check failed open"
+    p = path or ROOT / "results" / "surveillance_record.json"
+    q = refusals or ROOT / "results" / "pretrade_refusals.json"
+    fs: list[Finding] = []
+    try:
+        from datetime import datetime, timedelta, timezone
+        from nq.data.trading_calendar import sessions_between
+        day = today or (datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)).date().isoformat()
+        rec = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+        notes = []
+        for key, label in (("lists", "GSM/ASM lists"), ("bands", "band lists")):
+            dates = sorted(rec.get(key) or {})
+            if not dates:
+                fs.append(Finding(f"{name}:{key}:missing", AMBER, f"no {label} in {p.name}: pre-trade refusals fail open"))
+                notes.append(f"{label} none")
+                continue
+            gap = len(sessions_between(dates[-1], day, include_start=False, include_end=True))
+            notes.append(f"{label} {dates[-1]} ({gap} session(s) old)")
+            if gap > SURV_STALE_SESSIONS:
+                fs.append(Finding(f"{name}:{key}:stale", AMBER, f"{label} last {dates[-1]}, {gap} NSE sessions ago "
+                                  f"(> {SURV_STALE_SESSIONS}): cron-surveillance did not land; refusals fail open"))
+        if q.exists():
+            miss = json.loads(q.read_text(encoding="utf-8")).get("missing") or []
+            if miss:
+                fs.append(Finding(f"{name}:failed-open", AMBER, f"{len(miss)} check-session(s) failed open this scan "
+                                  f"(first {miss[0]}): those fills were not screened"))
+            notes.append(f"failed open {len(miss)}")
+    except Exception as exc:                          # noqa: BLE001
+        f = Finding(f"check-crashed:{name}", AMBER, f"could not read the surveillance record: {exc}")
+        return CheckResult(name, desc, AMBER, False, None, [f], note="surveillance feed: unreadable")
+    note = "surveillance feed: " + "; ".join(notes)
+    print(note)
+    return CheckResult(name, desc, _worst(fs), True, 1 if fs else 0, fs, note=note)
+
+
 CHECKS: list[tuple[str, Callable[[], CheckResult]]] = [
     ("signal-quality-axes", check_signal_quality),
     ("watched-book-loggers", check_loggers),
@@ -402,6 +446,7 @@ CHECKS: list[tuple[str, Callable[[], CheckResult]]] = [
     ("calendar-coverage", check_calendar),
     ("benchmark-tri", check_benchmark_tri),
     ("call-tranches", check_call_tranches),
+    ("surveillance-feed", check_surveillance),
 ]
 
 

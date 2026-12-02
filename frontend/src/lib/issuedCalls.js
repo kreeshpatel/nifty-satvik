@@ -15,6 +15,7 @@ export const REASON_LABEL = {
   no_chase_breached: 'Opened above the no-chase limit',
   seats_full: 'No free capital',
   guard_refused: 'Refused by a guard',
+  pretrade_refused: 'Not filled: surveillance / trade-to-trade / upper-limit lock',
   unknown: 'Reason not recorded',
 };
 
@@ -125,7 +126,7 @@ export function sessionsLeft(r, today = todayIST()) {
 export const thisWeek = (rows) => (rows || []).filter((r) => r.state === STATE.WINDOW_OPEN)
   .sort((a, b) => String(a.ticker).localeCompare(String(b.ticker)));
 
-export const NF_SHORT = { outside_band: 'outside band', no_chase_breached: 'no-chase', seats_full: 'no capital', guard_refused: 'guard', unknown: 'reason unknown' };
+export const NF_SHORT = { outside_band: 'outside band', no_chase_breached: 'no-chase', seats_full: 'no capital', guard_refused: 'guard', pretrade_refused: 'pre-trade check', unknown: 'reason unknown' };
 
 export const CHIP_TIP = {
   ca: 'Frozen for a corporate-action review (a bonus, split or demerger the price feed may not have adjusted). Left out of every average until it is resolved.',
@@ -136,6 +137,7 @@ export const CHIP_TIP = {
     no_chase_breached: 'Every in-band open was more than 20% above the 44-week average (the no-chase rule).',
     seats_full: 'The book had no free capital in the buy window.',
     guard_refused: 'An open qualified, but a guard refused the fill (index membership, a data quarantine, or a restated week).',
+    pretrade_refused: 'A pre-trade check refused the fill: GSM, long-term ASM stage II+, the trade-to-trade segment, or a session that opened locked at the upper price limit.',
     unknown: 'The records do not settle why this call was not filled.',
   },
 };

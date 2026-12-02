@@ -110,6 +110,9 @@ results/*
 # GENUINE_MOVE hold releases (live 2026-11-29) and the corporate-action engine audit: append-only.
 !results/ca_events.jsonl
 !results/ca_shadow.json
+# Live pre-trade refusals (owner 2026-12-02): the dated surveillance/band record and each scan's refusals.
+!results/surveillance_record.json
+!results/pretrade_refusals.json
 # The append-only forward record (ADR-0018): frozen ledger, weekly audit, drift log, amendments.
 # Whitelisted up front, before the record is switched on, so the first seeded ledger cannot be a
 # silent `git add` no-op.

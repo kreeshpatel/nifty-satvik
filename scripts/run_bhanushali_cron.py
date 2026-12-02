@@ -446,6 +446,48 @@ def run_ca_engine_pass(sd: Path, ohlcv: dict, envelope: dict, portfolio: dict, g
         return None
 
 
+def live_pretrade_refusal(sd: Path, P: dict, do_download: bool):
+    """The live pre-trade refusals (owner-approved live change 2026-12-02; `live_pretrade_refusal` in
+    models/bhanushali_weekly/config.json; nq/data/surveillance.py). Tops up results/surveillance_record.json with
+    today's GSM/ASM lists and the band lists for the panel's last sessions, then returns the engine hook. FAIL-OPEN:
+    any error leaves the record as it was and the hook refuses only on the data it has (missing sessions are listed
+    for scan health, AMBER). Returns None when the config block is absent (the hook is then off)."""
+    try:
+        cfg = json.loads((ROOT / "models" / "bhanushali_weekly" / "config.json").read_text(encoding="utf-8"))
+        cfg = cfg.get("live_pretrade_refusal")
+        if not cfg:
+            return None
+        from nq.data import surveillance as SV
+    except Exception as exc:  # noqa: BLE001 - a broken config block must not withhold the book
+        print(f"::warning::pre-trade refusal config unreadable ({type(exc).__name__}: {exc}) - refusals OFF", flush=True)
+        return None
+    rec = SV.load_record(sd / "surveillance_record.json")
+    if do_download:
+        try:
+            sess = sorted({str(pd.Timestamp(d).date()) for s in P.values() for d in list(s["dates"])[-10:]})[-10:]
+            res = SV.update_record(rec, universe=set(P), sessions=sess)
+            SV.save_record(rec, sd / "surveillance_record.json")
+            print(f"surveillance feed: lists {'ok' if res['lists'] else 'NOT fetched'} | band lists added "
+                  f"{res['bands_added']}" + (f" | errors {res['errors']}" if res["errors"] else ""), flush=True)
+        except Exception as exc:  # noqa: BLE001
+            print(f"::warning::surveillance feed FAILED ({type(exc).__name__}: {exc}) - refusals use the record as it is",
+                  flush=True)
+    return SV.PretradeRefusal(rec, cfg["effective"], cfg)
+
+
+def write_pretrade_refusals(sd: Path, pretrade, generated_at: str) -> None:
+    """results/pretrade_refusals.json: every refusal this scan made and every check that failed open (scan health,
+    the issued-calls record). Overwritten each scan; never aborts it."""
+    try:
+        rec = {"as_of": str(generated_at)[:10], "enabled": pretrade is not None}
+        rec.update(pretrade.summary() if pretrade is not None else {"refused": [], "missing": []})
+        (sd / "pretrade_refusals.json").write_text(json.dumps(rec, indent=1) + "\n", encoding="utf-8")
+        print(f"pre-trade refusals: {len(rec['refused'])} refused | {len(rec['missing'])} check-session(s) failed open",
+              flush=True)
+    except Exception as exc:  # noqa: BLE001
+        print(f"::warning::pre-trade refusal record FAILED ({type(exc).__name__}: {exc})", flush=True)
+
+
 def write_issued_calls(sd: Path, envelope: dict, sig_hist: list, generated_at: str, P: dict, plog: list) -> bool:
     """Write results/issued_calls.json — every published buy card and what became of it (2026-11-28).
 
@@ -776,7 +818,7 @@ def _event_badge(ev_cal, ticker, signal_friday):
         return None
 
 
-def build_envelopes(P, out, ledger, out_paper, generated_at, mem=None):
+def build_envelopes(P, out, ledger, out_paper, generated_at, mem=None, pretrade_record=None):
     """Map the live state to the dashboard envelope.
 
     `out` / `ledger` = the UNCAPPED signal ledger (every signal tracked) — drives the OPEN buy cards,
@@ -858,6 +900,16 @@ def build_envelopes(P, out, ledger, out_paper, generated_at, mem=None):
         badge = _event_badge(ev_cal, t, fri) if ev_cal is not None else None
         if badge:
             signals[-1]["event_proximity"] = badge
+        # LIVE PRE-TRADE REFUSAL (owner 2026-12-02): say on the card when the engine will refuse the fill. The key is
+        # OMITTED when nothing applies, so an unflagged card is byte-identical (the R94 golden stays green).
+        if pretrade_record is not None:
+            try:
+                from nq.data.surveillance import card_flag
+                _flag = card_flag(pretrade_record, t, generated_at)
+            except Exception:  # noqa: BLE001 - display-only
+                _flag = None
+            if _flag:
+                signals[-1]["pretrade_refusal"] = _flag
     # strongest-first on the page; top-5 flagged A so the grade filter surfaces the priority names
     signals.sort(key=lambda x: -x["crs_rank"])
     for j, sg in enumerate(signals):
@@ -1682,6 +1734,10 @@ def main(argv=None) -> int:
     ca_hold = dict(LIVE_CA_HOLD, ca_reviewed=load_ca_reviews() | genuine_move_releases(ohlcv, args.start, sd))
     if q_freeze:
         ca_hold["quarantine"] = q_freeze       # engine: freeze positions in these names after last-good
+    # LIVE PRE-TRADE REFUSALS (owner 2026-12-02): rides with the hold kwargs so every book sees the same refusals.
+    pretrade = live_pretrade_refusal(sd, P, not args.no_download)
+    if pretrade is not None:
+        ca_hold["pretrade_refusal"] = pretrade
     # ── ₹10L paper book — realistic capital sim (A-only), kept for the NAV/equity portfolio.
     led_paper: list = []
     # The CAPITAL book is the one whose holdings and management events are worth recording: it is the
@@ -1725,7 +1781,8 @@ def main(argv=None) -> int:
     _assert_data_advanced(_previous_generated_at(sd), generated_at, allow_stale=args.allow_stale)
 
     envelope, sig_hist, analytics, portfolio, hist_df = build_envelopes(
-        P, out_all, led_all, out_paper, generated_at, mem)
+        P, out_all, led_all, out_paper, generated_at, mem,
+        pretrade_record=(pretrade.rec if pretrade is not None else None))
 
     if qrec is not None:
         # HEALED RESTATEMENTS (owner decision 2026-11-13): a name quarantined last scan that is clean now may
@@ -1781,6 +1838,7 @@ def main(argv=None) -> int:
     write_call_tranches(sd, led_all, elog_all, out_all.get("open_positions") or {}, P, generated_at)
     update_midcap150_tri()                                      # the record's benchmark, before it is read
     refresh_dividends(sd, envelope, generated_at)              # total return per call, before it is read
+    write_pretrade_refusals(sd, pretrade, generated_at)
     write_issued_calls(sd, envelope, sig_hist, generated_at, P, plog)
     (sd / "signal_analytics_weekly.json").write_text(json.dumps(analytics, indent=2, default=str), encoding="utf-8")
     (sd / "paper_portfolio_weekly.json").write_text(json.dumps(portfolio, indent=2, default=str), encoding="utf-8")

@@ -54,7 +54,7 @@ DIVIDENDS_FILE = ROOT / "data" / "dividends_post_harvest.csv"
 SCHEMA_VERSION = 1
 
 STATES = ("WINDOW_OPEN", "FILLED", "NOT_FILLED", "EXITED")
-REASONS = ("outside_band", "no_chase_breached", "seats_full", "guard_refused", "unknown")
+REASONS = ("outside_band", "no_chase_breached", "seats_full", "guard_refused", "pretrade_refused", "unknown")
 EXT_CAP = 0.20     # LIVE_DISCIPLINE["ext_cap"] — the fill-time extension refusal ("no chase")
 
 ISSUED_FIELDS = ("ticker", "issued_date", "buy_window_start", "buy_window_end", "band_low", "band_high",
@@ -177,6 +177,14 @@ def _bench_6040() -> list[dict]:
         return []
 
 
+def _refusals(state_dir: Path) -> list[dict]:
+    """The engine's live pre-trade refusals this scan (results/pretrade_refusals.json); missing reads as none."""
+    try:
+        return list(json.loads((Path(state_dir) / "pretrade_refusals.json").read_text(encoding="utf-8")).get("refused") or [])
+    except Exception:  # noqa: BLE001 - no record = no refusals
+        return []
+
+
 def quarantined_names(state_dir: Path, envelope: dict | None = None) -> set[str]:
     """Names held back by vendor-data checks this scan: data_quarantine.json `quarantined[]` plus the scan
     envelope's demerger-suspect `quarantined` list. Missing or malformed files read as none."""
@@ -238,7 +246,8 @@ def build_rows(snapshots: list[tuple[str, dict]], ledger: list[dict], as_of: str
                paper_trades: dict[str, dict] | None = None,
                quarantined: set[str] | None = None,
                tri: list[tuple[str, float]] | None = None,
-               reviewed: set[tuple[str, str]] | None = None) -> list[dict]:
+               reviewed: set[tuple[str, str]] | None = None,
+               refusals: list[dict] | None = None) -> list[dict]:
     """One row per issued card. Pure: every input is passed in.
 
     snapshots  [(label, envelope)] in chronological order (archives, then the scan's own envelope)
@@ -252,6 +261,8 @@ def build_rows(snapshots: list[tuple[str, dict]], ledger: list[dict], as_of: str
                entry date in (issued_date, buy_window_end]; a trade whose exit is unknown is shown as such
     quarantined {ticker} names this scan's vendor-data quarantine holds (display flag only)
     tri        [(YYYY-MM-DD, level)] Nifty Midcap 150 TRI for the benchmark/excess columns (call_metrics.py)
+    refusals   [{ticker, date, reason}] the engine's live pre-trade refusals (results/pretrade_refusals.json); a card
+               that never filled and was refused inside its window reads `pretrade_refused` with that reason
     """
     opens, dividends, ca_pending = opens or {}, dividends or {}, ca_pending or {}
     quarantined = quarantined or set()
@@ -290,6 +301,10 @@ def build_rows(snapshots: list[tuple[str, dict]], ledger: list[dict], as_of: str
                 row["state"] = "NOT_FILLED"
                 row["not_filled_reason"] = classify_not_filled(card, opens.get(card["ticker"]), w0, w1)
                 row["not_filled_detail"] = _detail(row["not_filled_reason"], card, ledger, w0)
+                _rf = [r for r in refusals or [] if r.get("ticker") == card["ticker"] and w0 <= str(r.get("date")) <= w1]
+                if _rf:
+                    row["not_filled_reason"] = "pretrade_refused"
+                    row["not_filled_detail"] = "Not filled: " + "; ".join(sorted({str(r["reason"]) for r in _rf}))
         else:
             closed = fill.get("status") != "ACTIVE"
             ed = str(fill["signal_date"])[:10]
@@ -514,7 +529,7 @@ def write_from_scan(sd: Path, envelope: dict, sig_hist: list, generated_at: str,
     rec = build_record(snaps, sig_hist, generated_at, prior, opens=opens, dividends=load_dividends(),
                        ca_pending=_ca_pending(envelope), book_10l=book, paper_trades=_paper_trades(sd),
                        quarantined=quarantined_names(sd, envelope), tri=CM.load_tri(), bench_6040=_bench_6040(),
-                       tranches=_tranches(sd), reviewed=load_reviewed())
+                       tranches=_tranches(sd), reviewed=load_reviewed(), refusals=_refusals(sd))
     write_record(Path(sd) / OUT_FILE, rec)
     return rec
 
