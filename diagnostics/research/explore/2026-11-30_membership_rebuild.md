@@ -188,10 +188,19 @@ TUBEINVEST, UNITECH, UNITEDBNK, VEEDOL, VIDEOIND, WONDERLA and ZEELEARN. The sou
    - 62 pre-2019 leavers have no price data, and 72 rebuilt 2017 members have no close column.
    - This biases the rebuilt crash base rate low, as described above.
 
-**Independent re-derivation (verification rule 3)** has not been done.
-- No number here drives a verdict, a pass mark or a capital change. The file is not wired in.
-- Before the owner switches any engine or study to it, a fresh `blind-replica` should rebuild the 2017–2018 month-end
-  sets from the press releases and this spec alone.
+**Independent re-derivation (verification rule 3)** was done on 2026-12-02.
+- A fresh `blind-replica` agent worked from the spec, the resolved events CSV, the anchor list and the current file.
+  It did not see the builder, the report script or their outputs.
+- It reproduced every headline number exactly (0% difference):
+  - members per month-end 500–501, with 501 from 2017-01 to 2024-07;
+  - exits per year 62, 65, 65, 52, 50, 62, 43, 63, 52, 60;
+  - 2017–2018 member-months changed 2,203 (1,356 + 847, of 12,024);
+  - agreement 0.887 / 0.808 in 2017–2018 and 0.960 / 0.882 from 2019 on;
+  - 0 roll inconsistencies.
+- The replica covers the roll and the reports. It does not cover the PDF parse (it started from the resolved events)
+  or the crash base rate.
+- Before the owner switches any engine or study to this file, a replica of the parse from the raw releases is still
+  owed.
 
 ## Added after first look
 
