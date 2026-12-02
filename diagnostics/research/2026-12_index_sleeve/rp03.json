@@ -1,0 +1,197 @@
+{
+ "pairs": {
+  "midcap150_momentum50|midcap150_quality50": {
+   "full": 0.9303281730399016,
+   "roll36_median": 0.9244310103359972,
+   "roll36_min": 0.8527174709843097,
+   "roll36_max": 0.9786149263494832,
+   "roll36_min_date": "2023-06-30"
+  },
+  "midcap150_momentum50|low_volatility50": {
+   "full": 0.8962697637163117,
+   "roll36_median": 0.8890468527983753,
+   "roll36_min": 0.719734952115828,
+   "roll36_max": 0.9673779645714915,
+   "roll36_min_date": "2025-01-31"
+  },
+  "midcap150_momentum50|alpha_low_volatility30": {
+   "full": 0.8940051263759243,
+   "roll36_median": 0.8703529457482336,
+   "roll36_min": 0.7339892905110802,
+   "roll36_max": 0.9582095448635012,
+   "roll36_min_date": "2023-09-30"
+  },
+  "midcap150_momentum50|quality_low_volatility30": {
+   "full": 0.839300357524145,
+   "roll36_median": 0.8266487266221301,
+   "roll36_min": 0.640404236152535,
+   "roll36_max": 0.9286270008806087,
+   "roll36_min_date": "2023-04-30"
+  },
+  "midcap150_momentum50|alpha_quality_low_volatility30": {
+   "full": 0.8771038264386276,
+   "roll36_median": 0.8600854162785148,
+   "roll36_min": 0.6834059887364785,
+   "roll36_max": 0.9365876230200646,
+   "roll36_min_date": "2023-09-30"
+  },
+  "midcap150_momentum50|midcap150": {
+   "full": 0.9484771756546811,
+   "roll36_median": 0.9490527036549425,
+   "roll36_min": 0.8431998261415159,
+   "roll36_max": 0.9892078932825895,
+   "roll36_min_date": "2015-12-31"
+  },
+  "midcap150_quality50|low_volatility50": {
+   "full": 0.9216793662989441,
+   "roll36_median": 0.929089733481387,
+   "roll36_min": 0.7564149886988555,
+   "roll36_max": 0.968439517931806,
+   "roll36_min_date": "2025-09-30"
+  },
+  "midcap150_quality50|alpha_low_volatility30": {
+   "full": 0.8565447337673462,
+   "roll36_median": 0.8607675376920353,
+   "roll36_min": 0.6882339260071959,
+   "roll36_max": 0.9306858223038846,
+   "roll36_min_date": "2024-05-31"
+  },
+  "midcap150_quality50|quality_low_volatility30": {
+   "full": 0.8697455225906978,
+   "roll36_median": 0.857021873532081,
+   "roll36_min": 0.7124454121610482,
+   "roll36_max": 0.9488659183317301,
+   "roll36_min_date": "2024-05-31"
+  },
+  "midcap150_quality50|alpha_quality_low_volatility30": {
+   "full": 0.8716851972818108,
+   "roll36_median": 0.8579969506079314,
+   "roll36_min": 0.7277576847723429,
+   "roll36_max": 0.9516225384058521,
+   "roll36_min_date": "2023-09-30"
+  },
+  "midcap150_quality50|midcap150": {
+   "full": 0.9701613445099533,
+   "roll36_median": 0.9620847737536548,
+   "roll36_min": 0.9237181447798609,
+   "roll36_max": 0.9930944951810879,
+   "roll36_min_date": "2015-12-31"
+  },
+  "low_volatility50|alpha_low_volatility30": {
+   "full": 0.939776966856807,
+   "roll36_median": 0.9443736331188637,
+   "roll36_min": 0.872431320790982,
+   "roll36_max": 0.9730201624056865,
+   "roll36_min_date": "2014-12-31"
+  },
+  "low_volatility50|quality_low_volatility30": {
+   "full": 0.9615577725122852,
+   "roll36_median": 0.9513400421493936,
+   "roll36_min": 0.9112021461175787,
+   "roll36_max": 0.9822050143468466,
+   "roll36_min_date": "2014-12-31"
+  },
+  "low_volatility50|alpha_quality_low_volatility30": {
+   "full": 0.949369947937012,
+   "roll36_median": 0.9408726304197992,
+   "roll36_min": 0.8783024693912059,
+   "roll36_max": 0.9824647568351563,
+   "roll36_min_date": "2014-12-31"
+  },
+  "low_volatility50|midcap150": {
+   "full": 0.9133067933442346,
+   "roll36_median": 0.9058182978662004,
+   "roll36_min": 0.7799617044626177,
+   "roll36_max": 0.9612357278652218,
+   "roll36_min_date": "2023-04-30"
+  },
+  "alpha_low_volatility30|quality_low_volatility30": {
+   "full": 0.9310201593709476,
+   "roll36_median": 0.944454916022744,
+   "roll36_min": 0.8818063374901957,
+   "roll36_max": 0.9712321805594413,
+   "roll36_min_date": "2008-05-31"
+  },
+  "alpha_low_volatility30|alpha_quality_low_volatility30": {
+   "full": 0.9677262646279899,
+   "roll36_median": 0.9690838848069123,
+   "roll36_min": 0.9086246597150623,
+   "roll36_max": 0.9908891728722254,
+   "roll36_min_date": "2020-01-31"
+  },
+  "alpha_low_volatility30|midcap150": {
+   "full": 0.8525638221002899,
+   "roll36_median": 0.8641325280391083,
+   "roll36_min": 0.6466033930306595,
+   "roll36_max": 0.9405719729659751,
+   "roll36_min_date": "2015-05-31"
+  },
+  "quality_low_volatility30|alpha_quality_low_volatility30": {
+   "full": 0.9694665183619027,
+   "roll36_median": 0.9704052535749834,
+   "roll36_min": 0.9399859622085234,
+   "roll36_max": 0.9877841982727673,
+   "roll36_min_date": "2026-02-28"
+  },
+  "quality_low_volatility30|midcap150": {
+   "full": 0.8411687421619731,
+   "roll36_median": 0.8237024294481401,
+   "roll36_min": 0.6550747699356149,
+   "roll36_max": 0.9254943521961073,
+   "roll36_min_date": "2023-04-30"
+  },
+  "alpha_quality_low_volatility30|midcap150": {
+   "full": 0.8466885084206743,
+   "roll36_median": 0.8444264127103791,
+   "roll36_min": 0.6237937740259408,
+   "roll36_max": 0.937197278953324,
+   "roll36_min_date": "2015-05-31"
+  }
+ },
+ "crash_daily_corr_vs_momentum50": {
+  "2008-01..2009-03": {
+   "midcap150_quality50": 0.9500848571836744,
+   "low_volatility50": 0.8881717485838637,
+   "alpha_low_volatility30": 0.9157249957935633,
+   "quality_low_volatility30": 0.8499921056181604,
+   "alpha_quality_low_volatility30": 0.8837029515888853,
+   "midcap150": 0.9750906515376915,
+   "_days": 305
+  },
+  "2018": {
+   "midcap150_quality50": 0.93184430771276,
+   "low_volatility50": 0.848317803948526,
+   "alpha_low_volatility30": 0.7937179177855473,
+   "quality_low_volatility30": 0.7534724026185738,
+   "alpha_quality_low_volatility30": 0.8014193323607297,
+   "midcap150": 0.9557302089782268,
+   "_days": 246
+  },
+  "2020-01..2020-06": {
+   "midcap150_quality50": 0.9800411791135725,
+   "low_volatility50": 0.9519909289238374,
+   "alpha_low_volatility30": 0.9326371789574901,
+   "quality_low_volatility30": 0.9048342943551214,
+   "alpha_quality_low_volatility30": 0.9223877377578543,
+   "midcap150": 0.9840229221455841,
+   "_days": 123
+  },
+  "2024-09..2026-06": {
+   "midcap150_quality50": 0.9240088380595306,
+   "low_volatility50": 0.8121851937183477,
+   "alpha_low_volatility30": 0.8418472045074973,
+   "quality_low_volatility30": 0.7473973850477371,
+   "alpha_quality_low_volatility30": 0.8264269724092794,
+   "midcap150": 0.9722124307831933,
+   "_days": 452
+  },
+  "outside_windows": {
+   "midcap150_quality50": 0.9161171481440757,
+   "low_volatility50": 0.8466334967349983,
+   "alpha_low_volatility30": 0.832275679138161,
+   "quality_low_volatility30": 0.7938928985606306,
+   "alpha_quality_low_volatility30": 0.825582296923878,
+   "midcap150": 0.9496174290569566
+  }
+ }
+}

@@ -83,6 +83,11 @@ session, generated from the ledgers rather than recited from prose.
 regenerates the dependency map, and skipping it once (16eeb27, 2026-11-30, logged in `forward/SESSION_LOG.md`) is how
 a stale map or an unchecked file reaches main. If a hook fails, fix the cause or ask.
 
+**Promotion gate (owner, 2026-12-02).** A candidate is promotable only on its **deflated Sharpe at the lifetime trial
+count** (N = 141 by ledger, `nq.validation.dsr.lifetime_n_trials()`), with the post-reset N = 3 reported beside it. The
+mission's −25% drawdown is the **weekly 156-week p95** (block bootstrap); monthly 36-month figures are labelled and
+never used for a pass/fail.
+
 **Reproduce-before-trust.** A number that informs a decision must be reproducible from the committed
 pipeline, never from a chat transcript. Two hard-won corollaries:
 - **Sub-period gates are a CONTINUOUS SLICE of one full run**, never a fresh-capital re-run from the
