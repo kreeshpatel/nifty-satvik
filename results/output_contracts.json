@@ -114,6 +114,15 @@
         "results/surveillance_record.json"
       ],
       "note": "Daily NSE GSM/ASM and band lists for the live pre-trade refusals (owner 2026-12-02). Scan health also reads the record's own dates (AMBER > 2 sessions)."
+    },
+    {
+      "job": "research-scout",
+      "workflow": "cron-research-scout",
+      "commit_prefix": "research(scout):",
+      "cadence_days": 400,
+      "must_update": [],
+      "must_update_if_produced": [],
+      "note": "Weekly research scout (owner 2026-12-02, moved off the laptop). Commits only to a PR branch research/scout-<date>, never to main; no cadence breach is possible by design."
     }
   ]
 }
