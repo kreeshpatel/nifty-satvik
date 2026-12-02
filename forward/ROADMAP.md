@@ -22,7 +22,7 @@ changes live behaviour by being written down: each live change still needs the o
 | 7 | **Execution** | buy-zone orders, pre-trade surveillance / T2T / price-limit checks, broker API with fill capture, slippage tracking | **IN PROGRESS** (pre-trade refusals live from 2026-12-07) | pre-trade census [#236](https://github.com/kreeshpatel/nifty-satvik/pull/236); refusals GSM / LT-ASM ≥ II / BE-BZ / upper-limit lock, fail-open AMBER (prod-override, this PR) |
 | 8 | **Accounting & tax** | lot-level tax, statutory charges, trade-accounting standard, after-tax NAV | **IN PROGRESS** | tax lot engine [#212](https://github.com/kreeshpatel/nifty-satvik/pull/212); trade-accounting standard and ₹10L book [#229](https://github.com/kreeshpatel/nifty-satvik/pull/229); issued-calls record [#222](https://github.com/kreeshpatel/nifty-satvik/pull/222), [#232](https://github.com/kreeshpatel/nifty-satvik/pull/232) |
 | 9 | **Monitoring** | cloud scheduling, no laptop dependency, scan health | **IN PROGRESS** (scan health exists; some scheduled checks still run on the laptop) | committed-output check [#223](https://github.com/kreeshpatel/nifty-satvik/pull/223); stop-record health line [#216](https://github.com/kreeshpatel/nifty-satvik/pull/216) |
-| 10 | **Governance** | owner approval enforced by branch protection / CODEOWNERS, one orchestrating session, zero tolerated red tests | **IN PROGRESS** (rule written; not yet enforced by GitHub) | live-change go-ahead rule [#228](https://github.com/kreeshpatel/nifty-satvik/pull/228) |
+| 10 | **Governance** | owner approval enforced by branch protection / CODEOWNERS, one orchestrating session, zero tolerated red tests | **IN PROGRESS** — main has **no required status checks** because the ruleset cannot exempt GitHub Actions (personal repo, API 422) and the cron workflows commit to main; **force-push and deletion are blocked** (ruleset 21766360) | live-change go-ahead rule [#228](https://github.com/kreeshpatel/nifty-satvik/pull/228) |
 | 11 | **Member product & compliance** | the SEBI Research Analyst question with a lawyer before any paid calls | **TODO** (owner) | Research and portfolio pages [#229](https://github.com/kreeshpatel/nifty-satvik/pull/229), [#232](https://github.com/kreeshpatel/nifty-satvik/pull/232) |
 
 ---
@@ -32,10 +32,10 @@ changes live behaviour by being written down: each live change still needs the o
 | item | owner of the action | status | PRs / notes |
 |---|---|---|---|
 | SEBI Research Analyst question to a lawyer | owner | **TODO** | needed before any paid calls (system 11) |
-| Branch protection + CODEOWNERS on live paths | owner (repo settings) + Claude (CODEOWNERS file) | **BLOCKED** (owner decision) | `.github/CODEOWNERS` added (P0 PR, 2026-11-30). Protection NOT switched on: see *Branch-protection settings* below for the exact settings and the two blockers |
+| Branch protection + CODEOWNERS on live paths | owner (repo settings) + Claude | **IN PROGRESS** | 2026-12-02: no force-push / no deletion on main (ruleset 21766360, active); "Allow GitHub Actions to create PRs" ON. Required status checks NOT applied: a personal repo cannot exempt GitHub Actions from a ruleset (API 422), so the five cron workflows that commit to main would be blocked. Options in *Branch-protection settings* below |
 | Fix the 3 failing `test_scheduler_health` tests | Claude | **DONE** (not reproduced) | 2026-11-30: `tests/test_scheduler_health.py` + `_runlog.py` 20/20 pass on main, on `data/membership-rebuild` and on #225; both pin `now_utc` (2026-07-30) and inject `fetch`. CI `pytest -v` has no deselect or known-failures list, and main CI is green. The one locally red test was `test_skills_mirror` (stale gitignored `.claude/skills` mirror), fixed by `python scripts/register_skills.py` |
 | Confirm pre-trade checks refuse ASM/GSM, trade-to-trade and price-limit-locked names | Claude | **DONE (report)**; refusals **DONE** (owner-approved live change 2026-12-02, effective 2026-12-07) | none of (i) ASM/GSM, (ii) T2T/BE, (iii) upper-limit lock is checked before entry; (iv) a CA hold only exists on a held name. Census of the 39 call-record fills 2026-07-27..11-23: 0 ASM, 0 T2T, 0 locked (3 touched the upper band, none locked), GSM unmeasured, 0 CA holds at entry. `pipelines/diagnostics/pretrade_checks_census.py` |
-| Move scheduled checks off the laptop | Claude + owner | **IN PROGRESS** | TECHM confirm moved to `.github/workflows/ca-confirm-event.yml` (laptop task kept as fallback). Still laptop-only: the Monday `weekly-research-scout` (an LLM research task; paused in spirit by the research freeze) and Fly deploys via `deploy/v4proxy.py` (manual, owner) |
+| Move scheduled checks off the laptop | Claude + owner | **IN PROGRESS** | TECHM confirm in Actions ([#236](https://github.com/kreeshpatel/nifty-satvik/pull/236)); daily surveillance feed in Actions ([#238](https://github.com/kreeshpatel/nifty-satvik/pull/238)); Fly deploy + Monday research scout workflows in [#239](https://github.com/kreeshpatel/nifty-satvik/pull/239) (open; deploy needs the owner's FLY_API_TOKEN secret) |
 
 ### Branch-protection settings (written 2026-11-30, not applied)
 
@@ -44,15 +44,22 @@ Target, on `main` (Settings → Branches, or a ruleset):
 - Required status checks: `Tests (Python 3.12, Ubuntu)` and `Backend tests (Python 3.12, Ubuntu)`; require branches up to date.
 - Block force pushes and deletion.
 
-Two blockers, both owner decisions:
-1. **Scheduled workflows push to main.** `cron-bhanushali-scanner`, `cron-bhanushali-monitor`, `cron-forward-wall`, `cron-intraday-scan` and `cron-judge` commit results with `GITHUB_TOKEN`. Classic protection would reject those pushes and stop the Saturday book from publishing. Fix: use a **ruleset** with the GitHub Actions app as a bypass actor (or move result commits to a `results` branch).
-2. **One account.** The owner and every Claude session act as `kreeshpatel`. GitHub does not let a PR author approve their own PR, so required Code-Owner review can only be met by an admin bypass, which makes it advisory. Fix: a second account (bot or machine user) for Claude sessions, so the owner's review is real.
+Status 2026-12-02 (owner decision 3: required checks, no force-push, no deletion, Actions may push, no review):
+- Applied: no force-push and no deletion (ruleset `main: no force-push, no deletion`, active).
+- Applied: Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests" ON.
+- NOT applied: required status checks. Creating the ruleset with the GitHub Actions app as a bypass actor returns
+  HTTP 422 "Actor GitHub Actions integration must be part of the ruleset source or owner organization": on a personal
+  repository the GITHUB_TOKEN cannot be exempted, so the scheduled commits to main (scanner, monitor, forward wall,
+  intraday scan, judge, surveillance) would be rejected and the Saturday book would stop publishing.
+- Ways to get both: (a) move the repository into a free GitHub organization (then the Actions app can be a bypass
+  actor); (b) give the cron workflows a deploy key with write access and add that deploy key as the bypass actor;
+  (c) have the crons push to a `results` branch instead of main. Each is an owner choice.
 
 ## P1 — before January
 
 | item | status | PRs / notes |
 |---|---|---|
-| PIT Nifty 500 membership rebuild 2017-01..present (System 1) | **IN PROGRESS** (rebuilt file + reports in PR, not merged; no engine or study switched — owner decision) | `data/nifty500_membership_rebuilt.parquet` from 78 index-change releases; 500–501 members every month-end; 2017–18 member-months changed 2,203; 2017 crash base rate 5.32% rebuilt vs 5.99% current (rebuilt coverage 89%) |
+| PIT Nifty 500 membership rebuild 2017-01..present (System 1) | **IN PROGRESS** (rebuilt file merged as data only [#237](https://github.com/kreeshpatel/nifty-satvik/pull/237); no engine or study switched — owner decision) | 500–501 members every month-end; 2017–18 member-months changed 2,203; 2016–18 exchange backfill, CA-adjusted, [#240](https://github.com/kreeshpatel/nifty-satvik/pull/240) (open): coverage 91.7% → 99.8%, 2017 crash base rate 5.77% rebuilt vs 5.99% current |
 | Exchange prices as the primary source (own plan; live-behaviour decision) | **TODO** | bhavcopy feed in [#225](https://github.com/kreeshpatel/nifty-satvik/pull/225); vendor vs exchange: only TECHM was > 1% off in 2026-11-17..27 |
 | Corporate-action engine: 4 clean shadow weeks | **IN PROGRESS** | [#225](https://github.com/kreeshpatel/nifty-satvik/pull/225) merged in SHADOW mode 2026-11-30 (replay recall 99.64%, 0 false auto-applies; PROVISIONAL off); shadow week 1 = the 2026-12-05 scan, auto only on the owner's word at the January review; GENUINE_MOVE release live [#226](https://github.com/kreeshpatel/nifty-satvik/pull/226) + [#227](https://github.com/kreeshpatel/nifty-satvik/pull/227); TECHM 1:1 bonus confirmed and restated [#235](https://github.com/kreeshpatel/nifty-satvik/pull/235) |
 | Sizing-gap measurement: risk-based vs fixed ₹2L on existing books, incl. finding 0131's trade-off | **TODO** | inputs in [#211](https://github.com/kreeshpatel/nifty-satvik/pull/211), [#231](https://github.com/kreeshpatel/nifty-satvik/pull/231) |
