@@ -77,6 +77,10 @@ session, generated from the ledgers rather than recited from prose.
 
 ## The rules that bind every task
 
+**Never commit with `--no-verify`** (owner, 2026-12-02). The hooks are part of the governance: the pre-commit hook
+regenerates the dependency map, and skipping it once (16eeb27, 2026-11-30, logged in `forward/SESSION_LOG.md`) is how
+a stale map or an unchecked file reaches main. If a hook fails, fix the cause or ask.
+
 **Reproduce-before-trust.** A number that informs a decision must be reproducible from the committed
 pipeline, never from a chat transcript. Two hard-won corollaries:
 - **Sub-period gates are a CONTINUOUS SLICE of one full run**, never a fresh-capital re-run from the

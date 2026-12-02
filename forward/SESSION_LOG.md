@@ -61,3 +61,34 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
 - 2026-12-02 · FINDING · membership rebuild · `build_nifty500_membership_rebuilt.py parse build` + the report script
   re-run from the committed pipeline reproduce the parquet, report json and monthly diff byte-identically.
 - 2026-12-02 · PR · membership rebuild PR opened from data/membership-rebuild · NOT merged (owner decision: adopt or not).
+
+## 2026-12-02 (owner decisions on the step 1-5 report)
+
+- 2026-12-02 · FINDING · goldens on main 104a3dc: tests/test_r94_golden.py + tests/test_stage2_golden.py 19/19 passed.
+- 2026-12-02 · DECISION (owner) · never commit with --no-verify; added to CLAUDE.md. EXCEPTION LOGGED: 16eeb27
+  (data/membership-rebuild, WIP save at the 2026-11-30 pause) was committed with --no-verify; it touched no nq/ or
+  config.py file, so the depgraph hook had nothing to regenerate.
+- 2026-12-02 · DECISION (owner) / SETTING · "Allow GitHub Actions to create and approve pull requests" turned ON
+  (API: can_approve_pull_request_reviews=true). No force-push / no deletion already enforced by ruleset 21766360.
+- 2026-12-02 · FINDING · required-checks ruleset with a GitHub Actions bypass refused by the API (HTTP 422: the
+  Actions integration cannot be a bypass actor on a personal repo). Not applied, because it would block the cron
+  commits to main. Options written in forward/ROADMAP.md (organization / deploy-key bypass / results branch).
+- 2026-12-02 · MERGE · #237 membership rebuild, DATA ONLY (no engine or study reads it) · owner-authorised ·
+  merge commit c644f489cae12cbbb472dbfea390af5d3dbdd297.
+- 2026-12-02 · MERGE · #238 prod-override pre-trade refusals (GSM any stage, LT-ASM >= II, BE/BZ, upper-limit lock;
+  effective 2026-12-07; fail-open AMBER) + daily surveillance feed · owner-approved live change, green CI · merge
+  commit 38a88eef7919edf5415ab475daaddadc47e2bb94. First cloud feed run committed 5752402.
+- 2026-12-02 · FINDING · research band panel (data/nse_bands, gitignored) topped up to 2026-12-01 with
+  pipelines/build/fetch_nse_price_bands.py; the L5 risk panel (data/risk_features.parquet) still ends 2026-06-25 until
+  it is rebuilt (research data, not read by the engine).
+- 2026-12-02 · PR · #239 Fly deploy + Monday research scout workflows · OPEN (merge not named by the owner);
+  deploy needs the FLY_API_TOKEN secret.
+- 2026-12-02 · FINDING · research scout (#239) sealed-log guarantee: sparse checkout of skills/ research/ docs/ only,
+  a guard step that fails if results/ exists, and no shell tool; verified locally that results/ is absent. The prompt
+  instruction is a second line only.
+- 2026-12-02 · PR · #240 2016-18 exchange price backfill for the rebuilt universe, CA-adjusted · OPEN (not to merge).
+  Coverage of 2017-18 member-weeks 91.71% -> 99.76%; CA applied 6, unresolved 4; 2017 crash base rate rebuilt 5.78%
+  before / 5.77% after adjustment / 5.79% excluding unresolved, vs 5.99% current (anchor reproduced).
+- 2026-12-02 · FINDING · nq.data.ca_engine.parse_announcement raises ValueError on subjects with a doubled decimal
+  point ("Rs 0..30", seen in 2016-18 listing rows). Live: run_scan and genuine_move.live_releases both catch it
+  (shadow AMBER / no release). Fix = live change, OPEN for the owner.
