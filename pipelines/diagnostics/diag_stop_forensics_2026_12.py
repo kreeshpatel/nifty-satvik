@@ -112,8 +112,12 @@ def _pos(idx: pd.DatetimeIndex, d) -> int:
 
 def beta_at(sr: pd.Series, tri: pd.Series, e: pd.Timestamp) -> float:
     """OLS beta of daily close-to-close returns on Midcap150 TRI returns, the BETA_WIN sessions before entry."""
-    s = sr[sr.index < e].pct_change().iloc[-BETA_WIN:]
-    m = tri.pct_change().reindex(s.index)
+    w = sr[sr.index < e].iloc[-(BETA_WIN + 1):]
+    s = w.pct_change()
+    # TRI sampled AS-OF each stock bar, so both returns span the same interval even when one calendar has a session
+    # the other lacks (e.g. the 2026-02-01 Sunday Budget session is in the TRI, not in the vendor stock series).
+    # Corrected 2026-12-02 after the blind replica (it had used reindex on TRI's own returns).
+    m = tri.reindex(w.index, method="ffill").pct_change()
     ok = s.notna() & m.notna()
     if ok.sum() < BETA_MIN:
         return float("nan")
@@ -290,7 +294,8 @@ def group_of(reason, R) -> str:
 def engine_trades(res: dict, P: dict, book: str, seed=None) -> list[dict]:
     """Engine ledger rows -> trade dicts (+ the entry window that filled, and the stop in force at exit)."""
     led = pd.DataFrame(res["ledger"])
-    ev = pd.DataFrame(res.get("event_log") or [])
+    _e = res.get("event_log")
+    ev = pd.DataFrame(_e if _e is not None else [])
     last_stop = {}
     if len(ev):
         rat = ev[ev["event_type"] == "stop_ratchet"].sort_values(["event_date", "event_seq"])
@@ -466,6 +471,37 @@ def tally(row: dict) -> tuple[str, list]:
     return (flags[0] if flags else "stock-specific"), flags
 
 
+OWNER_JSON = OUT_DIR / "stop_causes_live.json"
+
+
+def write_owner_table(A_df: pd.DataFrame) -> None:
+    """Owner page (display only): every live stopped call record with its dominant cause under the §5 rule."""
+    r3 = lambda v: None if v != v else round(float(v), 3)
+    rows = []
+    for r in A_df[A_df.group == "S"].sort_values(["exit_date", "tkr"]).to_dict("records"):
+        notes = [n for n, k in (("results broadcast", "ev_results_hold"), ("corporate action", "ev_ca_hold"),
+                                ("surveillance change", "ev_surv_hold"), ("price-limit hit", "ev_limit_hold"))
+                 if r.get(k) == 1]
+        rows.append({"ticker": r["tkr"], "entry_date": str(pd.Timestamp(r["entry_date"]).date()),
+                     "exit_date": str(pd.Timestamp(r["exit_date"]).date()), "exit_reason": r["reason"],
+                     "r": r3(r["R"]), "funded_10l": bool(r["funded_10l"]), "cause": r["dominant_cause"],
+                     "flags": [f for f in str(r["all_flags"] or "").split(";") if f and f != "nan"],
+                     "stock_return": r3(r.get("r_hold")), "market_part": r3(r.get("mkt_hold_beta")),
+                     "cluster_part": r3(r.get("clx_hold")), "share_market_cluster": r3(r.get("share_mkt_cluster")),
+                     "stop_atr": r3(r.get("stop_atr")), "gap_r": r3(r.get("gap_r")),
+                     "sessions": None if r.get("sessions") != r.get("sessions") else int(r["sessions"]),
+                     "other_stops_same_week": None if r.get("n_same_week") != r.get("n_same_week")
+                     else int(r["n_same_week"]), "notes": notes})
+    tally = pd.Series([x["cause"] for x in rows]).value_counts().to_dict()
+    OWNER_JSON.write_text(json.dumps({
+        "title": "Why each stop happened", "owner_only": True, "display_only": True,
+        "source": "diagnostics/research/2026-12_stop_forensics.md",
+        "rule": ("first that fires: market (market + cluster explain > 60% of the loss) -> stop inside noise "
+                 "(stop < 1 x ATR63) -> gap (gap-through > 0.3R) -> stock-specific"),
+        "caveat": "Measurement only. No rule change follows from this table.",
+        "tally": tally, "rows": rows}, indent=1), encoding="utf-8")
+
+
 # ================================================================================================ main
 def concentration(df: pd.DataFrame, cl: pd.DataFrame) -> pd.DataFrame:
     """For each stopped trade: other stops in the same book (same seed) with an exit in the same ISO week,
@@ -507,6 +543,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--live-ohlcv", required=True, help="the live cron's ohlcv.pkl (dict ticker -> OHLCV)")
     ap.add_argument("--seeds", type=int, default=N_SEEDS)
+    ap.add_argument("--reuse-replay", action="store_true", help="read lab_cache (already verified equal to a fresh run)")
     a = ap.parse_args()
     t0 = time.time()
     from nq.lab import ensemble as E
@@ -515,8 +552,9 @@ def main() -> int:
 
     R94 = L._engine()[0]
     # ---- anchors (rule 4): fresh replays, compared to the committed cache
-    cap = L.replay({}, use_cache=False)
-    unc = L.replay({"uncapped": True}, use_cache=False)
+    fresh = not a.reuse_replay
+    cap = L.replay({}, use_cache=not fresh)
+    unc = L.replay({"uncapped": True}, use_cache=not fresh)
     for res, h in ((cap, "4009e76e"), (unc, "837c4624")):
         cached = pd.read_pickle(next((ROOT / "lab_cache").glob(h + "*.pkl")))
         if not pd.DataFrame(cached["ledger"]).equals(pd.DataFrame(res["ledger"])):
@@ -543,11 +581,18 @@ def main() -> int:
     ctl = SS.SwingControls(ctx)
     kw = L.engine_kwargs({"uncapped": True})
     C = []
+    pcache = ROOT / ".cache" / "stop_forensics"
+    pcache.mkdir(parents=True, exist_ok=True)
     for k in range(a.seeds):
         P2, n_sig = ctl.build("N2", k)
-        led, evl = [], []
-        R94.backtest(P2, ctx.mem, ledger=led, a_grade=R94.grade_a_entries(P2), **kw,
-                     demerger_events=ctx.events, event_log=evl)
+        f = pcache / f"n2_unc_seed{k}.pkl"
+        if f.exists():
+            led, evl = pd.read_pickle(f)
+        else:
+            led, evl = [], []
+            R94.backtest(P2, ctx.mem, ledger=led, a_grade=R94.grade_a_entries(P2), **kw,
+                         demerger_events=ctx.events, event_log=evl)
+            pd.to_pickle((led, evl), f)
         C += engine_trades({"ledger": led, "event_log": evl}, P2, "C_N2", seed=k)
         print("placebo seed", k, len(led), round(time.time() - t0), flush=True)
 
@@ -575,7 +620,8 @@ def main() -> int:
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for k, d in dfs.items():
-        d.to_csv(OUT_DIR / f"trades_{k}.csv", index=False)
+        d.to_csv(OUT_DIR / (f"trades_{k}.csv.gz" if k == "C" else f"trades_{k}.csv"), index=False)
+    write_owner_table(A_df)
 
     Bt = dfs["B_unc"][~dfs["B_unc"].degenerate]
     Ct = dfs["C"][~dfs["C"].degenerate]
