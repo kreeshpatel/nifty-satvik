@@ -93,3 +93,12 @@ live-behaviour change, so it needs the owner's explicit go-ahead.
 
 This is a measurement on the forward record, not a trial. The proposal itself would be one live change requiring the
 owner's word.
+
+## Owner decisions on #246 (2026-12-02) — DECIDED
+
+| # | item | decision |
+|---|---|---|
+| A | **Drawdown scale** | The mission's −25% is the **weekly 156-week p95** (block bootstrap). Monthly 36-month figures are reported beside it, labelled, and are never used for a pass/fail. |
+| B | **Sizing run 2** | Parked for the swing book. **The 1.0% hybrid-R risk budget is the default sizing for any future discretionary pre-registration (e.g. 0153 company engine); not a separate trial.** Evidence: `diagnostics/research/2026-12_index_sleeve.md` §1 (+0.22 Sharpe pre-tax at equal p95, non-monotone in the budget). |
+| C | **Core weights** | Chosen at the January review from the **frontier** at the owner's chosen drawdown budget (RP-26), never from a named best cell. The best cell's identity is not stable across bootstrap draws (`2026-12_index_sleeve.md` §7). |
+| D | **Promotion gate** | Deflated Sharpe at the **lifetime trial count** (N = 141 by ledger, `nq.validation.dsr.lifetime_n_trials`), with N = 3 reported beside it. Recorded in CLAUDE.md. |

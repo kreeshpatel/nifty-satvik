@@ -125,7 +125,11 @@ Per B the ratio is 0.136–0.156; the trade-off is nearly linear and close to th
 `rp02.json` `anchor_60_40_2017_2026`]:
 - **After-tax CAGR 15.48%** with measured TD, 15.72% with the 0.30% TER only. That is within **0.16pp** of the
   committed 15.64% (`2026-11-19_static_long_window_alpha`), so it **matches within 0.3pp**. It is **0.51pp** above
-  ST-01's 14.97%, a figure that appears in no committed artifact [measured, repo search].
+  ST-01's 14.97%. **Correction (owner, 2026-12-02):** ST-01 *is* committed: `forward/drafts/2027-01/decisions.md`
+  item 0, and `diagnostics/research/explore/2026-11-20_cash_leg_reconciliation.json`
+  (`added_after_first_look_index_drag_sensitivity`, 60/40 = 14.97 / 24.22). That figure carries fund 150738's
+  measured 1.05pp a year extra drag on top of the 0.30% TER, against this model's −0.66pp median TD. That explains
+  the 0.51pp gap.
 - **p95 18.8%** (monthly, 36-month window, block 12) against 23.99% (weekly, 156-week, block 8) for the same mix.
   **The monthly metric reads about 5pp shallower**: monthly sampling hides intra-month troughs (the historical monthly
   max drawdown is −15.8% against −22.1% daily). So the −25 / −35 / −50% caps in this grid are looser than the same
@@ -268,3 +272,13 @@ A fresh `blind-replica` sub-agent got the METHOD document and the raw files, not
 4. **RP-01 read.** No candidate clears a lifetime-deflated Sharpe bar (1.30 at N = 141). Options:
    - (a) adopt DSR at the lifetime N as the January promotion gate;
    - (b) keep the post-reset N = 3 (the owner's 2026-08-07 decision) and report the lifetime figure beside it.
+
+## 9. Owner decisions taken (2026-12-02)
+
+- The mission's −25% is the **weekly** 156-week p95; monthly figures are labelled and never a pass/fail.
+- Sizing run 2 is parked for the swing book. The 1.0% hybrid-R budget is the default sizing for future discretionary
+  pre-registrations.
+- Core weights come from the frontier (RP-26), never from a named cell.
+- The promotion gate is DSR at lifetime N = 141, with N = 3 beside it.
+
+These are recorded in `forward/drafts/2027-01/decisions.md` and CLAUDE.md.
