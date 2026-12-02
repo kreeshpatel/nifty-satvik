@@ -1,0 +1,11 @@
+# Owner review on every path that can change what the live or paper book does (owner rule 2026-11-29,
+# roadmap System 10). Takes effect only when branch protection on main requires code-owner review; the
+# exact settings and the two blockers to switching it on are in forward/ROADMAP.md (P0, branch protection).
+/models/                          @kreeshpatel
+/nq/                              @kreeshpatel
+/scripts/run_bhanushali_*         @kreeshpatel
+/.github/workflows/               @kreeshpatel
+/data/corporate_action*           @kreeshpatel
+/config/                          @kreeshpatel
+/config.py                        @kreeshpatel
+/.github/CODEOWNERS               @kreeshpatel
