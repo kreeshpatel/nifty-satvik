@@ -48,3 +48,16 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
 - 2026-11-30 · OPEN · holiday calendar 2027 · `scripts/build_nse_holidays.py` on 2026-11-30: NSE CM segment lists 2026
   only. Re-run with --emit when 2027 appears; PR, not merged.
 - 2026-11-30 · OPEN · after the 2026-12-05 scan: run the step-6 checklist (owner prompt 2026-11-30) and report.
+- 2026-11-30 · MERGE · #236 P0 (SESSION_LOG, ca-confirm-event workflow, CODEOWNERS, pre-trade census, ROADMAP P0 rows) ·
+  owner-authorised P0 fix with no live behaviour change, after green CI · merge commit
+  80452272090c35088af890dc9e365fbc30639785. Dispatch test of the workflow on main exited early (amendment present).
+- 2026-11-30 · DECISION (owner) · session paused for the night; membership agent stopped mid-run, its output saved as
+  WIP 16eeb27 on data/membership-rebuild (committed with --no-verify; no nq/ file touched).
+
+## 2026-12-01
+
+- 2026-12-01 · FINDING · TECHM · scheduled `ca-confirm-event` run 2026-12-01 01:48 UTC succeeded as a no-op (no PR, no
+  issue); laptop fallback ran 2026-12-02 03:59 UTC (laptop asleep at 08:00 ET) and exited.
+- 2026-12-02 · FINDING · membership rebuild · `build_nifty500_membership_rebuilt.py parse build` + the report script
+  re-run from the committed pipeline reproduce the parquet, report json and monthly diff byte-identically.
+- 2026-12-02 · PR · membership rebuild PR opened from data/membership-rebuild · NOT merged (owner decision: adopt or not).

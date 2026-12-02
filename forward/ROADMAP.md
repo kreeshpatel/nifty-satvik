@@ -52,6 +52,7 @@ Two blockers, both owner decisions:
 
 | item | status | PRs / notes |
 |---|---|---|
+| PIT Nifty 500 membership rebuild 2017-01..present (System 1) | **IN PROGRESS** (rebuilt file + reports in PR, not merged; no engine or study switched — owner decision) | `data/nifty500_membership_rebuilt.parquet` from 78 index-change releases; 500–501 members every month-end; 2017–18 member-months changed 2,203; 2017 crash base rate 5.32% rebuilt vs 5.99% current (rebuilt coverage 89%) |
 | Exchange prices as the primary source (own plan; live-behaviour decision) | **TODO** | bhavcopy feed in [#225](https://github.com/kreeshpatel/nifty-satvik/pull/225); vendor vs exchange: only TECHM was > 1% off in 2026-11-17..27 |
 | Corporate-action engine: 4 clean shadow weeks | **IN PROGRESS** | [#225](https://github.com/kreeshpatel/nifty-satvik/pull/225) merged in SHADOW mode 2026-11-30 (replay recall 99.64%, 0 false auto-applies; PROVISIONAL off); shadow week 1 = the 2026-12-05 scan, auto only on the owner's word at the January review; GENUINE_MOVE release live [#226](https://github.com/kreeshpatel/nifty-satvik/pull/226) + [#227](https://github.com/kreeshpatel/nifty-satvik/pull/227); TECHM 1:1 bonus confirmed and restated [#235](https://github.com/kreeshpatel/nifty-satvik/pull/235) |
 | Sizing-gap measurement: risk-based vs fixed ₹2L on existing books, incl. finding 0131's trade-off | **TODO** | inputs in [#211](https://github.com/kreeshpatel/nifty-satvik/pull/211), [#231](https://github.com/kreeshpatel/nifty-satvik/pull/231) |
