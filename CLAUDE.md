@@ -70,6 +70,8 @@ Almost every expensive mistake here has been a category error, not a reasoning e
 as a measurement, a re-anchor run as a config change — and the class is chosen in the first thirty
 seconds, silently, by whoever starts typing.
 
+Read [`forward/ID_GLOSSARY.md`](forward/ID_GLOSSARY.md).
+
 Read [`forward/ROADMAP.md`](forward/ROADMAP.md); every task's goal line names the roadmap item it serves; update that item's status in the same PR.
 
 A `SessionStart` hook (`scripts/session_brief.py`) puts the live standing state in front of every
