@@ -344,8 +344,12 @@ def trade_metrics(res: dict, book: str) -> dict:
     for r in led.itertuples():
         x = pl[(pl.tkr == r.tkr) & (pl.date == pd.Timestamp(r.entry_date).normalize())]
         if len(x):
-            w0.append(((r.entry - r.stop0) / r.entry, float(x.notional.iloc[0] / x.equity.iloc[0]),
-                       float(x.shares.iloc[0] * (r.entry - r.stop0) / x.equity.iloc[0])))
+            # UNC: the engine's uncapped "equity" is not a capital account (cash goes negative); size off Rs 10L
+            # weight and risk at the SIZING equity (the close before the fill) and the fill price — measured at the
+            # entry day's close the weight drifts with that day's move (corrected after the blind replica)
+            den = 1_000_000.0 if book == "unc" else eq_before(r.entry_date)
+            w0.append(((r.entry - r.stop0) / r.entry, float(x.shares.iloc[0] * r.entry / den),
+                       float(x.shares.iloc[0] * (r.entry - r.stop0) / den)))
     w0 = np.array(w0) if w0 else np.zeros((0, 3))
     from scipy.stats import spearmanr
     days = pl[(pl.date >= pd.Timestamp(WIN[0])) & (pl.date <= pd.Timestamp(WIN[1]))]
@@ -364,13 +368,15 @@ def trade_metrics(res: dict, book: str) -> dict:
         "stop_loss_pct_equity": {"mean": float(loss_pct.mean()), "sd": float(loss_pct.std()), "p5": q(loss_pct, 5),
                                  "p95": q(loss_pct, 95), "worst": float(loss_pct.min())} if len(S) and book == "cap" else None,
         "positions_mean": float(npos.mean()), "positions_median": float(npos.median()),
-        "days_at_5plus": float((npos >= 5).mean()), "invested_mean": float(inv.mean()), "idle_cash_mean": float(1 - inv.mean()),
+        "days_at_5plus": float((npos >= 5).mean()),
+        "invested_mean": float(inv.mean()) if book == "cap" else None,
+        "idle_cash_mean": float(1 - inv.mean()) if book == "cap" else None,
         "skipped_cash": res.get("skipped_cash"), "cluster_skips": res.get("cl_skips"),
         "spearman_stop_vs_weight": float(spearmanr(w0[:, 0], w0[:, 1]).statistic) if len(w0) > 2 else None,
         "spearman_stop_vs_risk": float(spearmanr(w0[:, 0], w0[:, 2]).statistic) if len(w0) > 2 else None,
         "weight_at_entry_median": float(np.median(w0[:, 1])) if len(w0) else None,
         "risk_at_entry_mean": float(np.mean(w0[:, 2])) if len(w0) else None,
-        "notional_cap_binding_share": float((w0[:, 1] >= 0.199).mean()) if len(w0) else None,
+        "notional_cap_binding_share": float((w0[:, 1] >= 0.1999).mean()) if len(w0) else None,
     }
 
 
@@ -413,7 +419,13 @@ def cluster_backtest(res: dict, cl: Clusters) -> dict:
     nav = win(res["nav"])
     wk = nav.resample("W-FRI").last().dropna()
     r = wk.pct_change().shift(-1).dropna()             # the return of the week AFTER the Friday snapshot
-    fri = pl[pl.date.isin(wk.index)].copy()
+    # each W-FRI label -> the last session on or before it (a holiday Friday has no position rows; corrected after
+    # the blind replica, which found 18 of 279 labels on non-trading Fridays)
+    sess = pd.DatetimeIndex(sorted(pl.date.unique()))
+    lab = {d: sess[sess <= d].max() for d in wk.index}
+    fri = pl[pl.date.isin(set(lab.values()))].copy()
+    back = {v: k for k, v in lab.items()}
+    fri["date"] = fri["date"].map(back)
     fri["cl"] = [cl.of(t, d) for t, d in zip(fri.tkr, fri.date)]
     mx = fri.groupby(["date", "cl"])["tkr"].nunique().groupby("date").max().reindex(r.index).fillna(0)
     flag = (mx >= 3).astype(bool)
@@ -527,7 +539,12 @@ def shared_stops(cl: Clusters) -> dict:
 
 
 # ================================================================================================ live table
-def live_r_table(px_live: dict, tri: pd.Series, B_rupee: float) -> list:
+CA_NOTES = {"TECHM": "vendor mark error after the 1:1 bonus (2026-11-30); restatement route open",
+            "HEG": "demerger 2026-09-07 left unadjusted in the vendor series",
+            "APLAPOLLO": "owner review 2026-11-29: genuine move, not a corporate action"}
+
+
+def live_r_table(px_live: dict, tri: pd.Series, B_rupee: float, matched_rupee: float) -> list:
     """Every live call (closed; open marked at the last bar): designed R, hybrid R, money R, excess R."""
     a = pd.read_csv(ROOT / "results" / "attribution_ledger.csv")
     a = a[(pd.to_datetime(a["bought_date"], errors="coerce") >= LIVE_START) & a.state.isin(["closed", "open"])]
@@ -560,15 +577,20 @@ def live_r_table(px_live: dict, tri: pd.Series, B_rupee: float) -> list:
         hybrid = designed * dist / u
         f = pb.get((r.ticker, str(r.bought_date)[:10]))
         shares = float(f["shares"]) if f and f.get("shares") else 200_000.0 / entry
-        money = shares * (exitp - entry) / B_rupee
+        rupee_risk = shares * dist
+        money = designed * rupee_risk / B_rupee                 # rupee P&L incl. partial books = R x rupee risk
+        money_matched = designed * rupee_risk / matched_rupee   # ADDED AFTER FIRST LOOK: B is degenerate (see report)
         t0 = tri[tri.index < e]
         t1 = tri[tri.index <= xd]
         mret = float(t1.iloc[-1] / t0.iloc[-1] - 1) if len(t0) and len(t1) and xd <= tri.index[-1] else float("nan")
-        excess = ((exitp / entry - 1) - mret) * entry / dist if mret == mret else float("nan")
+        excess = designed - mret * entry / dist if mret == mret else float("nan")
         out.append({"ticker": r.ticker, "entry_date": str(e.date()), "exit_date": str(xd.date()),
                     "state": r.state, "exit_reason": r.exit_reason if closed else "open (marked)",
                     "funded_10l": f is not None, "stop_pct": dist / entry, "atr13w_pct": u / entry if u == u else None,
-                    "designed_r": designed, "price_r": price_r, "hybrid_r": hybrid, "money_r": money,
+                    "designed_r": designed, "price_r": price_r, "hybrid_r": hybrid,
+                    # money R against B is dropped: the uncapped B is not identified (any B >= ~4.4% reproduces (a))
+                    "money_r_vs_mean_risk": money_matched,
+                    "excess_r_price_only": (price_r - mret * entry / dist) if mret == mret else float("nan"), "rupee_risk": rupee_risk, "ca_note": CA_NOTES.get(r.ticker),
                     "excess_r": excess, "midcap150_ret": mret, "shares_basis": "10L book" if f else "Rs 2L notional"})
     return out
 
@@ -673,14 +695,18 @@ def cmd_report(live_ohlcv: str, mom_list: str, factsheet_top10: str, factsheet_a
                              "sharpe": sharpe(base["nav"], add), "at_cagr": after_tax_cagr(base["nav"], base["ledger"], add),
                              "maxdd": maxdd(base["nav"], add)}
         rows = sp["rows"]
-        out["configs"][name] = {k: band([r[k] for r in rows]) for k in ("sharpe", "at_cagr", "p95dd", "maxdd")}
+        out["configs"][name] = {k: (band([r[k] for r in rows]) if (book == "cap" or k == "sharpe") else None)
+                                for k in ("sharpe", "at_cagr", "p95dd", "maxdd")}
+        if book == "unc":                  # artifact check 3: an additive book holding ~48 x Rs 2L has no capital base
+            out["configs"][name]["note"] = "after-tax CAGR and drawdowns not meaningful for the additive uncapped book"
     # paired differences vs the right baseline
     pairs = {"cap_b": "cap_a", "cap_b_nocl": "cap_a", "cap_a_cl1": "cap_a", "cap_a_cl2": "cap_a", "cap_a_cl3": "cap_a",
              "unc_b": "unc_a"}
     out["paired"] = {}
     for c, b in pairs.items():
         rc, rb = out["paths"][c]["rows"], out["paths"][b]["rows"]
-        d = {k: band([x[k] - y[k] for x, y in zip(rc, rb)]) for k in ("sharpe", "at_cagr", "p95dd", "maxdd")}
+        ks = ("sharpe", "at_cagr", "p95dd", "maxdd") if c.startswith("cap") else ("sharpe",)
+        d = {k: band([x[k] - y[k] for x, y in zip(rc, rb)]) for k in ks}
         yrs = sorted(rc[0]["years"])
         d["year_diff_median"] = {y: float(np.median([x["years"][y] - z["years"][y] for x, z in zip(rc, rb)])) for y in yrs}
         d["years_positive"] = int(sum(v > 0 for v in d["year_diff_median"].values()))
@@ -692,7 +718,7 @@ def cmd_report(live_ohlcv: str, mom_list: str, factsheet_top10: str, factsheet_a
     out["call_record_heat"] = heat_summary(call_record_weeks(px_live, cl))
     out["shared_stops"] = shared_stops(cl)
     tri = pd.read_csv(TRI_CSV, parse_dates=["date"]).set_index("date")["tri"].sort_index()
-    out["live_r_table"] = live_r_table(px_live, tri, calib["unc"]["rupee_at_10L"])
+    out["live_r_table"] = live_r_table(px_live, tri, calib["unc"]["rupee_at_10L"], calib["unc"]["target_rupee_at_10L"])
     top10 = json.loads(factsheet_top10)
     iw = IndexWeights(Path(mom_list), top10, factsheet_asof, px_live)
     out["active_share_live"] = as_series(live_book_weights(cl, px_live), iw)
