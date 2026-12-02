@@ -18,7 +18,10 @@ Source: owner, 2026-12-02. Change a line only on the owner's word.
 - **ST-10** post-entry price path uninformative (F0117)
 - **ST-11** giveback ratchet fails (F0148)
 - **ST-12** live stops tighter than history (F0143)
-- **ST-13** stop forensics null (#242); beta-driven stops 48% live vs 23% backtest = live-regime effect
+- **ST-13** stop forensics null (#242); beta-driven stops 48% live vs 23% backtest = live-regime effect, not a property of the book
+- **ST-14** sizing at matched risk = current sizing; 20% cap binds on ~100% of fills (#244)
+- **ST-15** cluster caps: irregular/path-noise response; parked for the 5-seat book (#244)
+- **ST-16** active share 0.93: different names, same momentum factor (#244)
 
 ## SYSTEMS
 
@@ -50,7 +53,10 @@ Source: owner, 2026-12-02. Change a line only on the owner's word.
 - **IDEA-27** trade grader (pre-trade skip only; post-trade process vs outcome)
 - **IDEA-28** daily EOD risk scan (no price-based exits)
 
-## KILLED — do not retry
+## KILLED — deprioritised, not prohibited
+
+Deprioritised, not prohibited (CLAUDE.md 2026-08-08): retry only with a NEW economic reason AND a pre-registered run under the current harness.
+
 
 - **KILL-01** ML selector on 5 seats
 - **KILL-02** conviction sizing
@@ -72,3 +78,10 @@ Source: owner, 2026-12-02. Change a line only on the owner's word.
 - **KILL-18** MF holding changes
 - **KILL-19** giveback ratchet
 - **KILL-20** stop-forensics entry/stop filters
+
+## RESEARCH PLAN TASKS
+
+- **RP-01** re-score every past and planned candidate (research/findings, open pre-registrations) on deflated Sharpe with the full lifetime trial count, a t > 3 flag and a 50% decay haircut on backtest alpha
+- **RP-02** index-sleeve grid: equity share 30–100% x momentum:quality/low-vol split, rest in arbitrage, annual rebalance, after tax in the fund wrapper; best mix per p95 drawdown cap (−25 / −35 / −50%)
+- **RP-03** rolling 36-month correlation of the monthly TRIs (Momentum 50, quality / low-vol indices, Midcap 150) and correlations inside the 2008-09, 2018, 2020 and 2024-26 drawdowns
+- **RP-08** fund check: AMFI scheme code, inception, AUM, direct-plan expense ratio, tracking difference and tracking error vs TRI for the index funds and two arbitrage funds that feed RP-02
