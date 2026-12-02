@@ -57,6 +57,11 @@ CONFIGS = {
     "cap_a_cl3":  ("cap", {"cl_cap": 3}),
     "unc_a":      ("unc", {}),
     "unc_b":      ("unc", {"mode": "hybrid", "adv_cap": ADV_CAP}),
+    # sizing run 2 (owner option 2, 2026-12-02; ADDED AFTER FIRST LOOK): FIXED budget, hybrid R, 20% cap, 5% ADV,
+    # no cluster cap. Method: diagnostics/research/2026-12_index_sleeve_METHOD.md section 1.
+    "cap_bf100":  ("cap", {"mode": "hybrid", "B": 0.0100, "adv_cap": ADV_CAP}),
+    "cap_bf125":  ("cap", {"mode": "hybrid", "B": 0.0125, "adv_cap": ADV_CAP}),
+    "cap_bf150":  ("cap", {"mode": "hybrid", "B": 0.0150, "adv_cap": ADV_CAP}),
 }
 
 
@@ -236,7 +241,7 @@ def cmd_runs(workers: int) -> None:
     tasks = []
     for name, (book, hooks) in CONFIGS.items():
         hk = dict(hooks)
-        if hk.get("mode") == "hybrid":
+        if hk.get("mode") == "hybrid" and hk.get("B") is None:
             hk["B"] = calib[book]["B"]
         f = CACHE / f"{name}__base.pkl"
         if not f.exists():
