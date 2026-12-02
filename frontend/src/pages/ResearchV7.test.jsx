@@ -141,3 +141,21 @@ test('the CURRENT committed record reaches every block: headline, charts, per-ro
   expect(within(jk).getByTestId('no-chase').textContent).toBe('171.38');
   expect(jk.textContent).toMatch(/[0-5]until/);
 });
+
+test('owner page lists every live stop with its dominant cause; nothing renders without the owner field', () => {
+  const C = { title: 'Why each stop happened', rule: 'r', caveat: 'Measurement only.', tally: { market: 1, gap: 1 },
+    rows: [{ ticker: 'IIFL', entry_date: '2026-10-12', exit_date: '2026-10-26', cause: 'market', flags: ['market', 'gap'], r: -1.94,
+      share_market_cluster: 0.645, stop_atr: 1.79, gap_r: 0.94, sessions: 9, funded_10l: true, notes: ['results broadcast'] },
+    { ticker: 'CHOLAFIN', entry_date: '2026-09-14', exit_date: '2026-09-28', cause: 'gap', flags: ['gap'], r: -4.53,
+      share_market_cluster: 0.219, stop_atr: 1.08, gap_r: 2.76, sessions: 9, funded_10l: true, notes: [] }] };
+  const { unmount } = render(<MemoryRouter><Book10lPanel data={{ ...BOOK, stop_causes: C }} /></MemoryRouter>);
+  const t = screen.getByTestId('stop-causes').textContent;
+  expect(t).toContain('2 live stops · market 1 · gap 1');
+  expect(t).toContain('IIFL');
+  expect(t).toContain('65%');
+  expect(t).toContain('−4.53R');
+  expect(t).toContain('results broadcast');
+  unmount();
+  render(<MemoryRouter><Book10lPanel data={{ ...BOOK, stop_causes: null }} /></MemoryRouter>);
+  expect(screen.queryByTestId('stop-causes')).toBeNull();
+});

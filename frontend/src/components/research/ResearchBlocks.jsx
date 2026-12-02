@@ -185,6 +185,7 @@ export function Book10lPanel({ data }) {
       <BenchmarkTable start={bench.start_date} rows={rows} />
       {(data?.lifecycle_notes || []).length > 0 && <LifecycleNotes notes={data.lifecycle_notes} />}
       {data?.tax_fy && <TaxValue t={data.tax_fy} />}
+      {(data?.stop_causes?.rows || []).length > 0 && <StopCauses c={data.stop_causes} />}
     </section>
   );
 }
@@ -204,6 +205,38 @@ export function LifecycleNotes({ notes }) {
         </p>
       )}
       <ul className="d7-notes">{notes.map((n, i) => <li key={`${n.date}-${i}`} className="d7-sub2">{n.date} · {n.kind}: {n.text}</li>)}</ul>
+    </div>
+  );
+}
+
+/** Owner-only, display only: why each live stop happened (diagnostics/research/2026-12_stop_forensics.md). */
+export function StopCauses({ c }) {
+  const tally = Object.entries(c.tally || {}).map(([k, v]) => `${k} ${v}`).join(' · ');
+  return (
+    <div className="d7-bench" data-testid="stop-causes">
+      <h3 className="d7-h3">{c.title || 'Why each stop happened'}<span className="d7-qty">{c.rows.length} live stops · {tally}</span></h3>
+      <p className="d7-note">Dominant cause by a rule fixed before looking: {c.rule}. {c.caveat}</p>
+      <div className="d7-tw"><table className="d7-t d7-t-compact">
+        <thead><tr>
+          <th scope="col">Symbol</th><th scope="col">Cause</th><th scope="col" className="r">R</th>
+          <th scope="col" className="r" title="Share of the loss that beta x Midcap150 plus the peer cluster explain">Market + cluster</th>
+          <th scope="col" className="r" title="Stop distance in daily ATR(63)">Stop / ATR</th>
+          <th scope="col" className="r" title="R lost beyond the stop level">Gap-through</th>
+          <th scope="col" className="r">Sessions</th><th scope="col">Notes</th>
+        </tr></thead>
+        <tbody>{c.rows.map((r) => (
+          <tr key={`${r.ticker}-${r.entry_date}`} className="d7-static">
+            <th scope="row">{r.ticker}{r.funded_10l ? <span className="d7-qty">₹10L</span> : null}<span className="d7-qty">{dmy(r.entry_date)} → {dmy(r.exit_date)}</span></th>
+            <td>{r.cause}{r.flags?.length > 1 ? <span className="d7-qty">{r.flags.join(', ')}</span> : null}</td>
+            <td className={`r ${tone(r.r)}`} data-num>{rfmt(r.r)}</td>
+            <td className="r" data-num>{r.share_market_cluster == null ? '—' : `${Math.round(r.share_market_cluster * 100)}%`}</td>
+            <td className="r" data-num>{fmt(r.stop_atr)}</td>
+            <td className="r" data-num>{rfmt(r.gap_r)}</td>
+            <td className="r" data-num>{r.sessions ?? '—'}</td>
+            <td className="d7-sub2">{(r.notes || []).join(', ') || '—'}</td>
+          </tr>
+        ))}</tbody>
+      </table></div>
     </div>
   );
 }

@@ -23,6 +23,8 @@ BOOK = {"total_value": 814257.48, "positions": {"X": {}, "Y": {}}}
 BENCH = [{"week": 1, "friday": "2026-11-27", "pre_tax_nav": 2000000.0, "after_tax_nav": 1999880.0, "status": "OK"},
          {"week": 2, "friday": "2026-12-04", "pre_tax_nav": 2020000.0, "after_tax_nav": 2015000.0, "status": "OK"}]
 NAV = pd.DataFrame({"date": ["2026-11-26", "2026-11-27", "2026-12-03"], "total_value": [800000.0, 814257.48, 830542.63]})
+CAUSES = {"title": "Why each stop happened", "owner_only": True, "tally": {"market": 1},
+          "rows": [{"ticker": "X", "exit_date": "2026-10-05", "cause": "market", "r": -1.2}]}
 ISSUED = {"as_of": "2026-11-27", "rows": [{"id": "A:x", "ticker": "A", "state": "FILLED", "book_10l_held": True,
                                            "book_10l": [{"trade_id": "A:1"}], "book_10l_exit_unrecorded": False}]}
 
@@ -32,7 +34,7 @@ def _artifacts(monkeypatch):
     def jsonl(path):
         return {research.TRADES: TRADES, research.BENCH: BENCH}.get(path)
     monkeypatch.setattr(research, "fetch_github_jsonl", jsonl)
-    monkeypatch.setattr(research, "fetch_github_json", lambda p: BOOK if p == research.BOOK else None)
+    monkeypatch.setattr(research, "fetch_github_json", lambda p: {research.BOOK: BOOK, research.STOP_CAUSES: CAUSES}.get(p))
     monkeypatch.setattr(research, "fetch_github_csv", lambda p: NAV if p == research.NAV else None)
     monkeypatch.setattr("github_data.fetch_github_jsonl", jsonl)
     monkeypatch.setattr(signals, "_read_json_with_fallback", lambda *a, **k: ISSUED)
@@ -122,3 +124,13 @@ def test_days_held_are_nse_sessions_not_weeks_times_five() -> None:
     n = sessions_held("2026-10-19", "2026-11-27")
     assert n == 28
     assert sessions_held(None) is None
+
+
+def test_stop_causes_are_owner_only_even_when_the_book_is_public(client: TestClient, make_user: Any, auth_cookies: Any,
+                                                                monkeypatch) -> None:
+    member, admin = make_user(name="M2", is_admin=False), make_user(name="O2", is_admin=True)
+    assert client.get("/api/research/book-10l", cookies=auth_cookies(admin)).json()["stop_causes"] == CAUSES
+    monkeypatch.setattr(config, "BOOK_10L_PUBLIC", True, raising=False)
+    monkeypatch.setattr(research, "is_public", lambda trades: True)
+    body = client.get("/api/research/book-10l", cookies=auth_cookies(member)).json()
+    assert body["visible"] is True and body["stop_causes"] is None
