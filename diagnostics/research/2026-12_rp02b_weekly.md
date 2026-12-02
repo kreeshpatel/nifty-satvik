@@ -1,5 +1,12 @@
 # RP-02b — index-sleeve frontier on the WEEKLY 156-week p95 scale — 2026-12
 
+> **Superseded in part by RP-02c** (`2026-12_rp02c_blocks.md`, same PR):
+> - The "5-seed interval" below is **0.05 weight-grid quantisation, not uncertainty**. The real interval from the
+>   outer bootstrap is about ±7pp at −25%.
+> - The lead-quant premise that block 26 is looser than block 8 holds only on 2017–26. **On the full window block 26
+>   is stricter** (60/40 p95 40.3 against 35.9 at block 8).
+> - The replica's lower frontier came from its including the terminal liquidation week in the risk series.
+
 **Class: EXPLORATION.** No rule change, no trial, no screen row, no live change. **Standing counts: screens 25 · sealed
 opens 4 · n_trials 3** (unchanged). **360 distinct cells evaluated.** **The January weight choice will be
 pre-registered**, from the frontier, never from a named cell (owner decision C, 2026-12-02).

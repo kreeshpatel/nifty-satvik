@@ -92,3 +92,25 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
 - 2026-12-02 · FINDING · nq.data.ca_engine.parse_announcement raises ValueError on subjects with a doubled decimal
   point ("Rs 0..30", seen in 2016-18 listing rows). Live: run_scan and genuine_move.live_releases both catch it
   (shadow AMBER / no release). Fix = live change, OPEN for the owner.
+
+## 2026-12-02 (RP-02b / RP-02c, Saturday pre-flight)
+
+- 2026-12-02 · MERGE · #242 stop forensics · owner-authorised after green CI · 3799885.
+- 2026-12-02 · MERGE · #243 ID glossary · 8e303f0.
+- 2026-12-02 · MERGE · #244 sizing gap / clusters / active share · 42eb670.
+- 2026-12-02 · MERGE · #245 glossary update · 4effba9.
+- 2026-12-02 · MERGE · #246 index sleeve (RP-08 / 02 / 03 / 01) + owner decisions A–D · b4d0ee9.
+- 2026-12-02 · PR · #247 RP-02b weekly frontier + RP-02c block-length / uncertainty / haircut addendum · OPEN, not
+  to merge as-is (lead-quant review).
+- 2026-12-02 · FINDING · on 2006–26 the 60/40 weekly p95 rises with block length (block 8 35.9 → block 26 40.3 →
+  block 52 49.2). The 2017–26 sign is the opposite. Politis–White automatic blocks are 3 (60/40) and 7 (Momentum 50).
+- 2026-12-02 · FINDING · the #247 replica gap came from including the terminal liquidation week in the risk series.
+- 2026-12-02 · CHECK · Saturday 2026-12-05 pre-flight dry run, in a throwaway worktree with a scratch state dir and
+  nothing written to results/:
+  - all scan jobs ran (stop record, call tranches, Midcap 150 TRI, dividends, daily curve, CA-engine shadow,
+    surveillance feed);
+  - 0 of 26 cards would be refused on 2026-12-07;
+  - the refusal checks are live on real names (GSM, ASM-LT ≥ II, T2T);
+  - a missing feed fails open and scan health reads AMBER.
+- 2026-12-02 · CHECK · NSE has not published the 2027 holiday circular (holiday-master API 2026 only; 586 circulars
+  2026-11-01..12-02, none on holidays). No PR.
