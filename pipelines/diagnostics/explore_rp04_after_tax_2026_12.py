@@ -81,10 +81,12 @@ def d1_prices(gross: bool) -> pd.DataFrame:
     return R
 
 
-def d1_run(R: pd.DataFrame, e: float, levers: set, branch: tuple, mode: str = "full", costs: bool = True) -> dict:
+def d1_run(R: pd.DataFrame, e: float, levers: set, branch: tuple, mode: str = "full", costs: bool = True,
+           weights: dict | None = None) -> dict:
     """Weekly lot-level fund book. Weights: e/2 Momentum 50, e/2 Midcap 150, 1-e arbitrage. Annual March rebalance."""
     q5, q6, sur = branch
-    w = {"midcap150_momentum50": e / 2, "midcap150": e / 2, "cash": 1 - e}
+    w = weights or {"midcap150_momentum50": e / 2, "midcap150": e / 2, "cash": 1 - e}
+    w = {**{"midcap150_momentum50": 0.0, "midcap150": 0.0, "cash": 0.0}, **w}
     px = {k: 1.0 for k in w}
     lots = {k: [] for k in w}                         # [units, cost, buy_date]
     tax = Tax()
@@ -262,18 +264,19 @@ def trade_after_tax(nav: pd.Series, trades: pd.DataFrame, scale: float, mode: st
         t = tax.compute(fy, by[fy]["st"], by[fy]["lt"], slab_end if fy == fy_of(end) else 0.0, mode, sur)
         tax_by[fy] = t
     vals = []
-    for d, v in nav_s.items():
+    idx = list(nav_s.index)
+    for j, (d, v) in enumerate(nav_s.items()):
         vals.append(v * drag)
         f = fy_of(d)
-        nxt = d + pd.Timedelta(days=1)
-        if fy_of(nxt) != f and f in tax_by and v > 0:     # FY boundary: pay that FY's tax
-            drag *= max(0.0, 1 - tax_by[f] / (v * drag))       # tax as a fraction of the after-tax NAV
+        last_of_fy = (j + 1 == len(idx)) or (fy_of(idx[j + 1]) != f)    # ADDENDUM §0: the last NAV date of the FY
+        if last_of_fy and j + 1 < len(idx) and f in tax_by and v > 0:   # (the terminal FY is paid at liquidation)
+            drag *= max(0.0, 1 - tax_by[f] / (v * drag))
             tax_by[f] = 0.0
     out = pd.Series(vals, index=nav_s.index)
     final = out.iloc[-1] - tax_by.get(fy_of(end), 0.0)          # terminal FY's tax at liquidation
     yrs = (end - nav.index[0]).days / 365.25
     pos = tr[tr.pnl > 0]
-    return {"cagr": ((final / nav_s.iloc[0]) ** (1 / yrs) - 1) * 100,
+    return {"cagr": ((final / nav_s.iloc[0]) ** (1 / yrs) - 1) * 100, "series": out,
             "st_share": float(pos.loc[pos.cls == "st", "pnl"].sum() / pos.pnl.sum()) if len(pos) else None,
             "avg_hold_days": float(tr["days"].mean()), "n_trades": int(len(tr))}
 
@@ -496,5 +499,130 @@ def main() -> int:
     return 0
 
 
+# ================================================================================================ ADDENDUM (2026-12-03)
+SEEDS5 = [20261202 + i for i in range(5)]
+
+
+def p95_med(r: np.ndarray, block: int = 8, n: int = 10_000) -> float:
+    X = np.asarray(r, float)[:, None]
+    return float(np.median([C.p95_matrix(X, C.sb_idx(len(r), n, 156, block, np.random.default_rng(s)))[0] for s in SEEDS5]))
+
+
+def wk(series: pd.Series) -> pd.Series:
+    return series.resample("W-FRI").last().dropna().pct_change().dropna()
+
+
+def d1_waterfall(Rg, Rn, e, weights=None) -> dict:
+    br = BASE
+    g = d1_run(Rg, e, set(), br, "none", costs=False, weights=weights)["cagr"]
+    n = d1_run(Rn, e, set(), br, "none", weights=weights)["cagr"]
+    st = d1_run(Rn, e, set(), br, "st", weights=weights)["cagr"]
+    stlt = d1_run(Rn, e, set(), br, "stlt", weights=weights)["cagr"]
+    full = d1_run(Rn, e, set(), br, "full", weights=weights)
+    return {"gross": g, "costs": g - n, "stcg": n - st, "ltcg": st - stlt, "cess_surcharge": stlt - full["cagr"],
+            "after_tax": full["cagr"], "st_share": full["st_share"], "avg_hold_days": full["avg_hold_days"], "_nav": full["nav"]}
+
+
+def paired_gap(ra: pd.Series, rb: pd.Series, n: int = 2000, block: int = 8, seed: int = 20261203) -> dict:
+    j = pd.concat([ra, rb], axis=1, join="inner").dropna()
+    a, b = j.iloc[:, 0].to_numpy(), j.iloc[:, 1].to_numpy()
+    T = len(j)
+    idx = C.sb_idx(T, n, T, block, np.random.default_rng(seed))
+    ga = np.prod(1 + a[idx], axis=1) ** (52 / T) - 1
+    gb = np.prod(1 + b[idx], axis=1) ** (52 / T) - 1
+    d = (ga - gb) * 100
+    pt = ((np.prod(1 + a) ** (52 / T)) - (np.prod(1 + b) ** (52 / T))) * 100
+    return {"weeks": T, "gap_mtm_pp": float(pt), "ci95": [float(np.percentile(d, 2.5)), float(np.percentile(d, 97.5))]}
+
+
+def sharpe_w(r: pd.Series) -> float:
+    return float(r.mean() / r.std() * np.sqrt(52))
+
+
+def addendum() -> int:
+    t0 = time.time()
+    main_out = json.loads((OUT / "rp04.json").read_text())
+    e = main_out["d1_equity_share"]["e_round"]
+    Rg_full, Rn_full = d1_prices(True), d1_prices(False)
+    W_ = {"2006_2026": (Rn_full.index[0], Rn_full.index[-1]), "2017_2026": (pd.Timestamp("2017-01-06"), pd.Timestamp("2026-06-26")),
+          "2019_2024": (pd.Timestamp("2019-01-04"), pd.Timestamp("2024-06-28"))}
+    sl = lambda R, w: R[(R.index >= W_[w][0]) & (R.index <= W_[w][1])]
+    out = {"d1_equity": e}
+    # §1 D1 risk
+    d1 = {}
+    for w in W_:
+        res = d1_run(sl(Rn_full, w), e, set(), BASE)
+        r = res["nav"].pct_change().dropna()
+        d1[w] = {"after_tax": res["cagr"], "p95_block8": p95_med(r.to_numpy()), "sharpe_after_tax": sharpe_w(r),
+                 "replays": {k: W.replay(res["nav"], a, b) for k, (a, b) in W.REPLAYS.items()
+                             if pd.Timestamp(a) >= res["nav"].index[0] and pd.Timestamp(b) <= res["nav"].index[-1] + pd.Timedelta(days=7)},
+                 "_r": r}
+    for w in d1:
+        d1[w]["meets_minus25"] = bool(d1[w]["p95_block8"] <= 25.0)
+    out["D1_risk"] = {w: {k: v for k, v in d.items() if k != "_r"} for w, d in d1.items()}
+    print("D1 risk", out["D1_risk"], round(time.time() - t0), flush=True)
+    # §2 D0 / D0b
+    d0 = {}
+    for name, wts in (("D0", {"midcap150_momentum50": 1.0}), ("D0b", {"midcap150_momentum50": 0.5, "midcap150": 0.5})):
+        d0[name] = {}
+        for w in ("2017_2026", "2019_2024"):
+            wf = d1_waterfall(sl(Rg_full, w), sl(Rn_full, w), 1.0, weights=wts)
+            r = wf.pop("_nav").pct_change().dropna()
+            wf.update(p95_block8=p95_med(r.to_numpy()), sharpe_after_tax=sharpe_w(r))
+            wf["_r"] = r
+            d0[name][w] = wf
+    out["D0"] = {n: {w: {k: v for k, v in d.items() if k != "_r"} for w, d in x.items()} for n, x in d0.items()}
+    print("D0", {n: {w: round(d['after_tax'], 2) for w, d in x.items()} for n, x in out["D0"].items()}, round(time.time() - t0), flush=True)
+    # D3 / D4 after-tax weekly series (corrected engine)
+    n3, t3 = bt_series(run_0001(30, 1.0))
+    n3, t3 = window(n3, t3, "2017-01-01", "2026-06-30")
+    a3 = trade_after_tax(n3, t3, 2.0, "full", 0.0)
+    from nq.lab import runs as L
+    rep = L.replay({}, use_cache=True)
+    nav4 = rep["nav"]; nav4.index = pd.DatetimeIndex(nav4.index).normalize()
+    led = pd.DataFrame(rep["ledger"])
+    t4 = pd.DataFrame({"ticker": led.tkr, "entry_date": pd.to_datetime(led.entry_date), "exit_date": pd.to_datetime(led.exit_date),
+                       "pnl": led.net_pnl})
+    t4 = t4[t4.exit_date.notna()]
+    a4 = trade_after_tax(nav4, t4, 2.0, "full", 0.0)
+    r3, r4 = wk(a3["series"]), wk(a4["series"])
+    arb_w = W.weekly(S.nav(S.ARB_CODE)).pct_change().dropna()
+    # §3 equal exposure
+    eq = {}
+    for book, rb, a_cg, w in (("D3", r3, a3["cagr"], "2017_2026"), ("D4", r4, a4["cagr"], "2019_2024")):
+        r0 = d0["D0"][w]["_r"]
+        eq[f"{book}_vs_D0_{w}"] = {"book_after_tax": a_cg, "D0_after_tax": d0["D0"][w]["after_tax"],
+                                   "gap_liquidation_pp": a_cg - d0["D0"][w]["after_tax"],
+                                   "book_sharpe_after_tax": sharpe_w(rb), "D0_sharpe_after_tax": d0["D0"][w]["sharpe_after_tax"],
+                                   "book_p95_block8": p95_med(rb.to_numpy()), "D0_p95_block8": d0["D0"][w]["p95_block8"],
+                                   **paired_gap(rb, r0)}
+    out["equal_exposure"] = eq
+    print("equal exposure", {k: (round(v['gap_liquidation_pp'], 2), [round(x, 2) for x in v['ci95']]) for k, v in eq.items()}, round(time.time() - t0), flush=True)
+    # §4 equal risk: scale D3 / D4 with arbitrage to D1's p95 on the same window
+    er = {}
+    for book, rb, w in (("D3", r3, "2017_2026"), ("D4", r4, "2019_2024")):
+        tgt = d1[w]["p95_block8"]
+        a_ = arb_w.reindex(rb.index).fillna(0) * (1 - LTCG)
+        lo, hi = 0.0, 1.0
+        for _ in range(18):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if p95_med((mid * rb + (1 - mid) * a_).to_numpy(), n=4000) < tgt else (lo, mid)
+        k = (lo + hi) / 2
+        rs = k * rb + (1 - k) * a_
+        T = len(rs)
+        cg = (np.prod(1 + rs) ** (52 / T) - 1) * 100
+        d1r = d1[w]["_r"]
+        d1cg = (np.prod(1 + d1r) ** (52 / len(d1r)) - 1) * 100
+        er[f"{book}_at_D1_risk_{w}"] = {"target_p95": tgt, "k_equity_book": k, "scaled_after_tax_cagr_mtm": cg,
+                                        "D1_after_tax_cagr_mtm": d1cg, "gap_pp": cg - d1cg, **paired_gap(rs, d1r)}
+    out["equal_risk"] = er
+    print("equal risk", {k: (round(v['k_equity_book'], 3), round(v['gap_pp'], 2)) for k, v in er.items()}, round(time.time() - t0), flush=True)
+    out["D4_corrected_waterfall_base"] = json.loads((OUT / "rp04.json").read_text())["D4"]["2019_2024"].get("gap30|equity|0.0")
+    (OUT / "rp04_addendum.json").write_text(json.dumps(out, indent=1, default=str), encoding="utf-8")
+    print("wrote addendum", round(time.time() - t0), flush=True)
+    return 0
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
+    raise SystemExit(addendum())
