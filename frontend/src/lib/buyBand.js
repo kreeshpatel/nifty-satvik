@@ -1,14 +1,14 @@
 /**
- * The card's BUY band. Cards since 2026-08-12 carry buy_zone_low..buy_zone_high, which is what the card prints.
- * entry_low/entry_high (band_low/band_high in the issued-calls record) is the whole signal-week candle, whose low is
- * the stop, so it is never shown as the buy band. Older cards without a buy zone fall back to entry..entry_high,
- * the engine's fill range, labelled as such.
+ * The card's BUY band = the ENGINE's fill band (owner 2026-12-03): the signal-week low..high that the record and every
+ * backtest fill on (strictly inside). The issued-calls record carries it as band_low..band_high; live cards print it as
+ * buy_zone_low..buy_zone_high (equal to entry_low..entry_high from 2026-12-03). Cards printed between 2026-08-12 and
+ * 2026-12-02 carried a narrower zone; the record's fill band is shown for them, because that is what was filled on.
  */
 export function buyBandOf(r = {}) {
-  if (r.buy_zone_low != null && r.buy_zone_high != null) return { lo: r.buy_zone_low, hi: r.buy_zone_high, kind: 'buy_zone' };
+  if (r.band_low != null && r.band_high != null) return { lo: r.band_low, hi: r.band_high, kind: 'fill_band' };
+  if (r.buy_zone_low != null && r.buy_zone_high != null) return { lo: r.buy_zone_low, hi: r.buy_zone_high, kind: 'fill_band' };
+  if (r.entry_low != null && r.entry_high != null) return { lo: r.entry_low, hi: r.entry_high, kind: 'fill_band' };
   const lo = r.card_entry ?? r.entry;
-  const hi = r.entry_high ?? r.band_high ?? r.max_entry;
-  if (lo != null && hi != null) return { lo, hi, kind: 'fill_range' };
   return lo != null ? { lo, hi: lo, kind: 'single' } : null;
 }
 

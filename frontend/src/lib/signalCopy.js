@@ -146,8 +146,10 @@ export const DISCLAIMER =
 export function buildAnchorRow(sig = {}, fmtPrice, fmtPct) {
   const { entry, entry_high, max_entry, stop, target, stop_pct, target_pct, rr, hold_days, buy_zone_low, buy_zone_high } = sig;
 
-  // the card's BUY band (buy_zone_low..high) when the card carries it; entry_low/high is the signal-week candle
-  const entryMid = typeof buy_zone_low === 'number' ? buy_zone_low : typeof entry === 'number' ? entry : null;
+  // the card's BUY band = the engine's fill band (buy_zone_low..high, owner 2026-12-03). The stop/target % are measured
+  // from the modelled ENTRY, never from the band low (which sits at or near the stop).
+  const entryRef = typeof entry === 'number' ? entry : typeof buy_zone_low === 'number' ? buy_zone_low : null;
+  const entryMid = typeof buy_zone_low === 'number' ? buy_zone_low : entryRef;
   // Entry-range high = the buy-limit ceiling (max_entry) — the highest fill that
   // keeps reward:risk above the floor. Legacy signals used entry_high; max_entry
   // is the canonical field. Renders as a range only when it sits above entry.
@@ -161,14 +163,14 @@ export function buildAnchorRow(sig = {}, fmtPrice, fmtPct) {
   const resolvedTargetPct =
     typeof target_pct === 'number'
       ? target_pct
-      : entryMid && typeof target === 'number' && entryMid > 0
-        ? ((target - entryMid) / entryMid) * 100
+      : entryRef && typeof target === 'number' && entryRef > 0
+        ? ((target - entryRef) / entryRef) * 100
         : null;
   const resolvedStopPct =
     typeof stop_pct === 'number'
       ? stop_pct
-      : entryMid && typeof stop === 'number' && entryMid > 0
-        ? ((stop - entryMid) / entryMid) * 100
+      : entryRef && typeof stop === 'number' && entryRef > 0
+        ? ((stop - entryRef) / entryRef) * 100
         : null;
 
   const segments = [];

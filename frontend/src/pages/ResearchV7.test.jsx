@@ -137,7 +137,8 @@ test('the CURRENT committed record reaches every block: headline, charts, per-ro
   // this week: J&KBANK buy zone, no-chase and sessions left from the card
   const week = screen.getByRole('region', { name: 'This week’s calls' });
   const jk = within(week).getByRole('link', { name: 'J&KBANK' }).closest('tr');
-  expect(within(jk).getByTestId('buy-band').textContent).toBe('166.39–168.00');
+  // owner 2026-12-03: the card prints the ENGINE's fill band (band_low..band_high), not the 2026-11-30 tight zone 166.39–168.00
+  expect(within(jk).getByTestId('buy-band').textContent).toBe('145.25–168.00');
   expect(within(jk).getByTestId('no-chase').textContent).toBe('171.38');
   expect(jk.textContent).toMatch(/[0-5]until/);
 });

@@ -35,12 +35,11 @@ def test_a_tight_solid_body_week_is_normal_conviction():
     assert g["band_is_wide"] is False
 
 
-def test_the_no_chase_ceiling_caps_the_buy_zone_on_a_wide_band():
-    """Buying at the top of a wide band is the exact failure the owner described."""
+def test_the_card_prints_the_engine_fill_band():
+    """Owner 2026-12-03: the printed buy zone IS the engine's fill band (signal-week low..high); no 3% chase cap."""
     g = C._buy_guidance(entry=100.0, lo=90.0, hi=112.0, wo=95.0, wc=100.0)
-    assert g["no_chase_above"] == pytest.approx(103.0)          # entry * 1.03
-    assert g["buy_zone_high"] == pytest.approx(103.0)           # min(hi=112, 103)
-    assert g["buy_zone_low"] == 100.0, "never below the modelled entry (that is toward the stop)"
+    assert (g["buy_zone_low"], g["buy_zone_high"]) == (90.0, 112.0)
+    assert g["no_chase_above"] is None
 
 
 def test_a_tight_band_zone_is_the_band_top_not_an_arbitrary_chase():

@@ -657,10 +657,14 @@ def _buy_guidance(entry: float, lo: float, hi: float, wo, wc) -> dict:
     """
     band_w = (hi - lo) / entry * 100.0 if entry > 0 else 0.0
     out = {
-        # buy from the modelled entry up to a small chase; never below entry (that is toward the stop)
-        "buy_zone_low": round(entry, 2),
-        "buy_zone_high": round(min(hi, entry * (1.0 + NO_CHASE_FRAC)), 2),
-        "no_chase_above": round(entry * (1.0 + NO_CHASE_FRAC), 2),
+        # OWNER 2026-12-03 (fix/card-fill-band): the card prints the ENGINE's fill band, the signal-week low..high
+        # that the record and every backtest fill on (strictly inside, lo < open < hi). DISPLAY ONLY: the engine
+        # never reads these fields. Supersedes the 2026-11-30 tight zone (entry..entry*(1+NO_CHASE_FRAC)), which
+        # disagreed with the record on 10 of 22 closed calls (RP-06, #249).
+        "buy_zone_low": round(lo, 2),
+        "buy_zone_high": round(hi, 2),
+        # the 3% chase cap is not an engine rule; the engine's no-chase level is no_chase_price (44w SMA x 1.20)
+        "no_chase_above": None,
         "band_width_pct": round(band_w, 1),
         "band_is_wide": bool(band_w > 10.0),
     }
