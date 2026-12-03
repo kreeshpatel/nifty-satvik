@@ -18,7 +18,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import useIssuedCalls from '@/hooks/queries/useIssuedCalls';
 import useBook10l from '@/hooks/queries/useBook10l';
-import { ThisWeekCalls, CallRecordPanel, Book10lPanel, StatusChips, Definitions } from '@/components/research/ResearchBlocks';
+import { ThisWeekCalls, CallRecordPanel, Book10lPanel, StatusChips, Definitions, HybridReconciliation } from '@/components/research/ResearchBlocks';
 import { RDistribution, RCurve, BenchmarksPanel, Breakdowns } from '@/components/research/ResearchCharts';
 import { DISCLAIMER } from '@/lib/signalCopy';
 import { STATE, FILTERS, outcome, returnCell, summarize, sortRows, matchesFilter, bookLabel, unrecordedExits, statusChips, thisWeek } from '@/lib/issuedCalls';
@@ -159,6 +159,7 @@ export default function ResearchV7() {
       <Breakdowns data={q.data?.breakdowns} />
 
       <Definitions showBook={showBook} />
+      <HybridReconciliation t={q.data?.hybrid_reconciliation} />
       <footer className="d7-disc">{DISCLAIMER} Not SEBI-registered. Returns and P&amp;L are before taxes; closed-call P&amp;L is after the engine’s cost model, open-call P&amp;L before costs. This is a forward paper record, not certified.</footer>
     </div>
   );

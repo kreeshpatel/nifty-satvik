@@ -606,6 +606,7 @@ def get_issued_calls(
             "risk_summary": rec.get("risk_summary") or {}, "breakdowns": rec.get("breakdowns") or {},
             "equity_curve": rec.get("equity_curve") or {}, "r_curve": rec.get("r_curve") or {},
             "accounting": rec.get("accounting") or {}, "accounting_summary": rec.get("accounting_summary") or {},
+            "hybrid_reconciliation": rec.get("hybrid_reconciliation") or {},
             "source": "backend"}
 
 

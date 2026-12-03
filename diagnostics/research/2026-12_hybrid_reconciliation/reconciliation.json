@@ -1,0 +1,88 @@
+{
+ "as_of": "2026-11-27",
+ "n_filled": 39,
+ "table": {
+  "closed": {
+   "designed_gross": {
+    "n": 22,
+    "mean": -1.384
+   },
+   "designed_net": {
+    "n": 22,
+    "mean": -1.504
+   },
+   "hybrid_gross": {
+    "n": 22,
+    "mean": -0.974
+   },
+   "hybrid_net": {
+    "n": 22,
+    "mean": -1.05
+   }
+  },
+  "open": {
+   "designed_gross": {
+    "n": 17,
+    "mean": 0.473
+   },
+   "designed_net": {
+    "n": 17,
+    "mean": 0.629
+   },
+   "hybrid_gross": {
+    "n": 17,
+    "mean": 0.307
+   },
+   "hybrid_net": {
+    "n": 17,
+    "mean": 0.437
+   }
+  },
+  "all": {
+   "designed_gross": {
+    "n": 39,
+    "mean": -0.575
+   },
+   "designed_net": {
+    "n": 39,
+    "mean": -0.574
+   },
+   "hybrid_gross": {
+    "n": 39,
+    "mean": -0.415
+   },
+   "hybrid_net": {
+    "n": 39,
+    "mean": -0.402
+   }
+  },
+  "headline_population": {
+   "designed_gross": {
+    "n": 27,
+    "mean": -0.593
+   },
+   "designed_net": {
+    "n": 27,
+    "mean": -0.573
+   },
+   "hybrid_gross": {
+    "n": 27,
+    "mean": -0.355
+   },
+   "hybrid_net": {
+    "n": 27,
+    "mean": -0.32
+   }
+  },
+  "note": "RP-06's -0.35 is hybrid R on a designed-gross basis (the ledger R before statutory charges; open calls marked at the last close without their partial exits; all 39 calls). The Research headline (#257) is hybrid R on the net basis (all charges, incl. dividends), over the calls not excluded from the averages (corporate action pending or partial exits unrecorded are left out)."
+ },
+ "rp06_reference": {
+  "file": "diagnostics/research/2026-12_rp06_post_trade.md",
+  "all_calls_designed_hybrid_excess": [
+   -0.498,
+   -0.351,
+   0.099
+  ]
+ },
+ "live_ohlcv_sha256": "523aca00cea6a2b14caa59f09f5f6b386607f79b94ffc05005c64b97ddb59152"
+}

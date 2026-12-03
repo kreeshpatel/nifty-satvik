@@ -301,6 +301,31 @@ export function BenchmarkTable({ start, rows }) {
   );
 }
 
+/**
+ * Hybrid R reconciliation (owner 2026-12-03): designed R and hybrid R, each gross and net, for closed / open / all
+ * filled calls and for the headline's own population. Every number from the record's hybrid_reconciliation block.
+ */
+export function HybridReconciliation({ t }) {
+  if (!t || !t.all) return null;
+  const cols = [['designed_gross', 'Designed, gross'], ['designed_net', 'Designed, net'], ['hybrid_gross', 'Hybrid, gross'], ['hybrid_net', 'Hybrid, net']];
+  const groups = [['closed', 'Closed'], ['open', 'Open (marked)'], ['all', 'All filled'], ['headline_population', 'Headline population']];
+  return (
+    <div data-testid="hybrid-recon">
+      <div className="d7-tw"><table className="d7-t d7-t-compact" aria-label="Designed and hybrid R, gross and net">
+        <thead><tr><th scope="col">Mean R per call</th>{cols.map(([k, l]) => <th key={k} scope="col" className="r">{l}</th>)}<th scope="col" className="r">n</th></tr></thead>
+        <tbody>
+          {groups.filter(([g]) => t[g]).map(([g, l]) => (
+            <tr key={g} className="d7-static"><th scope="row">{l}</th>
+              {cols.map(([k]) => <td key={k} className="r" data-num>{rfmt(t[g][k]?.mean)}</td>)}
+              <td className="r d7-muted" data-num>{t[g].hybrid_net?.n ?? t[g].designed_net?.n}</td></tr>
+          ))}
+        </tbody>
+      </table></div>
+      {t.note && <p className="d7-note">{t.note}</p>}
+    </div>
+  );
+}
+
 export function Definitions({ showBook = true }) {
   return (
     <dl className="d7-defs" aria-label="Definitions">

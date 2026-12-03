@@ -27,6 +27,20 @@ changes live behaviour by being written down: each live change still needs the o
 
 ---
 
+## Build track — the complete model, one component at a time (owner, 2026-12-03)
+
+Each component runs in SHADOW first and earns a 26-week shadow record before any capital decision. No live behaviour
+changes without the owner's named go-ahead.
+
+| # | component | status | PRs / notes |
+|---|---|---|---|
+| 1 | **Sizing engine (SYS-04)**: hybrid-R unit, 1% risk budget, 20% notional, 2% liquidity, 6% heat; gap stress report-only | **IN REVIEW (shadow)**, PR on `feat/sizing-engine-shadow`, not merged: owner approves | `nq/risk/sizing.py`; shadow_* fields on every issued call, owner-only; 51 calls backfilled; the 26-week L4 shadow clock starts at the first scan after merge |
+| 2 | Daily end-of-day risk scan | TODO | |
+| 3 | Core allocator paper book (RP-20) | TODO | waits for RP-20 / RP-26 at the January review |
+| 4 | Formula library + point-in-time store | TODO | |
+| 5 | Pre-trade grade in shadow | TODO | |
+| 6 | 0153 L1 harness | TODO | waits for the 0153 signature (RP-23) |
+
 ## P0 — now
 
 | item | owner of the action | status | PRs / notes |
@@ -72,6 +86,9 @@ Status 2026-12-02 (owner decision 3: required checks, no force-push, no deletion
 | Stop-loss forensics: why stops happen, live tally, stopped vs winners vs N2 placebo (System 6, System 3 inputs) | **DONE (measurement)** | `diagnostics/research/2026-12_stop_forensics.md`; 0 of 15 features a candidate; live: market 16 · gap 9 · stock 5 · noise 3 of 33; blind replica agrees |
 | January review pack: one plain-English dossier for the owner (2026-12-03) | **DONE (docs)**, this PR | `forward/drafts/2027-01/review_dossier.md`: page-1 summary in 10 points, then 13 decisions, each with options, evidence and what to write; RP-20..RP-25 not defined anywhere in the repo, owner to supply |
 | Hybrid R as the primary measure on the Research page and in issued_calls.json (owner 2026-12-03) | **IN REVIEW**, [#257](https://github.com/kreeshpatel/nifty-satvik/pull/257), not merged: owner approves | display only; rows byte-identical except 5 new fields; headline closed −1.471R designed → −1.053R hybrid, all −0.475R → −0.292R |
+| Hybrid R reconciliation: designed / hybrid, gross / net, closed / open / all (owner 2026-12-03) | **IN REVIEW**, PR on `docs/rp-definitions`, not merged | `diagnostics/research/2026-12_hybrid_reconciliation/`; on the Research page from the next scan; RP-06 −0.351 = designed-gross basis, #257 headline −0.32 = net basis over 27 calls |
+| RP-20..RP-26 definitions and January decision list (owner 2026-12-03) | **IN REVIEW**, same PR | `forward/ID_GLOSSARY.md`; review pack now 13 decisions incl. one stop rule everywhere |
+| Card/record stop vs engine stop over the whole book (measurement) | **DONE (measurement), [#259](https://github.com/kreeshpatel/nifty-satvik/pull/259)**, not merged | 2017-24 card better, 2019-24 engine better; 20-path ensemble inside path noise; blind replica matches |
 | TRI feed, holiday calendar 2027, dividends automated | **IN PROGRESS** | holiday calendar: NSE had not published 2027 on 2026-11-28; scan health goes AMBER from 2026-12-01 |
 
 ## P2 — January to March (pre-registered)

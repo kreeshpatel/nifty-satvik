@@ -459,6 +459,38 @@ def apply_hybrid(rows: list[dict], atr13: dict[str, float | None]) -> None:
                                 ("ATR unavailable: hybrid = designed" if not a else None))
 
 
+def hybrid_reconciliation(rows: list[dict]) -> dict | None:
+    """One table for the filled calls (owner 2026-12-03): designed R and hybrid R, each gross and net, for closed,
+    open and all. Gross = r_gross (engine-cost ledger R before statutory charges and dividends); net = r_net (all
+    charges, incl. dividends). Hybrid = the same R x (entry - stop0) / r_unit_hybrid. None for a pre-hybrid record."""
+    if not has_hybrid(rows):
+        return None
+    sc = [r for r in rows if r.get("state") in ("FILLED", "EXITED") and r.get("r_unit_hybrid")]
+
+    def scale(r):
+        return (float(r["risk0_inr"]) / float(r["sh0"])) / float(r["r_unit_hybrid"])
+
+    def cell(rs, f):
+        v = [f(r) for r in rs]
+        v = [x for x in v if x is not None]
+        return {"n": len(v), "mean": round(sum(v) / len(v), 3) if v else None}
+
+    def block(rs):
+        return {"designed_gross": cell(rs, lambda r: None if r.get("r_gross") is None else float(r["r_gross"])),
+                "designed_net": cell(rs, lambda r: None if r.get("r_net") is None else float(r["r_net"])),
+                "hybrid_gross": cell(rs, lambda r: None if r.get("r_gross") is None else float(r["r_gross"]) * scale(r)),
+                "hybrid_net": cell(rs, lambda r: None if r.get("r_hybrid") is None else float(r["r_hybrid"]))}
+    head = [r for r in sc if r.get("net_inr") is not None and not r.get("excluded")]
+    return {"closed": block([r for r in sc if r["state"] == "EXITED"]),
+            "open": block([r for r in sc if r["state"] == "FILLED"]), "all": block(sc),
+            # the population of the headline (accounting_summary "all"): filled calls not excluded from the averages
+            "headline_population": block(head),
+            "note": "RP-06's -0.35 is hybrid R on a designed-gross basis (the ledger R before statutory charges; open "
+                    "calls marked at the last close without their partial exits; all 39 calls). The Research headline "
+                    "(#257) is hybrid R on the net basis (all charges, incl. dividends), over the calls not excluded "
+                    "from the averages (corporate action pending or partial exits unrecorded are left out)."}
+
+
 def accounting_summary(rows: list[dict]) -> dict:
     """Headline under the standard: NET (all charges, incl. dividends) is the headline; gross and engine-cost net
     beside it. Equal-weighted (mean net R per trade) and capital-weighted (net rupees / capital deployed)."""
