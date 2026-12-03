@@ -54,7 +54,8 @@ DIVIDENDS_FILE = ROOT / "data" / "dividends_post_harvest.csv"
 SCHEMA_VERSION = 1
 
 STATES = ("WINDOW_OPEN", "FILLED", "NOT_FILLED", "EXITED")
-REASONS = ("outside_band", "no_chase_breached", "seats_full", "guard_refused", "pretrade_refused", "unknown")
+REASONS = ("outside_band", "no_chase_breached", "seats_full", "guard_refused", "open_at_or_below_stop",
+           "pretrade_refused", "unknown")
 EXT_CAP = 0.20     # LIVE_DISCIPLINE["ext_cap"] — the fill-time extension refusal ("no chase")
 
 ISSUED_FIELDS = ("ticker", "issued_date", "buy_window_start", "buy_window_end", "band_low", "band_high",
@@ -135,6 +136,7 @@ def classify_not_filled(card: dict, opens: list[tuple[str, float]] | None, w0: s
     whose OPEN is strictly inside (band_low, band_high) and not above SMA_signal x (1 + ext_cap). So:
       no in-band open at all                      -> outside_band
       in-band opens, every one above the ext cap  -> no_chase_breached
+      every in-band, under-cap open <= card stop   -> open_at_or_below_stop (the 2026-12-03 guard)
       an in-band, under-cap open and still no fill -> guard_refused (membership / quarantine / sizing)
     The SMA is recovered from the card (entry / (1 + ext_pct/100)); a card without ext_pct cannot be
     judged on the cap, so an in-band open there reads `unknown`.
@@ -153,6 +155,11 @@ def classify_not_filled(card: dict, opens: list[tuple[str, float]] | None, w0: s
     sma = float(card["entry"]) / (1.0 + float(ext) / 100.0)
     if all(o > sma * (1.0 + EXT_CAP) for o in inband):
         return "no_chase_breached"
+    # the no-fill-at-or-below-the-stop guard (owner prod-fix 2026-12-03): every in-band, under-cap open sat at or
+    # below the card's stop, so the engine refused each one
+    stop = card.get("stop")
+    if stop is not None and all(o <= float(stop) for o in inband if o <= sma * (1.0 + EXT_CAP)):
+        return "open_at_or_below_stop"
     return "guard_refused"
 
 
@@ -213,6 +220,8 @@ def _detail(reason: str, card: dict, ledger: list[dict], w0: str) -> str:
         return f"every in-band open was more than {EXT_CAP:.0%} above the 44-week SMA (the no-chase rule)"
     if reason == "seats_full":
         return "the book had no free capital on the in-band sessions"
+    if reason == "open_at_or_below_stop":
+        return "Not filled: open at or below stop"
     if reason == "unknown":
         return "the artifacts do not settle it (no daily opens, or no extension recorded on the card)"
     held = [r for r in ledger if isinstance(r, dict) and r.get("ticker") == card["ticker"]
@@ -438,7 +447,10 @@ def summarize(rows: list[dict]) -> dict:
         "fill_rate_pct": round(len(filled) / decided * 100.0, 1) if decided else None,
         "avg_price_return_pct": _avg("price_return_pct"), "avg_total_return_pct": _avg("total_return_pct"),
         "n_in_averages": len(scored),
-        "not_filled_reasons": {k: sum(r.get("not_filled_reason") == k for r in notf) for k in REASONS},
+        # open_at_or_below_stop (2026-12-03) is listed only once it has occurred, so the record stays byte-identical
+        # to the pre-guard record while no fill has ever been refused by it
+        "not_filled_reasons": {k: n for k in REASONS
+                               if (n := sum(r.get("not_filled_reason") == k for r in notf)) or k != "open_at_or_below_stop"},
     }
 
 

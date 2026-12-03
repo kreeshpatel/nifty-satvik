@@ -651,7 +651,8 @@ def backtest(P, mem, *, cost_off: bool = False, ledger: list | None = None,
              event_log: list | None = None, entry_size_scale_by_week: dict | None = None,
              log_fills: bool = False,
              min_rr_at_fill: float | None = None, whole_shares: bool = False,
-             quarantine: dict | None = None, pretrade_refusal=None):
+             quarantine: dict | None = None, pretrade_refusal=None,
+             no_fill_at_or_below_stop: bool = False):
     """W89's weekly engine with ONE change: fillable candidates are attempted strongest-CRS-first.
     start/return_state mirror W89's live kwargs (defaults preserve the 0094 run of record).
 
@@ -1243,7 +1244,16 @@ def backtest(P, mem, *, cost_off: bool = False, ledger: list | None = None,
                 is_a = a_grade is None or (t, i) in a_grade
                 if is_a and (mem is None or ticker_in_index_on(t, dd, mem)):
                     days, lo, hi, rk, sma_sig, _org = s["entry_win"][i]
+                    # The CARD's stop (owner prod-fix 2026-12-03, `no_fill_at_or_below_stop`): the card prints
+                    # entry = the signal-week close (inside the band, else the band midpoint) and stop =
+                    # max(band low, entry x (1 - max_risk_pct)) (run_bhanushali_cron: signal loop, _record_stop).
+                    # The band low can sit BELOW that stop (J&K Bank 2026: 145.25 < 149.75), so an in-band open can
+                    # land at or below the printed stop. Read only when the guard is on.
+                    _csig = float(s["c"][i - 1]) if i >= 1 else float("nan")
+                    _cen = _csig if lo < _csig < hi else (lo + hi) / 2.0
+                    _cst = max(lo, _cen * (1.0 - max_risk_pct)) if max_risk_pct is not None else lo
                     orders[t] = {"days": set(days), "lo": lo, "hi": hi, "rank": rk, "sma": sma_sig, "origin": _org,
+                                 "card_stop": _cst,
                                  "atr": s.get("atr_at", {}).get(i, float("nan")),   # weekly ATR at the signal week
                                  # L3 conviction fill-ranking: the candidate's score, looked up at ACTIVATION
                                  # by (ticker, entry-window key) — i.e. from the completed signal week, PIT-safe.
@@ -1285,6 +1295,11 @@ def backtest(P, mem, *, cost_off: bool = False, ledger: list | None = None,
                             continue
                         cands.append((o_["rank"], t, i, _px))
                 elif o_["lo"] < opn < o_["hi"]:
+                    # NO FILL AT OR BELOW THE STOP (prod-fix, owner 2026-12-03; False => byte-identical). An open at
+                    # or below the card's stop is a position that starts already stopped out: refuse it ("Not filled:
+                    # open at or below stop"). The order stays live, so a later session of the window may still fill.
+                    if no_fill_at_or_below_stop and opn <= o_["card_stop"]:
+                        continue
                     # RESEARCH LEVER min_rr_at_fill (2026-11-02): skip a fill whose reward:risk at the OPEN is
                     # below the floor, against the target of the INITIAL signal geometry (see `_fill_rr`). Runs
                     # BEFORE the ext_cap test. None => never entered => byte-identical.
