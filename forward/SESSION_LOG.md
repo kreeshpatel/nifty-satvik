@@ -139,3 +139,15 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
   screenshots and a 39-call band test. Owner approval pending.
 - 2026-12-03 · PR · #252 RP-09 inventory, stage 1 (report only) + a report-only orphan CI job.
 - 2026-12-03 · CHECK · Saturday 2026-12-05 scan: not run yet (checked 2026-12-03).
+- 2026-12-03 · DECISION (owner) · #251 closed unmerged. 2026-12-03 card-band reversal withdrawn; 11-30 rule stands
+  (band low can sit below the stop: J&K Bank 145.25 < 149.75). Branch deleted. Recorded in decisions.md (I).
+- 2026-12-03 · MERGE · #249 RP-06 (a579780), #252 RP-09 inventory + report-only orphan job (6b7ea29; the `|| true`
+  became an annotated ::warning:: fallback to pass the silent-guard test), #250 RP-04 (d6ec0b3). Owner go-ahead.
+  No RP-09 stage-2 move or delete before the lead-quant review and the owner's January sign-off.
+- 2026-12-03 · FINDING · Fill vs stop (`diagnostics/research/2026-12_fill_vs_stop.md`, blind replica exact):
+  - live: 0 of 39 fills at or below the card stop; 17 below the card entry; stop > band_low on 8 of 51 calls;
+  - backtest: 4 of 655 uncapped fills at or below the stop, all in the 2020–21 crash gaps;
+  - the engine re-derives a lower stop from such a fill;
+  - the capped-book guard effect is path noise.
+- 2026-12-03 · PR · #253 prod-fix(engine): no fill at or below the card's stop. It only reduces actions. The live
+  record rebuilds byte-identical. Not merged: owner go-ahead required.

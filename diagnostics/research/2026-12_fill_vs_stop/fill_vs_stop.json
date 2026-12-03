@@ -1,0 +1,717 @@
+{
+ "method": "diagnostics/research/2026-12_fill_vs_stop_METHOD.md",
+ "live": {
+  "n": 39,
+  "below_card_entry": 17,
+  "at_or_below_card_stop": 0,
+  "stop_above_band_low": 4,
+  "by_zone": {
+   "a_above_zone": {
+    "n": 2,
+    "mean_R": -1.18,
+    "mean_hybrid_R": -1.18
+   },
+   "i_in_zone": {
+    "n": 20,
+    "mean_R": -0.3115,
+    "mean_hybrid_R": -0.2099514950128467
+   },
+   "ii_stop_to_entry": {
+    "n": 17,
+    "mean_R": -0.8129411764705883,
+    "mean_hybrid_R": -0.5653554816242343
+   },
+   "iii_at_or_below_stop": {
+    "n": 0,
+    "mean_R": null,
+    "mean_hybrid_R": null
+   }
+  },
+  "stop_above_band_low_all_rows": 8,
+  "n_rows": 51,
+  "as_of": "2026-11-27",
+  "fills_below_entry_list": [
+   {
+    "id": "GESHIP:2026-07-24",
+    "fill": 1409.54,
+    "card_entry": 1437.9,
+    "card_stop": 1340.0,
+    "band_low": 1340.0,
+    "zone": "ii_stop_to_entry",
+    "R": -1.46
+   },
+   {
+    "id": "GVT&D:2026-07-31",
+    "fill": 4312.33,
+    "card_entry": 4323.3,
+    "card_stop": 3962.2,
+    "band_low": 3962.2,
+    "zone": "ii_stop_to_entry",
+    "R": -0.96
+   },
+   {
+    "id": "ENGINERSIN:2026-08-07",
+    "fill": 238.64,
+    "card_entry": 240.6,
+    "card_stop": 222.38,
+    "band_low": 222.38,
+    "zone": "ii_stop_to_entry",
+    "R": 3.09
+   },
+   {
+    "id": "IKS:2026-08-14",
+    "fill": 1830.2,
+    "card_entry": 1840.0,
+    "card_stop": 1725.0,
+    "band_low": 1725.0,
+    "zone": "ii_stop_to_entry",
+    "R": -1.08
+   },
+   {
+    "id": "MCX:2026-08-14",
+    "fill": 2905.98,
+    "card_entry": 2911.5,
+    "card_stop": 2620.35,
+    "band_low": 2603.2,
+    "zone": "ii_stop_to_entry",
+    "R": 2.89
+   },
+   {
+    "id": "SAIL:2026-08-21",
+    "fill": 172.54,
+    "card_entry": 173.46,
+    "card_stop": 168.11,
+    "band_low": 168.11,
+    "zone": "ii_stop_to_entry",
+    "R": 0.03
+   },
+   {
+    "id": "HINDZINC:2026-08-28",
+    "fill": 602.9,
+    "card_entry": 622.0,
+    "card_stop": 586.85,
+    "band_low": 586.85,
+    "zone": "ii_stop_to_entry",
+    "R": -1.74
+   },
+   {
+    "id": "IDFCFIRSTB:2026-09-04",
+    "fill": 86.29,
+    "card_entry": 86.71,
+    "card_stop": 82.5,
+    "band_low": 82.5,
+    "zone": "ii_stop_to_entry",
+    "R": -1.46
+   },
+   {
+    "id": "ANGELONE:2026-09-11",
+    "fill": 304.99,
+    "card_entry": 305.0,
+    "card_stop": 289.05,
+    "band_low": 289.05,
+    "zone": "ii_stop_to_entry",
+    "R": -1.15
+   },
+   {
+    "id": "CHOLAFIN:2026-09-11",
+    "fill": 1834.8,
+    "card_entry": 1845.9,
+    "card_stop": 1795.1,
+    "band_low": 1795.1,
+    "zone": "ii_stop_to_entry",
+    "R": -4.53
+   },
+   {
+    "id": "GESHIP:2026-09-11",
+    "fill": 1400.94,
+    "card_entry": 1412.2,
+    "card_stop": 1352.0,
+    "band_low": 1352.0,
+    "zone": "ii_stop_to_entry",
+    "R": 2.63
+   },
+   {
+    "id": "MANAPPURAM:2026-09-25",
+    "fill": 328.0,
+    "card_entry": 334.0,
+    "card_stop": 313.15,
+    "band_low": 313.15,
+    "zone": "ii_stop_to_entry",
+    "R": -1.15
+   },
+   {
+    "id": "OBEROIRLTY:2026-09-25",
+    "fill": 1852.62,
+    "card_entry": 1858.5,
+    "card_stop": 1754.3,
+    "band_low": 1754.3,
+    "zone": "ii_stop_to_entry",
+    "R": -1.56
+   },
+   {
+    "id": "STARHEALTH:2026-09-25",
+    "fill": 550.8,
+    "card_entry": 558.15,
+    "card_stop": 513.0,
+    "band_low": 513.0,
+    "zone": "ii_stop_to_entry",
+    "R": 0.52
+   },
+   {
+    "id": "AARTIIND:2026-10-16",
+    "fill": 495.0,
+    "card_entry": 503.0,
+    "card_stop": 460.45,
+    "band_low": 460.45,
+    "zone": "ii_stop_to_entry",
+    "R": -1.95
+   },
+   {
+    "id": "TECHM:2026-10-16",
+    "fill": 1745.57,
+    "card_entry": 1790.0,
+    "card_stop": 1611.0,
+    "band_low": 1442.5,
+    "zone": "ii_stop_to_entry",
+    "R": -6.23
+   },
+   {
+    "id": "BALRAMCHIN:2026-11-08",
+    "fill": 659.0,
+    "card_entry": 669.25,
+    "card_stop": 602.33,
+    "band_low": 580.7,
+    "zone": "ii_stop_to_entry",
+    "R": 0.29
+   }
+  ]
+ },
+ "backtest": {
+  "last_bar": "2024-06-28",
+  "engine_kwargs": {
+   "ext_cap": 0.2,
+   "max_risk_pct": 0.1,
+   "max_notional_pct": 0.2,
+   "scaled_exit": "{'tp1_r': 2.0, 'tp1_frac': 0.4, 'tp2_r': 3.0, 'tp2_frac': 0.0, 'pattern_frac': 0.4, 'pattern_arm_r': 2.5, 'runner_sma_buffer': 0.0}",
+   "stale_absent_days": 10
+  },
+  "2019_24": {
+   "capped": {
+    "zones": {
+     "n": 77,
+     "below_card_entry": 41,
+     "at_or_below_card_stop": 2,
+     "stop_above_band_low": 36,
+     "by_zone": {
+      "a_above_zone": {
+       "n": 0,
+       "mean_R": null,
+       "mean_hybrid_R": null
+      },
+      "i_in_zone": {
+       "n": 36,
+       "mean_R": 1.6408333333333334,
+       "mean_hybrid_R": 1.4692578181075868
+      },
+      "ii_stop_to_entry": {
+       "n": 39,
+       "mean_R": 0.31287179487179484,
+       "mean_hybrid_R": 0.35082694814763293
+      },
+      "iii_at_or_below_stop": {
+       "n": 2,
+       "mean_R": 13.996,
+       "mean_hybrid_R": 5.730416658155546
+      }
+     }
+    },
+    "n_unclassified": 0,
+    "G0": {
+     "cagr": 0.20467342852524917,
+     "sharpe": 1.0247630332429298,
+     "maxdd": -0.401129518327873,
+     "first": "2019-01-01",
+     "last": "2024-06-28",
+     "after_tax_cagr": 18.280925288563353,
+     "n_trades": 77
+    },
+    "G1": {
+     "cagr": 0.23023330928733876,
+     "sharpe": 1.1662608901484899,
+     "maxdd": -0.405082692481469,
+     "first": "2019-01-01",
+     "last": "2024-06-28",
+     "after_tax_cagr": 20.087608975190708,
+     "n_trades": 80,
+     "refused_windows": 11,
+     "trades_removed": [
+      "3MINDIA:2023-06-05",
+      "ABB:2022-05-12",
+      "AFFLE:2022-02-21",
+      "ALKYLAMINE:2020-03-23",
+      "ANGELONE:2022-10-17",
+      "ATGL:2023-01-05",
+      "AVANTIFEED:2020-08-31",
+      "CHOLAFIN:2022-01-24",
+      "EIDPARRY:2021-12-07",
+      "ERIS:2020-09-21",
+      "GLENMARK:2021-04-19",
+      "IDBI:2020-10-19",
+      "IIFLWAM:2022-12-19",
+      "INDIANB:2022-07-18",
+      "INDUSINDBK:2021-09-20",
+      "M&MFIN:2022-07-11",
+      "MAPMYINDIA:2024-06-27",
+      "MAXHEALTH:2023-01-30",
+      "MHRIL:2024-06-24",
+      "MINDACORP:2024-03-27",
+      "MRF:2023-05-12",
+      "NAUKRI:2020-06-15",
+      "POONAWALLA:2023-12-07",
+      "RELCAPITAL:2021-03-18",
+      "SWANENERGY:2022-09-15",
+      "TRITURBINE:2024-02-12",
+      "VGUARD:2023-10-23",
+      "WELCORP:2021-11-22"
+     ],
+     "trades_added": [
+      "ABB:2022-05-16",
+      "AFFLE:2022-02-25",
+      "CANBK:2021-10-04",
+      "CANBK:2023-07-12",
+      "CIPLA:2024-05-27",
+      "DELHIVERY:2024-02-05",
+      "DEVYANI:2022-10-24",
+      "ELGIEQUIP:2023-03-20",
+      "HINDUNILVR:2020-03-23",
+      "IDEA:2024-05-27",
+      "IIFL:2022-06-13",
+      "INFIBEAM:2021-03-31",
+      "JAICORPLTD:2020-08-24",
+      "JBCHEPHARM:2023-04-18",
+      "LALPATHLAB:2020-09-07",
+      "LT:2023-06-12",
+      "MGL:2023-12-11",
+      "MHRIL:2024-06-26",
+      "NAUKRI:2021-04-12",
+      "NH:2020-10-05",
+      "NMDC:2022-03-28",
+      "PNBHOUSING:2023-04-03",
+      "POWERINDIA:2022-05-16",
+      "RCF:2022-08-12",
+      "RELAXO:2020-05-26",
+      "RVNL:2021-10-29",
+      "TEAMLEASE:2021-04-26",
+      "TIMKEN:2020-06-22",
+      "VGUARD:2023-10-25",
+      "YESBANK:2022-11-07",
+      "ZENSARTECH:2024-03-11"
+     ]
+    },
+    "G2": {
+     "cagr": 0.26921225342332633,
+     "sharpe": 1.193798130591653,
+     "maxdd": -0.38692746548939805,
+     "first": "2019-01-01",
+     "last": "2024-06-28",
+     "after_tax_cagr": 23.877474587490276,
+     "n_trades": 77,
+     "refused_windows": 210,
+     "trades_removed": [
+      "AARTIIND:2019-10-29",
+      "ABB:2022-05-12",
+      "ALKYLAMINE:2020-03-23",
+      "ANGELONE:2022-10-17",
+      "ASIANPAINT:2019-01-07",
+      "AUROPHARMA:2019-01-15",
+      "AVANTIFEED:2020-08-31",
+      "BAJAJHLDNG:2019-10-07",
+      "BEML:2019-11-04",
+      "DHANUKA:2021-05-17",
+      "DIVISLAB:2020-03-23",
+      "ESCORTS:2022-09-06",
+      "ESSELPACK:2020-04-15",
+      "GLENMARK:2021-04-19",
+      "GODREJPROP:2019-09-20",
+      "GRANULES:2020-03-30",
+      "HINDZINC:2023-03-20",
+      "INDIANB:2022-07-18",
+      "INDIGO:2019-07-22",
+      "INDUSINDBK:2021-09-20",
+      "IRCON:2020-04-08",
+      "ITDC:2020-02-17",
+      "JBCHEPHARM:2019-05-27",
+      "JSL:2020-03-09",
+      "MAPMYINDIA:2024-06-27",
+      "MHRIL:2024-06-24",
+      "MINDACORP:2024-03-27",
+      "MRF:2023-05-12",
+      "NAUKRI:2020-06-15",
+      "PIDILITIND:2019-01-07",
+      "POONAWALLA:2023-12-07",
+      "RBLBANK:2019-03-13",
+      "REDINGTON:2019-12-16",
+      "RELCAPITAL:2021-03-18",
+      "SWANENERGY:2022-09-15",
+      "TECHM:2019-02-11",
+      "THERMAX:2021-12-27",
+      "TIMKEN:2020-03-16",
+      "TRIDENT:2020-09-14",
+      "VGUARD:2023-10-23",
+      "WELCORP:2021-11-22"
+     ],
+     "trades_added": [
+      "AARTIIND:2019-10-31",
+      "ABB:2022-05-09",
+      "ANGELONE:2022-10-18",
+      "APLLTD:2020-04-16",
+      "ASIANPAINT:2019-01-08",
+      "AUROPHARMA:2019-01-14",
+      "BAJAJHLDNG:2019-08-05",
+      "BALKRISIND:2023-09-18",
+      "BAYERCROP:2023-11-06",
+      "BDL:2023-02-27",
+      "CAMS:2024-03-18",
+      "CGCL:2022-02-21",
+      "CRISIL:2024-02-12",
+      "CUB:2019-03-26",
+      "DEVYANI:2022-10-24",
+      "DIVISLAB:2020-03-24",
+      "ESCORTS:2020-04-24",
+      "GODFRYPHLP:2022-04-18",
+      "GODREJPROP:2019-09-16",
+      "HAVELLS:2021-12-29",
+      "HINDUNILVR:2020-03-23",
+      "IDEA:2024-05-27",
+      "IIFL:2023-04-05",
+      "INDIANB:2022-07-21",
+      "INFIBEAM:2021-03-31",
+      "IRCON:2021-10-26",
+      "JBCHEPHARM:2024-06-03",
+      "MHRIL:2024-06-26",
+      "NAUKRI:2020-06-16",
+      "NMDC:2022-03-28",
+      "PETRONET:2019-09-03",
+      "POWERINDIA:2022-05-16",
+      "RELAXO:2020-05-26",
+      "SBIN:2019-05-13",
+      "SUNPHARMA:2023-01-09",
+      "SUVEN:2019-02-20",
+      "SUVEN:2019-08-27",
+      "SWANENERGY:2022-11-14",
+      "TEAMLEASE:2021-04-26",
+      "VIJAYA:2023-06-26",
+      "ZENSARTECH:2021-12-08"
+     ]
+    }
+   },
+   "uncapped": {
+    "zones": {
+     "n": 526,
+     "below_card_entry": 248,
+     "at_or_below_card_stop": 4,
+     "stop_above_band_low": 202,
+     "by_zone": {
+      "a_above_zone": {
+       "n": 3,
+       "mean_R": 1.9413333333333336,
+       "mean_hybrid_R": 1.249151003493452
+      },
+      "i_in_zone": {
+       "n": 275,
+       "mean_R": 1.5193163636363636,
+       "mean_hybrid_R": 1.3680638083768935
+      },
+      "ii_stop_to_entry": {
+       "n": 244,
+       "mean_R": -0.7921803278688521,
+       "mean_hybrid_R": 0.7763454179358277
+      },
+      "iii_at_or_below_stop": {
+       "n": 4,
+       "mean_R": 7.524,
+       "mean_hybrid_R": 3.281972604346653
+      }
+     }
+    },
+    "n_unclassified": 0
+   }
+  },
+  "full_2017_24": {
+   "capped": {
+    "zones": {
+     "n": 91,
+     "below_card_entry": 52,
+     "at_or_below_card_stop": 2,
+     "stop_above_band_low": 32,
+     "by_zone": {
+      "a_above_zone": {
+       "n": 1,
+       "mean_R": -0.953,
+       "mean_hybrid_R": -0.953
+      },
+      "i_in_zone": {
+       "n": 38,
+       "mean_R": 1.986184210526316,
+       "mean_hybrid_R": 1.7785794142116296
+      },
+      "ii_stop_to_entry": {
+       "n": 50,
+       "mean_R": 2.021,
+       "mean_hybrid_R": 1.863431482057029
+      },
+      "iii_at_or_below_stop": {
+       "n": 2,
+       "mean_R": 13.996,
+       "mean_hybrid_R": 5.730416658155546
+      }
+     }
+    },
+    "n_unclassified": 0,
+    "G0": {
+     "cagr": 0.33253232640241936,
+     "sharpe": 1.4954100402173929,
+     "maxdd": -0.3948885375898693,
+     "first": "2017-01-02",
+     "last": "2024-06-28",
+     "after_tax_cagr": 29.586456664948212,
+     "n_trades": 91
+    },
+    "G1": {
+     "cagr": 0.21865965929963904,
+     "sharpe": 1.07754662948111,
+     "maxdd": -0.3881406696638464,
+     "first": "2017-01-02",
+     "last": "2024-06-28",
+     "after_tax_cagr": 19.600067198054916,
+     "n_trades": 98,
+     "refused_windows": 16,
+     "trades_removed": [
+      "3MINDIA:2023-06-05",
+      "AIAENG:2024-01-29",
+      "ALKYLAMINE:2020-03-23",
+      "APLAPOLLO:2022-09-22",
+      "AVANTIFEED:2020-08-31",
+      "BDL:2023-04-05",
+      "CAMS:2024-03-18",
+      "CASTROLIND:2023-11-28",
+      "COFORGE:2023-10-30",
+      "GESHIP:2024-04-22",
+      "GLENMARK:2021-04-19",
+      "HINDALCO:2023-10-03",
+      "IIFL:2022-06-13",
+      "INDUSINDBK:2021-09-20",
+      "LEMONTREE:2023-08-09",
+      "NAUKRI:2020-06-15",
+      "NH:2020-08-17",
+      "POWERINDIA:2022-05-16",
+      "PRESTIGE:2021-07-19",
+      "RELCAPITAL:2021-03-18",
+      "TORNTPHARM:2023-10-30",
+      "TRIDENT:2020-09-14",
+      "VGUARD:2023-07-06",
+      "WELCORP:2021-11-22",
+      "YESBANK:2022-11-07"
+     ],
+     "trades_added": [
+      "ABCAPITAL:2022-01-14",
+      "AFFLE:2022-02-25",
+      "ANGELONE:2022-10-18",
+      "ATGL:2023-01-05",
+      "BALKRISIND:2023-09-18",
+      "CIPLA:2022-12-26",
+      "CRISIL:2024-02-13",
+      "FINEORG:2020-08-13",
+      "GALAXYSURF:2020-07-27",
+      "HINDUNILVR:2020-03-23",
+      "HOMEFIRST:2022-05-09",
+      "ICRA:2021-03-23",
+      "IIFL:2023-07-06",
+      "IIFLWAM:2022-12-19",
+      "INDIACEM:2021-11-01",
+      "INDIANB:2022-07-21",
+      "INDIGO:2022-02-14",
+      "INFIBEAM:2021-03-31",
+      "JAICORPLTD:2020-08-24",
+      "LALPATHLAB:2020-09-07",
+      "LEMONTREE:2023-08-07",
+      "MAXHEALTH:2023-01-30",
+      "MCX:2020-07-07",
+      "MRF:2023-05-12",
+      "NH:2020-11-02",
+      "POONAWALLA:2023-12-07",
+      "RELAXO:2020-05-26",
+      "SUDARSCHEM:2020-09-22",
+      "SUNTV:2021-06-21",
+      "TEAMLEASE:2021-04-26",
+      "UNOMINDA:2022-11-14",
+      "ZENSARTECH:2021-12-08"
+     ]
+    },
+    "G2": {
+     "cagr": 0.24569372276431878,
+     "sharpe": 1.3283003184355282,
+     "maxdd": -0.296299597611289,
+     "first": "2017-01-02",
+     "last": "2024-06-28",
+     "after_tax_cagr": 21.814655916922042,
+     "n_trades": 110,
+     "refused_windows": 280,
+     "trades_removed": [
+      "ABB:2022-05-16",
+      "AIAENG:2024-01-29",
+      "ALKYLAMINE:2020-03-23",
+      "APLAPOLLO:2022-09-22",
+      "AVANTIFEED:2020-08-31",
+      "BAJFINANCE:2019-01-28",
+      "BDL:2023-04-05",
+      "CASTROLIND:2023-11-28",
+      "CHOLAFIN:2022-01-24",
+      "COFORGE:2019-01-28",
+      "CUB:2019-03-25",
+      "CYIENT:2018-07-23",
+      "DABUR:2019-11-25",
+      "DIVISLAB:2020-03-23",
+      "EROSMEDIA:2017-05-29",
+      "ESCORTS:2022-09-06",
+      "GESHIP:2024-04-22",
+      "GLENMARK:2021-04-19",
+      "GULFOILLUB:2018-02-16",
+      "ICICIGI:2019-09-24",
+      "IIFL:2022-06-13",
+      "INDUSINDBK:2021-09-20",
+      "INTELLECT:2018-10-29",
+      "IRCON:2020-04-08",
+      "JBCHEPHARM:2024-06-03",
+      "JSL:2020-03-09",
+      "LALPATHLAB:2018-10-01",
+      "LEMONTREE:2023-08-09",
+      "M&MFIN:2022-07-11",
+      "MUTHOOTFIN:2019-08-05",
+      "PERSISTENT:2018-09-10",
+      "PRAJIND:2018-09-17",
+      "PRESTIGE:2021-07-19",
+      "RELCAPITAL:2021-03-18",
+      "RITES:2019-09-09",
+      "SIEMENS:2022-12-12",
+      "SUVEN:2018-04-23",
+      "SUVEN:2019-08-27",
+      "THERMAX:2021-12-27",
+      "TRIDENT:2020-09-14",
+      "TRITURBINE:2024-02-12",
+      "UNOMINDA:2018-06-13",
+      "UNOMINDA:2020-01-16",
+      "VGUARD:2023-07-06",
+      "VIPIND:2019-01-21",
+      "WELCORP:2021-11-22",
+      "YESBANK:2022-11-07",
+      "ZYDUSWELL:2018-06-11"
+     ],
+     "trades_added": [
+      "3MINDIA:2018-06-25",
+      "AARTIIND:2019-10-29",
+      "AARTIIND:2020-02-03",
+      "ABB:2022-05-13",
+      "ADANIPOWER:2019-02-18",
+      "AFFLE:2022-02-21",
+      "AJANTPHARM:2020-03-30",
+      "APLLTD:2020-04-16",
+      "ASIANPAINT:2019-09-23",
+      "ASTRAL:2019-03-11",
+      "ATGL:2023-01-05",
+      "BALKRISIND:2020-05-26",
+      "BATAINDIA:2019-08-13",
+      "BDL:2023-02-27",
+      "BEML:2019-11-04",
+      "CANBK:2021-10-04",
+      "CGCL:2022-02-21",
+      "CIPLA:2022-12-26",
+      "COALINDIA:2018-06-04",
+      "DEVYANI:2022-10-24",
+      "DHANUKA:2021-05-17",
+      "DIVISLAB:2020-03-24",
+      "ELGIEQUIP:2023-05-29",
+      "EROSMEDIA:2017-06-05",
+      "ESCORTS:2020-04-20",
+      "GALAXYSURF:2020-07-27",
+      "GESHIP:2022-07-04",
+      "GPPL:2021-08-02",
+      "GSKCONS:2018-08-28",
+      "HAVELLS:2018-10-08",
+      "HINDUNILVR:2018-11-14",
+      "HINDUNILVR:2020-03-23",
+      "HOMEFIRST:2022-05-09",
+      "HONAUT:2018-07-23",
+      "ICRA:2021-03-23",
+      "IDEA:2024-05-27",
+      "INDIACEM:2021-11-01",
+      "INDIANB:2022-07-21",
+      "INDIGO:2019-07-22",
+      "INFIBEAM:2021-03-31",
+      "IRCON:2021-10-26",
+      "ITDC:2020-02-17",
+      "JINDWORLD:2023-08-29",
+      "LTTS:2018-12-17",
+      "LUPIN:2020-08-07",
+      "MAXHEALTH:2023-01-30",
+      "MPHASIS:2023-11-20",
+      "NAUKRI:2020-05-11",
+      "OBEROIRLTY:2018-02-19",
+      "OIL:2022-01-03",
+      "PHOENIXLTD:2018-07-02",
+      "RCF:2022-10-24",
+      "RELAXO:2020-05-26",
+      "SAREGAMA:2024-04-23",
+      "SBIN:2019-05-14",
+      "SHOPERSTOP:2018-09-03",
+      "SIEMENS:2019-09-20",
+      "SUNPHARMA:2023-01-09",
+      "SUPRAJIT:2023-08-21",
+      "SUVEN:2019-02-18",
+      "SWANENERGY:2023-08-28",
+      "TEAMLEASE:2021-04-26",
+      "TECHM:2023-12-18",
+      "TORNTPOWER:2020-05-04",
+      "VBL:2018-10-12",
+      "VIPIND:2018-03-26",
+      "WELCORP:2022-11-23"
+     ]
+    }
+   },
+   "uncapped": {
+    "zones": {
+     "n": 655,
+     "below_card_entry": 322,
+     "at_or_below_card_stop": 4,
+     "stop_above_band_low": 242,
+     "by_zone": {
+      "a_above_zone": {
+       "n": 4,
+       "mean_R": 1.21775,
+       "mean_hybrid_R": 0.6986132526200891
+      },
+      "i_in_zone": {
+       "n": 329,
+       "mean_R": 1.2756382978723406,
+       "mean_hybrid_R": 1.1593815903822953
+      },
+      "ii_stop_to_entry": {
+       "n": 318,
+       "mean_R": -0.5902201257861637,
+       "mean_hybrid_R": 0.6024246038417191
+      },
+      "iii_at_or_below_stop": {
+       "n": 4,
+       "mean_R": 7.524,
+       "mean_hybrid_R": 3.281972604346653
+      }
+     }
+    },
+    "n_unclassified": 0
+   }
+  }
+ },
+ "inputs": {
+  "live_ohlcv_sha256": "523aca00cea6a2b14caa59f09f5f6b386607f79b94ffc05005c64b97ddb59152"
+ }
+}

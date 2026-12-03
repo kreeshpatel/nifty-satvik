@@ -78,7 +78,7 @@ Status 2026-12-02 (owner decision 3: required checks, no force-push, no deletion
 |---|---|---|
 | Company engine L1, L5, L2/L3, L4 | **BLOCKED** (pre-registration 0153 awaits the owner's signature at the January review) | [#218](https://github.com/kreeshpatel/nifty-satvik/pull/218), [#221](https://github.com/kreeshpatel/nifty-satvik/pull/221) |
 | Sizing engine and drawdown governor as trials | **TODO** | |
-| Fill-band and minimum-stop questions | **TODO** | |
+| Fill-band and minimum-stop questions | **IN PROGRESS**: fill-vs-stop measured; guard PR [#253](https://github.com/kreeshpatel/nifty-satvik/pull/253) open, owner go-ahead required (live tightening) | `diagnostics/research/2026-12_fill_vs_stop.md`: live 0 of 39 fills at or below the card stop, 17 below the card entry; backtest 4 of 655 at or below the stop (2020–21 crash gaps); fills below the card entry have a median of −0.63R vs +0.39R inside the zone; the capped-book guard effect is path noise (+2.6 / −11.4pp CAGR by window); the minimum-stop question is still TODO |
 | Statutory charges into the engine | **TODO** | |
 
 ## P3 — before real money

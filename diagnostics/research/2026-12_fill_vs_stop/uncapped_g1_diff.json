@@ -1,0 +1,66 @@
+{
+ "2019_24": {
+  "n_G0": 526,
+  "n_G1": 523,
+  "refused_windows": 4,
+  "removed": [
+   {
+    "trade": "ALKYLAMINE:2020-03-23",
+    "R": 29.719
+   },
+   {
+    "trade": "RATNAMANI:2020-03-19",
+    "R": -0.971
+   },
+   {
+    "trade": "RELCAPITAL:2021-03-18",
+    "R": -1.727
+   },
+   {
+    "trade": "TRENT:2020-07-01",
+    "R": 3.075
+   }
+  ],
+  "added_later_in_window": [
+   {
+    "trade": "ALKYLAMINE:2020-03-24",
+    "R": 22.2
+   }
+  ],
+  "changed": [],
+  "sum_R_removed": 30.096,
+  "sum_R_added": 22.2
+ },
+ "full_2017_24": {
+  "n_G0": 655,
+  "n_G1": 652,
+  "refused_windows": 4,
+  "removed": [
+   {
+    "trade": "ALKYLAMINE:2020-03-23",
+    "R": 29.719
+   },
+   {
+    "trade": "RATNAMANI:2020-03-19",
+    "R": -0.971
+   },
+   {
+    "trade": "RELCAPITAL:2021-03-18",
+    "R": -1.727
+   },
+   {
+    "trade": "TRENT:2020-07-01",
+    "R": 3.075
+   }
+  ],
+  "added_later_in_window": [
+   {
+    "trade": "ALKYLAMINE:2020-03-24",
+    "R": 22.2
+   }
+  ],
+  "changed": [],
+  "sum_R_removed": 30.096,
+  "sum_R_added": 22.2
+ }
+}
