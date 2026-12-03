@@ -61,6 +61,7 @@ EXT_CAP = 0.20     # LIVE_DISCIPLINE["ext_cap"] — the fill-time extension refu
 ISSUED_FIELDS = ("ticker", "issued_date", "buy_window_start", "buy_window_end", "band_low", "band_high",
                  "card_entry", "stop", "target", "crs_rank", "ext_pct_over_sma44", "first_seen_in")
 import call_metrics as CM  # noqa: E402  (risk-aware display fields; scripts/ is on sys.path when run)
+import shadow_sizing as SS  # noqa: E402  (SYS-04 shadow sizing, owner-only fields)
 
 OUTCOME_FIELDS = ("state", "not_filled_reason", "not_filled_detail", "entry_date", "fill_price", "exit_date", "exit_price",
                   "exit_reason", "last_price", "price_return_pct", "dividends_ps", "total_return_pct",
@@ -70,7 +71,7 @@ OUTCOME_FIELDS = ("state", "not_filled_reason", "not_filled_detail", "entry_date
                   # the card's own BUY band and no-chase level (display; the engine's fill band stays band_low/high)
                   "buy_zone_low", "buy_zone_high", "no_chase_above", "sessions_left",
                   # an engine CA hold that the owner reviewed as NOT a corporate action (data/corporate_action_reviews.csv)
-                  "ca_hold_reviewed") + CM.FIELDS + CM.HYBRID_FIELDS
+                  "ca_hold_reviewed") + CM.FIELDS + CM.HYBRID_FIELDS + SS.SHADOW_FIELDS
 
 
 # ── inputs ────────────────────────────────────────────────────────────────────────────────────────────
@@ -467,6 +468,7 @@ def _cards_from_rows(rows: list[dict]) -> dict:
 
 def build_record(snapshots, ledger, as_of, prior_rows=None, bench_6040=None, tranches=None, **kw) -> dict:
     panel = kw.pop("panel", None)          # the scan's price panel, read only for the hybrid-R ATR
+    ohlcv = kw.pop("ohlcv", None)          # daily OHLCV (with Volume), read only for the SHADOW sizing
     snaps = ([("record", _cards_from_rows(prior_rows))] if prior_rows else []) + list(snapshots)
     rows = merge_append_only(prior_rows or [], build_rows(snaps, ledger, as_of, **kw), as_of)
     tri = kw.get("tri") or []
@@ -474,6 +476,17 @@ def build_record(snapshots, ledger, as_of, prior_rows=None, bench_6040=None, tra
     tr_by_id = {t["trade_id"]: t for t in (tranches or {}).get("trades") or []}
     acct = CM.apply_accounting(rows, tr_by_id, CM.load_statutory(), kw.get("dividends") or {}, tri, as_of)
     CM.apply_hybrid(rows, _atr13_by_id(rows, panel, prior_rows))
+    # SHADOW sizing (SYS-04 Build 1, owner 2026-12-03): owner-only standalone_size_* / book_size_* fields, never read by the engine.
+    # Without price data the prior record's shadow fields are carried, never recomputed blind.
+    if ohlcv is not None:
+        from nq.data.surveillance import load_record as _load_surv
+        SS.apply_shadow_sizing(rows, ohlcv, prior_rows, bands=_load_surv(), book_log=_book_log())
+    else:
+        old = {r["id"]: r for r in prior_rows or []}
+        for r in rows:
+            for k in SS.SHADOW_FIELDS:
+                if k in old.get(r["id"], {}):
+                    r[k] = old[r["id"]][k]
     return {
         "schema_version": SCHEMA_VERSION, "as_of": as_of,
         "book": "signal ledger (uncapped; the book the cards follow)",
@@ -568,9 +581,31 @@ def write_from_scan(sd: Path, envelope: dict, sig_hist: list, generated_at: str,
     rec = build_record(snaps, sig_hist, generated_at, prior, opens=opens, panel=P, dividends=load_dividends(),
                        ca_pending=_ca_pending(envelope), book_10l=book, paper_trades=_paper_trades(sd),
                        quarantined=quarantined_names(sd, envelope), tri=CM.load_tri(), bench_6040=_bench_6040(),
-                       tranches=_tranches(sd), reviewed=load_reviewed(), refusals=_refusals(sd))
+                       tranches=_tranches(sd), reviewed=load_reviewed(), refusals=_refusals(sd),
+                       ohlcv=_ohlcv_for_shadow())
     write_record(Path(sd) / OUT_FILE, rec)
     return rec
+
+
+def _book_log():
+    """The Rs 10L book's daily holdings (results/brain/position_log.csv.gz) for the book-aware shadow sizing."""
+    try:
+        import pandas as pd
+        p = ROOT / "results" / SS.POSITION_LOG
+        return pd.read_csv(p) if p.exists() else None
+    except Exception:  # noqa: BLE001 - a missing log costs the book shadow one week, never the scan
+        return None
+
+
+def _ohlcv_for_shadow() -> dict | None:
+    """The daily OHLCV cache the cron saved this run (nq.data.ohlcv.OHLCV_CACHE), for the shadow sizing's ATR and
+    liquidity only. A failure costs the shadow fields one week (the prior values are carried), never the scan."""
+    try:
+        from nq.data.ohlcv import load_ohlcv_cache
+        return load_ohlcv_cache() or None
+    except Exception as exc:  # noqa: BLE001
+        print(f"::warning::shadow sizing: OHLCV cache unreadable ({type(exc).__name__}: {exc})", flush=True)
+        return None
 
 
 # ── offline rebuild from committed artifacts ──────────────────────────────────────────────────────────

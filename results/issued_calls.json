@@ -787,7 +787,16 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 5,
+      "standalone_size_inr": 178950.0,
+      "standalone_size_risk_inr": 8990.61,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.697,
+      "standalone_size_circuit_x_budget": 8.733,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "GESHIP",
@@ -871,7 +880,16 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 68,
+      "standalone_size_inr": 95848.72,
+      "standalone_size_risk_inr": 9922.97,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.977,
+      "standalone_size_circuit_x_budget": 4.677,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "HEG",
@@ -968,7 +986,16 @@
           "state": "NOT_FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 156,
+      "standalone_size_inr": 100331.4,
+      "standalone_size_risk_inr": 9940.32,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.982,
+      "standalone_size_circuit_x_budget": 4.896,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "M&MFIN",
@@ -1052,7 +1079,16 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 277,
+      "standalone_size_inr": 99997.0,
+      "standalone_size_risk_inr": 9999.7,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 3.0,
+      "standalone_size_circuit_x_budget": 4.88,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "TVSMOTOR",
@@ -1136,7 +1172,16 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 28,
+      "standalone_size_inr": 109340.0,
+      "standalone_size_risk_inr": 9937.2,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.981,
+      "standalone_size_circuit_x_budget": 5.336,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "CHOLAFIN",
@@ -1220,7 +1265,16 @@
           "state": "NOT_FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 65,
+      "standalone_size_inr": 120243.5,
+      "standalone_size_risk_inr": 9990.5,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.997,
+      "standalone_size_circuit_x_budget": 5.868,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "GVT&D",
@@ -1304,7 +1358,16 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 18,
+      "standalone_size_inr": 77621.94,
+      "standalone_size_risk_inr": 9800.97,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.94,
+      "standalone_size_circuit_x_budget": 3.788,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "ENGINERSIN",
@@ -1388,7 +1451,16 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 502,
+      "standalone_size_inr": 119797.28,
+      "standalone_size_risk_inr": 9986.12,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.996,
+      "standalone_size_circuit_x_budget": 5.846,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "GRAPHITE",
@@ -1472,7 +1544,16 @@
           "state": "NOT_FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 165,
+      "standalone_size_inr": 117141.75,
+      "standalone_size_risk_inr": 9972.85,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.992,
+      "standalone_size_circuit_x_budget": 5.717,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "HINDALCO",
@@ -1556,7 +1637,16 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 138,
+      "standalone_size_inr": 145369.2,
+      "standalone_size_risk_inr": 9942.9,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.983,
+      "standalone_size_circuit_x_budget": 7.094,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "NATIONALUM",
@@ -1640,7 +1730,16 @@
           "state": "NOT_FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 336,
+      "standalone_size_inr": 124074.72,
+      "standalone_size_risk_inr": 9974.97,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.992,
+      "standalone_size_circuit_x_budget": 6.055,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "PTCIL",
@@ -1724,7 +1823,16 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 6,
+      "standalone_size_inr": 115794.0,
+      "standalone_size_risk_inr": 9138.0,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.741,
+      "standalone_size_circuit_x_budget": 5.651,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "UNIONBANK",
@@ -1808,7 +1916,16 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 813,
+      "standalone_size_inr": 149339.97,
+      "standalone_size_risk_inr": 9991.77,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.998,
+      "standalone_size_circuit_x_budget": 7.288,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "ADANIPORTS",
@@ -1892,7 +2009,16 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 117,
+      "standalone_size_inr": 198900.0,
+      "standalone_size_risk_inr": 9230.34,
+      "standalone_size_binding_cap": "notional",
+      "standalone_size_gap3x_x_budget": 2.769,
+      "standalone_size_circuit_x_budget": 9.706,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "APLAPOLLO",
@@ -1987,6 +2113,33 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
+      ],
+      "standalone_size_shares": 75,
+      "standalone_size_inr": 156372.75,
+      "standalone_size_risk_inr": 9995.25,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.999,
+      "standalone_size_circuit_x_budget": 7.631,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": [
+        {
+          "trade_id": "APLAPOLLO:2026-08-17",
+          "date": "2026-08-17",
+          "shares": 70,
+          "inr": 145947.78,
+          "risk_inr": 9853.06,
+          "binding_cap": "risk_budget",
+          "equity_inr": 998386.44,
+          "open_heat_pct": 3.14,
+          "n_open": 3,
+          "actual_shares": 96.1582,
+          "actual_risk_inr": 13535.04,
+          "gap3x_x_budget": 2.961,
+          "circuit_x_budget": 7.134,
+          "band_pct": 20.0,
+          "band_source": "fallback_20"
+        }
       ]
     },
     {
@@ -2071,7 +2224,16 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 142,
+      "standalone_size_inr": 162053.24,
+      "standalone_size_risk_inr": 9978.82,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.994,
+      "standalone_size_circuit_x_budget": 7.908,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "IKS",
@@ -2155,7 +2317,16 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 77,
+      "standalone_size_inr": 140925.4,
+      "standalone_size_risk_inr": 9926.48,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.978,
+      "standalone_size_circuit_x_budget": 6.877,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "MCX",
@@ -2238,6 +2409,33 @@
         {
           "state": "FILLED",
           "as_of": "2026-11-27"
+        }
+      ],
+      "standalone_size_shares": 35,
+      "standalone_size_inr": 101709.3,
+      "standalone_size_risk_inr": 9997.05,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.999,
+      "standalone_size_circuit_x_budget": 4.963,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": [
+        {
+          "trade_id": "MCX:2026-08-17",
+          "date": "2026-08-17",
+          "shares": 34,
+          "inr": 98803.31,
+          "risk_inr": 9880.33,
+          "binding_cap": "risk_budget",
+          "equity_inr": 998386.44,
+          "open_heat_pct": 3.14,
+          "n_open": 3,
+          "actual_shares": 68.9912,
+          "actual_risk_inr": 20048.69,
+          "gap3x_x_budget": 2.969,
+          "circuit_x_budget": 4.829,
+          "band_pct": 20.0,
+          "band_source": "fallback_20"
         }
       ]
     },
@@ -2323,7 +2521,16 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 154,
+      "standalone_size_inr": 199892.0,
+      "standalone_size_risk_inr": 8434.6,
+      "standalone_size_binding_cap": "notional",
+      "standalone_size_gap3x_x_budget": 2.53,
+      "standalone_size_circuit_x_budget": 9.755,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "SAIL",
@@ -2407,7 +2614,16 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 785,
+      "standalone_size_inr": 135443.9,
+      "standalone_size_risk_inr": 9991.44,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.997,
+      "standalone_size_circuit_x_budget": 6.61,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "HINDZINC",
@@ -2491,7 +2707,16 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 246,
+      "standalone_size_inr": 148313.4,
+      "standalone_size_risk_inr": 9993.28,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.998,
+      "standalone_size_circuit_x_budget": 7.238,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "USHAMART",
@@ -2575,7 +2800,16 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 312,
+      "standalone_size_inr": 154096.8,
+      "standalone_size_risk_inr": 9976.63,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.993,
+      "standalone_size_circuit_x_budget": 7.52,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "ASTERDM",
@@ -2659,7 +2893,16 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 167,
+      "standalone_size_inr": 131262.0,
+      "standalone_size_risk_inr": 9976.97,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.993,
+      "standalone_size_circuit_x_budget": 6.406,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "IDFCFIRSTB",
@@ -2743,7 +2986,16 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 2317,
+      "standalone_size_inr": 199933.93,
+      "standalone_size_risk_inr": 9014.05,
+      "standalone_size_binding_cap": "notional",
+      "standalone_size_gap3x_x_budget": 2.704,
+      "standalone_size_circuit_x_budget": 9.757,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "ANGELONE",
@@ -2827,7 +3079,16 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 444,
+      "standalone_size_inr": 135415.56,
+      "standalone_size_risk_inr": 9991.09,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.997,
+      "standalone_size_circuit_x_budget": 6.608,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "BANDHANBNK",
@@ -2911,7 +3172,16 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 652,
+      "standalone_size_inr": 115404.0,
+      "standalone_size_risk_inr": 9995.16,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.999,
+      "standalone_size_circuit_x_budget": 5.632,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "CHOLAFIN",
@@ -3020,7 +3290,16 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 98,
+      "standalone_size_inr": 179810.4,
+      "standalone_size_risk_inr": 9971.02,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.991,
+      "standalone_size_circuit_x_budget": 8.775,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "GESHIP",
@@ -3104,7 +3383,16 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 95,
+      "standalone_size_inr": 133089.3,
+      "standalone_size_risk_inr": 9958.71,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.988,
+      "standalone_size_circuit_x_budget": 6.495,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "ABCAPITAL",
@@ -3188,7 +3476,16 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 369,
+      "standalone_size_inr": 149481.9,
+      "standalone_size_risk_inr": 9999.9,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 3.0,
+      "standalone_size_circuit_x_budget": 7.295,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "CARBORUNIV",
@@ -3272,7 +3569,16 @@
           "state": "NOT_FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 94,
+      "standalone_size_inr": 105693.6,
+      "standalone_size_risk_inr": 9992.2,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.998,
+      "standalone_size_circuit_x_budget": 5.158,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "POWERINDIA",
@@ -3369,6 +3675,33 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
+      ],
+      "standalone_size_shares": 3,
+      "standalone_size_inr": 97440.0,
+      "standalone_size_risk_inr": 8505.0,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.551,
+      "standalone_size_circuit_x_budget": 4.755,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": [
+        {
+          "trade_id": "POWERINDIA:2026-09-21",
+          "date": "2026-09-21",
+          "shares": 3,
+          "inr": 97440.0,
+          "risk_inr": 8505.0,
+          "binding_cap": "risk_budget",
+          "equity_inr": 1005486.94,
+          "open_heat_pct": 4.856,
+          "n_open": 4,
+          "actual_shares": 6.3185,
+          "actual_risk_inr": 17912.96,
+          "gap3x_x_budget": 2.538,
+          "circuit_x_budget": 4.729,
+          "band_pct": 20.0,
+          "band_source": "fallback_20"
+        }
       ]
     },
     {
@@ -3453,7 +3786,16 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 410,
+      "standalone_size_inr": 134480.0,
+      "standalone_size_risk_inr": 9991.58,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.997,
+      "standalone_size_circuit_x_budget": 6.563,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "OBEROIRLTY",
@@ -3550,6 +3892,33 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
+      ],
+      "standalone_size_shares": 84,
+      "standalone_size_inr": 155620.08,
+      "standalone_size_risk_inr": 9970.38,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.991,
+      "standalone_size_circuit_x_budget": 7.594,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": [
+        {
+          "trade_id": "OBEROIRLTY:2026-09-28",
+          "date": "2026-09-28",
+          "shares": 39,
+          "inr": 72252.08,
+          "risk_inr": 4629.1,
+          "binding_cap": "heat",
+          "equity_inr": 984558.65,
+          "open_heat_pct": 5.521,
+          "n_open": 4,
+          "actual_shares": 108.0206,
+          "actual_risk_inr": 12821.5,
+          "gap3x_x_budget": 1.411,
+          "circuit_x_budget": 3.581,
+          "band_pct": 20.0,
+          "band_source": "fallback_20"
+        }
       ]
     },
     {
@@ -3634,7 +4003,16 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 264,
+      "standalone_size_inr": 145411.2,
+      "standalone_size_risk_inr": 9979.2,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.994,
+      "standalone_size_circuit_x_budget": 7.096,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "NUVAMA",
@@ -3718,7 +4096,16 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 65,
+      "standalone_size_inr": 111111.0,
+      "standalone_size_risk_inr": 9916.5,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.975,
+      "standalone_size_circuit_x_budget": 5.422,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "AARTIIND",
@@ -3802,7 +4189,16 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 284,
+      "standalone_size_inr": 140580.0,
+      "standalone_size_risk_inr": 9977.16,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.993,
+      "standalone_size_circuit_x_budget": 6.86,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "TECHM",
@@ -3893,6 +4289,33 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
+      ],
+      "standalone_size_shares": 74,
+      "standalone_size_inr": 129172.18,
+      "standalone_size_risk_inr": 9958.18,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.987,
+      "standalone_size_circuit_x_budget": 6.304,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": [
+        {
+          "trade_id": "TECHM:2026-10-19",
+          "date": "2026-10-19",
+          "shares": 29,
+          "inr": 50621.43,
+          "risk_inr": 5062.14,
+          "binding_cap": "heat",
+          "equity_inr": 957457.58,
+          "open_heat_pct": 5.464,
+          "n_open": 4,
+          "actual_shares": 109.4812,
+          "actual_risk_inr": 19110.67,
+          "gap3x_x_budget": 1.586,
+          "circuit_x_budget": 2.58,
+          "band_pct": 20.0,
+          "band_source": "fallback_20"
+        }
       ]
     },
     {
@@ -3977,7 +4400,16 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 86,
+      "standalone_size_inr": 99811.6,
+      "standalone_size_risk_inr": 9981.16,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.994,
+      "standalone_size_circuit_x_budget": 4.871,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "BALRAMCHIN",
@@ -4061,7 +4493,16 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 126,
+      "standalone_size_inr": 83034.0,
+      "standalone_size_risk_inr": 9947.96,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.984,
+      "standalone_size_circuit_x_budget": 4.052,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "FINCABLES",
@@ -4145,7 +4586,16 @@
           "state": "NOT_FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 63,
+      "standalone_size_inr": 82467.0,
+      "standalone_size_risk_inr": 9924.81,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.977,
+      "standalone_size_circuit_x_budget": 4.024,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "IIFL",
@@ -4229,7 +4679,16 @@
           "state": "NOT_FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 158,
+      "standalone_size_inr": 99500.5,
+      "standalone_size_risk_inr": 9950.84,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.985,
+      "standalone_size_circuit_x_budget": 4.856,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "KALYANKJIL",
@@ -4313,7 +4772,16 @@
           "state": "NOT_FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 168,
+      "standalone_size_inr": 99456.0,
+      "standalone_size_risk_inr": 9945.6,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.984,
+      "standalone_size_circuit_x_budget": 4.853,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "RBLBANK",
@@ -4397,7 +4865,16 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 382,
+      "standalone_size_inr": 147528.4,
+      "standalone_size_risk_inr": 9977.54,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.993,
+      "standalone_size_circuit_x_budget": 7.199,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "UNIONBANK",
@@ -4481,7 +4958,16 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 610,
+      "standalone_size_inr": 123945.9,
+      "standalone_size_risk_inr": 9997.9,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.999,
+      "standalone_size_circuit_x_budget": 6.049,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "ADANIENSOL",
@@ -4565,7 +5051,16 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 78,
+      "standalone_size_inr": 117982.8,
+      "standalone_size_risk_inr": 9967.2,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.99,
+      "standalone_size_circuit_x_budget": 5.758,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "APOLLOHOSP",
@@ -4649,7 +5144,16 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 13,
+      "standalone_size_inr": 120640.0,
+      "standalone_size_risk_inr": 9691.5,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.907,
+      "standalone_size_circuit_x_budget": 5.887,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "GLAXO",
@@ -4733,7 +5237,16 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 51,
+      "standalone_size_inr": 139740.0,
+      "standalone_size_risk_inr": 9997.96,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.999,
+      "standalone_size_circuit_x_budget": 6.819,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "J&KBANK",
@@ -4823,7 +5336,16 @@
           "state": "WINDOW_OPEN",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 600,
+      "standalone_size_inr": 99834.0,
+      "standalone_size_risk_inr": 9984.0,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.995,
+      "standalone_size_circuit_x_budget": 4.872,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "record",
+      "book_size_fills": null
     },
     {
       "ticker": "SOLARINDS",
@@ -4913,7 +5435,16 @@
           "state": "WINDOW_OPEN",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 5,
+      "standalone_size_inr": 97250.0,
+      "standalone_size_risk_inr": 8378.46,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.514,
+      "standalone_size_circuit_x_budget": 4.746,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "TORNTPHARM",
@@ -5003,7 +5534,16 @@
           "state": "WINDOW_OPEN",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 29,
+      "standalone_size_inr": 145986.0,
+      "standalone_size_risk_inr": 9720.8,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.916,
+      "standalone_size_circuit_x_budget": 7.124,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null
     },
     {
       "ticker": "ZENTEC",
@@ -5093,7 +5633,16 @@
           "state": "WINDOW_OPEN",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "standalone_size_shares": 67,
+      "standalone_size_inr": 120144.4,
+      "standalone_size_risk_inr": 9898.99,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.97,
+      "standalone_size_circuit_x_budget": 5.863,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "record",
+      "book_size_fills": null
     }
   ]
 }

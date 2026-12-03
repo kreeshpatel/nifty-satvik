@@ -180,3 +180,13 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
   call record. Risk max/min is 1.11x where heat does not bind, against 4.6x for the live Rs 2L rule. Worst stress loss
   is 9.7x budget, at an assumed 20% circuit band. Not merged.
 - 2026-12-03 · OPEN · Saturday 2026-12-05 checklist: not run yet (the 12-05 scan has not happened; today is 12-03).
+- 2026-12-03 · MERGE · #259 card-stop backtest record (d84e71c); #260 RP-20..RP-26 definitions, hybrid reconciliation
+  table, RP-25 dated (applies from the 2026-12-05 scan, first fill session affected 2026-12-07) (049e7b2). Owner word
+  for each.
+- 2026-12-03 · REVISION · #261 sizing shadow, owner revision: two outputs replace `shadow_*`. Standalone (heat OFF):
+  risk budget binds 48 of 51, notional 3, none sized at zero, rupee risk 1.19x max/min. Book (13 Rs 10L fills from
+  results/brain/position_log.csv.gz, heat ON against the actual positions): risk budget 7, heat 6, 2 sized at zero
+  (FEDERALBNK, GRAPHITE); the actual book sat at 5.0 to 6.7% heat beside each fill from 2026-07-28. Deviation stated:
+  paper_trades_10l.jsonl holds closed trades only, so it cannot give open positions. Circuit-lock worst 9.76x budget
+  at the 20% fallback, 5.86x on a recorded band; gap-3x 3.0x by construction. 49 of 51 calls predate the band record
+  (starts 2026-11-23).
