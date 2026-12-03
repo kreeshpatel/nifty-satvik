@@ -225,6 +225,11 @@ def risk_summary(rows: list[dict]) -> dict:
     }
 
 
+def has_hybrid(rows: list[dict]) -> bool:
+    """A record written before hybrid R (2026-12-03) carries no hybrid fields; its summaries stay as they were."""
+    return any("r_hybrid" in r for r in rows)
+
+
 def breakdowns(rows: list[dict]) -> dict:
     sc = scored(rows)
 
@@ -233,7 +238,9 @@ def breakdowns(rows: list[dict]) -> dict:
         for r in sc:
             groups.setdefault(str(keyf(r) or "—"), []).append(r)
         return [{"key": k, "n": len(v), "n_closed": sum(r["state"] == "EXITED" for r in v),
-                 "expectancy_r": r_stats([r.get("r_now") for r in v])["expectancy_r"]}
+                 "expectancy_r": r_stats([r.get("r_now") for r in v])["expectancy_r"],
+                 **({"expectancy_r_hybrid": r_stats([r.get("r_hybrid") for r in v if r.get("r_hybrid") is not None])["expectancy_r"]}
+                    if has_hybrid(rows) else {})}
                 for k, v in sorted(groups.items())]
 
     return {"month": by(lambda r: str(r["issued_date"])[:7]), "grade": by(lambda r: r.get("grade")),
@@ -398,6 +405,60 @@ def apply_accounting(rows: list[dict], tranches: dict[str, dict] | None, rates: 
             "est_engine_cost_frac": round(est_cost, 6), "rule10_mismatches": rule10}
 
 
+# ── hybrid R (owner 2026-12-03: the primary measure; IDEA-26 / #244 definition) ─────────────────────────────────
+HYBRID_FIELDS = ("atr13_signal", "r_unit_hybrid", "r_hybrid", "r_excess_hybrid", "designed_r_flag")
+ATR_WEEKS = 13
+
+
+def weekly_atr13_at(dates, h, l, c, entry_date: str) -> float | None:
+    """Weekly true-range ATR(13), in price units, over the completed ISO weeks strictly before the entry week, so its
+    last week is the signal week. Same definition as diag_sizing_cluster_2026_12.weekly_atr13 (#244)."""
+    import pandas as pd
+    dts = pd.DatetimeIndex(dates).normalize()
+    if not len(dts):
+        return None
+    iso = dts.isocalendar()
+    key = iso["year"].to_numpy() * 100 + iso["week"].to_numpy()
+    df = pd.DataFrame({"k": key, "h": np.asarray(h, float), "l": np.asarray(l, float), "c": np.asarray(c, float)})
+    w = df.groupby("k", sort=True).agg(h=("h", "max"), l=("l", "min"), c=("c", "last"))
+    pc = w["c"].shift(1)
+    tr = np.maximum(w["h"] - w["l"], np.maximum((w["h"] - pc).abs(), (w["l"] - pc).abs()))
+    atr = tr.rolling(ATR_WEEKS).mean()
+    e = pd.Timestamp(entry_date).isocalendar()
+    prior = atr[atr.index < int(e[0]) * 100 + int(e[1])]
+    if prior.empty or not np.isfinite(prior.iloc[-1]):
+        return None
+    return float(prior.iloc[-1])
+
+
+def apply_hybrid(rows: list[dict], atr13: dict[str, float | None]) -> None:
+    """Per filled row: hybrid R = net R x (entry - stop0) / max(entry - stop0, 1.0 x weekly ATR13 at the signal week).
+    Designed R (r_net) stays as it is. Excess hybrid R = hybrid R - Midcap 150 TRI return over the same days x
+    fill / unit. A designed R whose stop sits inside one ATR is flagged. Display/reporting only: no fill, stop or
+    size changes. `atr13` maps the row id to its ATR; a row the panel no longer carries keeps the value it had."""
+    for r in rows:
+        for k in HYBRID_FIELDS:
+            if k != "atr13_signal":
+                r[k] = None
+        if r.get("state") not in ("FILLED", "EXITED") or r.get("fill_price") is None or not r.get("sh0"):
+            continue
+        a = atr13.get(r["id"]) if r["id"] in atr13 else r.get("atr13_signal")
+        r["atr13_signal"] = None if a is None else round(float(a), 4)
+        en = float(r["fill_price"])
+        rps = float(r["risk0_inr"]) / float(r["sh0"]) if r.get("risk0_inr") else None
+        if rps is None or rps <= 0:
+            continue
+        unit = max(rps, float(a)) if a else rps
+        r["r_unit_hybrid"] = round(unit, 4)
+        rn = r.get("r_net") if r.get("r_net") is not None else r.get("r_now")
+        if rn is not None:
+            r["r_hybrid"] = round(float(rn) * rps / unit, 3)
+            b = r.get("bench_return_pct")
+            r["r_excess_hybrid"] = round(r["r_hybrid"] - float(b) / 100.0 * en / unit, 3) if b is not None else None
+        r["designed_r_flag"] = ("stop distance < 1 ATR" if a and rps < float(a) else
+                                ("ATR unavailable: hybrid = designed" if not a else None))
+
+
 def accounting_summary(rows: list[dict]) -> dict:
     """Headline under the standard: NET (all charges, incl. dividends) is the headline; gross and engine-cost net
     beside it. Equal-weighted (mean net R per trade) and capital-weighted (net rupees / capital deployed)."""
@@ -410,7 +471,16 @@ def accounting_summary(rows: list[dict]) -> dict:
         rr = [float(r["r_net"]) for r in rs if r.get("r_net") is not None]
         wins = [r for r in rs if r.get("win")]
         gw = sum(float(r["net_total_inr"]) for r in wins); gl = -sum(float(r["net_total_inr"]) for r in rs if not r.get("win"))
-        return {"n": len(rs), "expectancy_r_net": round(sum(rr) / len(rr), 3) if rr else None,
+        hy = [float(r["r_hybrid"]) for r in rs if r.get("r_hybrid") is not None]
+        ex = [float(r["r_excess_hybrid"]) for r in rs if r.get("r_excess_hybrid") is not None]
+        hyb = ({"expectancy_r_hybrid": round(sum(hy) / len(hy), 3) if hy else None,
+                "expectancy_hybrid_ci90": bootstrap_mean_ci(hy),
+                "expectancy_r_excess_hybrid": round(sum(ex) / len(ex), 3) if ex else None, "n_excess_hybrid": len(ex)}
+               if has_hybrid(rows) else {})
+        return {"n": len(rs),
+                # HEADLINE (owner 2026-12-03): hybrid R; designed (net) R and excess hybrid R beside it
+                **hyb,
+                "expectancy_r_net": round(sum(rr) / len(rr), 3) if rr else None,
                 "expectancy_ci90": bootstrap_mean_ci(rr),
                 "expectancy_r_gross": round(sum(float(r["r_gross"]) for r in rs if r.get("r_gross") is not None) / max(1, sum(r.get("r_gross") is not None for r in rs)), 3) if rs else None,
                 "win_rate_pct": round(len(wins) / len(rs) * 100.0, 1) if rs else None,
@@ -430,7 +500,9 @@ def accounting_summary(rows: list[dict]) -> dict:
     return {"closed": block(closed), "all": block(sc),
             "excluded": {"n": len(excluded), "reasons": sorted({r["excluded"] for r in excluded})},
             "n_closed": len(closed), "ready_closed": READY_CLOSED, "too_early": len(closed) < READY_CLOSED,
-            "headline": "net of all charges (engine cost model + statutory), incl. dividends"}
+            "headline": "net of all charges (engine cost model + statutory), incl. dividends",
+            **({"headline_r": "hybrid R = net R x (entry - stop0) / max(entry - stop0, weekly ATR13 at the signal "
+                              "week); designed R = net R on the stop distance alone"} if has_hybrid(rows) else {})}
 
 
 def daily_curve(rows: list[dict], tranches: dict[str, dict], as_of: str, tri, bench_6040: list[dict]) -> dict | None:
@@ -480,7 +552,8 @@ def r_curve(rows: list[dict], as_of: str) -> dict:
     as-of date. Corporate-action-pending calls are left out. A rupee NAV on a Rs 10L base overstated the swings:
     the call record holds every card at Rs 2L, often 15+ at once, so the record is not a capital book."""
     sc = [r for r in rows if r.get("state") in ("FILLED", "EXITED") and not r.get("corporate_action_pending")]
-    rv = lambda r: r.get("r_net") if r.get("r_net") is not None else r.get("r_now")  # noqa: E731
+    # hybrid R first (owner 2026-12-03), then the designed net R, then the plain mark
+    rv = lambda r: next((r.get(k) for k in ("r_hybrid", "r_net", "r_now") if r.get(k) is not None), None)  # noqa: E731
     sc = [r for r in sc if rv(r) is not None]
     if not sc:
         return {"start": None, "points": [], "max_dd_r": None, "current_dd_r": None, "n_closed": 0, "n_open": 0}
@@ -512,5 +585,7 @@ def r_curve(rows: list[dict], as_of: str) -> dict:
             "excluded_ca_pending": sum(1 for r in rows if r.get("state") in ("FILLED", "EXITED") and r.get("corporate_action_pending")), "current_dd_r": round(pts[-1]["r"] - peak, 3),
             "final_r": pts[-1]["r"], "n_closed": sum(r["state"] == "EXITED" for r in sc),
             "n_open": sum(r["state"] == "FILLED" for r in sc),
-            "method": "cumulative net R, equal risk per call: closed at final net R on the exit date, open marked at the "
+            **({"unit": "hybrid R"} if has_hybrid(rows) else {}),
+            "method": ("cumulative hybrid R (net)" if has_hybrid(rows) else "cumulative net R")
+                      + ", equal risk per call: closed at final net R on the exit date, open marked at the "
                       "latest close on the as-of date; corporate-action-pending calls left out"}
