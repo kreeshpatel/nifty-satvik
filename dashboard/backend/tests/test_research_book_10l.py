@@ -25,7 +25,7 @@ BENCH = [{"week": 1, "friday": "2026-11-27", "pre_tax_nav": 2000000.0, "after_ta
 NAV = pd.DataFrame({"date": ["2026-11-26", "2026-11-27", "2026-12-03"], "total_value": [800000.0, 814257.48, 830542.63]})
 CAUSES = {"title": "Why each stop happened", "owner_only": True, "tally": {"market": 1},
           "rows": [{"ticker": "X", "exit_date": "2026-10-05", "cause": "market", "r": -1.2}]}
-ISSUED = {"as_of": "2026-11-27", "rows": [{"id": "A:x", "ticker": "A", "state": "FILLED", "book_10l_held": True,
+ISSUED = {"as_of": "2026-11-27", "rows": [{"id": "A:x", "ticker": "A", "state": "FILLED", "book_10l_held": True, "shadow_size_inr": 99000.0, "shadow_binding_cap": "heat",
                                            "book_10l": [{"trade_id": "A:1"}], "book_10l_exit_unrecorded": False}]}
 
 
@@ -99,6 +99,14 @@ def test_issued_calls_strip_book_fields_for_members(client: TestClient, make_use
     assert m["book_10l_visible"] is False and not any(k.startswith("book_10l") for k in m["rows"][0])
     a = client.get("/api/signals/issued-calls", cookies=auth_cookies(admin)).json()
     assert a["book_10l_visible"] is True and a["rows"][0]["book_10l_held"] is True
+
+
+def test_issued_calls_shadow_sizing_is_owner_only(client: TestClient, make_user: Any, auth_cookies: Any) -> None:
+    member, admin = make_user(name="M3", is_admin=False), make_user(name="O3", is_admin=True)
+    m = client.get("/api/signals/issued-calls", cookies=auth_cookies(member)).json()
+    assert not any(k.startswith("shadow_") for r in m["rows"] for k in r)
+    a = client.get("/api/signals/issued-calls", cookies=auth_cookies(admin)).json()
+    assert a["rows"][0]["shadow_size_inr"] == 99000.0 and a["rows"][0]["shadow_binding_cap"] == "heat"
 
 
 def test_realised_tax_splits_short_and_long_term_and_sets_off_in_order() -> None:

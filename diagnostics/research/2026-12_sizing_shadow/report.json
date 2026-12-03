@@ -1,0 +1,76 @@
+{
+ "as_of": "2026-11-27",
+ "n_calls": 51,
+ "n_filled": 39,
+ "binding_cap_all": {
+  "risk_budget": 15,
+  "heat": 35,
+  "notional": 1
+ },
+ "binding_cap_filled": {
+  "risk_budget": 11,
+  "heat": 27,
+  "notional": 1
+ },
+ "n_zero_size": 27,
+ "risk_dispersion_live_filled": {
+  "n": 39,
+  "min": 4327.45,
+  "median": 12640.49,
+  "max": 20000.0,
+  "max_over_min": 4.621659406810015,
+  "p90_over_p10": 2.987364348269154
+ },
+ "risk_dispersion_shadow_filled": {
+  "n": 18,
+  "min": 7.78,
+  "median": 9515.654999999999,
+  "max": 9999.7,
+  "max_over_min": 1285.3084832904885,
+  "p90_over_p10": 225.93670542460296
+ },
+ "risk_dispersion_shadow_all": {
+  "n": 24,
+  "min": 7.78,
+  "median": 9858.735,
+  "max": 9999.7,
+  "max_over_min": 1285.3084832904885,
+  "p90_over_p10": 183.8680974819614
+ },
+ "risk_dispersion_shadow_not_heat_bound": {
+  "n": 16,
+  "min": 8990.61,
+  "median": 9956.585,
+  "max": 9999.7,
+  "max_over_min": 1.1122382129799868,
+  "p90_over_p10": 1.0878544277817157
+ },
+ "risk_dispersion_live_all_cards": {
+  "n": 39,
+  "min": 4327.45,
+  "median": 12640.49,
+  "max": 20000.0,
+  "max_over_min": 4.621659406810015,
+  "p90_over_p10": 2.987364348269154
+ },
+ "risk_dispersion_live_hybrid_filled": {
+  "n": 39,
+  "min": 8439.15331707303,
+  "median": 14756.187234208486,
+  "max": 25253.07783924856,
+  "max_over_min": 2.992371022358335,
+  "p90_over_p10": 1.8378767286730304
+ },
+ "size_live_filled_median_inr": 200000.0,
+ "size_shadow_filled_median_inr": 0.0,
+ "gap3x_x_budget_max": 3.0,
+ "worst_loss_x_budget_max": 9.706319999999998,
+ "worst_loss_x_budget_median": 0.0,
+ "notes": {
+  "hybrid floor binds: stop distance < 1 ATR": 29,
+  "circuit band assumed 20%": 51,
+  "ATR13 unavailable: R unit = stop distance": 1,
+  "liquidity unknown: liquidity cap not applied": 1
+ },
+ "live_ohlcv_sha256": "523aca00cea6a2b14caa59f09f5f6b386607f79b94ffc05005c64b97ddb59152"
+}

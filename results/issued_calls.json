@@ -787,7 +787,12 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 5,
+      "shadow_size_inr": 178950.0,
+      "shadow_risk_inr": 8990.61,
+      "shadow_binding_cap": "risk_budget",
+      "shadow_gap3x_loss_x_budget": 2.697
     },
     {
       "ticker": "GESHIP",
@@ -871,7 +876,12 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 68,
+      "shadow_size_inr": 95848.72,
+      "shadow_risk_inr": 9922.97,
+      "shadow_binding_cap": "risk_budget",
+      "shadow_gap3x_loss_x_budget": 2.977
     },
     {
       "ticker": "HEG",
@@ -968,7 +978,12 @@
           "state": "NOT_FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 156,
+      "shadow_size_inr": 100331.4,
+      "shadow_risk_inr": 9940.32,
+      "shadow_binding_cap": "risk_budget",
+      "shadow_gap3x_loss_x_budget": 2.982
     },
     {
       "ticker": "M&MFIN",
@@ -1052,7 +1067,12 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 277,
+      "shadow_size_inr": 99997.0,
+      "shadow_risk_inr": 9999.7,
+      "shadow_binding_cap": "risk_budget",
+      "shadow_gap3x_loss_x_budget": 3.0
     },
     {
       "ticker": "TVSMOTOR",
@@ -1136,7 +1156,12 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 28,
+      "shadow_size_inr": 109340.0,
+      "shadow_risk_inr": 9937.2,
+      "shadow_binding_cap": "risk_budget",
+      "shadow_gap3x_loss_x_budget": 2.981
     },
     {
       "ticker": "CHOLAFIN",
@@ -1220,7 +1245,12 @@
           "state": "NOT_FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 65,
+      "shadow_size_inr": 120243.5,
+      "shadow_risk_inr": 9990.5,
+      "shadow_binding_cap": "risk_budget",
+      "shadow_gap3x_loss_x_budget": 2.997
     },
     {
       "ticker": "GVT&D",
@@ -1304,7 +1334,12 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 18,
+      "shadow_size_inr": 77621.94,
+      "shadow_risk_inr": 9800.97,
+      "shadow_binding_cap": "risk_budget",
+      "shadow_gap3x_loss_x_budget": 2.94
     },
     {
       "ticker": "ENGINERSIN",
@@ -1388,7 +1423,12 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 502,
+      "shadow_size_inr": 119797.28,
+      "shadow_risk_inr": 9986.12,
+      "shadow_binding_cap": "risk_budget",
+      "shadow_gap3x_loss_x_budget": 2.996
     },
     {
       "ticker": "GRAPHITE",
@@ -1472,7 +1512,12 @@
           "state": "NOT_FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 165,
+      "shadow_size_inr": 117141.75,
+      "shadow_risk_inr": 9972.85,
+      "shadow_binding_cap": "risk_budget",
+      "shadow_gap3x_loss_x_budget": 2.992
     },
     {
       "ticker": "HINDALCO",
@@ -1556,7 +1601,12 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 0,
+      "shadow_size_inr": 0.0,
+      "shadow_risk_inr": 0.0,
+      "shadow_binding_cap": "heat",
+      "shadow_gap3x_loss_x_budget": 0.0
     },
     {
       "ticker": "NATIONALUM",
@@ -1640,7 +1690,12 @@
           "state": "NOT_FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 336,
+      "shadow_size_inr": 124074.72,
+      "shadow_risk_inr": 9974.97,
+      "shadow_binding_cap": "risk_budget",
+      "shadow_gap3x_loss_x_budget": 2.992
     },
     {
       "ticker": "PTCIL",
@@ -1724,7 +1779,12 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 6,
+      "shadow_size_inr": 115794.0,
+      "shadow_risk_inr": 9138.0,
+      "shadow_binding_cap": "risk_budget",
+      "shadow_gap3x_loss_x_budget": 2.741
     },
     {
       "ticker": "UNIONBANK",
@@ -1808,7 +1868,12 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 98,
+      "shadow_size_inr": 18001.62,
+      "shadow_risk_inr": 1204.42,
+      "shadow_binding_cap": "heat",
+      "shadow_gap3x_loss_x_budget": 0.361
     },
     {
       "ticker": "ADANIPORTS",
@@ -1892,7 +1957,12 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 117,
+      "shadow_size_inr": 198900.0,
+      "shadow_risk_inr": 9230.34,
+      "shadow_binding_cap": "notional",
+      "shadow_gap3x_loss_x_budget": 2.769
     },
     {
       "ticker": "APLAPOLLO",
@@ -1987,7 +2057,12 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 5,
+      "shadow_size_inr": 10424.85,
+      "shadow_risk_inr": 666.35,
+      "shadow_binding_cap": "heat",
+      "shadow_gap3x_loss_x_budget": 0.2
     },
     {
       "ticker": "CCL",
@@ -2071,7 +2146,12 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 0,
+      "shadow_size_inr": 0.0,
+      "shadow_risk_inr": 0.0,
+      "shadow_binding_cap": "heat",
+      "shadow_gap3x_loss_x_budget": 0.0
     },
     {
       "ticker": "IKS",
@@ -2155,7 +2235,12 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 0,
+      "shadow_size_inr": 0.0,
+      "shadow_risk_inr": 0.0,
+      "shadow_binding_cap": "heat",
+      "shadow_gap3x_loss_x_budget": 0.0
     },
     {
       "ticker": "MCX",
@@ -2239,7 +2324,12 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 0,
+      "shadow_size_inr": 0.0,
+      "shadow_risk_inr": 0.0,
+      "shadow_binding_cap": "heat",
+      "shadow_gap3x_loss_x_budget": 0.0
     },
     {
       "ticker": "JSWSTEEL",
@@ -2323,7 +2413,12 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 0,
+      "shadow_size_inr": 0.0,
+      "shadow_risk_inr": 0.0,
+      "shadow_binding_cap": "heat",
+      "shadow_gap3x_loss_x_budget": 0.0
     },
     {
       "ticker": "SAIL",
@@ -2407,7 +2502,12 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 2,
+      "shadow_size_inr": 345.08,
+      "shadow_risk_inr": 25.46,
+      "shadow_binding_cap": "heat",
+      "shadow_gap3x_loss_x_budget": 0.008
     },
     {
       "ticker": "HINDZINC",
@@ -2491,7 +2591,12 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 0,
+      "shadow_size_inr": 0.0,
+      "shadow_risk_inr": 0.0,
+      "shadow_binding_cap": "heat",
+      "shadow_gap3x_loss_x_budget": 0.0
     },
     {
       "ticker": "USHAMART",
@@ -2575,7 +2680,12 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 0,
+      "shadow_size_inr": 0.0,
+      "shadow_risk_inr": 0.0,
+      "shadow_binding_cap": "heat",
+      "shadow_gap3x_loss_x_budget": 0.0
     },
     {
       "ticker": "ASTERDM",
@@ -2659,7 +2769,12 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 0,
+      "shadow_size_inr": 0.0,
+      "shadow_risk_inr": 0.0,
+      "shadow_binding_cap": "heat",
+      "shadow_gap3x_loss_x_budget": 0.0
     },
     {
       "ticker": "IDFCFIRSTB",
@@ -2743,7 +2858,12 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 2,
+      "shadow_size_inr": 172.58,
+      "shadow_risk_inr": 7.78,
+      "shadow_binding_cap": "heat",
+      "shadow_gap3x_loss_x_budget": 0.002
     },
     {
       "ticker": "ANGELONE",
@@ -2827,7 +2947,12 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 0,
+      "shadow_size_inr": 0.0,
+      "shadow_risk_inr": 0.0,
+      "shadow_binding_cap": "heat",
+      "shadow_gap3x_loss_x_budget": 0.0
     },
     {
       "ticker": "BANDHANBNK",
@@ -2911,7 +3036,12 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 0,
+      "shadow_size_inr": 0.0,
+      "shadow_risk_inr": 0.0,
+      "shadow_binding_cap": "heat",
+      "shadow_gap3x_loss_x_budget": 0.0
     },
     {
       "ticker": "CHOLAFIN",
@@ -3020,7 +3150,12 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 0,
+      "shadow_size_inr": 0.0,
+      "shadow_risk_inr": 0.0,
+      "shadow_binding_cap": "heat",
+      "shadow_gap3x_loss_x_budget": 0.0
     },
     {
       "ticker": "GESHIP",
@@ -3104,7 +3239,12 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 0,
+      "shadow_size_inr": 0.0,
+      "shadow_risk_inr": 0.0,
+      "shadow_binding_cap": "heat",
+      "shadow_gap3x_loss_x_budget": 0.0
     },
     {
       "ticker": "ABCAPITAL",
@@ -3188,7 +3328,12 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 0,
+      "shadow_size_inr": 0.0,
+      "shadow_risk_inr": 0.0,
+      "shadow_binding_cap": "heat",
+      "shadow_gap3x_loss_x_budget": 0.0
     },
     {
       "ticker": "CARBORUNIV",
@@ -3272,7 +3417,12 @@
           "state": "NOT_FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 0,
+      "shadow_size_inr": 0.0,
+      "shadow_risk_inr": 0.0,
+      "shadow_binding_cap": "heat",
+      "shadow_gap3x_loss_x_budget": 0.0
     },
     {
       "ticker": "POWERINDIA",
@@ -3369,7 +3519,12 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 0,
+      "shadow_size_inr": 0.0,
+      "shadow_risk_inr": 0.0,
+      "shadow_binding_cap": "heat",
+      "shadow_gap3x_loss_x_budget": 0.0
     },
     {
       "ticker": "MANAPPURAM",
@@ -3453,7 +3608,12 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 410,
+      "shadow_size_inr": 134480.0,
+      "shadow_risk_inr": 9991.58,
+      "shadow_binding_cap": "risk_budget",
+      "shadow_gap3x_loss_x_budget": 2.997
     },
     {
       "ticker": "OBEROIRLTY",
@@ -3550,7 +3710,12 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 0,
+      "shadow_size_inr": 0.0,
+      "shadow_risk_inr": 0.0,
+      "shadow_binding_cap": "heat",
+      "shadow_gap3x_loss_x_budget": 0.0
     },
     {
       "ticker": "STARHEALTH",
@@ -3634,7 +3799,12 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 0,
+      "shadow_size_inr": 0.0,
+      "shadow_risk_inr": 0.0,
+      "shadow_binding_cap": "heat",
+      "shadow_gap3x_loss_x_budget": 0.0
     },
     {
       "ticker": "NUVAMA",
@@ -3718,7 +3888,12 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 65,
+      "shadow_size_inr": 111111.0,
+      "shadow_risk_inr": 9916.5,
+      "shadow_binding_cap": "risk_budget",
+      "shadow_gap3x_loss_x_budget": 2.975
     },
     {
       "ticker": "AARTIIND",
@@ -3802,7 +3977,12 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 284,
+      "shadow_size_inr": 140580.0,
+      "shadow_risk_inr": 9977.16,
+      "shadow_binding_cap": "risk_budget",
+      "shadow_gap3x_loss_x_budget": 2.993
     },
     {
       "ticker": "TECHM",
@@ -3893,7 +4073,12 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 8,
+      "shadow_size_inr": 13964.56,
+      "shadow_risk_inr": 1076.56,
+      "shadow_binding_cap": "heat",
+      "shadow_gap3x_loss_x_budget": 0.323
     },
     {
       "ticker": "ACE",
@@ -3977,7 +4162,12 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 86,
+      "shadow_size_inr": 99811.6,
+      "shadow_risk_inr": 9981.16,
+      "shadow_binding_cap": "risk_budget",
+      "shadow_gap3x_loss_x_budget": 2.994
     },
     {
       "ticker": "BALRAMCHIN",
@@ -4061,7 +4251,12 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 0,
+      "shadow_size_inr": 0.0,
+      "shadow_risk_inr": 0.0,
+      "shadow_binding_cap": "heat",
+      "shadow_gap3x_loss_x_budget": 0.0
     },
     {
       "ticker": "FINCABLES",
@@ -4145,7 +4340,12 @@
           "state": "NOT_FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 0,
+      "shadow_size_inr": 0.0,
+      "shadow_risk_inr": 0.0,
+      "shadow_binding_cap": "heat",
+      "shadow_gap3x_loss_x_budget": 0.0
     },
     {
       "ticker": "IIFL",
@@ -4229,7 +4429,12 @@
           "state": "NOT_FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 1,
+      "shadow_size_inr": 629.75,
+      "shadow_risk_inr": 62.98,
+      "shadow_binding_cap": "heat",
+      "shadow_gap3x_loss_x_budget": 0.019
     },
     {
       "ticker": "KALYANKJIL",
@@ -4313,7 +4518,12 @@
           "state": "NOT_FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 1,
+      "shadow_size_inr": 592.0,
+      "shadow_risk_inr": 59.2,
+      "shadow_binding_cap": "heat",
+      "shadow_gap3x_loss_x_budget": 0.018
     },
     {
       "ticker": "RBLBANK",
@@ -4397,7 +4607,12 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 2,
+      "shadow_size_inr": 772.4,
+      "shadow_risk_inr": 52.24,
+      "shadow_binding_cap": "heat",
+      "shadow_gap3x_loss_x_budget": 0.016
     },
     {
       "ticker": "UNIONBANK",
@@ -4481,7 +4696,12 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 0,
+      "shadow_size_inr": 0.0,
+      "shadow_risk_inr": 0.0,
+      "shadow_binding_cap": "heat",
+      "shadow_gap3x_loss_x_budget": 0.0
     },
     {
       "ticker": "ADANIENSOL",
@@ -4565,7 +4785,12 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 0,
+      "shadow_size_inr": 0.0,
+      "shadow_risk_inr": 0.0,
+      "shadow_binding_cap": "heat",
+      "shadow_gap3x_loss_x_budget": 0.0
     },
     {
       "ticker": "APOLLOHOSP",
@@ -4649,7 +4874,12 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 0,
+      "shadow_size_inr": 0.0,
+      "shadow_risk_inr": 0.0,
+      "shadow_binding_cap": "heat",
+      "shadow_gap3x_loss_x_budget": 0.0
     },
     {
       "ticker": "GLAXO",
@@ -4733,7 +4963,12 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 0,
+      "shadow_size_inr": 0.0,
+      "shadow_risk_inr": 0.0,
+      "shadow_binding_cap": "heat",
+      "shadow_gap3x_loss_x_budget": 0.0
     },
     {
       "ticker": "J&KBANK",
@@ -4823,7 +5058,12 @@
           "state": "WINDOW_OPEN",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 0,
+      "shadow_size_inr": 0.0,
+      "shadow_risk_inr": 0.0,
+      "shadow_binding_cap": "heat",
+      "shadow_gap3x_loss_x_budget": 0.0
     },
     {
       "ticker": "SOLARINDS",
@@ -4913,7 +5153,12 @@
           "state": "WINDOW_OPEN",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 0,
+      "shadow_size_inr": 0.0,
+      "shadow_risk_inr": 0.0,
+      "shadow_binding_cap": "heat",
+      "shadow_gap3x_loss_x_budget": 0.0
     },
     {
       "ticker": "TORNTPHARM",
@@ -5003,7 +5248,12 @@
           "state": "WINDOW_OPEN",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 0,
+      "shadow_size_inr": 0.0,
+      "shadow_risk_inr": 0.0,
+      "shadow_binding_cap": "heat",
+      "shadow_gap3x_loss_x_budget": 0.0
     },
     {
       "ticker": "ZENTEC",
@@ -5093,7 +5343,12 @@
           "state": "WINDOW_OPEN",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "shadow_size_shares": 0,
+      "shadow_size_inr": 0.0,
+      "shadow_risk_inr": 0.0,
+      "shadow_binding_cap": "heat",
+      "shadow_gap3x_loss_x_budget": 0.0
     }
   ]
 }
