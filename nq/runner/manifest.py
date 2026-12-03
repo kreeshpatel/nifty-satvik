@@ -46,7 +46,9 @@ def _live_blocks() -> dict[str, dict]:
             sys.path.insert(0, str(p))
     import run_bhanushali_cron as C
     return {"LIVE_DISCIPLINE": C.LIVE_DISCIPLINE, "LIVE_EXIT": C.LIVE_EXIT,
-            "LIVE_STALENESS": C.LIVE_STALENESS, "LIVE_PREP": C.LIVE_PREP, "LIVE_CA_HOLD": C.LIVE_CA_HOLD}
+            "LIVE_STALENESS": C.LIVE_STALENESS, "LIVE_PREP": C.LIVE_PREP, "LIVE_CA_HOLD": C.LIVE_CA_HOLD,
+            # the no-fill-at-or-below-the-stop guard (#253, live from 2026-12-03): part of the live book
+            "LIVE_FILL_GUARD": C.LIVE_FILL_GUARD}
 
 
 def _live_scalars() -> dict[str, Any]:

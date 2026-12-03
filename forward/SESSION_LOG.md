@@ -162,3 +162,8 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
     at the exit date;
   - backtest: 408 / 146 / 97 equal / card higher / card lower of 651; 43 (39 cut) of 655 initial-stop exits differ;
     the record stop differs on 35 (31).
+- 2026-12-03 · PR · #257 feat(research): hybrid R primary on the Research page and in issued_calls.json. Display
+  only; a before/after cron on the 2026-11-27 state gives 52 rows byte-identical except the 5 new fields. Not merged:
+  owner approves.
+- 2026-12-03 · DOCS · January review pack rewritten as one plain-English dossier (13 decisions). RP-20..RP-25 have no
+  definition in any committed file, branch or PR; flagged for the owner.
