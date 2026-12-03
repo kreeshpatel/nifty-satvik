@@ -20,6 +20,7 @@ import {
   adminRefreshKite,
   adminSystemHealth,
   adminRiskScan,
+  adminCoreBook,
   adminListAccessRequests,
   adminApproveAccessRequest,
   adminRejectAccessRequest,
@@ -33,6 +34,7 @@ export const ADMIN_KITE_KEY = ['admin', 'kite-status'];
 export const ADMIN_HEALTH_KEY = ['admin', 'system-health'];
 export const ADMIN_ACCESS_KEY = ['admin', 'access-requests'];
 export const ADMIN_RISK_KEY = ['admin', 'risk-scan'];
+export const ADMIN_CORE_KEY = ['admin', 'core-book'];
 
 // ── Queries ──────────────────────────────────────────────
 
@@ -72,6 +74,17 @@ export function useAdminRiskScan(opts = {}) {
   return useQuery({
     queryKey: ADMIN_RISK_KEY,
     queryFn: adminRiskScan,
+    staleTime: 5 * 60 * 1000,
+    gcTime: 10 * 60 * 1000,
+    ...opts,
+  });
+}
+
+// Core allocator paper book (owner-only, PROVISIONAL; scripts/core_paper_book.py).
+export function useAdminCoreBook(opts = {}) {
+  return useQuery({
+    queryKey: ADMIN_CORE_KEY,
+    queryFn: adminCoreBook,
     staleTime: 5 * 60 * 1000,
     gcTime: 10 * 60 * 1000,
     ...opts,

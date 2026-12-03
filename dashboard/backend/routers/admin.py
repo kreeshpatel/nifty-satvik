@@ -447,3 +447,20 @@ def get_risk_scan(admin: User = Depends(require_admin)):
     return {"latest": scans[dates[-1]],
             "history": [{"date": d, "level": scans[d].get("level"), "counts": scans[d].get("counts"),
                          "red_names": scans[d].get("red_names")} for d in dates[-10:]][::-1]}
+
+
+@router.get("/core-book")
+def get_core_book(admin: User = Depends(require_admin)):
+    """The core allocator PAPER book (scripts/core_paper_book.py, Build track item 3), PROVISIONAL, owner-only.
+    The daily curve is cut to its last 60 points; the file keeps all of it."""
+    from github_data import fetch_github_json
+    doc = fetch_github_json("results/core_paper_book.json")
+    if not doc:
+        return {"available": False}
+    out = {k: v for k, v in doc.items() if k not in ("curve", "trades", "comparators")}
+    out["curve_tail"] = (doc.get("curve") or [])[-60:]
+    out["recent_trades"] = (doc.get("trades") or [])[-12:]
+    out["comparators_last"] = {k: ((v.get("rows") or [None])[-1] if v.get("available") else None)
+                               for k, v in (doc.get("comparators") or {}).items()}
+    out["available"] = True
+    return out

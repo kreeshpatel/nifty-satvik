@@ -204,3 +204,13 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
   2026-11-23 through its 1,944 stop, frozen by the corporate-action hold, released 2026-11-29 as GENUINE_MOVE
   (data/corporate_action_reviews.csv), so it was held through the 2026-11-27 scan; normal stop rules apply from the
   2026-12-05 scan. Report-only; no action.
+- 2026-12-03 · MERGE · #262 EOD risk scan (9163123), owner go-ahead with decisions A/C (run after the 19:00 IST
+  surveillance fetch; bhavcopy marks primary, vendor flagged fallback; data-missing once per source at book level).
+- 2026-12-03 · RUN · First manual Actions run of cron-eod-risk-scan (47196916197, date 2026-12-03, success): RED 2,
+  AMBER 21, GREEN 0; RED names APLAPOLLO (10L -3.62R, call -3.83R) and book heat 8.10%. Issue #263 opened. Reachable
+  from Actions: bhavcopy (all 23 marks), vendor prices, surveillance record (2026-12-03). NOT reachable: NSE board
+  meetings (results calendar) and the NSE corporate-action API, data-missing on 23 of 23 rows. TRI fetch failed;
+  committed series used. Issue close not yet exercised on Actions (needs a scan with no RED).
+- 2026-12-03 · PR · Build 3 core allocator paper book, PROVISIONAL design D1 (feat/core-allocator-paper). MID150 =
+  AMFI 147622 (lowest |TD| in #247 alt_leg_td). Paper only, no trial. Not merged: owner approves.
+- 2026-12-03 · OPEN · Saturday 2026-12-05 checklist: not run yet (the 12-05 scan has not happened).

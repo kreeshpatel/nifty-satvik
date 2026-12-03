@@ -125,6 +125,17 @@
         "results/daily_risk_scan.json"
       ],
       "note": "Daily end-of-day risk scan, report-only (Build track item 2, owner 2026-12-03), chained after cron-surveillance. must_update stays empty until the first scan has landed; promote it then."
+    },
+    {
+      "job": "core-paper-book",
+      "workflow": "cron-eod-risk-scan",
+      "commit_prefix": "chore(core): core allocator paper book",
+      "cadence_days": 4,
+      "must_update": [],
+      "must_update_if_produced": [
+        "results/core_paper_book.json"
+      ],
+      "note": "Core allocator paper book, PROVISIONAL (Build track item 3, owner 2026-12-03), second job of cron-eod-risk-scan. must_update stays empty until the first book has landed; promote it then."
     }
   ]
 }
