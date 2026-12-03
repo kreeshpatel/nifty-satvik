@@ -114,6 +114,12 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
   - a missing feed fails open and scan health reads AMBER.
 - 2026-12-02 · CHECK · NSE has not published the 2027 holiday circular (holiday-master API 2026 only; 586 circulars
   2026-11-01..12-02, none on holidays). No PR.
+- 2026-12-02 · MERGE · #247 RP-02b/c + owner recommendations E–G · 07f0038.
+- 2026-12-02 · PR · #248 prod-fix: --state-dir honoured by the history guard's open-ticker read (regression test).
+  The normal-run results/ were identical before and after (48 files; one gzip header timestamp). Not merged.
+- 2026-12-02 · FINDING · RP-06: of 22 closed issued calls, 20 followed the process and lost. Loss shares: 70%
+  market, 42% gap. The card's printed buy zone and the record's fill band disagree (10/22 fills outside the printed
+  zone, inside the band).
 - 2026-12-02 · FINDING · RP-04 after tax (base CA branch). On 2017–26: D1 fund core 11.94%, D2 25-name proxy 11.88%,
   D3 0001 19.62%. D4 swing (2019–24) 18.59%. The tax value of the levers is about 0 (same-day branch). The 30-day-gap
   lever values flip sign between implementations. D1's loss harvest is not executable for funds (FIFO redemption).

@@ -1,0 +1,36 @@
+{
+ "as_of": "2026-11-27",
+ "n_closed": 22,
+ "two_by_two": {
+  "good_process|good_outcome": 1,
+  "good_process|bad_outcome": 20,
+  "bad_process|good_outcome": 0,
+  "bad_process|bad_outcome": 1
+ },
+ "avg_process_score": 4.454545454545454,
+ "points_pass_rate": {
+  "p_in_zone": 0.5454545454545454,
+  "p_size_rule": 1.0,
+  "p_stop_honoured": 0.9545454545454546,
+  "p_exit_rule": 1.0,
+  "p_slippage_band": 0.9545454545454546
+ },
+ "loss_share_over_losing_calls": {
+  "R_market": 0.7026638112793677,
+  "R_cluster": -0.040639544386360686,
+  "R_stock": -0.14621253276582102,
+  "R_gap": 0.4249131072617713,
+  "R_slippage": 0.05927515861104256
+ },
+ "n_losing": 21,
+ "sum_R_losing": -30.48,
+ "mean_R": -1.384090909090909,
+ "mean_hybrid_R": -0.9736293239243398,
+ "mean_excess_R": -0.3554105068478946,
+ "inputs": {
+  "live_ohlcv": "C:/ns-techm/data/ohlcv.pkl",
+  "sha256": "523aca00cea6a2b14caa59f09f5f6b386607f79b94ffc05005c64b97ddb59152",
+  "tri_last": "2026-11-13",
+  "issued_calls_as_of": "2026-11-27"
+ }
+}
