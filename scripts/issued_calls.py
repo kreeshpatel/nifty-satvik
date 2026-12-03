@@ -480,8 +480,7 @@ def build_record(snapshots, ledger, as_of, prior_rows=None, bench_6040=None, tra
     # Without price data the prior record's shadow fields are carried, never recomputed blind.
     if ohlcv is not None:
         from nq.data.surveillance import load_record as _load_surv
-        SS.apply_shadow_sizing(rows, ohlcv, prior_rows, bands=_load_surv(),
-                               book_trades=kw.get("paper_trades"))
+        SS.apply_shadow_sizing(rows, ohlcv, prior_rows, bands=_load_surv(), book_log=_book_log())
     else:
         old = {r["id"]: r for r in prior_rows or []}
         for r in rows:
@@ -586,6 +585,16 @@ def write_from_scan(sd: Path, envelope: dict, sig_hist: list, generated_at: str,
                        ohlcv=_ohlcv_for_shadow())
     write_record(Path(sd) / OUT_FILE, rec)
     return rec
+
+
+def _book_log():
+    """The Rs 10L book's daily holdings (results/brain/position_log.csv.gz) for the book-aware shadow sizing."""
+    try:
+        import pandas as pd
+        p = ROOT / "results" / SS.POSITION_LOG
+        return pd.read_csv(p) if p.exists() else None
+    except Exception:  # noqa: BLE001 - a missing log costs the book shadow one week, never the scan
+        return None
 
 
 def _ohlcv_for_shadow() -> dict | None:

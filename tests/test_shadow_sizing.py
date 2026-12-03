@@ -1,5 +1,5 @@
 """SHADOW sizing wiring (SYS-04 Build 1, owner revision 2026-12-03): two labelled outputs, standalone_size_* (heat
-OFF, per call) and book_size_* (heat ON, the Rs 10L book's actual open positions); the stock's own price band from
+OFF, per call) and book_size_* (heat ON, the Rs 10L book's actual open positions from its holdings log); the stock's own price band from
 the surveillance record with a flagged 20% fallback; only those keys are written and every live field stays
 byte-identical; missing price data carries the prior."""
 from __future__ import annotations
@@ -33,10 +33,11 @@ def _synth_ohlcv(tickers, price=100.0, vol=1e6):
     return out
 
 
-def _trade(tid, entry_date, shares, entry=100.0, exit_date=None, stop=90.0):
-    t = tid.split(":")[0]
-    return {"kind": "trade", "trade_id": tid, "ticker": t, "entry_date": entry_date, "entry": entry,
-            "shares": shares, "exit_date": exit_date, "stop_last_seen": stop}
+def _log(holdings):
+    """A position_log frame from {date: [(ticker, shares, entry, stop)]}, equity Rs 10L."""
+    return pd.DataFrame([{"as_of": "x", "date": d, "tkr": t, "shares": sh, "mark_px": e, "notional": sh * e,
+                          "marked_absent": False, "entry": e, "stop": st, "risk0": e - st, "cash": 0.0,
+                          "equity": 1_000_000.0} for d, hs in holdings.items() for t, sh, e, st in hs])
 
 
 def test_every_committed_call_is_backfilled_with_both_outputs():
@@ -58,10 +59,8 @@ def test_every_committed_call_is_backfilled_with_both_outputs():
 def test_only_shadow_fields_are_written_and_live_fields_stay_byte_identical():
     before = [{k: v for k, v in r.items() if k not in SS.SHADOW_FIELDS} for r in _rows()]
     after = copy.deepcopy(before)
-    trades = {f"{r['ticker']}:{r['entry_date']}": _trade(f"{r['ticker']}:{r['entry_date']}", r["entry_date"], 10)
-              for r in before if r.get("entry_date")}
-    SS.apply_shadow_sizing(after, _synth_ohlcv({r["ticker"] for r in before}), bands={"bands": {}},
-                           book_trades=trades)
+    log = _log({r["entry_date"]: [(r["ticker"], 10, 100.0, 90.0)] for r in before if r.get("entry_date")})
+    SS.apply_shadow_sizing(after, _synth_ohlcv({r["ticker"] for r in before}), bands={"bands": {}}, book_log=log)
     for a, b in zip(before, after):
         live = {k: v for k, v in b.items() if k not in SS.SHADOW_FIELDS}
         assert json.dumps(live, sort_keys=True) == json.dumps(a, sort_keys=True), a["id"]
@@ -76,13 +75,22 @@ def test_standalone_ignores_heat_even_with_many_open_calls():
     assert {r["standalone_size_binding_cap"] for r in rows} <= {"risk_budget", "notional", "liquidity"}
 
 
+def test_book_fills_come_from_the_holdings_log():
+    log = _log({"2026-11-02": [("A", 10, 100.0, 90.0)],
+                "2026-11-03": [("A", 10, 100.0, 90.0), ("B", 5, 50.0, 45.0)],
+                "2026-11-04": [("B", 5, 50.0, 45.0)]})
+    f = SS.book_fills(log)
+    assert [(x["trade_id"], x["date"]) for x in f] == [("A:2026-11-02", "2026-11-02"), ("B:2026-11-03", "2026-11-03")]
+    assert f[1]["open"] == [{"ticker": "A", "entry": 100.0, "stop": 90.0, "shares": 10.0}]
+
+
 def test_book_heat_uses_the_books_actual_open_positions_and_caps_at_six_percent():
-    # five open positions of 1,300 shares x R unit >= 10 -> >= Rs 65,000 open risk > 6% of Rs 10L
-    trades = {f"P{i}:2026-11-0{i + 2}": _trade(f"P{i}:2026-11-0{i + 2}", f"2026-11-0{i + 2}", 1300) for i in range(5)}
-    trades["N:2026-11-10"] = _trade("N:2026-11-10", "2026-11-10", 50)
+    # five held positions of 1,300 shares x R unit >= 10 -> >= Rs 65,000 open risk > 6% of Rs 10L
+    held = [(f"P{i}", 1300, 100.0, 90.0) for i in range(5)]
+    log = _log({"2026-11-09": held, "2026-11-10": held + [("N", 50, 100.0, 90.0)]})
     rows = [{"id": "N:x", "ticker": "N", "state": "FILLED", "issued_date": "2026-11-06", "entry_date": "2026-11-10",
-             "fill_price": 100.0, "stop0": 90.0, "stop": 90.0, "book_10l": [{"trade_id": "N:2026-11-10"}]}]
-    rep = SS.apply_shadow_sizing(rows, _synth_ohlcv([t["ticker"] for t in trades.values()]), book_trades=trades)
+             "fill_price": 100.0, "stop0": 90.0, "stop": 90.0}]
+    rep = SS.apply_shadow_sizing(rows, _synth_ohlcv([f"P{i}" for i in range(5)] + ["N"]), book_log=log)
     f = rows[0]["book_size_fills"][0]
     assert f["n_open"] == 5 and f["open_heat_pct"] >= 6.0
     assert f["shares"] == 0 and f["binding_cap"] == "heat"
@@ -91,12 +99,11 @@ def test_book_heat_uses_the_books_actual_open_positions_and_caps_at_six_percent(
 
 
 def test_an_exited_book_position_frees_its_heat():
-    trades = {f"P{i}:2026-10-0{i + 1}": _trade(f"P{i}:2026-10-0{i + 1}", f"2026-10-0{i + 1}", 1300,
-                                                exit_date="2026-10-09") for i in range(5)}
-    trades["N:2026-10-12"] = _trade("N:2026-10-12", "2026-10-12", 50)
+    held = [(f"P{i}", 1300, 100.0, 90.0) for i in range(5)]
+    log = _log({"2026-10-08": held, "2026-10-12": [("N", 50, 100.0, 90.0)]})
     rows = [{"id": "N:x", "ticker": "N", "state": "FILLED", "issued_date": "2026-10-09", "entry_date": "2026-10-12",
-             "fill_price": 100.0, "stop0": 90.0, "stop": 90.0, "book_10l": [{"trade_id": "N:2026-10-12"}]}]
-    SS.apply_shadow_sizing(rows, _synth_ohlcv([t["ticker"] for t in trades.values()]), book_trades=trades)
+             "fill_price": 100.0, "stop0": 90.0, "stop": 90.0}]
+    SS.apply_shadow_sizing(rows, _synth_ohlcv([f"P{i}" for i in range(5)] + ["N"]), book_log=log)
     f = rows[0]["book_size_fills"][0]
     assert f["n_open"] == 0 and f["shares"] > 0 and f["binding_cap"] != "heat"
 

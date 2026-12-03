@@ -8,10 +8,12 @@ standalone_size_*  per issued call, HEAT CAP OFF: what a member with a fresh boo
     (call_metrics.EQ0). price = the fill for a filled call, the card entry otherwise; stop = stop0 for a filled call,
     the card stop otherwise; ATR13 = the signal week's.
 
-book_size_*  per fill of the Rs 10L paper book (results/paper_trades_10l.jsonl), HEAT CAP ON: total open hybrid
-    risk <= 6% of the book, where the open risk is the book's ACTUAL open positions on the fill date (their real
-    shares x hybrid R unit), not shadow sizes. Equity is the Rs 10L base [assumed: the book's daily NAV is not
-    committed]. Written on the issued call the fill belongs to (book_10l join), one entry per fill.
+book_size_*  per fill of the Rs 10L paper book, HEAT CAP ON: total open hybrid risk <= 6% of the book's equity, where
+    the open risk is the book's ACTUAL positions held beside the fill (real shares x hybrid R unit), not shadow
+    sizes. Source: results/brain/position_log.csv.gz, the book's daily holdings with its stop and equity.
+    results/paper_trades_10l.jsonl records CLOSED trades only, so it cannot give the open positions (deviation from
+    the owner's wording, stated in the report). Written on the issued call the fill belongs to (same ticker and
+    entry date, or the book_10l join), one entry per fill.
 
 Gap stress uses the stock's own NSE price band from results/surveillance_record.json, the latest band list on or
 before the signal (issue) date. A name with no band on record (the record starts 2026-11-23; F&O names carry no
@@ -115,55 +117,81 @@ def _standalone(rows, ohlcv, bands, old) -> list[dict]:
     return report
 
 
-def _trade_unit(t: dict, row: dict | None, df) -> tuple[float | None, float | None, str]:
-    """(stop, hybrid R unit per share, stop source) of a book trade at its fill: the record stop rule
-    max(card stop, 0.9 x fill) when the trade joins an issued call, else the book's last-seen stop."""
-    fill = t.get("entry")
-    if fill is None:
-        return None, None, "none"
-    if row is not None and row.get("stop") is not None:
-        stop, src = max(float(row["stop"]), 0.9 * float(fill)), "record_rule"
-    elif t.get("stop_last_seen") is not None:
-        stop, src = float(t["stop_last_seen"]), "stop_last_seen"
-    else:
-        return None, None, "none"
-    return stop, SZ.r_unit(float(fill), stop, atr13(df, str(t["entry_date"])[:10])), src
+POSITION_LOG = "brain/position_log.csv.gz"
 
 
-def _book(rows, trades, ohlcv, bands, old) -> list[dict]:
-    """book_size_fills on each issued call that holds a Rs 10L fill; returns one report row per book fill."""
-    row_of = {}
+def book_fills(log: pd.DataFrame) -> list[dict]:
+    """The Rs 10L book's fills from its daily holdings log (results/brain/position_log.csv.gz): a (ticker, entry)
+    pair that is held on a date and was not held on the log's previous date. Each fill carries the positions
+    held beside it on that date (its open book) and the book's equity."""
+    if log is None or not len(log):
+        return []
+    d = log.copy()
+    d["date"] = d["date"].astype(str).str[:10]
+    d["_k"] = list(zip(d["tkr"], d["entry"].round(4)))
+    out, prev = [], set()
+    for dt, g in d.sort_values(["date", "tkr"]).groupby("date", sort=True):
+        cur = set(g["_k"])
+        for _, x in g.iterrows():
+            if x["_k"] in prev:
+                continue
+            others = g[g["_k"] != x["_k"]]
+            out.append({"trade_id": f"{x['tkr']}:{dt}", "ticker": x["tkr"], "date": dt, "entry": float(x["entry"]),
+                        "stop": float(x["stop"]), "shares": float(x["shares"]), "equity": float(x["equity"]),
+                        "open": [{"ticker": o["tkr"], "entry": float(o["entry"]), "stop": float(o["stop"]),
+                                  "shares": float(o["shares"])} for _, o in others.iterrows()
+                                 if o["_k"] in prev]})
+        prev = cur
+    return out
+
+
+def _entry_dates(log: pd.DataFrame) -> dict:
+    d = log.copy()
+    d["date"] = d["date"].astype(str).str[:10]
+    return {(t, round(e, 4)): dt for (t, e), dt in d.groupby([d["tkr"], d["entry"].round(4)])["date"].min().items()}
+
+
+def _book(rows, log, ohlcv, bands, old) -> list[dict]:
+    """book_size_fills on the issued call each Rs 10L fill belongs to; returns one report row per book fill.
+    Open risk = the book's ACTUAL positions held beside the fill: real shares x hybrid R unit, where the unit is
+    max(entry - the book's stop on that date, ATR13 at the position's own entry)."""
+    if log is None:
+        for r in rows:
+            if r["id"] in old and old[r["id"]].get("book_size_fills"):
+                r["book_size_fills"] = old[r["id"]]["book_size_fills"]
+        return []
+    first = _entry_dates(log)
+    by_tkr: dict[str, list] = {}
     for r in rows:
-        for b in r.get("book_10l") or []:
-            if isinstance(b, dict) and b.get("trade_id"):
-                row_of[b["trade_id"]] = r
-    tr = sorted((t for t in (trades or {}).values() if t.get("kind", "trade") == "trade" and t.get("entry_date")),
-                key=lambda t: (str(t["entry_date"])[:10], t["trade_id"]))
-    units = {}
-    for t in tr:
-        units[t["trade_id"]] = _trade_unit(t, row_of.get(t["trade_id"]), ohlcv.get(t["ticker"]))
+        by_tkr.setdefault(r.get("ticker"), []).append(r)
     fills: dict[str, list] = {}
     report = []
-    for i, t in enumerate(tr):
-        d = str(t["entry_date"])[:10]
-        row = row_of.get(t["trade_id"])
-        stop, unit, src = units[t["trade_id"]]
-        df = ohlcv.get(t["ticker"])
-        open_now = [u for u in tr[:i] if (u.get("exit_date") is None or str(u["exit_date"])[:10] > d)]
-        heat = sum(float(u.get("shares") or 0) * (units[u["trade_id"]][1] or 0.0) for u in open_now)
-        if stop is None or df is None:
-            report.append({"trade_id": t["trade_id"], "date": d, "skipped": "no stop or no price data"})
+    for f0 in book_fills(log):
+        d, t = f0["date"], f0["ticker"]
+        df = ohlcv.get(t)
+        heat = 0.0
+        for o in f0["open"]:
+            odf = ohlcv.get(o["ticker"])
+            od = first.get((o["ticker"], round(o["entry"], 4)), d)
+            heat += o["shares"] * SZ.r_unit(o["entry"], o["stop"], atr13(odf, od))
+        tid = f0["trade_id"]
+        row = next((r for r in by_tkr.get(t, []) if str(r.get("entry_date") or "")[:10] == d), None) or \
+            next((r for r in by_tkr.get(t, []) for b in (r.get("book_10l") or [])
+                  if isinstance(b, dict) and b.get("trade_id") == tid), None)
+        if df is None:
+            report.append({"trade_id": tid, "date": d, "skipped": "no price data"})
             continue
-        band, bsrc = band_at(bands, t["ticker"], row.get("issued_date") if row else d)
-        out = SZ.size({"entry": float(t["entry"]), "stop": stop, "atr13": atr13(df, d)},
-                      {"equity": CM.EQ0, "open_risk_inr": heat},
-                      {"price": float(t["entry"]), "median_traded_value_20": median_traded_value(df, d),
+        band, bsrc = band_at(bands, t, row.get("issued_date") if row else d)
+        out = SZ.size({"entry": f0["entry"], "stop": f0["stop"], "atr13": atr13(df, d)},
+                      {"equity": f0["equity"], "open_risk_inr": heat},
+                      {"price": f0["entry"], "median_traded_value_20": median_traded_value(df, d),
                        "circuit_band": band})
         g = out["gap_stress"]
-        f = {"trade_id": t["trade_id"], "date": d, "shares": out["shares"], "inr": round(out["inr"], 2),
+        f = {"trade_id": tid, "date": d, "shares": out["shares"], "inr": round(out["inr"], 2),
              "risk_inr": round(out["risk_inr"], 2), "binding_cap": out["binding_cap"],
-             "open_heat_pct": round(100 * heat / CM.EQ0, 3), "n_open": len(open_now),
-             "actual_shares": t.get("shares"), "stop_source": src,
+             "equity_inr": round(f0["equity"], 2), "open_heat_pct": round(100 * heat / f0["equity"], 3),
+             "n_open": len(f0["open"]), "actual_shares": round(f0["shares"], 4),
+             "actual_risk_inr": round(f0["shares"] * SZ.r_unit(f0["entry"], f0["stop"], atr13(df, d)), 2),
              "gap3x_x_budget": _x(g["gap3x_loss_x_budget"]), "circuit_x_budget": _x(g["circuit_loss_x_budget"]),
              "band_pct": round(g["circuit_band"] * 100, 2), "band_source": bsrc}
         report.append(dict(f, joined_call=row["id"] if row else None))
@@ -172,18 +200,16 @@ def _book(rows, trades, ohlcv, bands, old) -> list[dict]:
     for r in rows:
         if r["id"] in fills:
             r["book_size_fills"] = fills[r["id"]]
-        elif r.get("book_10l") and r["id"] in old and old[r["id"]].get("book_size_fills"):
-            r["book_size_fills"] = old[r["id"]]["book_size_fills"]          # price data missing: carry the prior
     return report
 
 
 def apply_shadow_sizing(rows: list[dict], ohlcv: dict | None, prior: list[dict] | None = None,
-                        bands: dict | None = None, book_trades: dict | None = None) -> dict:
+                        bands: dict | None = None, book_log: pd.DataFrame | None = None) -> dict:
     """Adds SHADOW_FIELDS to every row in place; returns {standalone: [...], book: [...]}. A row whose name the price
     data no longer carries keeps the prior record's fields. Only standalone_size_* / book_size_* keys are written."""
     old = {r["id"]: r for r in prior or []}
     ohlcv = ohlcv or {}
-    rep = {"standalone": _standalone(rows, ohlcv, bands, old), "book": _book(rows, book_trades, ohlcv, bands, old)}
+    rep = {"standalone": _standalone(rows, ohlcv, bands, old), "book": _book(rows, book_log, ohlcv, bands, old)}
     for r in rows:                                            # every row carries the keys
         for k in SHADOW_FIELDS:
             r.setdefault(k, None)

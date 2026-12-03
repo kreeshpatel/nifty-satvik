@@ -43,95 +43,143 @@
   "circuit_x_budget_median": 6.055
  },
  "book": {
-  "heat_cap": "ON (6% of Rs 10L, the book's actual open positions)",
-  "n_fills": 10,
-  "n_sized": 10,
+  "heat_cap": "ON (6% of the book's equity, its actual open positions from results/brain/position_log.csv.gz)",
+  "n_fills": 13,
+  "n_sized": 13,
   "n_joined_to_a_call": 5,
   "skipped": [],
   "binding_cap": {
-   "risk_budget": 5,
-   "heat": 5
+   "risk_budget": 7,
+   "heat": 6
   },
-  "n_zero_size": 3,
+  "n_zero_size": 2,
   "risk_dispersion": {
-   "n": 7,
-   "min": 4755.4,
-   "median": 9943.4,
-   "max": 9990.9,
-   "max_over_min": 2.100958909870884,
-   "p90_over_p10": 1.8354894811318847
+   "n": 11,
+   "min": 4629.1,
+   "median": 9880.33,
+   "max": 10245.0,
+   "max_over_min": 2.213173187012594,
+   "p90_over_p10": 2.201694652944363
   },
   "open_heat_pct_at_fill": [
    0.0,
-   1.955,
-   3.193,
-   4.23,
-   4.273,
-   5.406,
-   5.508,
-   7.183,
-   6.597,
-   7.878
+   0.0,
+   0.0,
+   0.0,
+   5.014,
+   3.14,
+   3.14,
+   4.856,
+   5.521,
+   5.524,
+   5.464,
+   6.043,
+   6.679
   ],
-  "stop_source": {
-   "stop_last_seen": 5,
-   "record_rule": 5
+  "risk_dispersion_actual": {
+   "n": 13,
+   "min": 10376.77,
+   "median": 15865.71,
+   "max": 21288.76,
+   "max_over_min": 2.051578670434056,
+   "p90_over_p10": 1.8350570276171292
   },
   "band_source": {
-   "fallback_20": 10
+   "fallback_20": 13
   },
-  "gap3x_x_budget_max": 2.997,
-  "circuit_x_budget_max": 9.341,
+  "gap3x_x_budget_max": 2.999,
+  "circuit_x_budget_max": 9.391,
   "actual_vs_shadow_shares": [
    [
+    "CUB:2026-07-06",
+    952.2345,
+    681,
+    "risk_budget",
+    0.0
+   ],
+   [
     "DELHIVERY:2026-07-06",
-    391.43,
-    200
+    391.4277,
+    205,
+    "risk_budget",
+    0.0
    ],
    [
     "INDUSINDBK:2026-07-06",
-    206.61,
-    166
+    206.6116,
+    171,
+    "risk_budget",
+    0.0
    ],
    [
     "NESTLEIND:2026-07-06",
-    137.92,
-    132
+    137.9188,
+    136,
+    "risk_budget",
+    0.0
    ],
    [
-    "HEG:2026-07-28",
-    305.93,
-    153
+    "GESHIP:2026-07-28",
+    145.8874,
+    68,
+    "heat",
+    5.014
    ],
    [
-    "CHOLAFIN:2026-09-14",
-    111.34,
-    98
+    "APLAPOLLO:2026-08-17",
+    96.1582,
+    70,
+    "risk_budget",
+    3.14
    ],
    [
-    "CHOLAFIN:2026-09-15",
-    112.01,
-    58
-   ],
-   [
-    "APLAPOLLO:2026-09-21",
-    91.58,
-    26
+    "MCX:2026-08-17",
+    68.9912,
+    34,
+    "risk_budget",
+    3.14
    ],
    [
     "POWERINDIA:2026-09-21",
-    6.32,
-    0
+    6.3185,
+    3,
+    "risk_budget",
+    4.856
    ],
    [
     "OBEROIRLTY:2026-09-28",
-    107.89,
-    0
+    108.0206,
+    39,
+    "heat",
+    5.521
    ],
    [
     "IIFL:2026-10-12",
-    320.57,
-    0
+    320.5692,
+    94,
+    "heat",
+    5.524
+   ],
+   [
+    "TECHM:2026-10-19",
+    109.4812,
+    29,
+    "heat",
+    5.464
+   ],
+   [
+    "FEDERALBNK:2026-10-26",
+    534.0981,
+    0,
+    "heat",
+    6.043
+   ],
+   [
+    "GRAPHITE:2026-11-20",
+    221.904,
+    0,
+    "heat",
+    6.679
    ]
   ]
  },

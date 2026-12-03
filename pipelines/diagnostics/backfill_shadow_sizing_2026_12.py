@@ -3,7 +3,8 @@
     python pipelines/diagnostics/backfill_shadow_sizing_2026_12.py --live-ohlcv C:/ns-techm/data/ohlcv.pkl
 
 Owner revision 2026-12-03: two labelled outputs. standalone_size_* (per call, heat cap OFF) and book_size_fills
-(the Rs 10L paper book's fills, heat cap ON against the book's actual open positions). The gap stress uses each
+(the Rs 10L paper book's fills from results/brain/position_log.csv.gz, heat cap ON against the book's actual
+open positions). The gap stress uses each
 stock's price band from results/surveillance_record.json at the signal date, 20% fallback flagged. The first
 revision's single shadow_* output is removed. Every other field is asserted byte-identical before the file is
 written. Binding caps and rupee-risk dispersion are reported separately for each output. Only derived figures are
@@ -49,7 +50,6 @@ def main() -> int:
     ap.add_argument("--live-ohlcv", required=True)
     a = ap.parse_args()
     from nq.data.surveillance import load_record
-    from paper_trades_10l import trades_current
     raw_text = REC.read_text(encoding="utf-8")
     rec = json.loads(raw_text)
     old_keys = ("shadow_size_shares", "shadow_size_inr", "shadow_risk_inr", "shadow_binding_cap",
@@ -60,8 +60,8 @@ def main() -> int:
             r.pop(k, None)
     before = copy.deepcopy(rec["rows"])
     ohlcv = pd.read_pickle(a.live_ohlcv)
-    trades = trades_current(ROOT / "results" / "paper_trades_10l.jsonl")
-    rep = SS.apply_shadow_sizing(rec["rows"], ohlcv, bands=load_record(), book_trades=trades)
+    log = pd.read_csv(ROOT / "results" / SS.POSITION_LOG)
+    rep = SS.apply_shadow_sizing(rec["rows"], ohlcv, bands=load_record(), book_log=log)
     for x, y in zip(before, rec["rows"]):                      # every live field byte-identical
         assert {k: v for k, v in y.items() if k not in SS.SHADOW_FIELDS} == x, x["id"]
     # the committed record is indent-2, non-ASCII kept; refuse to rewrite a file that does not round-trip
@@ -95,18 +95,18 @@ def main() -> int:
                                                         if r["standalone_size_band_source"] == "record"),
                "circuit_x_budget_median": float(np.median([r["standalone_size_circuit_x_budget"] for r in sa]))},
            "book": {
-               "heat_cap": "ON (6% of Rs 10L, the book's actual open positions)", "n_fills": len(rep["book"]),
+               "heat_cap": "ON (6% of the book's equity, its actual open positions from results/brain/position_log.csv.gz)", "n_fills": len(rep["book"]),
                "n_sized": len(book), "n_joined_to_a_call": sum(1 for b in book if b.get("joined_call")),
                "skipped": [b for b in rep["book"] if "skipped" in b],
                "binding_cap": dict(Counter(b["binding_cap"] for b in book)),
                "n_zero_size": sum(1 for b in book if b["shares"] == 0),
                "risk_dispersion": dispersion([b["risk_inr"] for b in book]),
                "open_heat_pct_at_fill": [b["open_heat_pct"] for b in book],
-               "stop_source": dict(Counter(b["stop_source"] for b in book)),
+               "risk_dispersion_actual": dispersion([b["actual_risk_inr"] for b in book]),
                "band_source": dict(Counter(b["band_source"] for b in book)),
                "gap3x_x_budget_max": _gap(b["gap3x_x_budget"] for b in book),
                "circuit_x_budget_max": _gap(b["circuit_x_budget"] for b in book),
-               "actual_vs_shadow_shares": [(b["trade_id"], b["actual_shares"], b["shares"]) for b in book]},
+               "actual_vs_shadow_shares": [(b["trade_id"], b["actual_shares"], b["shares"], b["binding_cap"], b["open_heat_pct"]) for b in book]},
            "live": {"risk_dispersion_filled": dispersion([r.get("risk0_inr") for r in filled]),
                     "risk_dispersion_hybrid_filled": dispersion([
                         float(r["sh0"]) * max(float(r["risk0_inr"]) / float(r["sh0"]),

@@ -995,24 +995,7 @@
       "standalone_size_circuit_x_budget": 4.896,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": [
-        {
-          "trade_id": "HEG:2026-07-28",
-          "date": "2026-07-28",
-          "shares": 153,
-          "inr": 99909.0,
-          "risk_inr": 9990.9,
-          "binding_cap": "risk_budget",
-          "open_heat_pct": 4.23,
-          "n_open": 3,
-          "actual_shares": 305.93,
-          "stop_source": "record_rule",
-          "gap3x_x_budget": 2.997,
-          "circuit_x_budget": 4.876,
-          "band_pct": 20.0,
-          "band_source": "fallback_20"
-        }
-      ]
+      "book_size_fills": null
     },
     {
       "ticker": "M&MFIN",
@@ -2139,7 +2122,25 @@
       "standalone_size_circuit_x_budget": 7.631,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": [
+        {
+          "trade_id": "APLAPOLLO:2026-08-17",
+          "date": "2026-08-17",
+          "shares": 70,
+          "inr": 145947.78,
+          "risk_inr": 9853.06,
+          "binding_cap": "risk_budget",
+          "equity_inr": 998386.44,
+          "open_heat_pct": 3.14,
+          "n_open": 3,
+          "actual_shares": 96.1582,
+          "actual_risk_inr": 13535.04,
+          "gap3x_x_budget": 2.961,
+          "circuit_x_budget": 7.134,
+          "band_pct": 20.0,
+          "band_source": "fallback_20"
+        }
+      ]
     },
     {
       "ticker": "CCL",
@@ -2418,7 +2419,25 @@
       "standalone_size_circuit_x_budget": 4.963,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": [
+        {
+          "trade_id": "MCX:2026-08-17",
+          "date": "2026-08-17",
+          "shares": 34,
+          "inr": 98803.31,
+          "risk_inr": 9880.33,
+          "binding_cap": "risk_budget",
+          "equity_inr": 998386.44,
+          "open_heat_pct": 3.14,
+          "n_open": 3,
+          "actual_shares": 68.9912,
+          "actual_risk_inr": 20048.69,
+          "gap3x_x_budget": 2.969,
+          "circuit_x_budget": 4.829,
+          "band_pct": 20.0,
+          "band_source": "fallback_20"
+        }
+      ]
     },
     {
       "ticker": "JSWSTEEL",
@@ -3280,40 +3299,7 @@
       "standalone_size_circuit_x_budget": 8.775,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": [
-        {
-          "trade_id": "CHOLAFIN:2026-09-14",
-          "date": "2026-09-14",
-          "shares": 98,
-          "inr": 180898.2,
-          "risk_inr": 9971.02,
-          "binding_cap": "risk_budget",
-          "open_heat_pct": 4.273,
-          "n_open": 3,
-          "actual_shares": 111.34,
-          "stop_source": "record_rule",
-          "gap3x_x_budget": 2.991,
-          "circuit_x_budget": 8.828,
-          "band_pct": 20.0,
-          "band_source": "fallback_20"
-        },
-        {
-          "trade_id": "CHOLAFIN:2026-09-15",
-          "date": "2026-09-15",
-          "shares": 58,
-          "inr": 106418.4,
-          "risk_inr": 5901.21,
-          "binding_cap": "heat",
-          "open_heat_pct": 5.406,
-          "n_open": 4,
-          "actual_shares": 112.01,
-          "stop_source": "record_rule",
-          "gap3x_x_budget": 1.77,
-          "circuit_x_budget": 5.193,
-          "band_pct": 20.0,
-          "band_source": "fallback_20"
-        }
-      ]
+      "book_size_fills": null
     },
     {
       "ticker": "GESHIP",
@@ -3702,16 +3688,17 @@
         {
           "trade_id": "POWERINDIA:2026-09-21",
           "date": "2026-09-21",
-          "shares": 0,
-          "inr": 0.0,
-          "risk_inr": 0.0,
-          "binding_cap": "heat",
-          "open_heat_pct": 7.183,
-          "n_open": 5,
-          "actual_shares": 6.32,
-          "stop_source": "record_rule",
-          "gap3x_x_budget": 0.0,
-          "circuit_x_budget": 0.0,
+          "shares": 3,
+          "inr": 97440.0,
+          "risk_inr": 8505.0,
+          "binding_cap": "risk_budget",
+          "equity_inr": 1005486.94,
+          "open_heat_pct": 4.856,
+          "n_open": 4,
+          "actual_shares": 6.3185,
+          "actual_risk_inr": 17912.96,
+          "gap3x_x_budget": 2.538,
+          "circuit_x_budget": 4.729,
           "band_pct": 20.0,
           "band_source": "fallback_20"
         }
@@ -3918,16 +3905,17 @@
         {
           "trade_id": "OBEROIRLTY:2026-09-28",
           "date": "2026-09-28",
-          "shares": 0,
-          "inr": 0.0,
-          "risk_inr": 0.0,
+          "shares": 39,
+          "inr": 72252.08,
+          "risk_inr": 4629.1,
           "binding_cap": "heat",
-          "open_heat_pct": 6.597,
+          "equity_inr": 984558.65,
+          "open_heat_pct": 5.521,
           "n_open": 4,
-          "actual_shares": 107.89,
-          "stop_source": "record_rule",
-          "gap3x_x_budget": 0.0,
-          "circuit_x_budget": 0.0,
+          "actual_shares": 108.0206,
+          "actual_risk_inr": 12821.5,
+          "gap3x_x_budget": 1.411,
+          "circuit_x_budget": 3.581,
           "band_pct": 20.0,
           "band_source": "fallback_20"
         }
@@ -4310,7 +4298,25 @@
       "standalone_size_circuit_x_budget": 6.304,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": [
+        {
+          "trade_id": "TECHM:2026-10-19",
+          "date": "2026-10-19",
+          "shares": 29,
+          "inr": 50621.43,
+          "risk_inr": 5062.14,
+          "binding_cap": "heat",
+          "equity_inr": 957457.58,
+          "open_heat_pct": 5.464,
+          "n_open": 4,
+          "actual_shares": 109.4812,
+          "actual_risk_inr": 19110.67,
+          "gap3x_x_budget": 1.586,
+          "circuit_x_budget": 2.58,
+          "band_pct": 20.0,
+          "band_source": "fallback_20"
+        }
+      ]
     },
     {
       "ticker": "ACE",

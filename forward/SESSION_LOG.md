@@ -184,7 +184,9 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
   table, RP-25 dated (applies from the 2026-12-05 scan, first fill session affected 2026-12-07) (049e7b2). Owner word
   for each.
 - 2026-12-03 · REVISION · #261 sizing shadow, owner revision: two outputs replace `shadow_*`. Standalone (heat OFF):
-  risk budget binds 48 of 51, notional 3, none sized at zero, rupee risk 1.19x max/min. Book (Rs 10L fills, heat ON
-  against actual open positions): risk budget 5, heat 5, 3 sized at zero; the actual book carried 5.4 to 7.9% heat
-  from 2026-09-15. Circuit-lock worst 9.76x budget at the 20% fallback, 5.86x on a recorded band; gap-3x 3.0x by
-  construction. 49 of 51 calls predate the band record (starts 2026-11-23).
+  risk budget binds 48 of 51, notional 3, none sized at zero, rupee risk 1.19x max/min. Book (13 Rs 10L fills from
+  results/brain/position_log.csv.gz, heat ON against the actual positions): risk budget 7, heat 6, 2 sized at zero
+  (FEDERALBNK, GRAPHITE); the actual book sat at 5.0 to 6.7% heat beside each fill from 2026-07-28. Deviation stated:
+  paper_trades_10l.jsonl holds closed trades only, so it cannot give open positions. Circuit-lock worst 9.76x budget
+  at the 20% fallback, 5.86x on a recorded band; gap-3x 3.0x by construction. 49 of 51 calls predate the band record
+  (starts 2026-11-23).
