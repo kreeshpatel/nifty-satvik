@@ -85,3 +85,13 @@ Deprioritised, not prohibited (CLAUDE.md 2026-08-08): retry only with a NEW econ
 - **RP-02** index-sleeve grid: equity share 30–100% x momentum:quality/low-vol split, rest in arbitrage, annual rebalance, after tax in the fund wrapper; best mix per p95 drawdown cap (−25 / −35 / −50%)
 - **RP-03** rolling 36-month correlation of the monthly TRIs (Momentum 50, quality / low-vol indices, Midcap 150) and correlations inside the 2008-09, 2018, 2020 and 2024-26 drawdowns
 - **RP-08** fund check: AMFI scheme code, inception, AUM, direct-plan expense ratio, tracking difference and tracking error vs TRI for the index funds and two arbitrage funds that feed RP-02
+- **RP-20** adopt the index core with arbitrage ballast, weights from the RP-02 frontier (January decision)
+- **RP-21** drop the weekly pullback swing system as a capital strategy; keep its code and its record (January decision)
+- **RP-22** in-house momentum 0001 and the 70/30 blend become paper challengers only (January decision)
+- **RP-23** the company engine (sleeve C, pre-registration 0153) stays on paper; sign 0153 with its kill tests (January decision)
+- **RP-24** replace the 35% CAGR aspiration with the mission's after-tax beat (January decision)
+- **RP-25** GSM/ASM vetoes on every sleeve now; a pledge-rise veto once a pledge feed exists (January decision)
+- **RP-26** the drawdown budget: keep the −25% weekly p95, or move to −35% / −50% (January decision)
+
+RP-20..RP-26 are defined in the owner's project research plan, which is not in the repo. The wording above is the
+owner's own summary of 2026-12-03. Options, evidence and recommendations are in `forward/drafts/2027-01/review_dossier.md`.

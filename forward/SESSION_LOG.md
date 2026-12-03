@@ -167,3 +167,16 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
   owner approves.
 - 2026-12-03 · DOCS · January review pack rewritten as one plain-English dossier (13 decisions). RP-20..RP-25 have no
   definition in any committed file, branch or PR; flagged for the owner.
+- 2026-12-03 · MERGE · #255 lab fill_guard="guard_v1" (4881c2f); #256 stop-definition record, main merged in first
+  (9255ed1); #257 hybrid R primary display (16a8893). Owner word for each.
+- 2026-12-03 · CORRECTION · The −0.29R hybrid figure quoted in #258 for #257 came from a local scan re-run on a
+  different price cache. On the committed record, #257's basis gives −0.32R over the 27 calls not excluded from the
+  averages. RP-06's −0.351 is the designed-gross basis with open calls marked without partial exits. The closed calls
+  agree exactly (−0.974).
+- 2026-12-03 · FINDING · Card/record stop vs engine stop (#259, blind replica exact):
+  - 2017-24 after tax 24.17% vs 19.60%; 2019-24 18.02% vs 20.09%;
+  - 20-path ensemble inside path noise on Sharpe, CAGR and MaxDD.
+- 2026-12-03 · PR · Build 1 sizing engine in shadow (feat/sizing-engine-shadow). Heat binds on 35 of 51 calls in the
+  call record. Risk max/min is 1.11x where heat does not bind, against 4.6x for the live Rs 2L rule. Worst stress loss
+  is 9.7x budget, at an assumed 20% circuit band. Not merged.
+- 2026-12-03 · OPEN · Saturday 2026-12-05 checklist: not run yet (the 12-05 scan has not happened; today is 12-03).

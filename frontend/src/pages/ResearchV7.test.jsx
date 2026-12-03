@@ -177,3 +177,27 @@ test('hybrid R is the headline when the record carries it; designed and excess R
   expect(screen.getByText(/cumulative hybrid R \(net\)/)).toBeTruthy();
   expect(screen.getByText(/designed .* stop < 1 ATR/)).toBeTruthy();
 });
+
+test('the hybrid R reconciliation table renders from the record block, with its note', () => {
+  const c = (m, n) => ({ n, mean: m });
+  const blk = (a, b, h, k, n) => ({ designed_gross: c(a, n), designed_net: c(b, n), hybrid_gross: c(h, n), hybrid_net: c(k, n) });
+  const t = { closed: blk(-1.384, -1.504, -0.974, -1.05, 22), open: blk(0.473, 0.629, 0.307, 0.437, 17),
+    all: blk(-0.575, -0.574, -0.415, -0.402, 39), headline_population: blk(-0.593, -0.573, -0.355, -0.32, 27),
+    note: "RP-06's -0.35 is hybrid R on a designed-gross basis" };
+  mockIssued = { data: { ...RECORD, hybrid_reconciliation: t, book_10l_visible: false, source: 'backend' }, isLoading: false };
+  mockBook = { data: { visible: false } };
+  show();
+  const box = screen.getByTestId('hybrid-recon');
+  const row = within(box).getByText('Closed').closest('tr');
+  expect(row.textContent).toContain('−1.38R');
+  expect(row.textContent).toContain('−0.97R');
+  expect(within(box).getByText('Headline population').closest('tr').textContent).toContain('−0.32R');
+  expect(box.textContent).toContain("RP-06's -0.35 is hybrid R on a designed-gross basis");
+});
+
+test('a record without the reconciliation block renders no table', () => {
+  mockIssued = { data: { ...RECORD, book_10l_visible: false, source: 'backend' }, isLoading: false };
+  mockBook = { data: { visible: false } };
+  show();
+  expect(screen.queryByTestId('hybrid-recon')).toBeNull();
+});

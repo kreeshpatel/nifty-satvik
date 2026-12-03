@@ -507,6 +507,7 @@ def build_record(snapshots, ledger, as_of, prior_rows=None, bench_6040=None, tra
         "accounting_summary": CM.accounting_summary(rows),
         "breakdowns": CM.breakdowns(rows),
         "r_curve": CM.r_curve(rows, as_of),
+        **({"hybrid_reconciliation": CM.hybrid_reconciliation(rows)} if CM.has_hybrid(rows) else {}),
         "equity_curve": CM.daily_curve(rows, tr_by_id, as_of, tri, bench_6040 or [])
                         or {**CM.equity_curve(rows, as_of, tri, bench_6040 or []), "daily": False},
         "rows": rows,

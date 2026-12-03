@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -97,3 +98,15 @@ def test_summary_headline_is_hybrid_with_designed_and_excess_beside_it():
         assert "expectancy_r_net" in blk and "expectancy_r_excess_hybrid" in blk
     curve = CM.r_curve(rows, "2026-11-27")
     assert curve["unit"] == "hybrid R" and abs(curve["final_r"]) < 0.5
+
+
+def test_reconciliation_table_is_absent_for_a_pre_hybrid_record_and_consistent_when_present():
+    rows = copy.deepcopy(_committed_rows())
+    assert CM.hybrid_reconciliation(rows) is None if not CM.has_hybrid(rows) else True
+    CM.apply_hybrid(rows, {r["id"]: 1e-9 for r in rows})       # ATR ~0: hybrid == designed on every call
+    t = CM.hybrid_reconciliation(rows)
+    for g in ("closed", "open", "all", "headline_population"):
+        assert t[g]["hybrid_net"]["mean"] == pytest.approx(t[g]["designed_net"]["mean"], abs=2e-3)
+        assert t[g]["hybrid_gross"]["mean"] == pytest.approx(t[g]["designed_gross"]["mean"], abs=2e-3)
+    assert t["closed"]["designed_net"]["n"] + t["open"]["designed_net"]["n"] == t["all"]["designed_net"]["n"]
+    assert "RP-06" in t["note"]
