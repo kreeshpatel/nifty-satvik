@@ -35,7 +35,7 @@ changes without the owner's named go-ahead.
 | # | component | status | PRs / notes |
 |---|---|---|---|
 | 1 | **Sizing engine (SYS-04)**: hybrid-R unit, 1% risk budget, 20% notional, 2% liquidity, 6% heat; gap stress report-only | **SHADOW, live from merge.** **SYS-04 L4 26-week shadow clock started 2026-12-03** (merge of #261); first scan carrying the fields 2026-12-05; earliest L4 read 2027-06-02 | `nq/risk/sizing.py`; owner-only `standalone_size_*` (per call, heat OFF) and `book_size_fills` (Rs 10L book, heat ON against its actual open positions); gap stress on the stock's recorded price band, 20% fallback flagged; `diagnostics/research/2026-12_sizing_shadow.md` |
-| 2 | Daily end-of-day risk scan | TODO | |
+| 2 | **Daily end-of-day risk scan (IDEA-28)**: report-only; per-position P&L, hybrid R, excess vs Midcap 150, stop distance; book heat, largest name and cluster; RED/AMBER/GREEN flags; one GitHub issue on RED | **IN REVIEW**, PR on `feat/eod-risk-scan`, not merged: owner approves | `scripts/eod_risk_scan.py`; job `risk-scan` in `cron-intraday-scan.yml` (16:30 IST); `results/daily_risk_scan.json`; owner page "Risk scan" tab via `/api/admin/risk-scan`. Dry run on 2026-12-03: RED 2 (APLAPOLLO in both books), AMBER 21, GREEN 0; book heat 8.10% (RED) |
 | 3 | Core allocator paper book (RP-20) | TODO | waits for RP-20 / RP-26 at the January review |
 | 4 | Formula library + point-in-time store | TODO | |
 | 5 | Pre-trade grade in shadow | TODO | |

@@ -190,3 +190,11 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
   paper_trades_10l.jsonl holds closed trades only, so it cannot give open positions. Circuit-lock worst 9.76x budget
   at the 20% fallback, 5.86x on a recorded band; gap-3x 3.0x by construction. 49 of 51 calls predate the band record
   (starts 2026-11-23).
+- 2026-12-03 · MERGE · #261 sizing engine in shadow, revision 2 (ae7b261, 19:42 UTC). Owner word. The SYS-04 L4
+  26-week shadow clock starts 2026-12-03; the first scan carrying the fields is 2026-12-05.
+- 2026-12-03 · PR · Build 2, daily end-of-day risk scan (feat/eod-risk-scan), report-only. Dry run on the 2026-12-03
+  state: RED 2 (APLAPOLLO, ₹10L book -3.30R and issued call -3.49R), AMBER 21, GREEN 0; book heat 8.10% (RED).
+  TECHM's 1:1 bonus (ex 2026-11-30) is restated x0.5 on the vendor basis, not read as a -53% loss. The NSE
+  results-calendar and corporate-action feeds were unreachable from the laptop, so every row also carries AMBER
+  "data missing". The 16:30 workflow runs before cron-surveillance (19:00 IST), so it reads the previous session's
+  lists. Not merged.
