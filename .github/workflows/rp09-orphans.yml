@@ -1,0 +1,28 @@
+name: rp09-orphans (report only)
+
+# RP-09 stage 1 (owner, 2026-12-03): list Python files that are not run by a workflow, not part of the deployed backend,
+# not imported by any tracked file, not cited by any doc, and not a test. REPORT ONLY: this job never fails the build,
+# and moves or deletes nothing. The moves come later, after owner review of forward/drafts/rp09_inventory.md.
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  orphans:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: List orphan candidates (never fails)
+        run: |
+          python scripts/rp09_inventory.py --orphans-only > orphans.txt || echo "::warning::rp09 inventory script failed; report only, build not failed"
+          cat orphans.txt
+          { echo '### RP-09 orphan candidates (report only)'; echo '```'; cat orphans.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit 0
