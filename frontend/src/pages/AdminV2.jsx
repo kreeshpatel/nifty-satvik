@@ -15,7 +15,7 @@
 import React, { useContext, useMemo, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import {
-  Activity, AlertCircle, Check, Clock, Database, Inbox, KeyRound,
+  Activity, AlertCircle, AlertTriangle, Check, Clock, Database, Inbox, KeyRound,
   PlayCircle, Plug, RefreshCcw, Search, Shield, Trash2, UserPlus, X, Zap,
 } from 'lucide-react';
 import { toast } from 'sonner';
@@ -27,7 +27,7 @@ import { EmptyState } from '@/components/shared/EmptyState';
 import {
   useAdminUsers, useAdminAuditLogs, useAdminKiteStatus, useAdminSystemHealth,
   useAdminAccessRequests, useAdminUserMutation, useAdminCreateUserMutation,
-  useAdminRefreshKiteMutation, useAdminRunScanMutation, useAdminAccessRequestMutations,
+  useAdminRefreshKiteMutation, useAdminRunScanMutation, useAdminAccessRequestMutations, useAdminRiskScan,
 } from '@/hooks/queries/useAdmin';
 import { useSignals } from '@/hooks/queries/useSignals';
 import { AuthContext } from '@/context/AuthContext';
@@ -38,6 +38,7 @@ const TABS = [
   { value: 'access',    label: 'Access Requests', icon: Inbox },
   { value: 'system',    label: 'System',          icon: Activity },
   { value: 'operations', label: 'Operations',     icon: PlayCircle },
+  { value: 'risk',      label: 'Risk scan',       icon: AlertTriangle },
 ];
 
 export default function AdminV2() {
@@ -124,6 +125,7 @@ export default function AdminV2() {
       {tab === 'access'     && <AccessRequestsTab />}
       {tab === 'system'     && <SystemTab health={health} />}
       {tab === 'operations' && <OperationsTab />}
+      {tab === 'risk'       && <RiskScanTab />}
     </PageShell>
   );
 }
@@ -1135,6 +1137,76 @@ function OperationCard({ icon, title, description, ctaLabel, onClick, disabled, 
 // ══════════════════════════════════════════════════════════════
 // SHARED — table skeleton, definition row, action button, side panel
 // ══════════════════════════════════════════════════════════════
+
+// ── Risk scan (owner-only, report-only) ───────────────────────────────────
+// The daily end-of-day risk scan (scripts/eod_risk_scan.py, Build track item 2). It never drives an exit, a stop or
+// a size; it lists what to look at. Members never see it: the route is admin-only.
+const LEVEL_TONE = { RED: 'bear', AMBER: 'warn', GREEN: 'bull' };
+const fmtNum = (v, d = 2, suffix = '') => (v == null ? '—' : `${Number(v).toFixed(d)}${suffix}`);
+
+export function RiskScanTab() {
+  const q = useAdminRiskScan();
+  const latest = q.data?.latest;
+  if (q.isLoading) return <TableSkeleton rows={6} cols={8} />;
+  if (!latest) {
+    return (
+      <ShellCard>
+        <EmptyState icon={<AlertTriangle />} title="No risk scan yet"
+          body="The end-of-day risk scan runs on weekdays at 16:30 IST and writes results/daily_risk_scan.json." />
+      </ShellCard>
+    );
+  }
+  const book = latest.book || {};
+  const c = latest.counts || {};
+  const rows = (latest.positions || []).map((r) => ({ ...r, id: `${r.book}:${r.id}` }));
+  return (
+    <div className="flex flex-col" style={{ gap: 16 }}>
+      <section className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 16 }}>
+        <KPICard label={`Scan ${latest.date}`} value={latest.level}
+          tone={latest.level === 'RED' ? 'bear' : latest.level === 'AMBER' ? 'warn' : 'bull'}
+          context={`${c.RED ?? 0} red · ${c.AMBER ?? 0} amber · ${c.GREEN ?? 0} green`} />
+        <KPICard label="Book heat (open hybrid risk)" value={fmtNum(book.heat_pct, 2, '%')}
+          tone={book.level === 'RED' ? 'bear' : 'neutral'} context={`₹10L book as of ${book.as_of || '—'}; RED above 8%`} />
+        <KPICard label="Largest single name" value={fmtNum(book.largest_name?.risk_pct, 2, '%')}
+          context={book.largest_name?.ticker || '—'} />
+        <KPICard label="Largest cluster (sector)" value={fmtNum(book.largest_cluster?.risk_pct, 2, '%')}
+          context={book.largest_cluster?.cluster || '—'} />
+      </section>
+      {(book.flags?.amber || []).length > 0 && (
+        <div data-testid="risk-data-missing" className="t-ui-footnote" style={{ color: 'var(--warn)' }}>
+          {book.flags.amber.join(' · ')}
+        </div>
+      )}
+      <DataTable
+        rows={rows}
+        initialSort={{ key: 'level', dir: 'asc' }}
+        columns={[
+          { key: 'level', header: 'Level', sortable: true, width: '90px',
+            render: (v) => <StatusChip tone={LEVEL_TONE[v] || 'muted'}>{v}</StatusChip> },
+          { key: 'ticker', header: 'Name', sortable: true, width: '120px' },
+          { key: 'book', header: 'Book', width: '70px', render: (v) => (v === '10L' ? '₹10L' : 'Call') },
+          { key: 'last_close', header: 'Last', render: (v, r) => (
+            <span className="t-num-body">{fmtNum(v)}{r.mark_source === 'vendor' ? ' (vendor)' : ''}</span>) },
+          { key: 'pnl_pct', header: 'P&L %', sortable: true, render: (v, r) => (
+            <span className="t-num-body">{fmtNum(v, 1, '%')}{r.pnl_inr != null ? ` · ₹${Math.round(r.pnl_inr).toLocaleString('en-IN')}` : ''}</span>) },
+          { key: 'open_r', header: 'Open R', sortable: true, render: (v) => <span className="t-num-body">{fmtNum(v, 2)}</span> },
+          { key: 'excess_pct', header: 'vs Midcap 150', render: (v) => <span className="t-num-body">{fmtNum(v, 1, '%')}</span> },
+          { key: 'stop_dist_pct', header: 'To stop', render: (v, r) => (
+            <span className="t-num-body">{fmtNum(v, 1, '%')} · {fmtNum(r.stop_dist_atr, 1)} ATR</span>) },
+          { key: 'flags', header: 'Flags', render: (f) => (
+            <span className="t-ui-footnote" style={{ color: 'var(--text-2)' }}>
+              {[...(f?.red || []), ...(f?.amber || [])].join(' · ') || '—'}
+            </span>) },
+        ]}
+      />
+      <p className="t-ui-footnote" style={{ color: 'var(--text-3)', margin: 0 }}>
+        Report-only. RED: lower circuit locked, surveillance stage up, corporate-action ex-date within 2 sessions,
+        open loss beyond 1.5R, or book heat above 8%. AMBER: results within 5 sessions, price band cut, or data
+        missing or stale. A RED scan opens one GitHub issue; the next scan without RED closes it.
+      </p>
+    </div>
+  );
+}
 
 function TabStrip({ tabs, active, onChange }) {
   return (

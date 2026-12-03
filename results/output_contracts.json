@@ -114,6 +114,17 @@
         "results/surveillance_record.json"
       ],
       "note": "Daily NSE GSM/ASM and band lists for the live pre-trade refusals (owner 2026-12-02). Scan health also reads the record's own dates (AMBER > 2 sessions)."
+    },
+    {
+      "job": "eod-risk-scan",
+      "workflow": "cron-eod-risk-scan",
+      "commit_prefix": "chore(risk): daily end-of-day risk scan",
+      "cadence_days": 4,
+      "must_update": [],
+      "must_update_if_produced": [
+        "results/daily_risk_scan.json"
+      ],
+      "note": "Daily end-of-day risk scan, report-only (Build track item 2, owner 2026-12-03), chained after cron-surveillance. must_update stays empty until the first scan has landed; promote it then."
     }
   ]
 }

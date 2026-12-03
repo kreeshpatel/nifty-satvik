@@ -19,6 +19,7 @@ import {
   adminKiteStatus,
   adminRefreshKite,
   adminSystemHealth,
+  adminRiskScan,
   adminListAccessRequests,
   adminApproveAccessRequest,
   adminRejectAccessRequest,
@@ -31,6 +32,7 @@ export const ADMIN_AUDIT_KEY = ['admin', 'audit'];
 export const ADMIN_KITE_KEY = ['admin', 'kite-status'];
 export const ADMIN_HEALTH_KEY = ['admin', 'system-health'];
 export const ADMIN_ACCESS_KEY = ['admin', 'access-requests'];
+export const ADMIN_RISK_KEY = ['admin', 'risk-scan'];
 
 // ── Queries ──────────────────────────────────────────────
 
@@ -60,6 +62,17 @@ export function useAdminKiteStatus(opts = {}) {
     queryKey: ADMIN_KITE_KEY,
     queryFn: adminKiteStatus,
     staleTime: 60 * 1000,
+    gcTime: 10 * 60 * 1000,
+    ...opts,
+  });
+}
+
+// Daily end-of-day risk scan (owner-only, report-only; scripts/eod_risk_scan.py).
+export function useAdminRiskScan(opts = {}) {
+  return useQuery({
+    queryKey: ADMIN_RISK_KEY,
+    queryFn: adminRiskScan,
+    staleTime: 5 * 60 * 1000,
     gcTime: 10 * 60 * 1000,
     ...opts,
   });

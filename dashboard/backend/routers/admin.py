@@ -432,3 +432,18 @@ def get_system_health(
             "ist":  datetime.now(timezone(timedelta(hours=5, minutes=30))).isoformat(),
         },
     }
+
+
+@router.get("/risk-scan")
+def get_risk_scan(admin: User = Depends(require_admin)):
+    """The daily end-of-day risk scan (scripts/eod_risk_scan.py, Build track item 2), owner-only and report-only.
+    Returns the latest dated entry and the level of the recent ones; never shown to members."""
+    from github_data import fetch_github_json
+    doc = fetch_github_json("results/daily_risk_scan.json") or {}
+    scans = doc.get("scans") or {}
+    if not scans:
+        return {"latest": None, "history": []}
+    dates = sorted(scans)
+    return {"latest": scans[dates[-1]],
+            "history": [{"date": d, "level": scans[d].get("level"), "counts": scans[d].get("counts"),
+                         "red_names": scans[d].get("red_names")} for d in dates[-10:]][::-1]}

@@ -1,0 +1,538 @@
+"""Daily end-of-day risk scan, REPORT-ONLY (Build track item 2, IDEA-28; owner 2026-12-03).
+
+It never exits, moves a stop, changes a size or takes any live action. It reads the open positions, prices and
+information feeds after the close and writes one dated entry to results/daily_risk_scan.json. On RED only, the
+workflow opens or updates one GitHub issue, "RED risk flags <date>", and closes it when a later scan has no RED.
+Nothing else is written. No email, no member-facing display: the owner page reads the file through an admin route.
+
+Positions
+  book   the Rs 10L paper book's holdings on the latest date of results/brain/position_log.csv.gz (the book's daily
+         holdings, with shares, stop and equity; it is rebuilt by the Saturday scan, so a fill made this week shows
+         up after the next Saturday).
+  call   every issued call in results/issued_calls.json with state FILLED (open), with its record stop (stop0)
+         and its Rs 2L-rule shares.
+
+Per position (formulas)
+  last_close        the latest daily close on or before the scan date (vendor daily bars, nq.data.ohlcv).
+  pnl_inr, pnl_pct  shares x (last_close - entry); 100 x (last_close / entry - 1).
+  unit              hybrid R unit per share = max(entry - stop, weekly ATR13 at the entry week)
+                    (call_metrics.weekly_atr13_at, completed weeks strictly before the entry week).
+  open_r            (last_close - entry) / unit.
+  excess_pct        price return since entry minus the Nifty Midcap 150 TRI return over the same dates.
+  stop_dist_pct     100 x (last_close - stop) / last_close.
+  stop_dist_atr     (last_close - stop) / weekly ATR13 now.
+
+Book level
+  heat_pct          100 x sum over book positions of shares x unit / book equity (latest log row).
+  largest_name_pct  the largest single ticker's shares x unit / equity.
+  largest_cluster   the largest sector's (config.SECTOR_MAP, else the issued-call sector) summed risk / equity.
+
+Flags and levels (pre-stated by the owner, 2026-12-03)
+  RED     lower-circuit locked today; surveillance stage increased since entry; corporate-action ex-date within 2
+          sessions on a held name; open loss beyond 1.5 x hybrid R (open_r <= -1.5, a gap through the stop);
+          book heat > 8%.
+  AMBER   results date within 5 sessions; price band cut; data missing or stale.
+  GREEN   otherwise.
+  Information only: pending corporate action further out; band widened; pledge = "no feed" (no source exists yet).
+FAIL-OPEN: a source that is missing, unreachable or stale makes every position it covers AMBER "data missing:
+<source>", never a silent GREEN.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import subprocess
+import sys
+from datetime import date
+from pathlib import Path
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
+
+OUT = ROOT / "results" / "daily_risk_scan.json"
+POSITION_LOG = ROOT / "results" / "brain" / "position_log.csv.gz"
+ISSUED = ROOT / "results" / "issued_calls.json"
+ISSUE_PREFIX = "RED risk flags"
+SCHEMA = 1
+
+RESULTS_WINDOW = 5          # sessions
+CA_RED_WINDOW = 2           # sessions
+LOSS_RED_R = -1.5
+HEAT_RED_PCT = 8.0
+SURV_STALE_SESSIONS = 2     # as scan health: older than 2 sessions is stale
+LOG_STALE_DAYS = 8          # the holdings log is weekly; older than a week and a day is stale
+BAND_DEFAULT = 0.20
+
+
+# ----------------------------------------------------------------------------------------------- helpers
+def _f(x):
+    try:
+        v = float(x)
+        return v if math.isfinite(v) else None
+    except (TypeError, ValueError):
+        return None
+
+
+def _r(x, n=2):
+    return None if x is None else round(float(x), n)
+
+
+def sessions_after(d0: str, d1: str, calendar) -> int:
+    """NSE sessions in (d0, d1]; negative when d1 is before d0."""
+    if d1 >= d0:
+        return len(calendar(d0, d1))
+    return -len(calendar(d1, d0))
+
+
+def atr13(df, d):
+    import call_metrics as CM
+    try:
+        return CM.weekly_atr13_at(df.index, df["High"], df["Low"], df["Close"], d)
+    except Exception:  # noqa: BLE001 - no ATR is a missing input, handled by the caller
+        return None
+
+
+def bar_on_or_before(df, d):
+    if df is None or not len(df):
+        return None, None
+    idx = pd.DatetimeIndex(df.index).normalize()
+    m = idx <= pd.Timestamp(d)
+    if not m.any():
+        return None, None
+    k = int(m.nonzero()[0][-1])
+    return str(idx[k].date()), k
+
+
+def tri_return(tri: list, a: str, b: str):
+    import call_metrics as CM
+    x, y = CM.tri_on(tri, a), CM.tri_on(tri, b)
+    return None if not x or not y else 100.0 * (y / x - 1.0)
+
+
+def surv_stage(lists_on: dict, ticker: str) -> int:
+    """0 none; GSM counts as stage 10 + its number (any GSM is above any ASM stage); long-term ASM its stage."""
+    import re
+    g = (lists_on.get("gsm") or {}).get(ticker)
+    if g:
+        m = re.search(r"GSM\s*(\d+)", str(g))
+        return 10 + (int(m.group(1)) if m else 0)
+    return int((lists_on.get("asm_lt") or {}).get(ticker) or 0)
+
+
+def band_on(rec: dict, ticker: str, d: str, before: bool = False):
+    """(band fraction or None, list date) from the latest band list on (or strictly before) d."""
+    keys = sorted(k for k in (rec.get("bands") or {}) if (k < d if before else k <= d))
+    if not keys:
+        return None, None
+    b = ((rec["bands"][keys[-1]] or {}).get("b") or {}).get(ticker)
+    return (None if b is None else float(b) / 100.0), keys[-1]
+
+
+# ----------------------------------------------------------------------------------------------- positions
+def book_positions(log: pd.DataFrame | None, sector_of) -> tuple[list[dict], dict]:
+    if log is None or not len(log):
+        return [], {"as_of": None, "equity": None}
+    d = log.copy()
+    d["date"] = d["date"].astype(str).str[:10]
+    last = d["date"].max()
+    cur = d[d["date"] == last]
+    first = d.groupby([d["tkr"], d["entry"].round(4)])["date"].min().to_dict()
+    pos = [{"book": "10L", "id": f"{x['tkr']}:{first[(x['tkr'], round(x['entry'], 4))]}", "ticker": x["tkr"],
+            "entry_date": first[(x["tkr"], round(x["entry"], 4))], "entry": float(x["entry"]), "stop": float(x["stop"]),
+            "shares": float(x["shares"]), "sector": sector_of(x["tkr"])} for _, x in cur.iterrows()]
+    return pos, {"as_of": last, "equity": float(cur["equity"].iloc[0])}
+
+
+def call_positions(rows: list[dict] | None, sector_of) -> list[dict]:
+    out = []
+    for r in rows or []:
+        if r.get("state") != "FILLED" or r.get("fill_price") is None:
+            continue
+        out.append({"book": "call", "id": r["id"], "ticker": r["ticker"], "entry_date": str(r.get("entry_date"))[:10],
+                    "entry": float(r["fill_price"]), "stop": _f(r.get("stop0")) or _f(r.get("stop")),
+                    "shares": _f(r.get("shares")), "sector": r.get("sector") or sector_of(r["ticker"]),
+                    "ca_record": bool(r.get("corporate_action_pending") or r.get("ca_hold"))})
+    return out
+
+
+# ----------------------------------------------------------------------------------------------- the scan
+def scan(today: str, positions: list[dict], book_meta: dict, *, prices: dict | None, tri: list | None,
+         surveillance: dict | None, results_cal: dict | None, ca_events: dict | None, calendar,
+         marks: dict | None = None, sources: dict | None = None) -> dict:
+    """Pure: every input is passed in. marks {ticker: {date, close, prev_close, high, low}} from the exchange
+    bhavcopy for the scan date, None when unreachable (PRIMARY for the mark); prices {ticker: daily OHLCV} from the
+    vendor (history for ATR13 and the corporate-action basis check, and the flagged fallback mark);
+    results_cal {ticker: [event dates]} or None
+    when unreachable; ca_events {ticker: [{ex_date, kind}]} or None when unreachable; calendar(a, b) -> the
+    NSE sessions in (a, b]. Returns the dated scan entry."""
+    sources = dict(sources or {})
+    missing_global = []
+    if prices is None:
+        missing_global.append("vendor prices")
+    if marks is None:
+        missing_global.append("bhavcopy")
+    if results_cal is None:
+        missing_global.append("results calendar")
+    if ca_events is None:
+        missing_global.append("corporate actions")
+    surv_ok = bool(surveillance and (surveillance.get("lists") or surveillance.get("bands")))
+    surv_last = max(list((surveillance or {}).get("lists") or {}) + list((surveillance or {}).get("bands") or {}),
+                    default=None)
+    if not surv_ok:
+        missing_global.append("surveillance record")
+    elif sessions_after(surv_last, today, calendar) > SURV_STALE_SESSIONS:
+        missing_global.append(f"surveillance record stale (last {surv_last})")
+    sources.update({"surveillance_last": surv_last, "book_log_as_of": book_meta.get("as_of")})
+    book_stale = (book_meta.get("as_of") is None or
+                  (pd.Timestamp(today) - pd.Timestamp(book_meta["as_of"])).days > LOG_STALE_DAYS)
+    lists = (surveillance or {}).get("lists") or {}
+    lkeys = sorted(lists)
+    rows = []
+    for p in positions:
+        t = p["ticker"]
+        red, amber, info = [], [], []
+        dm = list(missing_global)             # data missing: reported ONCE per source at book level, with a count
+        if p["book"] == "10L" and book_stale:
+            dm.append(f"book holdings log stale (as of {book_meta.get('as_of')})")
+        df = (prices or {}).get(t) if prices is not None else None
+        row = {k2: p.get(k2) for k2 in ("book", "id", "ticker", "entry_date", "entry", "stop", "shares", "sector")}
+        last = prev = hi = lo = last_d = None
+        mk = (marks or {}).get(t)
+        if mk and str(mk.get("date"))[:10] == today and _f(mk.get("close")):
+            last_d, last, prev = today, float(mk["close"]), _f(mk.get("prev_close"))
+            hi, lo, src = _f(mk.get("high")), _f(mk.get("low")), "bhavcopy"
+        else:
+            if marks is not None:
+                dm.append("bhavcopy row for the name")
+            vd, k = bar_on_or_before(df, today)
+            src = None
+            if k is not None:
+                last_d, last = vd, float(df["Close"].iloc[k])
+                prev = float(df["Close"].iloc[k - 1]) if k >= 1 else None
+                hi, lo, src = float(df["High"].iloc[k]), float(df["Low"].iloc[k]), "vendor"
+                info.append("mark: vendor fallback (no exchange bhavcopy row for the scan date)")
+                if sessions_after(vd, today, calendar) > 0:
+                    dm.append("marks stale")
+            elif prices is not None:
+                dm.append("vendor price history")
+        row["mark_source"] = src
+        # corporate action since entry: the vendor's history is split/bonus-adjusted, the record's entry is not.
+        # When the vendor close on the entry date sits a standard bonus/split factor away from the entry, the
+        # entry, stop and shares are restated on the vendor's basis for this report (never in the record).
+        p = dict(p)
+        _, ke = bar_on_or_before(df, p["entry_date"])
+        if ke is not None:
+            ratio = float(df["Close"].iloc[ke]) / p["entry"]
+            if abs(ratio - 1) > 0.20:
+                from nq.data.ca_engine import match_standard
+                m = match_standard(ratio)
+                if m:
+                    f = m[2]
+                    p["entry"], p["stop"] = p["entry"] * f, (p["stop"] * f if p.get("stop") is not None else None)
+                    p["shares"] = p["shares"] / f if p.get("shares") is not None else None
+                    amber.append(f"corporate action since entry ({m[0]} {m[1]}): entry, stop and shares restated "
+                                 f"x{f:.4g} on the vendor's adjusted basis for this report; the record is unadjusted")
+                    row.update({"entry": _r(p["entry"], 4), "stop": _r(p["stop"], 4), "shares": _r(p["shares"], 4),
+                                "basis_factor": _r(f, 6)})
+                else:
+                    amber.append(f"price basis mismatch: vendor close at entry / entry = {ratio:.3f}, no standard "
+                                 "bonus or split matches; P&L not comparable")
+        a_entry = atr13(df, p["entry_date"]) if df is not None else None
+        a_now = atr13(df, today) if df is not None else None
+        stop = p.get("stop")
+        unit = None
+        if stop is not None:
+            unit = max(p["entry"] - stop, a_entry or 0.0)
+            if a_entry is None and df is not None:
+                info.append("ATR13 unavailable at entry: unit = stop distance")
+        else:
+            dm.append("stop")
+        row.update({"last_date": last_d, "last_close": _r(last), "unit": _r(unit, 4)})
+        if last is not None:
+            sh = p.get("shares")
+            row["pnl_inr"] = _r(sh * (last - p["entry"])) if sh is not None else None
+            row["pnl_pct"] = _r(100 * (last / p["entry"] - 1), 3)
+            row["open_r"] = _r((last - p["entry"]) / unit, 3) if unit and unit > 0 else None
+            b = tri_return(tri or [], p["entry_date"], last_d) if tri else None
+            row["excess_pct"] = _r(row["pnl_pct"] - b, 3) if b is not None else None
+            if b is None:
+                info.append("benchmark unavailable: excess return not computed")
+            if stop is not None:
+                row["stop_dist_pct"] = _r(100 * (last - stop) / last, 3)
+                row["stop_dist_atr"] = _r((last - stop) / a_now, 3) if a_now else None
+            if row.get("open_r") is not None and row["open_r"] <= LOSS_RED_R:
+                red.append(f"open loss {row['open_r']:.2f}R, beyond {abs(LOSS_RED_R)}R (gap through the stop)")
+            # lower-circuit lock today: a one-price bar at or below the band floor
+            band, _ = band_on(surveillance or {}, t, today)
+            bnd = band if band is not None else BAND_DEFAULT
+            if last_d == today and prev and hi is not None and hi == lo and last <= prev * (1 - bnd) * 1.0005:
+                red.append(f"lower circuit locked today ({bnd:.0%} band{'' if band is not None else ', assumed'})")
+        # surveillance stage since entry
+        if surv_ok and lkeys:
+            at_entry = [x for x in lkeys if x <= p["entry_date"]]
+            base_key = at_entry[-1] if at_entry else lkeys[0]
+            s0, s1 = surv_stage(lists[base_key], t), surv_stage(lists[lkeys[-1]], t)
+            row["surveillance_stage"] = {"base": s0, "base_list": base_key, "now": s1, "now_list": lkeys[-1]}
+            if not at_entry:
+                info.append(f"surveillance baseline is the first list ({base_key}), after entry")
+            if s1 > s0:
+                red.append(f"surveillance stage up since entry ({s0} -> {s1})")
+        # price band change
+        b_now, k_now = band_on(surveillance or {}, t, today)
+        b_prev, k_prev = band_on(surveillance or {}, t, k_now or today, before=True) if k_now else (None, None)
+        row["band_pct"] = _r(100 * b_now, 2) if b_now is not None else None
+        if b_now is not None and b_prev is not None and b_now != b_prev:
+            (amber if b_now < b_prev else info).append(
+                f"price band {'cut' if b_now < b_prev else 'widened'} {b_prev:.0%} -> {b_now:.0%} ({k_prev} -> {k_now})")
+        # results within 5 sessions
+        if results_cal is not None:
+            nxt = sorted(e for e in results_cal.get(t, []) if e >= today)
+            row["next_results"] = nxt[0] if nxt else None
+            if nxt and sessions_after(today, nxt[0], calendar) <= RESULTS_WINDOW:
+                amber.append(f"results on {nxt[0]} (within {RESULTS_WINDOW} sessions)")
+        # corporate actions
+        if ca_events is not None:
+            ev = sorted((e for e in ca_events.get(t, []) if e["ex_date"] >= today), key=lambda e: e["ex_date"])
+            row["next_ca"] = ev[0] if ev else None
+            for e in ev:
+                n = sessions_after(today, e["ex_date"], calendar)
+                (red if n <= CA_RED_WINDOW else info).append(f"{e['kind']} ex-date {e['ex_date']} ({n} sessions)")
+        if p.get("ca_record"):
+            info.append("corporate action pending on the issued-call record")
+        info.append("pledge: no feed")
+        row["flags"] = {"red": red, "amber": amber, "info": info}
+        row["data_missing"] = sorted(set(dm))
+        row["level"] = "RED" if red else "AMBER" if (amber or dm) else "GREEN"
+        rows.append(row)
+    # book level
+    eq = book_meta.get("equity")
+    book_rows = [r for r in rows if r["book"] == "10L"]
+    risk = {}
+    sect = {}
+    for r in book_rows:
+        if r.get("unit") is None or r.get("shares") is None:
+            continue
+        v = r["shares"] * r["unit"]
+        risk[r["ticker"]] = risk.get(r["ticker"], 0.0) + v
+        sect[r.get("sector") or "unknown"] = sect.get(r.get("sector") or "unknown", 0.0) + v
+    book = {"equity_inr": _r(eq), "as_of": book_meta.get("as_of"), "n_positions": len(book_rows)}
+    book_red = []
+    if eq:
+        book["heat_pct"] = _r(100 * sum(risk.values()) / eq, 3)
+        if risk:
+            n, v = max(risk.items(), key=lambda kv: kv[1])
+            book["largest_name"] = {"ticker": n, "risk_pct": _r(100 * v / eq, 3)}
+            c, v = max(sect.items(), key=lambda kv: kv[1])
+            book["largest_cluster"] = {"cluster": c, "risk_pct": _r(100 * v / eq, 3), "basis": "sector"}
+        if book["heat_pct"] > HEAT_RED_PCT:
+            book_red.append(f"book heat {book['heat_pct']:.2f}% > {HEAT_RED_PCT:.0f}%")
+    miss: dict[str, int] = {}
+    for r in rows:
+        for m in r["data_missing"]:
+            miss[m] = miss.get(m, 0) + 1
+    book["data_missing"] = dict(sorted(miss.items()))
+    book["flags"] = {"red": book_red,
+                     "amber": [f"data missing: {m} ({n} of {len(rows)} rows)" for m, n in sorted(miss.items())]}
+    book["level"] = "RED" if book_red else ("AMBER" if (not eq or book_stale or miss) else "GREEN")
+    counts = {lv: sum(1 for r in rows if r["level"] == lv) for lv in ("RED", "AMBER", "GREEN")}
+    red_names = sorted({r["ticker"] for r in rows if r["level"] == "RED"})
+    level = "RED" if (red_names or book_red) else ("AMBER" if counts["AMBER"] or book["level"] == "AMBER" else "GREEN")
+    return {"date": today, "level": level, "counts": counts, "red_names": red_names, "book": book,
+            "positions": rows, "sources": sources}
+
+
+# ----------------------------------------------------------------------------------------------- output
+def write(entry: dict, path: Path = OUT) -> dict:
+    """Append-safe and idempotent: entries are keyed by date; a re-run on the same day replaces that day's entry
+    and leaves every other day untouched."""
+    try:
+        doc = json.loads(Path(path).read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001 - first run
+        doc = {}
+    doc["_doc"] = ("Daily end-of-day risk scan, report-only (scripts/eod_risk_scan.py; owner 2026-12-03). One entry "
+                   "per scan date. Never drives an exit, a stop, a size or any live action.")
+    doc["schema_version"] = SCHEMA
+    scans = doc.get("scans") or {}
+    scans[entry["date"]] = entry
+    doc["scans"] = dict(sorted(scans.items()))
+    Path(path).write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    return doc
+
+
+def issue_body(entry: dict) -> str:
+    lines = [f"End-of-day risk scan for {entry['date']}: **RED**. Report-only; no action is taken by the system.", ""]
+    for r in entry["positions"]:
+        if r["level"] == "RED":
+            lines.append(f"- **{r['ticker']}** ({r['book']}, {r['id']}): " + "; ".join(r["flags"]["red"]))
+    for f in entry["book"]["flags"]["red"]:
+        lines.append(f"- **book**: {f}")
+    lines += ["", "Source: `results/daily_risk_scan.json`. This issue closes itself when a later scan has no RED."]
+    return "\n".join(lines)
+
+
+def sync_issue(entry: dict, gh=None) -> str:
+    """Opens or updates one 'RED risk flags <date>' issue on RED; closes any open one when there is no RED.
+    gh(args) -> stdout runs the GitHub CLI (injectable for tests). Returns what it did."""
+    gh = gh or (lambda args: subprocess.run(["gh", *args], check=True, capture_output=True, text=True).stdout)
+    found = json.loads(gh(["issue", "list", "--state", "open", "--search", f'"{ISSUE_PREFIX}" in:title',
+                           "--json", "number,title", "--limit", "20"]) or "[]")
+    found = [i for i in found if str(i.get("title", "")).startswith(ISSUE_PREFIX)]
+    title = f"{ISSUE_PREFIX} {entry['date']}"
+    if entry["level"] == "RED":
+        if found:
+            gh(["issue", "edit", str(found[0]["number"]), "--title", title, "--body", issue_body(entry)])
+            return f"updated #{found[0]['number']}"
+        gh(["issue", "create", "--title", title, "--body", issue_body(entry)])
+        return "opened"
+    for i in found:
+        gh(["issue", "close", str(i["number"]), "--comment", f"Closed by the {entry['date']} scan: no RED flags."])
+    return f"closed {len(found)}" if found else "none"
+
+
+# ----------------------------------------------------------------------------------------------- live inputs
+def _sector_of():
+    try:
+        from config import SECTOR_MAP
+    except Exception:  # noqa: BLE001
+        SECTOR_MAP = {}
+    return lambda t: SECTOR_MAP.get(t) or SECTOR_MAP.get(f"{t}.NS") or "unknown"
+
+
+def fetch_results_calendar(start: str, end: str):
+    """{symbol: [event dates]} of board meetings whose purpose names results, from NSE's board-meetings listing
+    (the source pipelines/build/harvest_earnings.py banks). None when unreachable."""
+    import requests
+    hdr = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36",
+           "Referer": "https://www.nseindia.com/", "Accept": "application/json, text/plain, */*"}
+    url = ("https://www.nseindia.com/api/corporate-board-meetings?index=equities&from_date={f}&to_date={t}"
+           .format(f=pd.Timestamp(start).strftime("%d-%m-%Y"), t=pd.Timestamp(end).strftime("%d-%m-%Y")))
+    try:
+        s = requests.Session()
+        s.get("https://www.nseindia.com/companies-listing/corporate-filings-board-meetings", headers=hdr, timeout=25)
+        r = s.get(url, headers=hdr, timeout=30)
+        if r.status_code != 200:
+            return None
+        j = r.json()
+        rec = j if isinstance(j, list) else j.get("data", [])
+    except Exception:  # noqa: BLE001 - unreachable is a recorded state
+        return None
+    out: dict[str, list] = {}
+    for x in rec:
+        purpose = f"{x.get('bm_purpose') or ''} {x.get('bm_desc') or ''}".lower()
+        d = pd.to_datetime(x.get("bm_date"), format="%d-%b-%Y", errors="coerce")
+        if "result" in purpose and x.get("bm_symbol") and not pd.isna(d):
+            out.setdefault(str(x["bm_symbol"]).strip(), []).append(str(d.date()))
+    return out
+
+
+def fetch_ca_events(start: str, end: str):
+    """{symbol: [{ex_date, kind}]} of share-count or price events (nq.data.ca_engine's announcement source and
+    classifier; dividends included as an ex-date event). None when unreachable."""
+    from nq.data import ca_engine as E
+    rows, ok, _ = E.fetch_announcements(start, end)
+    if not ok:
+        return None
+    out: dict[str, list] = {}
+    for x in rows:
+        a = E.parse_announcement(x.get("subject"))
+        d = pd.to_datetime(x.get("exDate"), format="%d-%b-%Y", errors="coerce")
+        if a["kind"] != "NONE" and x.get("symbol") and not pd.isna(d):
+            out.setdefault(str(x["symbol"]).strip(), []).append({"ex_date": str(d.date()), "kind": a["kind"]})
+    return out
+
+
+def fetch_marks(today: str, tickers, session=None):
+    """{ticker: {date, close, prev_close, high, low}} from the exchange's own bhavcopy for the scan date (the #226
+    feed, nq.data.bhavcopy: same host, headers and politeness). Read in memory only: nothing is cached or written.
+    None when the file is not served (holiday, not yet published, stale copy) or the host refuses."""
+    from datetime import date as _date
+    from nq.data import bhavcopy as BC
+    d = _date.fromisoformat(today)
+    try:
+        pol = BC._Polite(session)
+        u = BC.urls(d)
+        code, body = pol.get(u["full"])
+        if code == 200 and body[:6] == b"SYMBOL":
+            kind, df = BC._dated("full", BC.parse_full(body, d), d)
+        else:
+            code, cm = pol.get(u["cm"])
+            kind, df = (BC._dated("legacy", BC.parse_legacy(cm, None, d), d) if code == 200 and cm[:2] == b"PK"
+                        else ("no_file", None))
+    except Exception as exc:  # noqa: BLE001 - unreachable is a recorded state; the scan fails open
+        print(f"::warning::bhavcopy unreachable ({type(exc).__name__}: {exc})", flush=True)
+        return None
+    if df is None:
+        print(f"::warning::bhavcopy for {today}: {kind}", flush=True)
+        return None
+    want = set(tickers)
+    df = df[df["symbol"].isin(want) & df["series"].isin(["EQ", "BE", "BZ", "SM", "ST"])]
+    df = df.assign(_o=df["series"].map({"EQ": 0}).fillna(1)).sort_values("_o").drop_duplicates("symbol")
+    return {r.symbol: {"date": today, "close": r.close, "prev_close": r.prev_close, "high": r.high, "low": r.low,
+                       "series": r.series} for r in df.itertuples()}
+
+
+def fetch_tri(today: str):
+    import call_metrics as CM
+    tri = CM.load_tri()
+    try:
+        sys.path.insert(0, str(ROOT / "pipelines" / "build"))
+        import fetch_benchmark_tri as FB
+        df = FB.fetch_tri("NIFTY MIDCAP 150", pd.Timestamp(today) - pd.Timedelta(days=200), pd.Timestamp(today))
+        have = dict(tri)
+        for d, v in zip(df["date"], df["tri_close"]):
+            if v == v:
+                have[str(pd.Timestamp(d).date())] = float(v)
+        tri = sorted(have.items())
+    except Exception as exc:  # noqa: BLE001 - the committed series is the fallback; staleness is reported per row
+        print(f"::warning::TRI fetch failed ({type(exc).__name__}); using the committed series", flush=True)
+    return tri
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--date", default=None, help="scan date (default: today IST)")
+    ap.add_argument("--no-issue", action="store_true", help="do not touch the GitHub issue")
+    ap.add_argument("--no-write", action="store_true", help="print the summary only")
+    a = ap.parse_args(argv)
+    from nq.data import surveillance as SV
+    from nq.data import trading_calendar as TC
+    from nq.data.ohlcv import download_ohlcv
+    today = a.date or str(TC.today_ist())
+    sector_of = _sector_of()
+    log = pd.read_csv(POSITION_LOG) if POSITION_LOG.exists() else None
+    book, meta = book_positions(log, sector_of)
+    rows = json.loads(ISSUED.read_text(encoding="utf-8")).get("rows") if ISSUED.exists() else []
+    calls = call_positions(rows, sector_of)
+    positions = book + calls
+    tickers = sorted({p["ticker"] for p in positions})
+    try:
+        start = str((pd.Timestamp(today) - pd.Timedelta(days=400)).date())
+        prices = download_ohlcv(tickers, start=start, end=today, min_bars=1) or {}      # end is inclusive there
+    except Exception as exc:  # noqa: BLE001 - fail-open: every position goes AMBER
+        print(f"::warning::price download failed ({type(exc).__name__}: {exc})", flush=True)
+        prices = None
+    cal = lambda x, y: TC.sessions_between(x, y)  # noqa: E731
+    horizon = str((pd.Timestamp(today) + pd.Timedelta(days=14)).date())
+    marks = fetch_marks(today, tickers)
+    rc, ca = fetch_results_calendar(today, horizon), fetch_ca_events(today, horizon)
+    surv = SV.load_record()
+    reach = {"bhavcopy": marks is not None, "vendor_prices": prices is not None, "results_calendar": rc is not None,
+             "corporate_actions": ca is not None, "surveillance_record": bool(surv.get("lists") or surv.get("bands"))}
+    entry = scan(today, positions, meta, prices=prices, marks=marks, tri=fetch_tri(today), surveillance=surv,
+                 results_cal=rc, ca_events=ca, calendar=cal, sources={"reachable": reach})
+    print(json.dumps({"date": entry["date"], "level": entry["level"], "counts": entry["counts"],
+                      "sources": entry["sources"], "data_missing": entry["book"].get("data_missing"),
+                      "red_names": entry["red_names"], "book": {k: entry["book"].get(k) for k in
+                      ("heat_pct", "largest_name", "largest_cluster", "level")}}, indent=1))
+    if not a.no_write:
+        write(entry)
+    if not a.no_issue:
+        print("issue:", sync_issue(entry))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

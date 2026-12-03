@@ -598,6 +598,9 @@ export const adminRefreshKite = () =>
 export const adminSystemHealth = () =>
   authJson(`${API}/api/admin/system-health`);
 
+export const adminRiskScan = () =>
+  authJson(`${API}/api/admin/risk-scan`);
+
 export const adminListAccessRequests = (status) => {
   const qs = status ? `?status=${encodeURIComponent(status)}&per_page=100` : '?per_page=100';
   return authJson(`${API}/api/admin/access-requests${qs}`);
