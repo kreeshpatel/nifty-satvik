@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02",
+  "generated_at": "2026-12-03",
   "signals": [],
   "regime": {
     "status": "UNKNOWN",
@@ -12,7 +12,7 @@
   "kill_state": {
     "wr_last20": 50.0,
     "wr_breach": false,
-    "sharpe_30d": 0.055,
+    "sharpe_30d": 0.6,
     "sharpe_30d_breach": false,
     "mode": "observe"
   }
