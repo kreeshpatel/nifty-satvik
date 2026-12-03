@@ -37,7 +37,7 @@ def test_offline_carries_no_record():
 
 
 def test_the_helper_is_applied_right_after_the_refresh_and_before_any_use():
-    i_refresh = SRC.index("ohlcv = _refresh_ohlcv(args.start, args.history_days, not args.no_download, quarantine_out=qrec)")
+    i_refresh = SRC.index("ohlcv = _refresh_ohlcv(args.start, args.history_days, not args.no_download, quarantine_out=qrec, results_dir=sd)")
     i_fix = SRC.index("qrec = _quarantine_record_for(qrec, not args.no_download)")
     i_first_use = SRC.index('if qrec and qrec.get("quarantined"):')
     assert i_refresh < i_fix < i_first_use

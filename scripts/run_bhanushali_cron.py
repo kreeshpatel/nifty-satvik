@@ -1191,7 +1191,8 @@ def _quarantine_record_for(qrec: dict | None, do_download: bool) -> dict | None:
     return qrec if do_download else None
 
 
-def _refresh_ohlcv(start: str, history_days: int, do_download: bool, quarantine_out: dict | None = None) -> dict:
+def _refresh_ohlcv(start: str, history_days: int, do_download: bool, quarantine_out: dict | None = None,
+                   results_dir: Path | None = None) -> dict:
     """Return the LIVE OHLCV cache, refreshed with recent bars unless --no-download.
 
     PER-TICKER incremental (2026-07-18): names already deep in the cache get a cheap ~25-day top-up;
@@ -1325,7 +1326,7 @@ def _refresh_ohlcv(start: str, history_days: int, do_download: bool, quarantine_
     # < 44 weekly bars the from-inception rebuild deleted the open HEG trade and reported success. The
     # adjustment guard above looks for price steps and cannot see a series that got shorter. Outside
     # the download try for the same reason as that guard: a raise must halt, not read as a hiccup.
-    hg = assert_open_history_intact(prev_starts, ohlcv, open_tickers(ROOT / "results"))
+    hg = assert_open_history_intact(prev_starts, ohlcv, open_tickers(Path(results_dir) if results_dir is not None else RESULTS_DIR))   # --state-dir honoured
     print(f"history guard: {len(hg['truncated'])} truncated series | "
           f"{len(hg['open_problems'])} on open trades ({len(hg['acknowledged'])} acknowledged)", flush=True)
     for d in hg["truncated"]:
@@ -1683,7 +1684,7 @@ def main(argv=None) -> int:
     # delisted names are a backtest-only survivorship tool, are not committed to the repo (would crash
     # the cron), and a forward book only ever trades currently-listed names. Empty -> valid empty book.
     qrec: dict | None = {} if QUARANTINE_NOT_HALT else None
-    ohlcv = _refresh_ohlcv(args.start, args.history_days, not args.no_download, quarantine_out=qrec)
+    ohlcv = _refresh_ohlcv(args.start, args.history_days, not args.no_download, quarantine_out=qrec, results_dir=sd)
     qrec = _quarantine_record_for(qrec, not args.no_download)   # offline: the guards did not run
     _refresh_nifty50(not args.no_download)               # CRS denominator (finding 0037)
     if QUARANTINE_NOT_HALT and not args.no_download:
