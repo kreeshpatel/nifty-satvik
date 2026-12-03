@@ -70,7 +70,7 @@ OUTCOME_FIELDS = ("state", "not_filled_reason", "not_filled_detail", "entry_date
                   # the card's own BUY band and no-chase level (display; the engine's fill band stays band_low/high)
                   "buy_zone_low", "buy_zone_high", "no_chase_above", "sessions_left",
                   # an engine CA hold that the owner reviewed as NOT a corporate action (data/corporate_action_reviews.csv)
-                  "ca_hold_reviewed") + CM.FIELDS
+                  "ca_hold_reviewed") + CM.FIELDS + CM.HYBRID_FIELDS
 
 
 # ── inputs ────────────────────────────────────────────────────────────────────────────────────────────
@@ -466,12 +466,14 @@ def _cards_from_rows(rows: list[dict]) -> dict:
 
 
 def build_record(snapshots, ledger, as_of, prior_rows=None, bench_6040=None, tranches=None, **kw) -> dict:
+    panel = kw.pop("panel", None)          # the scan's price panel, read only for the hybrid-R ATR
     snaps = ([("record", _cards_from_rows(prior_rows))] if prior_rows else []) + list(snapshots)
     rows = merge_append_only(prior_rows or [], build_rows(snaps, ledger, as_of, **kw), as_of)
     tri = kw.get("tri") or []
     # the trade-accounting standard (owner 2026-11-29): tranches when the cron wrote them, else the ledger
     tr_by_id = {t["trade_id"]: t for t in (tranches or {}).get("trades") or []}
     acct = CM.apply_accounting(rows, tr_by_id, CM.load_statutory(), kw.get("dividends") or {}, tri, as_of)
+    CM.apply_hybrid(rows, _atr13_by_id(rows, panel, prior_rows))
     return {
         "schema_version": SCHEMA_VERSION, "as_of": as_of,
         "book": "signal ledger (uncapped; the book the cards follow)",
@@ -491,6 +493,11 @@ def build_record(snapshots, ledger, as_of, prior_rows=None, bench_6040=None, tra
             "window_sessions": "WINDOW_OPEN rows only: the buy window's NSE sessions (the page counts those not yet past)",
             "vendor_data_quarantined": "the name is in this scan's vendor-data quarantine (data_quarantine.json or the scan's suspect list)",
             "averages": "over FILLED and EXITED calls only; corporate-action-pending calls excluded",
+            "r_hybrid": "PRIMARY R (owner 2026-12-03): net R x (entry - stop0) / max(entry - stop0, 1.0 x weekly ATR13 at "
+                        "the signal week); the IDEA-26 / #244 unit. Display only: no fill, stop or size changes",
+            "r_net": "designed R: net R on the stop distance (entry - stop0) alone; flagged 'stop distance < 1 ATR' when "
+                     "the stop sits inside one weekly ATR13",
+            "r_excess_hybrid": "hybrid R less the Nifty Midcap 150 TRI return over the same days, in hybrid units",
         },
         "summary": summarize(rows),
         "risk_summary": CM.risk_summary(rows),
@@ -517,6 +524,25 @@ def write_record(path: Path, record: dict) -> None:
     Path(path).write_text(json.dumps(record, indent=2, default=str) + "\n", encoding="utf-8")
 
 
+def _atr13_by_id(rows: list[dict], P: dict | None, prior: list[dict] | None) -> dict[str, float | None]:
+    """{row id: weekly ATR13 at the signal week} from the scan's panel `P` (daily h/l/c), for every filled row. A name
+    the panel no longer carries keeps the value the prior record had."""
+    old = {r["id"]: r.get("atr13_signal") for r in prior or [] if r.get("atr13_signal") is not None}
+    out: dict[str, float | None] = {}
+    for r in rows:
+        if r.get("state") not in ("FILLED", "EXITED") or not r.get("entry_date"):
+            continue
+        s = (P or {}).get(r["ticker"])
+        a = None
+        if s is not None:
+            try:
+                a = CM.weekly_atr13_at(s["dates"], s["h"], s["l"], s["c"], r["entry_date"])
+            except Exception:  # noqa: BLE001 - a malformed panel entry only costs that call its ATR
+                a = None
+        out[r["id"]] = a if a is not None else old.get(r["id"])
+    return out
+
+
 # ── cron entry point ──────────────────────────────────────────────────────────────────────────────────
 def write_from_scan(sd: Path, envelope: dict, sig_hist: list, generated_at: str, P: dict,
                     plog: list | None = None) -> dict:
@@ -538,7 +564,7 @@ def write_from_scan(sd: Path, envelope: dict, sig_hist: list, generated_at: str,
     if plog is not None:
         book = book_10l_entries(pd.DataFrame(plog, columns=["date", "tkr", "entry"]))
     prior = read_prior(Path(sd) / OUT_FILE)
-    rec = build_record(snaps, sig_hist, generated_at, prior, opens=opens, dividends=load_dividends(),
+    rec = build_record(snaps, sig_hist, generated_at, prior, opens=opens, panel=P, dividends=load_dividends(),
                        ca_pending=_ca_pending(envelope), book_10l=book, paper_trades=_paper_trades(sd),
                        quarantined=quarantined_names(sd, envelope), tri=CM.load_tri(), bench_6040=_bench_6040(),
                        tranches=_tranches(sd), reviewed=load_reviewed(), refusals=_refusals(sd))
