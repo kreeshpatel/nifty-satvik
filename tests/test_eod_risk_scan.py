@@ -42,10 +42,21 @@ SURV = {"lists": {"2026-11-23": {"gsm": {}, "asm_lt": {}}, "2026-12-03": {"gsm":
 TRI = [("2026-09-30", 100.0), (TODAY, 105.0)]
 
 
-def _run(positions, prices, *, surv=None, results=None, ca=None, meta=None, tri=TRI):
+def _marks(prices):
+    """The exchange bhavcopy rows a scan date would carry: each name's own bar ON the scan date only."""
+    out = {}
+    for t, df in prices.items():
+        if len(df) and str(df.index[-1].date()) == TODAY:
+            out[t] = {"date": TODAY, "close": df["Close"].iloc[-1], "prev_close": df["Close"].iloc[-2],
+                      "high": df["High"].iloc[-1], "low": df["Low"].iloc[-1]}
+    return out
+
+
+def _run(positions, prices, *, surv=None, results=None, ca=None, meta=None, tri=TRI, marks="auto"):
     return S.scan(TODAY, positions, meta or {"as_of": "2026-11-27", "equity": 1_000_000.0}, prices=prices, tri=tri,
                   surveillance=surv if surv is not None else SURV, results_cal={} if results is None else results,
-                  ca_events={} if ca is None else ca, calendar=CAL)
+                  ca_events={} if ca is None else ca, calendar=CAL,
+                  marks=_marks(prices) if marks == "auto" else marks)
 
 
 def _one(e, t="A"):
@@ -60,6 +71,7 @@ def test_a_clean_position_is_green_and_carries_every_field():
         assert r.get(k) is not None, k
     assert r["pnl_inr"] == pytest.approx(400.0) and r["excess_pct"] == pytest.approx(4.0 - 5.0)
     assert "pledge: no feed" in r["flags"]["info"]
+    assert r["mark_source"] == "bhavcopy" and r["data_missing"] == []
     assert e["level"] == "GREEN"
 
 
@@ -117,31 +129,56 @@ def test_amber_price_band_cut():
 
 def test_amber_stale_price_bar():
     r = _one(_run([_pos()], {"A": _px(101.0).iloc[:-2]}))
-    assert r["level"] == "AMBER" and any("data stale" in f for f in r["flags"]["amber"])
+    assert r["level"] == "AMBER" and "marks stale" in r["data_missing"]
 
 
-@pytest.mark.parametrize("missing", ["prices", "results", "ca", "surv"])
+def test_the_exchange_bhavcopy_is_the_primary_mark():
+    marks = {"A": {"date": TODAY, "close": 103.0, "prev_close": 100.0, "high": 104.0, "low": 99.0}}
+    r = _one(_run([_pos()], {"A": _px(150.0)}, marks=marks))                       # vendor disagrees: ignored
+    assert r["mark_source"] == "bhavcopy" and r["last_close"] == 103.0 and r["level"] == "GREEN"
+
+
+def test_vendor_is_a_flagged_fallback_when_the_bhavcopy_has_no_row():
+    r = _one(_run([_pos()], {"A": _px(101.0)}, marks={}))
+    assert r["mark_source"] == "vendor" and r["last_close"] == 101.0
+    assert any("mark: vendor fallback" in f for f in r["flags"]["info"])
+    assert r["level"] == "AMBER" and "bhavcopy row for the name" in r["data_missing"]
+    e = _run([_pos()], {"A": _px(101.0)}, marks=None)                            # bhavcopy unreachable
+    assert _one(e)["mark_source"] == "vendor" and e["book"]["data_missing"] == {"bhavcopy": 1}
+
+
+def test_data_missing_is_reported_once_per_source_at_book_level_not_per_row():
+    pos = [_pos(t=f"N{i}") for i in range(5)]
+    e = _run(pos, {f"N{i}": _px(101.0) for i in range(5)}, results=None)
+    e = S.scan(TODAY, pos, {"as_of": "2026-11-27", "equity": 1e6}, prices={f"N{i}": _px(101.0) for i in range(5)},
+               marks=_marks({f"N{i}": _px(101.0) for i in range(5)}), tri=TRI, surveillance=SURV, results_cal=None,
+               ca_events={}, calendar=CAL)
+    assert e["book"]["data_missing"] == {"results calendar": 5}
+    assert e["book"]["flags"]["amber"] == ["data missing: results calendar (5 of 5 rows)"]
+    for r in e["positions"]:
+        assert not any("data missing" in f for f in r["flags"]["amber"])       # no per-row flood
+        assert r["level"] == "AMBER" and r["data_missing"] == ["results calendar"]   # still never a silent GREEN
+
+
+@pytest.mark.parametrize("missing", ["prices", "marks", "results", "ca", "surv"])
 def test_fail_open_any_missing_source_is_amber_never_green(missing):
-    kw = {"prices": {"A": _px(101.0)}}
-    if missing == "prices":
-        e = S.scan(TODAY, [_pos()], {"as_of": "2026-11-27", "equity": 1e6}, prices=None, tri=TRI, surveillance=SURV,
-                   results_cal={}, ca_events={}, calendar=CAL)
-    else:
-        e = S.scan(TODAY, [_pos()], {"as_of": "2026-11-27", "equity": 1e6}, prices=kw["prices"], tri=TRI,
-                   surveillance=None if missing == "surv" else SURV,
-                   results_cal=None if missing == "results" else {}, ca_events=None if missing == "ca" else {},
-                   calendar=CAL)
+    px = {"A": _px(101.0)}
+    e = S.scan(TODAY, [_pos()], {"as_of": "2026-11-27", "equity": 1e6},
+               prices=None if missing == "prices" else px, marks=None if missing == "marks" else _marks(px), tri=TRI,
+               surveillance=None if missing == "surv" else SURV,
+               results_cal=None if missing == "results" else {}, ca_events=None if missing == "ca" else {},
+               calendar=CAL)
     r = _one(e)
-    assert r["level"] == "AMBER" and any(f.startswith("data missing") for f in r["flags"]["amber"]), r["flags"]
-    assert e["level"] != "GREEN"
+    assert r["level"] == "AMBER" and r["data_missing"], r
+    assert e["book"]["flags"]["amber"] and e["level"] != "GREEN"
 
 
 def test_stale_surveillance_record_and_stale_book_log_are_amber():
     surv = {"lists": {"2026-11-20": {"gsm": {}, "asm_lt": {}}}, "bands": {}}
     r = _one(_run([_pos()], {"A": _px(101.0)}, surv=surv))
-    assert any("surveillance record stale" in f for f in r["flags"]["amber"])
+    assert any("surveillance record stale" in m for m in r["data_missing"]) and r["level"] == "AMBER"
     e = _run([_pos(book="10L")], {"A": _px(101.0)}, meta={"as_of": "2026-11-13", "equity": 1e6})
-    assert any("holdings log stale" in f for f in _one(e)["flags"]["amber"])
+    assert any("holdings log stale" in m for m in _one(e)["data_missing"])
 
 
 def test_a_bonus_since_entry_is_restated_not_read_as_a_loss():
@@ -196,6 +233,7 @@ def test_only_the_scan_file_and_the_issue_are_written(tmp_path, monkeypatch):
     monkeypatch.setattr(S, "fetch_results_calendar", lambda a, b: {})
     monkeypatch.setattr(S, "fetch_ca_events", lambda a, b: {})
     monkeypatch.setattr(S, "fetch_tri", lambda d: TRI)
+    monkeypatch.setattr(S, "fetch_marks", lambda d, t: _marks({"A": _px(90.0)}))
 
     def fake_gh(args):
         gh_calls.append(args[:2])
@@ -230,3 +268,31 @@ def test_issue_opens_updates_and_closes():
     assert S.sync_issue(green, gh([{"number": 7, "title": "RED risk flags 2026-12-02"}])) == "closed 1"
     assert calls[-1][:3] == ["issue", "close", "7"]
     assert S.sync_issue(green, gh([])) == "none"
+
+
+def test_fetch_marks_reads_the_bhavcopy_in_memory_and_writes_nothing(monkeypatch):
+    body = ("SYMBOL, SERIES, DATE1, PREV_CLOSE, OPEN_PRICE, HIGH_PRICE, LOW_PRICE, LAST_PRICE, CLOSE_PRICE, AVG_PRICE, "
+            "TTL_TRD_QNTY, TURNOVER_LACS, NO_OF_TRADES, DELIV_QTY, DELIV_PER\n"
+            "A, EQ, 03-Dec-2026, 100.00, 100.00, 104.00, 99.00, 103.00, 103.00, 101.0, 1000, 1.0, 10, 500, 50.00\n"
+            "A, BL, 03-Dec-2026, 100.00, 100.00, 104.00, 99.00, 90.00, 90.00, 101.0, 1000, 1.0, 10, 500, 50.00\n"
+            "Z, EQ, 03-Dec-2026, 10.00, 10.00, 10.00, 10.00, 10.00, 10.00, 10.0, 1000, 1.0, 10, 500, 50.00\n").encode()
+
+    class R:
+        status_code, content = 200, body
+
+    class Sess:
+        def get(self, *a, **k):
+            return R()
+
+    written = []
+    real = Path.write_bytes
+    monkeypatch.setattr(Path, "write_bytes", lambda self, *a: written.append(self) or real(self, *a))
+    m = S.fetch_marks(TODAY, ["A"], session=Sess())
+    assert m == {"A": {"date": TODAY, "close": 103.0, "prev_close": 100.0, "high": 104.0, "low": 99.0,
+                       "series": "EQ"}}
+    assert written == []
+
+    class Stale:
+        status_code, content = 200, body.replace(b"03-Dec-2026", b"02-Dec-2026")
+
+    assert S.fetch_marks(TODAY, ["A"], session=type("S2", (), {"get": lambda self, *a, **k: Stale()})()) is None

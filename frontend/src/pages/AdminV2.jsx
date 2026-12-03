@@ -1172,6 +1172,11 @@ export function RiskScanTab() {
         <KPICard label="Largest cluster (sector)" value={fmtNum(book.largest_cluster?.risk_pct, 2, '%')}
           context={book.largest_cluster?.cluster || '—'} />
       </section>
+      {(book.flags?.amber || []).length > 0 && (
+        <div data-testid="risk-data-missing" className="t-ui-footnote" style={{ color: 'var(--warn)' }}>
+          {book.flags.amber.join(' · ')}
+        </div>
+      )}
       <DataTable
         rows={rows}
         initialSort={{ key: 'level', dir: 'asc' }}
@@ -1180,7 +1185,8 @@ export function RiskScanTab() {
             render: (v) => <StatusChip tone={LEVEL_TONE[v] || 'muted'}>{v}</StatusChip> },
           { key: 'ticker', header: 'Name', sortable: true, width: '120px' },
           { key: 'book', header: 'Book', width: '70px', render: (v) => (v === '10L' ? '₹10L' : 'Call') },
-          { key: 'last_close', header: 'Last', render: (v) => <span className="t-num-body">{fmtNum(v)}</span> },
+          { key: 'last_close', header: 'Last', render: (v, r) => (
+            <span className="t-num-body">{fmtNum(v)}{r.mark_source === 'vendor' ? ' (vendor)' : ''}</span>) },
           { key: 'pnl_pct', header: 'P&L %', sortable: true, render: (v, r) => (
             <span className="t-num-body">{fmtNum(v, 1, '%')}{r.pnl_inr != null ? ` · ₹${Math.round(r.pnl_inr).toLocaleString('en-IN')}` : ''}</span>) },
           { key: 'open_r', header: 'Open R', sortable: true, render: (v) => <span className="t-num-body">{fmtNum(v, 2)}</span> },

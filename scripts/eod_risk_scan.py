@@ -161,14 +161,19 @@ def call_positions(rows: list[dict] | None, sector_of) -> list[dict]:
 # ----------------------------------------------------------------------------------------------- the scan
 def scan(today: str, positions: list[dict], book_meta: dict, *, prices: dict | None, tri: list | None,
          surveillance: dict | None, results_cal: dict | None, ca_events: dict | None, calendar,
-         sources: dict | None = None) -> dict:
-    """Pure: every input is passed in. prices {ticker: daily OHLCV}; results_cal {ticker: [event dates]} or None
+         marks: dict | None = None, sources: dict | None = None) -> dict:
+    """Pure: every input is passed in. marks {ticker: {date, close, prev_close, high, low}} from the exchange
+    bhavcopy for the scan date, None when unreachable (PRIMARY for the mark); prices {ticker: daily OHLCV} from the
+    vendor (history for ATR13 and the corporate-action basis check, and the flagged fallback mark);
+    results_cal {ticker: [event dates]} or None
     when unreachable; ca_events {ticker: [{ex_date, kind}]} or None when unreachable; calendar(a, b) -> the
     NSE sessions in (a, b]. Returns the dated scan entry."""
     sources = dict(sources or {})
     missing_global = []
     if prices is None:
-        missing_global.append("prices")
+        missing_global.append("vendor prices")
+    if marks is None:
+        missing_global.append("bhavcopy")
     if results_cal is None:
         missing_global.append("results calendar")
     if ca_events is None:
@@ -189,22 +194,31 @@ def scan(today: str, positions: list[dict], book_meta: dict, *, prices: dict | N
     for p in positions:
         t = p["ticker"]
         red, amber, info = [], [], []
-        for m in missing_global:
-            amber.append(f"data missing: {m}")
+        dm = list(missing_global)             # data missing: reported ONCE per source at book level, with a count
         if p["book"] == "10L" and book_stale:
-            amber.append(f"data missing: book holdings log stale (as of {book_meta.get('as_of')})")
+            dm.append(f"book holdings log stale (as of {book_meta.get('as_of')})")
         df = (prices or {}).get(t) if prices is not None else None
-        last_d, k = bar_on_or_before(df, today)
         row = {k2: p.get(k2) for k2 in ("book", "id", "ticker", "entry_date", "entry", "stop", "shares", "sector")}
-        last = prev = None
-        if k is None:
-            if prices is not None:
-                amber.append("data missing: no price bar")
+        last = prev = hi = lo = last_d = None
+        mk = (marks or {}).get(t)
+        if mk and str(mk.get("date"))[:10] == today and _f(mk.get("close")):
+            last_d, last, prev = today, float(mk["close"]), _f(mk.get("prev_close"))
+            hi, lo, src = _f(mk.get("high")), _f(mk.get("low")), "bhavcopy"
         else:
-            last = float(df["Close"].iloc[k])
-            prev = float(df["Close"].iloc[k - 1]) if k >= 1 else None
-            if sessions_after(last_d, today, calendar) > 0:
-                amber.append(f"data stale: last bar {last_d}")
+            if marks is not None:
+                dm.append("bhavcopy row for the name")
+            vd, k = bar_on_or_before(df, today)
+            src = None
+            if k is not None:
+                last_d, last = vd, float(df["Close"].iloc[k])
+                prev = float(df["Close"].iloc[k - 1]) if k >= 1 else None
+                hi, lo, src = float(df["High"].iloc[k]), float(df["Low"].iloc[k]), "vendor"
+                info.append("mark: vendor fallback (no exchange bhavcopy row for the scan date)")
+                if sessions_after(vd, today, calendar) > 0:
+                    dm.append("marks stale")
+            elif prices is not None:
+                dm.append("vendor price history")
+        row["mark_source"] = src
         # corporate action since entry: the vendor's history is split/bonus-adjusted, the record's entry is not.
         # When the vendor close on the entry date sits a standard bonus/split factor away from the entry, the
         # entry, stop and shares are restated on the vendor's basis for this report (never in the record).
@@ -235,7 +249,7 @@ def scan(today: str, positions: list[dict], book_meta: dict, *, prices: dict | N
             if a_entry is None and df is not None:
                 info.append("ATR13 unavailable at entry: unit = stop distance")
         else:
-            amber.append("data missing: no stop")
+            dm.append("stop")
         row.update({"last_date": last_d, "last_close": _r(last), "unit": _r(unit, 4)})
         if last is not None:
             sh = p.get("shares")
@@ -254,8 +268,7 @@ def scan(today: str, positions: list[dict], book_meta: dict, *, prices: dict | N
             # lower-circuit lock today: a one-price bar at or below the band floor
             band, _ = band_on(surveillance or {}, t, today)
             bnd = band if band is not None else BAND_DEFAULT
-            hi, lo = float(df["High"].iloc[k]), float(df["Low"].iloc[k])
-            if last_d == today and prev and hi == lo and last <= prev * (1 - bnd) * 1.0005:
+            if last_d == today and prev and hi is not None and hi == lo and last <= prev * (1 - bnd) * 1.0005:
                 red.append(f"lower circuit locked today ({bnd:.0%} band{'' if band is not None else ', assumed'})")
         # surveillance stage since entry
         if surv_ok and lkeys:
@@ -291,7 +304,8 @@ def scan(today: str, positions: list[dict], book_meta: dict, *, prices: dict | N
             info.append("corporate action pending on the issued-call record")
         info.append("pledge: no feed")
         row["flags"] = {"red": red, "amber": amber, "info": info}
-        row["level"] = "RED" if red else "AMBER" if amber else "GREEN"
+        row["data_missing"] = sorted(set(dm))
+        row["level"] = "RED" if red else "AMBER" if (amber or dm) else "GREEN"
         rows.append(row)
     # book level
     eq = book_meta.get("equity")
@@ -315,8 +329,14 @@ def scan(today: str, positions: list[dict], book_meta: dict, *, prices: dict | N
             book["largest_cluster"] = {"cluster": c, "risk_pct": _r(100 * v / eq, 3), "basis": "sector"}
         if book["heat_pct"] > HEAT_RED_PCT:
             book_red.append(f"book heat {book['heat_pct']:.2f}% > {HEAT_RED_PCT:.0f}%")
-    book["flags"] = {"red": book_red}
-    book["level"] = "RED" if book_red else ("AMBER" if not eq or book_stale else "GREEN")
+    miss: dict[str, int] = {}
+    for r in rows:
+        for m in r["data_missing"]:
+            miss[m] = miss.get(m, 0) + 1
+    book["data_missing"] = dict(sorted(miss.items()))
+    book["flags"] = {"red": book_red,
+                     "amber": [f"data missing: {m} ({n} of {len(rows)} rows)" for m, n in sorted(miss.items())]}
+    book["level"] = "RED" if book_red else ("AMBER" if (not eq or book_stale or miss) else "GREEN")
     counts = {lv: sum(1 for r in rows if r["level"] == lv) for lv in ("RED", "AMBER", "GREEN")}
     red_names = sorted({r["ticker"] for r in rows if r["level"] == "RED"})
     level = "RED" if (red_names or book_red) else ("AMBER" if counts["AMBER"] or book["level"] == "AMBER" else "GREEN")
@@ -424,6 +444,36 @@ def fetch_ca_events(start: str, end: str):
     return out
 
 
+def fetch_marks(today: str, tickers, session=None):
+    """{ticker: {date, close, prev_close, high, low}} from the exchange's own bhavcopy for the scan date (the #226
+    feed, nq.data.bhavcopy: same host, headers and politeness). Read in memory only: nothing is cached or written.
+    None when the file is not served (holiday, not yet published, stale copy) or the host refuses."""
+    from datetime import date as _date
+    from nq.data import bhavcopy as BC
+    d = _date.fromisoformat(today)
+    try:
+        pol = BC._Polite(session)
+        u = BC.urls(d)
+        code, body = pol.get(u["full"])
+        if code == 200 and body[:6] == b"SYMBOL":
+            kind, df = BC._dated("full", BC.parse_full(body, d), d)
+        else:
+            code, cm = pol.get(u["cm"])
+            kind, df = (BC._dated("legacy", BC.parse_legacy(cm, None, d), d) if code == 200 and cm[:2] == b"PK"
+                        else ("no_file", None))
+    except Exception as exc:  # noqa: BLE001 - unreachable is a recorded state; the scan fails open
+        print(f"::warning::bhavcopy unreachable ({type(exc).__name__}: {exc})", flush=True)
+        return None
+    if df is None:
+        print(f"::warning::bhavcopy for {today}: {kind}", flush=True)
+        return None
+    want = set(tickers)
+    df = df[df["symbol"].isin(want) & df["series"].isin(["EQ", "BE", "BZ", "SM", "ST"])]
+    df = df.assign(_o=df["series"].map({"EQ": 0}).fillna(1)).sort_values("_o").drop_duplicates("symbol")
+    return {r.symbol: {"date": today, "close": r.close, "prev_close": r.prev_close, "high": r.high, "low": r.low,
+                       "series": r.series} for r in df.itertuples()}
+
+
 def fetch_tri(today: str):
     import call_metrics as CM
     tri = CM.load_tri()
@@ -466,10 +516,15 @@ def main(argv=None) -> int:
         prices = None
     cal = lambda x, y: TC.sessions_between(x, y)  # noqa: E731
     horizon = str((pd.Timestamp(today) + pd.Timedelta(days=14)).date())
-    entry = scan(today, positions, meta, prices=prices, tri=fetch_tri(today), surveillance=SV.load_record(),
-                 results_cal=fetch_results_calendar(today, horizon), ca_events=fetch_ca_events(today, horizon),
-                 calendar=cal)
+    marks = fetch_marks(today, tickers)
+    rc, ca = fetch_results_calendar(today, horizon), fetch_ca_events(today, horizon)
+    surv = SV.load_record()
+    reach = {"bhavcopy": marks is not None, "vendor_prices": prices is not None, "results_calendar": rc is not None,
+             "corporate_actions": ca is not None, "surveillance_record": bool(surv.get("lists") or surv.get("bands"))}
+    entry = scan(today, positions, meta, prices=prices, marks=marks, tri=fetch_tri(today), surveillance=surv,
+                 results_cal=rc, ca_events=ca, calendar=cal, sources={"reachable": reach})
     print(json.dumps({"date": entry["date"], "level": entry["level"], "counts": entry["counts"],
+                      "sources": entry["sources"], "data_missing": entry["book"].get("data_missing"),
                       "red_names": entry["red_names"], "book": {k: entry["book"].get(k) for k in
                       ("heat_pct", "largest_name", "largest_cluster", "level")}}, indent=1))
     if not a.no_write:

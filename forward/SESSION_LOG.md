@@ -198,3 +198,9 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
   results-calendar and corporate-action feeds were unreachable from the laptop, so every row also carries AMBER
   "data missing". The 16:30 workflow runs before cron-surveillance (19:00 IST), so it reads the previous session's
   lists. Not merged.
+- 2026-12-03 · REVISION · #262 per owner: runs after cron-surveillance (chained; 19:45 IST backstop) so it reads
+  same-day lists; exchange bhavcopy is the primary mark, vendor prices a flagged fallback; data missing is reported
+  once per source at book level with a row count. APLAPOLLO (book heat RED context) confirmed: -21.3% on
+  2026-11-23 through its 1,944 stop, frozen by the corporate-action hold, released 2026-11-29 as GENUINE_MOVE
+  (data/corporate_action_reviews.csv), so it was held through the 2026-11-27 scan; normal stop rules apply from the
+  2026-12-05 scan. Report-only; no action.
