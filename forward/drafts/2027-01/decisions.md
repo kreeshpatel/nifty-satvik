@@ -110,3 +110,9 @@ owner's word.
 | E | **Mission block** | The mission's weekly p95 uses **block 8**, as pre-stated in the RP-02c addendum. The 2008 replay at the chosen budget is written down as the **accepted stress loss**: about −35% at the −25% budget. | `diagnostics/research/2026-12_rp02c_blocks.md` §1, §3 |
 | F | **Equity leg candidate** | **50/50 Momentum 50 + Midcap 150 index funds.** Momentum 50's lead over Midcap 150 survives only a back-test haircut under 3.65pp/yr, and the measured live gap (about 6pp/yr over 4.3 years) is too noisy to decide. | `2026-12_rp02c_blocks.md` §4 |
 | G | **Weight statement** | The January pre-registration states a **round equity share** at the chosen budget, not the grid optimum, because the frontier interval is about ±7pp. | `2026-12_rp02c_blocks.md` §2 |
+
+## Owner decision on #250 tax levers (2026-12-03) — DECIDED: adopt none until CA Q5
+
+| # | item | decision |
+|---|---|---|
+| H | **Tax levers** | **None adopted until the CA answers Q5.** Candidate: **a same-day ₹1.25L LTCG reset plus oldest-first harvest for the fund core, worth ≤ 0.5pp/yr, conditional on CA Q5**. The 30-day-gap lever figures are **withdrawn**: the replica gets the opposite sign. **Loss-lot harvest as specified is not legal for MF units**, because units are redeemed oldest-first. Evidence: `diagnostics/research/2026-12_rp04_after_tax.md` §2, §4. |
