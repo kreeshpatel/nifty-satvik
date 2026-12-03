@@ -652,7 +652,7 @@ def backtest(P, mem, *, cost_off: bool = False, ledger: list | None = None,
              log_fills: bool = False,
              min_rr_at_fill: float | None = None, whole_shares: bool = False,
              quarantine: dict | None = None, pretrade_refusal=None,
-             no_fill_at_or_below_stop: bool = False):
+             no_fill_at_or_below_stop: bool = False, stop_rule: str = "engine"):
     """W89's weekly engine with ONE change: fillable candidates are attempted strongest-CRS-first.
     start/return_state mirror W89's live kwargs (defaults preserve the 0094 run of record).
 
@@ -1377,6 +1377,15 @@ def backtest(P, mem, *, cost_off: bool = False, ledger: list | None = None,
             # so R is capped and 2R/3R become reachable. None => the candle low => byte-identical.
             if max_risk_pct is not None:
                 st = max(st, en * (1.0 - max_risk_pct))
+            # RESEARCH LEVER stop_rule (2026-12-03 measurement, never set live): "card" replaces the engine's initial
+            # stop max(band low, fill x (1 - max_risk_pct)) with the card/record stop max(card stop, fill x (1 -
+            # max_risk_pct)), where the card stop is max(band low, card entry x (1 - max_risk_pct)) and the card entry
+            # is the signal-week close if inside the band, else the band midpoint (call_metrics.stop0). Sizing, R and
+            # every later stop move use this stop. "engine" (default) => byte-identical.
+            if stop_rule == "card":
+                st = max(o_["card_stop"], en * (1.0 - max_risk_pct)) if max_risk_pct is not None else o_["card_stop"]
+            elif stop_rule != "engine":
+                raise ValueError(f"stop_rule must be 'engine' or 'card', got {stop_rule!r}")
             # WIDEN the stop stop_widen_pct further below entry (pre-reg 0106 — KILLED, kept cfg-gated for
             # reproducibility). More intra-week room (anti-whipsaw after 0105), but recedes the +2R target
             # and shrinks size -> KILL (Sharpe 1.132->0.785). 0.0 (default) => byte-identical to 0094.
