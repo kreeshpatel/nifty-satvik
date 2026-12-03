@@ -22,6 +22,7 @@ jobs:
           python-version: "3.12"
       - name: List orphan candidates (never fails)
         run: |
-          python scripts/rp09_inventory.py --orphans-only | tee orphans.txt || true
+          python scripts/rp09_inventory.py --orphans-only > orphans.txt || echo "::warning::rp09 inventory script failed; report only, build not failed"
+          cat orphans.txt
           { echo '### RP-09 orphan candidates (report only)'; echo '```'; cat orphans.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           exit 0
