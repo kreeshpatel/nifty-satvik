@@ -2,73 +2,160 @@
  "as_of": "2026-11-27",
  "n_calls": 51,
  "n_filled": 39,
- "binding_cap_all": {
-  "risk_budget": 15,
-  "heat": 35,
-  "notional": 1
+ "standalone": {
+  "heat_cap": "OFF",
+  "n_sized": 51,
+  "binding_cap_all": {
+   "risk_budget": 48,
+   "notional": 3
+  },
+  "binding_cap_filled": {
+   "risk_budget": 36,
+   "notional": 3
+  },
+  "n_zero_size": 0,
+  "risk_dispersion_all": {
+   "n": 51,
+   "min": 8378.46,
+   "median": 9971.02,
+   "max": 9999.9,
+   "max_over_min": 1.1935248243710659,
+   "p90_over_p10": 1.093811556139199
+  },
+  "risk_dispersion_filled": {
+   "n": 39,
+   "min": 8434.6,
+   "median": 9976.63,
+   "max": 9999.9,
+   "max_over_min": 1.185580821852844,
+   "p90_over_p10": 1.0970031415933574
+  },
+  "band_source": {
+   "fallback_20": 49,
+   "record": 2
+  },
+  "band_pct_from_record": {
+   "20.0": 2
+  },
+  "gap3x_x_budget_max": 3.0,
+  "circuit_x_budget_max": 9.757,
+  "circuit_x_budget_max_record_band": 5.863,
+  "circuit_x_budget_median": 6.055
  },
- "binding_cap_filled": {
-  "risk_budget": 11,
-  "heat": 27,
-  "notional": 1
+ "book": {
+  "heat_cap": "ON (6% of Rs 10L, the book's actual open positions)",
+  "n_fills": 10,
+  "n_sized": 10,
+  "n_joined_to_a_call": 5,
+  "skipped": [],
+  "binding_cap": {
+   "risk_budget": 5,
+   "heat": 5
+  },
+  "n_zero_size": 3,
+  "risk_dispersion": {
+   "n": 7,
+   "min": 4755.4,
+   "median": 9943.4,
+   "max": 9990.9,
+   "max_over_min": 2.100958909870884,
+   "p90_over_p10": 1.8354894811318847
+  },
+  "open_heat_pct_at_fill": [
+   0.0,
+   1.955,
+   3.193,
+   4.23,
+   4.273,
+   5.406,
+   5.508,
+   7.183,
+   6.597,
+   7.878
+  ],
+  "stop_source": {
+   "stop_last_seen": 5,
+   "record_rule": 5
+  },
+  "band_source": {
+   "fallback_20": 10
+  },
+  "gap3x_x_budget_max": 2.997,
+  "circuit_x_budget_max": 9.341,
+  "actual_vs_shadow_shares": [
+   [
+    "DELHIVERY:2026-07-06",
+    391.43,
+    200
+   ],
+   [
+    "INDUSINDBK:2026-07-06",
+    206.61,
+    166
+   ],
+   [
+    "NESTLEIND:2026-07-06",
+    137.92,
+    132
+   ],
+   [
+    "HEG:2026-07-28",
+    305.93,
+    153
+   ],
+   [
+    "CHOLAFIN:2026-09-14",
+    111.34,
+    98
+   ],
+   [
+    "CHOLAFIN:2026-09-15",
+    112.01,
+    58
+   ],
+   [
+    "APLAPOLLO:2026-09-21",
+    91.58,
+    26
+   ],
+   [
+    "POWERINDIA:2026-09-21",
+    6.32,
+    0
+   ],
+   [
+    "OBEROIRLTY:2026-09-28",
+    107.89,
+    0
+   ],
+   [
+    "IIFL:2026-10-12",
+    320.57,
+    0
+   ]
+  ]
  },
- "n_zero_size": 27,
- "risk_dispersion_live_filled": {
-  "n": 39,
-  "min": 4327.45,
-  "median": 12640.49,
-  "max": 20000.0,
-  "max_over_min": 4.621659406810015,
-  "p90_over_p10": 2.987364348269154
+ "live": {
+  "risk_dispersion_filled": {
+   "n": 39,
+   "min": 4327.45,
+   "median": 12640.49,
+   "max": 20000.0,
+   "max_over_min": 4.621659406810015,
+   "p90_over_p10": 2.987364348269154
+  },
+  "risk_dispersion_hybrid_filled": {
+   "n": 39,
+   "min": 8439.15331707303,
+   "median": 14756.187234208486,
+   "max": 25253.07783924856,
+   "max_over_min": 2.992371022358335,
+   "p90_over_p10": 1.8378767286730304
+  }
  },
- "risk_dispersion_shadow_filled": {
-  "n": 18,
-  "min": 7.78,
-  "median": 9515.654999999999,
-  "max": 9999.7,
-  "max_over_min": 1285.3084832904885,
-  "p90_over_p10": 225.93670542460296
- },
- "risk_dispersion_shadow_all": {
-  "n": 24,
-  "min": 7.78,
-  "median": 9858.735,
-  "max": 9999.7,
-  "max_over_min": 1285.3084832904885,
-  "p90_over_p10": 183.8680974819614
- },
- "risk_dispersion_shadow_not_heat_bound": {
-  "n": 16,
-  "min": 8990.61,
-  "median": 9956.585,
-  "max": 9999.7,
-  "max_over_min": 1.1122382129799868,
-  "p90_over_p10": 1.0878544277817157
- },
- "risk_dispersion_live_all_cards": {
-  "n": 39,
-  "min": 4327.45,
-  "median": 12640.49,
-  "max": 20000.0,
-  "max_over_min": 4.621659406810015,
-  "p90_over_p10": 2.987364348269154
- },
- "risk_dispersion_live_hybrid_filled": {
-  "n": 39,
-  "min": 8439.15331707303,
-  "median": 14756.187234208486,
-  "max": 25253.07783924856,
-  "max_over_min": 2.992371022358335,
-  "p90_over_p10": 1.8378767286730304
- },
- "size_live_filled_median_inr": 200000.0,
- "size_shadow_filled_median_inr": 0.0,
- "gap3x_x_budget_max": 3.0,
- "worst_loss_x_budget_max": 9.706319999999998,
- "worst_loss_x_budget_median": 0.0,
  "notes": {
   "hybrid floor binds: stop distance < 1 ATR": 29,
-  "circuit band assumed 20%": 51,
+  "circuit band assumed 20%": 49,
   "ATR13 unavailable: R unit = stop distance": 1,
   "liquidity unknown: liquidity cap not applied": 1
  },

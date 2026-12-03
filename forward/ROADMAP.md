@@ -34,7 +34,7 @@ changes without the owner's named go-ahead.
 
 | # | component | status | PRs / notes |
 |---|---|---|---|
-| 1 | **Sizing engine (SYS-04)**: hybrid-R unit, 1% risk budget, 20% notional, 2% liquidity, 6% heat; gap stress report-only | **IN REVIEW (shadow)**, PR on `feat/sizing-engine-shadow`, not merged: owner approves | `nq/risk/sizing.py`; shadow_* fields on every issued call, owner-only; 51 calls backfilled; the 26-week L4 shadow clock starts at the first scan after merge |
+| 1 | **Sizing engine (SYS-04)**: hybrid-R unit, 1% risk budget, 20% notional, 2% liquidity, 6% heat; gap stress report-only | **SHADOW, live from merge.** **SYS-04 L4 26-week shadow clock started 2026-12-03** (merge of #261); first scan carrying the fields 2026-12-05; earliest L4 read 2027-06-02 | `nq/risk/sizing.py`; owner-only `standalone_size_*` (per call, heat OFF) and `book_size_fills` (Rs 10L book, heat ON against its actual open positions); gap stress on the stock's recorded price band, 20% fallback flagged; `diagnostics/research/2026-12_sizing_shadow.md` |
 | 2 | Daily end-of-day risk scan | TODO | |
 | 3 | Core allocator paper book (RP-20) | TODO | waits for RP-20 / RP-26 at the January review |
 | 4 | Formula library + point-in-time store | TODO | |

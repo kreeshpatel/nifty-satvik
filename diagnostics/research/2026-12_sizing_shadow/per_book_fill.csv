@@ -1,0 +1,11 @@
+trade_id,date,shares,inr,risk_inr,binding_cap,open_heat_pct,n_open,actual_shares,stop_source,gap3x_x_budget,circuit_x_budget,band_pct,band_source,joined_call
+DELHIVERY:2026-07-06,2026-07-06,200,102190.0,9990.0,risk_budget,0.0,0,391.43,stop_last_seen,2.997,4.987,20.0,fallback_20,
+INDUSINDBK:2026-07-06,2026-07-06,166,160688.0,9943.4,risk_budget,1.955,1,206.61,stop_last_seen,2.983,7.842,20.0,fallback_20,
+NESTLEIND:2026-07-06,2026-07-06,132,191417.16,9931.68,risk_budget,3.193,2,137.92,stop_last_seen,2.98,9.341,20.0,fallback_20,
+HEG:2026-07-28,2026-07-28,153,99909.0,9990.9,risk_budget,4.23,3,305.93,record_rule,2.997,4.876,20.0,fallback_20,HEG:2026-07-24
+CHOLAFIN:2026-09-14,2026-09-14,98,180898.2,9971.02,risk_budget,4.273,3,111.34,record_rule,2.991,8.828,20.0,fallback_20,CHOLAFIN:2026-09-11
+CHOLAFIN:2026-09-15,2026-09-15,58,106418.4,5901.21,heat,5.406,4,112.01,record_rule,1.77,5.193,20.0,fallback_20,CHOLAFIN:2026-09-11
+APLAPOLLO:2026-09-21,2026-09-21,26,57829.2,4755.4,heat,5.508,4,91.58,stop_last_seen,1.427,2.822,20.0,fallback_20,
+POWERINDIA:2026-09-21,2026-09-21,0,0.0,0.0,heat,7.183,5,6.32,record_rule,0.0,0.0,20.0,fallback_20,POWERINDIA:2026-09-18
+OBEROIRLTY:2026-09-28,2026-09-28,0,0.0,0.0,heat,6.597,4,107.89,record_rule,0.0,0.0,20.0,fallback_20,OBEROIRLTY:2026-09-25
+IIFL:2026-10-12,2026-10-12,0,0.0,0.0,heat,7.878,5,320.57,stop_last_seen,0.0,0.0,20.0,fallback_20,

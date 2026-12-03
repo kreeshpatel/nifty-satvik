@@ -476,10 +476,12 @@ def build_record(snapshots, ledger, as_of, prior_rows=None, bench_6040=None, tra
     tr_by_id = {t["trade_id"]: t for t in (tranches or {}).get("trades") or []}
     acct = CM.apply_accounting(rows, tr_by_id, CM.load_statutory(), kw.get("dividends") or {}, tri, as_of)
     CM.apply_hybrid(rows, _atr13_by_id(rows, panel, prior_rows))
-    # SHADOW sizing (SYS-04 Build 1, owner 2026-12-03): owner-only shadow_* fields, never read by the engine.
+    # SHADOW sizing (SYS-04 Build 1, owner 2026-12-03): owner-only standalone_size_* / book_size_* fields, never read by the engine.
     # Without price data the prior record's shadow fields are carried, never recomputed blind.
     if ohlcv is not None:
-        SS.apply_shadow_sizing(rows, ohlcv, prior_rows)
+        from nq.data.surveillance import load_record as _load_surv
+        SS.apply_shadow_sizing(rows, ohlcv, prior_rows, bands=_load_surv(),
+                               book_trades=kw.get("paper_trades"))
     else:
         old = {r["id"]: r for r in prior_rows or []}
         for r in rows:
