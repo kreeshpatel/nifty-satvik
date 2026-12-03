@@ -89,6 +89,14 @@ P2_EXIT = dict(no_time_cap=True, wk20_trail_pct=0.04, blowoff_arm_r=2.5)
 # Return-neutral, NOT certified: no DSR gate passes a +0.05 in-sample delta at cumulative trial 122.
 # backtest() DEFAULTS stay OFF so the frozen 0094 research run is byte-identical (1.132/255).
 LIVE_DISCIPLINE = dict(ext_cap=0.20, max_risk_pct=0.10, max_notional_pct=0.20)
+# NO FILL AT OR BELOW THE STOP (prod-fix, owner 2026-12-03; diagnostics/research/2026-12_fill_vs_stop.md). The
+# engine fills on any open strictly inside (band low, band high), but the card's stop is max(band low, entry x 0.90),
+# so the band low can sit under the printed stop (J&K Bank: 145.25 < 149.75). An open between them buys a position
+# that starts already stopped out. Every book the cron builds refuses such an open ("Not filled: open at or below
+# stop"); the order stays live for the rest of the window. Impact at adoption: the live record has 0 such fills of 39
+# (unchanged); the live-config uncapped backtest 2017-24 has 4 of 655. backtest() DEFAULT stays OFF, so the frozen
+# 0094 run and the lab are byte-identical.
+LIVE_FILL_GUARD = dict(no_fill_at_or_below_stop=True)
 # LIVE STALENESS GUARD (constitution bug B-1, fixed 2026-07-29). Before this, a held name that
 # stopped printing bars (suspension / delisting-in-progress) was skipped by the exit loop FOREVER
 # and carried in NAV at its ENTRY price — an unmanageable position and a silently flattered NAV
@@ -1748,7 +1756,7 @@ def main(argv=None) -> int:
     plog: list = []
     elog: list = []
     out_paper = R94.backtest(P, mem, ledger=led_paper, start=args.start, return_state=True, a_grade=a_set,
-                             **LIVE_DISCIPLINE, **LIVE_EXIT, **LIVE_STALENESS, demerger_events=ca_events,
+                             **LIVE_DISCIPLINE, **LIVE_EXIT, **LIVE_STALENESS, **LIVE_FILL_GUARD, demerger_events=ca_events,
                              **ca_hold, position_log=plog, event_log=elog)
     # ── UNCAPPED signal ledger — every A signal tracked (cash never runs out), so a name is followed
     #    week to week regardless of what ₹10L could afford. This drives the SIGNALS page.
@@ -1757,7 +1765,7 @@ def main(argv=None) -> int:
     # results/call_tranches.json. OBSERVATION ONLY — appended to a list the engine never reads back.
     elog_all: list = []
     out_all = R94.backtest(P, mem, ledger=led_all, start=args.start, return_state=True, uncapped=True,
-                           a_grade=a_set, **LIVE_DISCIPLINE, **LIVE_EXIT, **LIVE_STALENESS,
+                           a_grade=a_set, **LIVE_DISCIPLINE, **LIVE_EXIT, **LIVE_STALENESS, **LIVE_FILL_GUARD,
                            demerger_events=ca_events, **ca_hold, event_log=elog_all, log_fills=True)
     # ── base-swing WATCHED arm (forward/prereg_swing.md §2) — ALL grades (no a_grade filter), same
     #    ₹10L cash gate and the same LIVE_* discipline as the traded book. Logged, NEVER traded and
@@ -1774,7 +1782,7 @@ def main(argv=None) -> int:
     #    so every week unlogged is a week of the comparison permanently lost.
     led_base: list = []
     out_base = R94.backtest(P, mem, ledger=led_base, start=args.start, return_state=True,
-                            **LIVE_DISCIPLINE, **LIVE_EXIT, **LIVE_STALENESS, demerger_events=ca_events,
+                            **LIVE_DISCIPLINE, **LIVE_EXIT, **LIVE_STALENESS, **LIVE_FILL_GUARD, demerger_events=ca_events,
                             **ca_hold)
     # data's last date = the "as of" the book is current to
     last = max((pd.Timestamp(s["dates"][-1]) for s in P.values()), default=pd.Timestamp(args.start))
@@ -1851,10 +1859,10 @@ def main(argv=None) -> int:
     # SHADOW EXIT — the same two books under the shadow rule; written to its own file, never to a card.
     led_sh_all: list = []
     out_sh_all = R94.backtest(P, mem, ledger=led_sh_all, start=args.start, return_state=True, uncapped=True,
-                              a_grade=a_set, **LIVE_DISCIPLINE, **_shadow_exit_kwargs(), **LIVE_STALENESS,
+                              a_grade=a_set, **LIVE_DISCIPLINE, **_shadow_exit_kwargs(), **LIVE_STALENESS, **LIVE_FILL_GUARD,
                               demerger_events=ca_events, **ca_hold)
     out_sh_paper = R94.backtest(P, mem, ledger=[], start=args.start, return_state=True, a_grade=a_set,
-                                **LIVE_DISCIPLINE, **_shadow_exit_kwargs(), **LIVE_STALENESS,
+                                **LIVE_DISCIPLINE, **_shadow_exit_kwargs(), **LIVE_STALENESS, **LIVE_FILL_GUARD,
                                 demerger_events=ca_events, **ca_hold)
     (sd / "shadow_exit_forward.json").write_text(
         json.dumps(_shadow_exit_record(P, (out_all, led_all), (out_sh_all, led_sh_all), out_paper, out_sh_paper,
