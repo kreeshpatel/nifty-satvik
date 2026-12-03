@@ -1,0 +1,75 @@
+{
+  "last_bar": "2024-06-28",
+  "window_start": "2019-01-01",
+  "anchor_engine_guard_off": {
+    "trades": 77,
+    "closed": 67,
+    "open_at_cut": 10,
+    "mean_R": 1.2891428571428571,
+    "mean_hybrid_R": 1.0134592954018429,
+    "atr_missing": 0,
+    "A_closed_only": {
+      "after_tax_cagr_pct": 17.695171469489644,
+      "weekly_p95_b8": 45.561126708984375,
+      "avg_hold_days": 162.88059701492537,
+      "st_share": 0.38364159619120713
+    },
+    "B_all_rows": {
+      "after_tax_cagr_pct": 18.280925288563353,
+      "weekly_p95_b8": 45.561126708984375,
+      "avg_hold_days": 183.63636363636363,
+      "st_share": 0.37277182439315304
+    },
+    "pretax_cagr_pct": 20.467342852524915,
+    "nav_first": "2019-01-01",
+    "nav_last": "2024-06-28",
+    "target": 18.28
+  },
+  "engine": {
+    "trades": 80,
+    "closed": 69,
+    "open_at_cut": 11,
+    "mean_R": 1.2076625,
+    "mean_hybrid_R": 1.1072765278896846,
+    "atr_missing": 0,
+    "A_closed_only": {
+      "after_tax_cagr_pct": 19.78312680183787,
+      "weekly_p95_b8": 44.90636444091797,
+      "avg_hold_days": 192.231884057971,
+      "st_share": 0.540786610438586
+    },
+    "B_all_rows": {
+      "after_tax_cagr_pct": 20.087608975190708,
+      "weekly_p95_b8": 44.90636444091797,
+      "avg_hold_days": 201.9625,
+      "st_share": 0.5787793039088007
+    },
+    "pretax_cagr_pct": 23.023330928733877,
+    "nav_first": "2019-01-01",
+    "nav_last": "2024-06-28"
+  },
+  "card": {
+    "trades": 87,
+    "closed": 77,
+    "open_at_cut": 10,
+    "mean_R": 4.046367816091955,
+    "mean_hybrid_R": 0.9014066229711315,
+    "atr_missing": 0,
+    "A_closed_only": {
+      "after_tax_cagr_pct": 17.333453490947793,
+      "weekly_p95_b8": 42.08784103393555,
+      "avg_hold_days": 149.72727272727272,
+      "st_share": 0.5286547930120036
+    },
+    "B_all_rows": {
+      "after_tax_cagr_pct": 18.0216582883024,
+      "weekly_p95_b8": 42.08784103393555,
+      "avg_hold_days": 177.77011494252875,
+      "st_share": 0.4361848891344995
+    },
+    "pretax_cagr_pct": 20.227475575847677,
+    "nav_first": "2019-01-01",
+    "nav_last": "2024-06-28"
+  },
+  "seconds": 39.5
+}
