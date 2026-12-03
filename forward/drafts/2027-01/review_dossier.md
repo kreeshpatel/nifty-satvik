@@ -175,7 +175,8 @@ of 2026-12-03.
 - **Evidence.**
   - The pre-trade refusals (GSM any stage, long-term ASM stage II or higher, trade-to-trade, upper-limit lock) are live
     on the swing book (PR #238; `tests/test_pretrade_refusal.py`).
-  - `forward/ROADMAP.md` dates them **effective 2026-12-07**. Your note said 12-05; the repo's date is 12-07.
+  - Dating (owner, 2026-12-03): **approved to apply from the 2026-12-05 scan; the first fill session affected is
+    2026-12-07** (`forward/ROADMAP.md`, "effective 2026-12-07").
   - There is no pledge feed yet.
 - **What to write:** "RP-25: GSM/ASM vetoes on every sleeve; pledge veto when the feed exists".
 
