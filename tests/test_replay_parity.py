@@ -26,7 +26,7 @@ NON_ENGINE = {"start", "uncapped"}     # reporting window / mode, not part of th
 
 
 def _cron_union() -> dict:
-    return {**C.LIVE_DISCIPLINE, **C.LIVE_EXIT, **C.LIVE_STALENESS}
+    return {**C.LIVE_DISCIPLINE, **C.LIVE_EXIT, **C.LIVE_STALENESS, **C.LIVE_FILL_GUARD}
 
 
 def test_lab_default_engine_kwargs_equal_the_cron_live_blocks_key_by_key():
@@ -58,7 +58,8 @@ def fixture_books():
         nav = pd.Series(out["curve"], dtype=float)
         return pd.DataFrame(led), nav
 
-    cron_kw = dict(start=L.DEFAULT_CONFIG["start"], **C.LIVE_DISCIPLINE, **C.LIVE_EXIT, **C.LIVE_STALENESS)
+    cron_kw = dict(start=L.DEFAULT_CONFIG["start"], **C.LIVE_DISCIPLINE, **C.LIVE_EXIT, **C.LIVE_STALENESS,
+                   **C.LIVE_FILL_GUARD)
     return run(cron_kw), run(L.engine_kwargs(L.DEFAULT_CONFIG))
 
 

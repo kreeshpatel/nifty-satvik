@@ -45,7 +45,15 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "max_notional_pct": 0.20, "max_risk_pct": 0.10, "exit": "live", "start": MIN_START,
     "pit_membership": True,
     "min_rr_at_fill": None, "whole_shares": False,       # gated research levers, OFF = the live book
+    # FILL GUARD VERSION (owner 2026-12-03, #253 then this key): "guard_v1" = the live book's no-fill-at-or-below-the-
+    # card-stop guard (`no_fill_at_or_below_stop=True`, LIVE_FILL_GUARD in the cron). None = the PRE-GUARD book, and
+    # None is left out of the config hash, so {"fill_guard": None, ...} hashes to exactly the key every result
+    # committed before 2026-12-03 was cached and ledgered under: those results reproduce byte-for-byte and are never
+    # overwritten. The default is the live book, so {} now hashes to a NEW key.
+    "fill_guard": "guard_v1",
 }
+FILL_GUARDS = {None: {}, "guard_v1": {"no_fill_at_or_below_stop": True}}
+PRE_GUARD = {"fill_guard": None}   # pass with any config to replay a result committed before 2026-12-03
 # Engine levers that default OFF. At their default they are left out of the config hash (so the hash of every
 # pre-existing config, and the lab cache + multiplicity ledger keyed by it, is unchanged) and out of
 # `engine_kwargs` (so the live-parity key set is unchanged); a non-default value joins both, and the run
@@ -88,6 +96,8 @@ def normalize_config(config: Mapping[str, Any] | None = None) -> dict[str, Any]:
         raise ValueError(f"start must be in [{MIN_START}, {CUT}): earlier bars are warm-up only")
     for k in ("ext_cap", "max_notional_pct", "max_risk_pct"):
         c[k] = None if c[k] is None else float(c[k])
+    if c["fill_guard"] not in FILL_GUARDS:
+        raise ValueError(f"fill_guard must be one of {sorted(map(str, FILL_GUARDS))}, got {c['fill_guard']!r}")
     for k in ("grade_gate", "uncapped", "pit_membership", "whole_shares"):
         c[k] = bool(c[k])
     if c["min_rr_at_fill"] is not None:
@@ -101,6 +111,8 @@ def config_hash(config: Mapping[str, Any] | None = None) -> str:
     """sha256 of the canonical (normalised, sorted-key, compact) config JSON."""
     c = normalize_config(config)
     c = {k: v for k, v in c.items() if not (k in LEVER_DEFAULTS and v == LEVER_DEFAULTS[k])}
+    if c.get("fill_guard") is None:
+        c.pop("fill_guard", None)          # the pre-guard book keeps its pre-2026-12-03 key
     blob = json.dumps(c, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()
 
@@ -198,7 +210,7 @@ def engine_kwargs(config: Mapping[str, Any] | None = None) -> dict[str, Any]:
     """The pure-config kwargs `replay` hands ``R94.backtest`` (no data, no logs, no ``a_grade``).
 
     = LIVE_DISCIPLINE with the lab's three overrides, LIVE_EXIT (or ``{}`` when ``exit == "base"``),
-    LIVE_STALENESS, plus ``start`` and ``uncapped`` (and ``min_rr_at_fill`` / ``whole_shares`` only when set
+    LIVE_STALENESS, the fill guard of ``fill_guard`` (LIVE_FILL_GUARD for "guard_v1", nothing for None), plus ``start`` and ``uncapped`` (and ``min_rr_at_fill`` / ``whole_shares`` only when set
     away from their OFF default). Factored out so that the lab default can be held
     key-by-key to the live cron's LIVE_* blocks (tests/test_replay_parity.py).
     """
@@ -208,8 +220,8 @@ def engine_kwargs(config: Mapping[str, Any] | None = None) -> dict[str, Any]:
                   "max_notional_pct": cfg["max_notional_pct"], "max_risk_pct": cfg["max_risk_pct"]}
     exit_cfg = live["LIVE_EXIT"] if cfg["exit"] == "live" else {}
     levers = {k: cfg[k] for k in LEVER_DEFAULTS if cfg[k] != LEVER_DEFAULTS[k]}
-    return {**discipline, **exit_cfg, **live["LIVE_STALENESS"], "start": cfg["start"],
-            "uncapped": cfg["uncapped"], **levers}
+    return {**discipline, **exit_cfg, **live["LIVE_STALENESS"], **FILL_GUARDS[cfg["fill_guard"]],
+            "start": cfg["start"], "uncapped": cfg["uncapped"], **levers}
 
 
 def _manifest(cfg: Mapping[str, Any], last_bar: str | None) -> dict[str, Any]:
