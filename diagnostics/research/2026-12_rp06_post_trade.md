@@ -109,3 +109,41 @@ A fresh `blind-replica` got this METHOD doc and the raw files only. [measured, `
 - **The card's printed buy zone vs the record's fill band.** The card prints entry..high; the record fills anywhere in
   low..high. Choose which is the rule and make the two agree. This is a product change, and a live-behaviour
   question if the record's fill band moves.
+
+## 6. Addendum (2026-12-03) — open calls marked at the last close; an all-calls summary
+
+Method, committed before compute: [`2026-12_rp06_addendum_METHOD.md`](2026-12_rp06_addendum_METHOD.md) (`4864d66`).
+Record: `2026-12_rp06_post_trade/rp06_addendum.json`, with `per_call_open.csv` and `per_call_all.csv`.
+
+**The record is not loser-only once the open calls are in** [measured]:
+
+| set | n | mean designed R | mean hybrid R | mean excess R vs Midcap 150 | share R > 0 |
+|---|---|---|---|---|---|
+| closed only | 22 | −1.38 | **−0.97** | −0.36 | 5% |
+| open, marked 2026-11-27 | 17 | +0.65 | +0.46 | +0.69 | 76% |
+| **all calls** | 39 | **−0.50** | **−0.35** | **+0.10** | 36% |
+| all calls, excluding the 2 flagged artifacts | 37 | −0.33 | −0.18 | +0.30 | 38% |
+
+**Flagged as artifacts in the table** [measured from the price cache]:
+- **MANAPPURAM** (closed): fill and exit are both exactly 1.00339× the cached open, a later vendor back-adjustment.
+- **TECHM** (open): corporate action pending; the vendor's bonus adjustment halves the cached price, so its −6.2R is
+  an artifact (+0.5R on the cache's own basis, per the replica).
+
+**Other measures:**
+- **All-calls 2×2** (open: good process = score ≥ 3 of 4; outcome = marked R > 0): good / good **13**, good / bad
+  **23**, bad / good **1**, bad / bad **2**. Both bad-process / bad-outcome calls are the flagged artifacts.
+- Open calls' process score so far: **3.53 of 4**. Most misses are the printed-zone point (#251 resolves it).
+- **The stock-specific share** over losing closed calls is **−14.6% with USHAMART** and **+2.5% without it**: about
+  zero either way.
+
+**Replica of the addendum** (rule 3) [measured, `replica_addendum/replica_results.json`]:
+
+| number | original | replica |
+|---|---|---|
+| open calls | 17 | 17 |
+| all-calls mean designed / hybrid / excess R | −0.498 / −0.351 / +0.099 | −0.498 / −0.351 / +0.099 |
+| all-calls 2×2 | 13 / 23 / 1 / 2 | 13 / 23 / 1 / 2 |
+| stock share with / without USHAMART | −14.6% / +2.5% | −14.6% / +2.5% |
+
+**Identical.** One open choice: excess R for the five calls entered after the TRI's last date (2026-11-13). The index
+is held flat there; leaving those calls blank gives an all-calls excess R of +0.144 (n = 34) instead of +0.099.

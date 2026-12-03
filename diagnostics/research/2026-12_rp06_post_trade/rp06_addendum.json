@@ -1,0 +1,51 @@
+{
+ "closed_only": {
+  "n": 22,
+  "mean_R": -1.384090909090909,
+  "mean_hybrid_R": -0.9736293239243398,
+  "mean_excess_R": -0.3554105068478946,
+  "share_R_positive": 0.045454545454545456
+ },
+ "open_only": {
+  "n": 17,
+  "mean_R": 0.6486553472553394,
+  "mean_hybrid_R": 0.45513537792104447,
+  "mean_excess_R": 0.6871639458590376,
+  "share_R_positive": 0.7647058823529411
+ },
+ "all_calls": {
+  "n": 39,
+  "mean_R": -0.49802202811946744,
+  "mean_hybrid_R": -0.3508344538891722,
+  "mean_excess_R": 0.0990450238192297,
+  "share_R_positive": 0.358974358974359
+ },
+ "all_calls_excluding_flagged": {
+  "n": 37,
+  "mean_R": -0.32543269168552164,
+  "mean_hybrid_R": -0.18243044957792484,
+  "mean_excess_R": 0.29843105284142085,
+  "share_R_positive": 0.3783783783783784
+ },
+ "flagged": [
+  {
+   "ticker": "MANAPPURAM",
+   "state": "closed",
+   "flag": "vendor-adjustment artifact (fill and exit 1.00339 x cached open)"
+  },
+  {
+   "ticker": "TECHM",
+   "state": "open",
+   "flag": "corporate action pending: vendor bonus adjustment in the price cache (R is an artifact)"
+  }
+ ],
+ "two_by_two_all_calls": {
+  "good_process|good_outcome": 13,
+  "good_process|bad_outcome": 23,
+  "bad_process|good_outcome": 1,
+  "bad_process|bad_outcome": 2
+ },
+ "stock_share_losing_closed_with_USHAMART": -0.14621253276582102,
+ "stock_share_losing_closed_without_USHAMART": 0.02491625951001508,
+ "open_process_score_mean_of4": 3.5294117647058822
+}

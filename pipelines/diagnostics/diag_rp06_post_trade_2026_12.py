@@ -95,6 +95,84 @@ def grade(r: dict, px: dict, tri: pd.Series, cl, pxo: "F.Px") -> dict:
             "excess_R": R - mret * lev if mret == mret else None, "tier": tier}
 
 
+def grade_open(r: dict, px: dict, tri: pd.Series, cl, pxo) -> dict:
+    """ADDENDUM: an open call marked at the last close; process so far out of 4 (exit not yet applicable)."""
+    t = r["ticker"]
+    df = px.get(t)
+    fill, stop0 = float(r["fill_price"]), float(r["stop0"])
+    ed = pd.Timestamp(r["entry_date"])
+    last_d = df.index[-1] if df is not None else None
+    last = float(df["Close"].iloc[-1]) if df is not None else float("nan")
+    lo = r.get("buy_zone_low") if r.get("buy_zone_low") is not None else r["band_low"]
+    hi = r.get("buy_zone_high") if r.get("buy_zone_high") is not None else r["band_high"]
+    rps = fill - stop0
+    rule_inr = min(RISK * BOOK / rps * fill, CAP * BOOK) if rps > 0 else CAP * BOOK
+    p = {"in_zone": int(lo - 1e-9 <= fill <= hi + 1e-9), "size_rule": int(abs(float(r["size_inr"]) / rule_inr - 1) <= 0.01),
+         "stop_level": int(abs(stop0 / float(r["stop"]) - 1) <= 0.005)}
+    opn_e, adv = None, None
+    if df is not None:
+        o = df["Open"]
+        opn_e = float(o[o.index >= ed].iloc[0]) if (o.index >= ed).any() else None
+        pre = df[df.index < ed].tail(20)
+        adv = float((pre["Close"] * pre["Volume"]).mean()) if "Volume" in pre and len(pre) else None
+    tier = "large" if adv and adv > 1e9 else ("mid" if adv and adv > 1e8 else "small")
+    p["slippage_band"] = int(opn_e is not None and abs(fill / opn_e - 1) <= TIER[tier])
+    R = (last - fill) / rps if rps > 0 else float("nan")
+    beta = F.beta_at(df["Close"], tri, ed) if df is not None else float("nan")
+    d_pre = df.index[df.index < ed][-1] if df is not None and (df.index < ed).any() else ed
+    mret = F.tri_ret(tri, d_pre, last_d) if last_d is not None else float("nan")
+    cret = F.peer_ret(pxo, F.cluster_peers(cl, t, ed), d_pre, last_d) if last_d is not None else float("nan")
+    lev = fill / rps if rps > 0 else float("nan")
+    r_mkt = beta * mret * lev if beta == beta and mret == mret else float("nan")
+    r_clu = (cret - mret) * lev if cret == cret and mret == mret else float("nan")
+    card = float(r["card_entry"])
+    r_slip = -(fill - card) / (card - stop0) if card > stop0 else 0.0
+    atr = None
+    if df is not None:
+        s_ = {"dates": df.index, "h": df["High"].to_numpy(float), "l": df["Low"].to_numpy(float), "c": df["Close"].to_numpy(float)}
+        a_ = Z.weekly_atr13(s_)
+        i = int(df.index.searchsorted(ed))
+        atr = float(a_[i]) if i < len(a_) and a_[i] == a_[i] else None
+    u = max(rps, atr or 0.0)
+    score = sum(p.values())
+    return {"id": r["id"], "ticker": t, "entry_date": str(ed.date()), "mark_date": str(last_d.date()) if last_d is not None else None,
+            "state": "open", **{f"p_{k}": v for k, v in p.items()}, "process_score_so_far_of4": score, "good_process": score >= 3,
+            "R": R, "r_now": r.get("r_now"), "good_outcome": R > 0, "R_market": r_mkt, "R_cluster": r_clu,
+            "R_stock": R - np.nan_to_num(r_mkt) - np.nan_to_num(r_clu) - r_slip, "R_gap": 0.0, "R_slippage": r_slip,
+            "hybrid_R": R * rps / u if u > 0 else None, "excess_R": R - mret * lev if mret == mret else None,
+            "book_10l_held": bool(r.get("book_10l_held")),
+            "flag": ("corporate action pending: vendor bonus adjustment in the price cache (R is an artifact)"
+                     if r.get("corporate_action_pending") else None)}
+
+
+def addendum(ic, px, tri, cl, pxo, g_closed: pd.DataFrame) -> dict:
+    op = pd.DataFrame([grade_open(r, px, tri, cl, pxo) for r in ic["rows"] if r["state"] == "FILLED"])
+    gc = g_closed.copy()
+    gc["state"] = "closed"
+    gc["flag"] = np.where(gc.ticker == "MANAPPURAM", "vendor-adjustment artifact (fill and exit 1.00339 x cached open)", None)
+    allc = pd.concat([gc, op], ignore_index=True, sort=False)
+
+    def summ(d):
+        return {"n": int(len(d)), "mean_R": float(d.R.mean()), "mean_hybrid_R": float(pd.to_numeric(d.hybrid_R).mean()),
+                "mean_excess_R": float(pd.to_numeric(d.excess_R).mean()), "share_R_positive": float((d.R > 0).mean())}
+    two = {f"{'good' if gp else 'bad'}_process|{'good' if go else 'bad'}_outcome": int(((allc.good_process == gp) & (allc.good_outcome == go)).sum())
+           for gp in (True, False) for go in (True, False)}
+    los = gc[gc.R < 0]
+    st_with = float(np.nansum(los.R_stock) / los.R.sum())
+    l2 = los[los.ticker != "USHAMART"]
+    st_without = float(np.nansum(l2.R_stock) / l2.R.sum())
+    clean = allc[allc.flag.isna()]
+    out = {"closed_only": summ(gc), "open_only": summ(op), "all_calls": summ(allc), "all_calls_excluding_flagged": summ(clean),
+           "flagged": allc.loc[allc.flag.notna(), ["ticker", "state", "flag"]].to_dict("records"), "two_by_two_all_calls": two,
+           "stock_share_losing_closed_with_USHAMART": st_with, "stock_share_losing_closed_without_USHAMART": st_without,
+           "open_process_score_mean_of4": float(op.process_score_so_far_of4.mean()) if len(op) else None}
+    op.to_csv(OUT / "per_call_open.csv", index=False)
+    allc.to_csv(OUT / "per_call_all.csv", index=False)
+    (OUT / "rp06_addendum.json").write_text(json.dumps(out, indent=1, default=str), encoding="utf-8")
+    print(json.dumps(out, indent=1, default=str))
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--live-ohlcv", required=True)
@@ -123,6 +201,7 @@ def main() -> int:
     g.to_csv(OUT / "per_call.csv", index=False)
     (OUT / "rp06.json").write_text(json.dumps(out, indent=1, default=str), encoding="utf-8")
     print(json.dumps({k: out[k] for k in ("n_closed", "two_by_two", "avg_process_score", "points_pass_rate", "loss_share_over_losing_calls", "mean_R", "mean_hybrid_R", "mean_excess_R")}, indent=1))
+    addendum(ic, px, tri, cl, pxo, g)
     return 0
 
 
