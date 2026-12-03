@@ -26,6 +26,8 @@ INDICES = {  # slug: (API name, factsheet file)
     "quality_low_volatility30": ("NIFTY QUALITY LOW-VOLATILITY 30", "Factsheet_NIFTY_Quality_Low-Volatility_30.pdf"),
     "alpha_quality_low_volatility30": ("NIFTY ALPHA QUALITY LOW-VOLATILITY 30", "Factsheet_NIFTY_Alpha_Quality_Low-Volatility_30.pdf"),
     "midcap150": ("NIFTY MIDCAP 150", "ind_Nifty_Midcap_150.pdf"),
+    "nifty500": ("NIFTY 500", "ind_nifty_500.pdf"),            # RP-02b (2026-12-02)
+    "nifty50": ("NIFTY 50", "ind_nifty50.pdf"),
 }
 H = {"User-Agent": "Mozilla/5.0 (research script)", "Accept": "application/json, text/javascript, */*; q=0.01",
      "Content-Type": "application/json; charset=utf-8", "X-Requested-With": "XMLHttpRequest",
@@ -62,7 +64,10 @@ def main() -> int:
     FS.mkdir(parents=True, exist_ok=True)
     ses = requests.Session()
     ses.get("https://www.niftyindices.com/reports/historical-data", headers=H, timeout=30)
+    only = set(__import__('sys').argv[1:])
     for slug, (name, fs) in INDICES.items():
+        if only and slug not in only:
+            continue
         s = fetch(ses, name)
         pd.DataFrame({"date": s.index.strftime("%Y-%m-%d"), "tri": s.values}).to_csv(OUT / f"{slug}.csv", index=False)
         print(slug, len(s), s.index.min().date(), s.index.max().date(), flush=True)

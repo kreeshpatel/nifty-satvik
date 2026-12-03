@@ -1,0 +1,403 @@
+{
+ "window": [
+  "2006-04-14",
+  "2026-11-27"
+ ],
+ "weeks": 1075,
+ "n_distinct_cells": 360,
+ "n_table_entries": 420,
+ "seeds": [
+  20261202,
+  20261203,
+  20261204,
+  20261205,
+  20261206
+ ],
+ "block": 26,
+ "td_feed": {
+  "midcap150_momentum50": -0.006561242423361424,
+  "midcap150_quality50": -0.0030145305213535867,
+  "low_volatility50": -0.006363533870050286,
+  "alpha_low_volatility30": -0.006710087545298227,
+  "quality_low_volatility30": -0.006363533870050286,
+  "alpha_quality_low_volatility30": -0.006363533870050286,
+  "midcap150": -0.0047448053119101274,
+  "nifty500": -0.0031977295514094006,
+  "nifty50": -0.0035919248089032463
+ },
+ "alt_leg_td": {
+  "midcap150": {
+   "td_funds": {
+    "147622": -0.002790883697440849,
+    "148726": -0.005504097804047703,
+    "148807": -0.003985512819772552,
+    "149389": -0.00575081317665771
+   },
+   "td_median": -0.0047448053119101274
+  },
+  "nifty500": {
+   "td_funds": {
+    "147625": -0.0044395938662893375,
+    "152731": -0.0019558652365294638
+   },
+   "td_median": -0.0031977295514094006
+  },
+  "nifty50": {
+   "td_funds": {
+    "120716": -0.003770778303389344,
+    "119063": -0.0034130713144171487
+   },
+   "td_median": -0.0035919248089032463
+  }
+ },
+ "frontier": {
+  "25.0": {
+   "overall": {
+    "cagr_min": 11.653828901906781,
+    "cagr_median": 11.653828901906781,
+    "cagr_max": 11.71822543829899,
+    "attaining_cells": [
+     [
+      0.4,
+      0.75,
+      "mom50+alpha_quality_low_volatility30"
+     ],
+     [
+      0.55,
+      0.25,
+      "mom50+alpha_quality_low_volatility30"
+     ]
+    ]
+   },
+   "midcap150_quality50": {
+    "cagr_min": 11.434877080451745,
+    "cagr_median": 11.434877080451745,
+    "cagr_max": 11.434877080451745,
+    "attaining_cells": [
+     [
+      0.45,
+      0.25,
+      "mom50+midcap150_quality50"
+     ]
+    ]
+   },
+   "low_volatility50": {
+    "cagr_min": 11.389991866341997,
+    "cagr_median": 11.389991866341997,
+    "cagr_max": 11.389991866341997,
+    "attaining_cells": [
+     [
+      0.45,
+      0.5,
+      "mom50+low_volatility50"
+     ]
+    ]
+   },
+   "alpha_low_volatility30": {
+    "cagr_min": 11.168199446907723,
+    "cagr_median": 11.168199446907723,
+    "cagr_max": 11.168199446907723,
+    "attaining_cells": [
+     [
+      0.4,
+      0.5,
+      "mom50+alpha_low_volatility30"
+     ]
+    ]
+   },
+   "quality_low_volatility30": {
+    "cagr_min": 11.512899398425747,
+    "cagr_median": 11.512899398425747,
+    "cagr_max": 11.512899398425747,
+    "attaining_cells": [
+     [
+      0.4,
+      0.75,
+      "mom50+quality_low_volatility30"
+     ]
+    ]
+   },
+   "alpha_quality_low_volatility30": {
+    "cagr_min": 11.653828901906781,
+    "cagr_median": 11.653828901906781,
+    "cagr_max": 11.71822543829899,
+    "attaining_cells": [
+     [
+      0.4,
+      0.75,
+      "mom50+alpha_quality_low_volatility30"
+     ],
+     [
+      0.55,
+      0.25,
+      "mom50+alpha_quality_low_volatility30"
+     ]
+    ]
+   }
+  },
+  "35.0": {
+   "overall": {
+    "cagr_min": 13.317395080798766,
+    "cagr_median": 13.335403944257562,
+    "cagr_max": 13.335403944257562,
+    "attaining_cells": [
+     [
+      0.5,
+      1.0,
+      "midcap150_momentum50"
+     ],
+     [
+      0.55,
+      0.75,
+      "mom50+midcap150_quality50"
+     ]
+    ]
+   },
+   "midcap150_quality50": {
+    "cagr_min": 13.317395080798766,
+    "cagr_median": 13.335403944257562,
+    "cagr_max": 13.335403944257562,
+    "attaining_cells": [
+     [
+      0.5,
+      1.0,
+      "midcap150_momentum50"
+     ],
+     [
+      0.55,
+      0.75,
+      "mom50+midcap150_quality50"
+     ]
+    ]
+   },
+   "low_volatility50": {
+    "cagr_min": 13.317395080798766,
+    "cagr_median": 13.317395080798766,
+    "cagr_max": 13.317395080798766,
+    "attaining_cells": [
+     [
+      0.5,
+      1.0,
+      "midcap150_momentum50"
+     ]
+    ]
+   },
+   "alpha_low_volatility30": {
+    "cagr_min": 13.317395080798766,
+    "cagr_median": 13.317395080798766,
+    "cagr_max": 13.317395080798766,
+    "attaining_cells": [
+     [
+      0.5,
+      1.0,
+      "midcap150_momentum50"
+     ]
+    ]
+   },
+   "quality_low_volatility30": {
+    "cagr_min": 13.317395080798766,
+    "cagr_median": 13.317395080798766,
+    "cagr_max": 13.317395080798766,
+    "attaining_cells": [
+     [
+      0.5,
+      1.0,
+      "midcap150_momentum50"
+     ]
+    ]
+   },
+   "alpha_quality_low_volatility30": {
+    "cagr_min": 13.317395080798766,
+    "cagr_median": 13.317395080798766,
+    "cagr_max": 13.317395080798766,
+    "attaining_cells": [
+     [
+      0.5,
+      1.0,
+      "midcap150_momentum50"
+     ]
+    ]
+   }
+  },
+  "50.0": {
+   "overall": {
+    "cagr_min": 15.737822296972315,
+    "cagr_median": 15.737822296972315,
+    "cagr_max": 15.737822296972315,
+    "attaining_cells": [
+     [
+      0.75,
+      1.0,
+      "midcap150_momentum50"
+     ]
+    ]
+   },
+   "midcap150_quality50": {
+    "cagr_min": 15.737822296972315,
+    "cagr_median": 15.737822296972315,
+    "cagr_max": 15.737822296972315,
+    "attaining_cells": [
+     [
+      0.75,
+      1.0,
+      "midcap150_momentum50"
+     ]
+    ]
+   },
+   "low_volatility50": {
+    "cagr_min": 15.737822296972315,
+    "cagr_median": 15.737822296972315,
+    "cagr_max": 15.737822296972315,
+    "attaining_cells": [
+     [
+      0.75,
+      1.0,
+      "midcap150_momentum50"
+     ]
+    ]
+   },
+   "alpha_low_volatility30": {
+    "cagr_min": 15.737822296972315,
+    "cagr_median": 15.737822296972315,
+    "cagr_max": 15.737822296972315,
+    "attaining_cells": [
+     [
+      0.75,
+      1.0,
+      "midcap150_momentum50"
+     ]
+    ]
+   },
+   "quality_low_volatility30": {
+    "cagr_min": 15.737822296972315,
+    "cagr_median": 15.737822296972315,
+    "cagr_max": 15.737822296972315,
+    "attaining_cells": [
+     [
+      0.75,
+      1.0,
+      "midcap150_momentum50"
+     ]
+    ]
+   },
+   "alpha_quality_low_volatility30": {
+    "cagr_min": 15.737822296972315,
+    "cagr_median": 15.737822296972315,
+    "cagr_max": 15.737822296972315,
+    "attaining_cells": [
+     [
+      0.75,
+      1.0,
+      "midcap150_momentum50"
+     ]
+    ]
+   }
+  }
+ },
+ "return_per_dd_point": [
+  {
+   "from": 25.0,
+   "to": 35.0,
+   "d_cagr_pp": 1.6815750423507811,
+   "cagr_per_dd_point": 0.1681575042350781
+  },
+  {
+   "from": 35.0,
+   "to": 50.0,
+   "d_cagr_pp": 2.4024183527147525,
+   "cagr_per_dd_point": 0.16016122351431683
+  }
+ ],
+ "head_to_head": {
+  "25.0": {
+   "midcap150_momentum50": {
+    "cagr_median": 11.53341508155903,
+    "cagr_min": 11.53341508155903,
+    "cagr_max": 11.533415081559031,
+    "e_star_median": 0.34442860370499634,
+    "cap_binding": true
+   },
+   "midcap150": {
+    "cagr_median": 10.367624489785994,
+    "cagr_min": 10.348370616995629,
+    "cagr_max": 10.441941242846926,
+    "e_star_median": 0.3729660091862396,
+    "cap_binding": true
+   },
+   "nifty500": {
+    "cagr_median": 9.468617200841825,
+    "cagr_min": 9.419679106908834,
+    "cagr_max": 9.486022600072953,
+    "e_star_median": 0.46260729794833,
+    "cap_binding": true
+   },
+   "nifty50": {
+    "cagr_median": 9.288638451521845,
+    "cagr_min": 9.241649983544473,
+    "cagr_max": 9.30289758032359,
+    "e_star_median": 0.502089035349282,
+    "cap_binding": true
+   }
+  },
+  "35.0": {
+   "midcap150_momentum50": {
+    "cagr_median": 13.425193323432364,
+    "cagr_min": 13.336735339095341,
+    "cagr_max": 13.52046600787225,
+    "e_star_median": 0.5102070363028891,
+    "cap_binding": true
+   },
+   "midcap150": {
+    "cagr_median": 11.420742108030218,
+    "cagr_min": 11.364790484890342,
+    "cagr_max": 11.470029019018117,
+    "e_star_median": 0.5218523869957209,
+    "cap_binding": true
+   },
+   "nifty500": {
+    "cagr_median": 10.144611673802038,
+    "cagr_min": 10.096794438930061,
+    "cagr_max": 10.16488255035803,
+    "e_star_median": 0.6285450242802871,
+    "cap_binding": true
+   },
+   "nifty50": {
+    "cagr_median": 9.887600877790751,
+    "cagr_min": 9.85333072569644,
+    "cagr_max": 9.913001208818379,
+    "e_star_median": 0.6742100920028297,
+    "cap_binding": true
+   }
+  }
+ },
+ "anchor": {
+  "2017_2026_ter030": {
+   "at_cagr": 15.74823768917013,
+   "p95_block8": 24.46695573356594,
+   "p95_block26": 21.986368098342947,
+   "maxdd_hist": -18.711278361422814
+  },
+  "2017_2026_td_measured": {
+   "at_cagr": 15.50663000245076,
+   "p95_block8": 24.59417282153505,
+   "p95_block26": 22.089165806697466,
+   "maxdd_hist": -18.707201750429892
+  },
+  "2006_2026_td_measured": {
+   "at_cagr": 14.351420279149195,
+   "p95_by_seed": {
+    "20261202": 40.25057826803809,
+    "20261203": 40.94729756050746,
+    "20261204": 40.543505261683165,
+    "20261205": 40.27159873457581,
+    "20261206": 39.70466236912482
+   },
+   "replays": {
+    "2008-01..2009-03": -50.494192887208044,
+    "2020-01..2020-06": -19.05575377380979,
+    "2024-09..2026-06": -15.122277550918128
+   },
+   "maxdd_hist": -50.494192887208044
+  }
+ }
+}
