@@ -108,6 +108,25 @@ export function LossOvershoot({ o }) {
 }
 
 /**
+ * One expectancy cell. Hybrid R is the headline (owner 2026-12-03; IDEA-26 / #244): net R x stop distance /
+ * max(stop distance, 1 weekly ATR13 at the signal week). Designed R (net R on the stop distance alone) and excess
+ * hybrid R (vs the Midcap 150 TRI over the same days) sit beside it, labelled. Older records without hybrid fields
+ * fall back to designed R.
+ */
+function ExpCell({ label, b, testid, extra }) {
+  const hyb = b.expectancy_r_hybrid != null;
+  const head = hyb ? b.expectancy_r_hybrid : b.expectancy_r_net;
+  return (
+    <div>
+      <dt>{`Expectancy, ${label} (${hyb ? 'hybrid R, net' : 'net'})`}</dt>
+      <dd data-num className={tone(head)} data-testid={testid}>{rfmt(head)}</dd>
+      <span className="d7-sub2">{ci(hyb ? b.expectancy_hybrid_ci90 : b.expectancy_ci90)} · {extra}</span>
+      {hyb && <span className="d7-sub2" data-testid={`${testid}-designed`}>designed R {rfmt(b.expectancy_r_net)} · excess hybrid R {rfmt(b.expectancy_r_excess_hybrid)}</span>}
+    </div>
+  );
+}
+
+/**
  * The trade-accounting standard's headline (owner 2026-11-29): NET of every charge incl. dividends is the
  * headline; engine-cost net and the statutory adjustment beside it; equal- and capital-weighted returns.
  */
@@ -121,8 +140,8 @@ export function AccountingStats({ acct, basis, tranchesAsOf }) {
         <p className="d7-banner" role="note" data-testid="too-early"><b>Too early to judge: {acct.n_closed} of {acct.ready_closed} closed calls.</b> Closed calls skew to losers early: stops exit fast, winners run.</p>
       )}
       <dl className="d7-kv d7-kv-4" aria-label="Call record, net of all charges">
-        <div><dt>Expectancy, closed (net)</dt><dd data-num className={tone(c.expectancy_r_net)} data-testid="exp-closed">{rfmt(c.expectancy_r_net)}</dd><span className="d7-sub2">{ci(c.expectancy_ci90)} · n {c.n} · gross {rfmt(c.expectancy_r_gross)}</span></div>
-        <div><dt>Expectancy, all (net)</dt><dd data-num className={tone(a.expectancy_r_net)} data-testid="exp-all">{rfmt(a.expectancy_r_net)}</dd><span className="d7-sub2">{ci(a.expectancy_ci90)} · n {a.n ?? 0}, open marked</span></div>
+        <ExpCell label="closed" b={c} testid="exp-closed" extra={`n ${c.n} · gross ${rfmt(c.expectancy_r_gross)}`} />
+        <ExpCell label="all" b={a} testid="exp-all" extra={`n ${a.n ?? 0}, open marked`} />
         <div><dt>Win rate · profit factor</dt><dd data-num data-testid="win-pf">{a.win_rate_pct == null ? '—' : `${n(a.win_rate_pct).toFixed(0)}%`} · {a.profit_factor == null ? '—' : n(a.profit_factor).toFixed(2)}</dd><span className="d7-sub2">by whole-trade net P&amp;L · avg win {rfmt(a.avg_win_r)} · loss {rfmt(a.avg_loss_r)}</span></div>
         <div><dt>Net P&amp;L, all</dt><dd data-num className={tone(a.net_inr)} data-testid="pnl">{inrS(a.net_inr)}</dd><span className="d7-sub2">capital-weighted {pct(a.capital_weighted_return_pct, 2)} · equal-weighted {pct(a.equal_weighted_return_pct, 2)}</span></div>
       </dl>

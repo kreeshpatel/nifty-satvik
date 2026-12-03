@@ -159,3 +159,21 @@ test('owner page lists every live stop with its dominant cause; nothing renders 
   render(<MemoryRouter><Book10lPanel data={{ ...BOOK, stop_causes: null }} /></MemoryRouter>);
   expect(screen.queryByTestId('stop-causes')).toBeNull();
 });
+
+test('hybrid R is the headline when the record carries it; designed and excess R sit beside it', () => {
+  const ac = RECORD.accounting_summary;
+  const hyb = (b, h, x) => ({ ...b, expectancy_r_hybrid: h, expectancy_hybrid_ci90: [h - 0.2, h + 0.2], expectancy_r_excess_hybrid: x });
+  const filled = RECORD.rows.find((r) => r.state === 'EXITED' && r.r_net != null);
+  const rows = RECORD.rows.map((r) => (r.id === filled.id ? { ...r, r_hybrid: -0.123, designed_r_flag: 'stop distance < 1 ATR' } : r));
+  mockIssued = { data: { ...RECORD, rows, accounting_summary: { ...ac, closed: hyb(ac.closed, -1.053, -0.466), all: hyb(ac.all, -0.292, 0.058) },
+    r_curve: { ...RECORD.r_curve, unit: 'hybrid R' }, book_10l_visible: false, source: 'backend' }, isLoading: false };
+  mockBook = { data: { visible: false } };
+  show();
+  expect(screen.getByTestId('exp-closed').textContent).toBe('−1.05R');
+  expect(screen.getByTestId('exp-all').textContent).toBe('−0.29R');
+  expect(screen.getByTestId('exp-closed-designed').textContent).toContain(`designed R ${R(ac.closed.expectancy_r_net)}`);
+  expect(screen.getByTestId('exp-all-designed').textContent).toContain('excess hybrid R +0.06R');
+  expect(screen.getAllByText(/Expectancy, closed \(hybrid R, net\)/).length).toBe(1);
+  expect(screen.getByText(/cumulative hybrid R \(net\)/)).toBeTruthy();
+  expect(screen.getByText(/designed .* stop < 1 ATR/)).toBeTruthy();
+});

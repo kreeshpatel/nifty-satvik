@@ -31,6 +31,8 @@ const pct = (v, dp = 1) => { const x = n(v); if (x == null) return '—'; if (Ma
 const rr = (v) => { const x = n(v); if (x == null) return '—'; if (Math.abs(x) < 0.005) return '0.00R'; return `${x > 0 ? '+' : MINUS}${Math.abs(x).toFixed(2)}R`; };
 const tone = (v) => (n(v) == null || Math.abs(n(v)) < 0.05 ? '' : n(v) > 0 ? 'up' : 'down');
 const dmy = (d) => (d ? new Date(d).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: '2-digit' }) : '—');
+// hybrid R first (owner 2026-12-03), then designed net R, then the plain mark
+const rPrimary = (r) => r.r_hybrid ?? r.r_net ?? r.r_now;
 const lakh = (v) => (n(v) == null ? '—' : `₹${(n(v) / 100000).toFixed(2)} L`);
 
 function Row({ r, latestWeek, showBook }) {
@@ -57,7 +59,7 @@ function Row({ r, latestWeek, showBook }) {
           <td className={`r m-hide ${tone(r.excess_return_pct)}`} data-num title={r.bench_return_pct == null ? `Benchmark data runs to ${r.bench_through || '—'}` : `Midcap 150 TRI ${pct(r.bench_return_pct)} over the same window`}>
             {r.bench_return_pct == null ? <span className="d7-qty">n/a, benchmark data ends {dmy(r.bench_through)}</span> : pct(r.excess_return_pct)}
           </td>
-          <td className={`r ${scored ? tone(r.r_net ?? r.r_now) : ''}`} data-num>{scored ? rr(r.r_net ?? r.r_now) : '—'}<span className="d7-qty">{r.state === STATE.EXITED ? 'final, net' : 'now, net'}{r.r_gross != null ? ` · gross ${rr(r.r_gross)}` : ''}</span></td>
+          <td className={`r ${scored ? tone(rPrimary(r)) : ''}`} data-num>{scored ? rr(rPrimary(r)) : '—'}<span className="d7-qty">{r.r_hybrid != null ? 'hybrid' : 'net'}, {r.state === STATE.EXITED ? 'final' : 'now'}{r.r_hybrid != null && r.r_net != null ? ` · designed ${rr(r.r_net)}` : ''}{r.r_gross != null ? ` · gross ${rr(r.r_gross)}` : ''}{r.designed_r_flag === 'stop distance < 1 ATR' ? ' · stop < 1 ATR' : ''}</span></td>
         </>
       ) : (
         <td className="r d7-muted" colSpan={3}>{cell.text}</td>
@@ -116,7 +118,7 @@ export default function ResearchV7() {
           <RDistribution rows={rows} />
         </section>
         <section className="d7-panel" aria-labelledby="curve-h">
-          <header className="d7-panel-head"><h2 id="curve-h">Call record in R</h2><span className="d7-panel-meta">cumulative net R, equal risk per call{caNames.length ? ` · corporate-action-pending calls (${caNames.join(', ')}) left out` : ''}</span></header>
+          <header className="d7-panel-head"><h2 id="curve-h">Call record in R</h2><span className="d7-panel-meta">{q.data?.r_curve?.unit === 'hybrid R' ? 'cumulative hybrid R (net)' : 'cumulative net R'}, equal risk per call{caNames.length ? ` · corporate-action-pending calls (${caNames.join(', ')}) left out` : ''}</span></header>
           <RCurve curve={q.data?.r_curve} />
         </section>
       </div>
