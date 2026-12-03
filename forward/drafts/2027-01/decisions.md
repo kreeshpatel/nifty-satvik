@@ -116,3 +116,9 @@ owner's word.
 | # | item | decision |
 |---|---|---|
 | H | **Tax levers** | **None adopted until the CA answers Q5.** Candidate: **a same-day ₹1.25L LTCG reset plus oldest-first harvest for the fund core, worth ≤ 0.5pp/yr, conditional on CA Q5**. The 30-day-gap lever figures are **withdrawn**: the replica gets the opposite sign. **Loss-lot harvest as specified is not legal for MF units**, because units are redeemed oldest-first. Evidence: `diagnostics/research/2026-12_rp04_after_tax.md` §2, §4. |
+
+## Owner decision on #251 (2026-12-03) — DECIDED: card-band reversal withdrawn
+
+| # | item | decision |
+|---|---|---|
+| I | **Card buy zone** | **2026-12-03 card-band reversal withdrawn; 11-30 rule stands.** The card prints entry..min(high, no-chase), because the signal-week band low can sit at or below the stop (J&K Bank: band low 145.25 < stop 149.75). [#251](https://github.com/kreeshpatel/nifty-satvik/pull/251) was closed unmerged. The follow-up guard (no fill at or below the stop) is [#253](https://github.com/kreeshpatel/nifty-satvik/pull/253): a live tightening, not merged, waiting for the owner's go-ahead. Evidence: `diagnostics/research/2026-12_fill_vs_stop.md`. |
