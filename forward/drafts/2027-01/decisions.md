@@ -122,3 +122,9 @@ owner's word.
 | # | item | decision |
 |---|---|---|
 | I | **Card buy zone** | **2026-12-03 card-band reversal withdrawn; 11-30 rule stands.** The card prints entry..min(high, no-chase), because the signal-week band low can sit at or below the stop (J&K Bank: band low 145.25 < stop 149.75). [#251](https://github.com/kreeshpatel/nifty-satvik/pull/251) was closed unmerged. The follow-up guard (no fill at or below the stop) is [#253](https://github.com/kreeshpatel/nifty-satvik/pull/253): a live tightening, not merged, waiting for the owner's go-ahead. Evidence: `diagnostics/research/2026-12_fill_vs_stop.md`. |
+
+## Owner decision on #253 (2026-12-03) — DECIDED: no fill at or below the card stop, live
+
+| # | item | decision |
+|---|---|---|
+| J | **No fill at or below the card stop** | **Adopted, live** (owner go-ahead 2026-12-03, merged fd9d61d). It applies from the next fill session: the engine and the record refuse an in-band open at or below the card's stop, "Not filled: open at or below stop", and the order stays live for the rest of the window. It only reduces actions. No live fill was ever affected (0 of 39); the live record rebuilds byte-identical. Evidence: `diagnostics/research/2026-12_fill_vs_stop.md`. Lab replays carry it under the config key `fill_guard = "guard_v1"` ([#255](https://github.com/kreeshpatel/nifty-satvik/pull/255)). |

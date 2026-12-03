@@ -151,3 +151,14 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
   - the capped-book guard effect is path noise.
 - 2026-12-03 · PR · #253 prod-fix(engine): no fill at or below the card's stop. It only reduces actions. The live
   record rebuilds byte-identical. Not merged: owner go-ahead required.
+- 2026-12-03 · MERGE · #253 prod-fix(engine): no fill at or below the card's stop · owner go-ahead (live from the
+  next fill session) · fd9d61d. #254 fill-vs-stop research record · 03734a4.
+- 2026-12-03 · PR · #255 feat(lab): fill guard under the new lab config key `fill_guard = "guard_v1"`. `fill_guard:
+  None` hashes to the old key, so old results reproduce untouched. The manifest fingerprint now sees
+  LIVE_FILL_GUARD. Not merged.
+- 2026-12-03 · FINDING · Stop definition (`diagnostics/research/2026-12_stop_definition.md`; blind replica exact on
+  counts):
+  - live: card = engine stop on 35 of 39; exits that differ 1, an artifact of a close after the exit, so 0 when cut
+    at the exit date;
+  - backtest: 408 / 146 / 97 equal / card higher / card lower of 651; 43 (39 cut) of 655 initial-stop exits differ;
+    the record stop differs on 35 (31).
