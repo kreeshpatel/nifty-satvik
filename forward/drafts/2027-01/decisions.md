@@ -102,3 +102,11 @@ owner's word.
 | B | **Sizing run 2** | Parked for the swing book. **The 1.0% hybrid-R risk budget is the default sizing for any future discretionary pre-registration (e.g. 0153 company engine); not a separate trial.** Evidence: `diagnostics/research/2026-12_index_sleeve.md` §1 (+0.22 Sharpe pre-tax at equal p95, non-monotone in the budget). |
 | C | **Core weights** | Chosen at the January review from the **frontier** at the owner's chosen drawdown budget (RP-26), never from a named best cell. The best cell's identity is not stable across bootstrap draws (`2026-12_index_sleeve.md` §7). |
 | D | **Promotion gate** | Deflated Sharpe at the **lifetime trial count** (N = 141 by ledger, `nq.validation.dsr.lifetime_n_trials`), with N = 3 reported beside it. Recorded in CLAUDE.md. |
+
+## Owner recommendations from #247 (2026-12-02) — RECOMMENDATIONS for the January review, NOT ADOPTED
+
+| # | item | recommendation | evidence |
+|---|---|---|---|
+| E | **Mission block** | The mission's weekly p95 uses **block 8**, as pre-stated in the RP-02c addendum. The 2008 replay at the chosen budget is written down as the **accepted stress loss**: about −35% at the −25% budget. | `diagnostics/research/2026-12_rp02c_blocks.md` §1, §3 |
+| F | **Equity leg candidate** | **50/50 Momentum 50 + Midcap 150 index funds.** Momentum 50's lead over Midcap 150 survives only a back-test haircut under 3.65pp/yr, and the measured live gap (about 6pp/yr over 4.3 years) is too noisy to decide. | `2026-12_rp02c_blocks.md` §4 |
+| G | **Weight statement** | The January pre-registration states a **round equity share** at the chosen budget, not the grid optimum, because the frontier interval is about ±7pp. | `2026-12_rp02c_blocks.md` §2 |
