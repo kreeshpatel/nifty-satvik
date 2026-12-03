@@ -120,3 +120,22 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
 - 2026-12-02 · FINDING · RP-06: of 22 closed issued calls, 20 followed the process and lost. Loss shares: 70%
   market, 42% gap. The card's printed buy zone and the record's fill band disagree (10/22 fills outside the printed
   zone, inside the band).
+- 2026-12-02 · FINDING · RP-04 after tax (base CA branch). On 2017–26: D1 fund core 11.94%, D2 25-name proxy 11.88%,
+  D3 0001 19.62%. D4 swing (2019–24) 18.59%. The tax value of the levers is about 0 (same-day branch). The 30-day-gap
+  lever values flip sign between implementations. D1's loss harvest is not executable for funds (FIFO redemption).
+
+## 2026-12-03
+
+- 2026-12-03 · MERGE · #248 prod-fix: --state-dir honoured by the history guard · owner go-ahead · 2094566.
+- 2026-12-03 · DECISION (owner) · H: no tax lever until the CA answers Q5. Recorded in decisions.md.
+- 2026-12-03 · CORRECTION · RP-04: the D2–D4 tax engine skipped an FY's tax whenever 31 March was not a trading day.
+  After the fix: D3 19.62 → 17.84, D4 18.59 → 18.28, D2 11.88 → 10.71. D4's STCG split is reconciled with the
+  replica.
+- 2026-12-03 · FINDING · RP-04 addendum:
+  - D1 at 40% equity has a weekly p95 of 24.7 on 2006–26, so it meets −25%, just. Its 2008 replay is −35%.
+  - At equal exposure, 0001 trails the Momentum 50 fund by −2.6pp [−12.3, +5.1] and swing by −11.0pp [−28.0, +2.3].
+  - At D1's risk: 0001 −2.1pp [−5.0, +0.8]; swing −5.6pp [−11.1, −1.0].
+- 2026-12-03 · PR · #251 prod-fix(card): the card prints the engine fill band. Display only, with before/after
+  screenshots and a 39-call band test. Owner approval pending.
+- 2026-12-03 · PR · #252 RP-09 inventory, stage 1 (report only) + a report-only orphan CI job.
+- 2026-12-03 · CHECK · Saturday 2026-12-05 scan: not run yet (checked 2026-12-03).
