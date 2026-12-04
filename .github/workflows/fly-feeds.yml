@@ -1,0 +1,85 @@
+name: fly-feeds
+
+# Owner route (iii), 2026-12-03: fetch the feeds GitHub Actions cannot reach from a THROWAWAY Fly machine.
+# [UNVERIFIED] and NOT DEPLOYED: dispatch-only until the owner creates the secret and variables below and a run has
+# been checked. Once verified it is chained before the 19:30 IST end-of-day scan (cron-eod-risk-scan) by adding
+# this workflow's name to that workflow's workflow_run list (a separate, owner-approved change).
+#
+# Design: no GitHub token on Fly; Actions is the only writer to the repo. The machine runs
+# scripts/fly_feed_fetcher.py, prints one FEEDS_JSON line of DERIVED records, and is destroyed (--rm). This job reads
+# that line from the machine's log and commits derived records only (TRI rows, results/fly_feeds*.json).
+#
+# Owner setup (runbook in the PR):
+#   secret   FLY_API_TOKEN        a deploy token for the feeds app only (fly tokens create deploy -a <app>)
+#   variable FLY_FEEDS_APP        the Fly app the throwaway machines run under (e.g. nifty-satvik-feeds)
+#   variable FLY_FEEDS_REGION     a region from `fly platform regions`. Fly lists NO Mumbai region (2026-12-04);
+#                                 the owner chooses, e.g. sin (Singapore). The job refuses to run if it is unset.
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "scan date YYYY-MM-DD (default: today IST)"
+        required: false
+
+concurrency:
+  group: fly-feeds
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      FLY_FEEDS_APP: ${{ vars.FLY_FEEDS_APP }}
+      FLY_FEEDS_REGION: ${{ vars.FLY_FEEDS_REGION }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Refuse without the owner's setup
+        run: |
+          if [ -z "$FLY_FEEDS_APP" ] || [ -z "$FLY_FEEDS_REGION" ]; then
+            echo "::error::FLY_FEEDS_APP / FLY_FEEDS_REGION repository variables are not set (see the PR runbook)"; exit 1
+          fi
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Run the fetcher on a throwaway machine
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+          SCAN_DATE: ${{ github.event.inputs.date }}
+        run: |
+          D="${SCAN_DATE:-$(TZ=Asia/Kolkata date +%F)}"
+          PRIMARY=$(python -c "import json,pathlib;p=pathlib.Path('results/fly_feeds_state.json');print(json.dumps(json.loads(p.read_text())['primary']) if p.exists() else '{}')")
+          NAME="feeds-${GITHUB_RUN_ID}"
+          flyctl machine run python:3.12-slim --app "$FLY_FEEDS_APP" --region "$FLY_FEEDS_REGION" \
+            --name "$NAME" --rm --restart no --detach \
+            --file-local /app/fly_feed_fetcher.py=scripts/fly_feed_fetcher.py \
+            -- sh -c "pip install -q requests && python /app/fly_feed_fetcher.py --date $D --primary '$PRIMARY'"
+          for i in $(seq 1 60); do
+            flyctl machine list --app "$FLY_FEEDS_APP" --json | python -c "import json,sys;n=sys.argv[1];sys.exit(0 if any(m.get('name')==n for m in json.load(sys.stdin)) else 1)" "$NAME" || break
+            sleep 10
+          done
+          flyctl logs --app "$FLY_FEEDS_APP" --no-tail | grep "FEEDS_JSON " | tail -n 1 > feeds.log
+          test -s feeds.log || { echo "::error::no FEEDS_JSON line from the machine"; exit 1; }
+      - name: Ingest derived records
+        run: |
+          pip install -q pandas
+          python scripts/fly_feeds_ingest.py < feeds.log
+          rm -f feeds.log
+      - name: Commit derived records
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/fly_feeds.json results/fly_feeds_state.json diagnostics/research/benchmarks/tri/*.csv
+          if git commit -m "chore(feeds): Fly feed fetch $(date -u +%F)"; then
+            for i in 1 2 3; do
+              git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0
+              sleep 5
+            done
+            exit 1
+          fi

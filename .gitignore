@@ -92,6 +92,8 @@ results/*
 !results/scan_health.json
 # Daily end-of-day risk scan (scripts/eod_risk_scan.py, Build track item 2), same `results/*` trap, whitelisted up front.
 !results/daily_risk_scan.json
+!results/fly_feeds.json
+!results/fly_feeds_state.json
 !results/core_paper_book.json
 # Weekly strategy-lifecycle status (pipelines/lifecycle/weekly_status.py, ADR-0020), same `results/*` trap.
 !results/lifecycle_status.json
