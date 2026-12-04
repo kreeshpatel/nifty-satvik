@@ -4,8 +4,12 @@ Runs in the Saturday scan, after the scan has refreshed its OHLCV cache, on that
 It only ever APPENDS a row for a week that is not yet recorded. It never rewrites a past row (ADR-0018): a new week's
 return is taken from a rebuild from the record's start, and chained onto the frozen NAV of the previous row.
 
-  xsec_momentum_0001   paper record. Pre-reg 0001's book (top 30 mid-band by NSE momentum score, monthly), fresh ₹10L at
-                       the record's first date.
+  xsec_momentum_0001   paper record, AS CODED: pre-reg 0001's book with targets re-armed every session (it re-trades daily
+                       toward equal weight; fault register row 31). FROZEN as history after M_FREEZE (owner 2026-12-04).
+  xsec_momentum_0001m  paper record, version 0001-m: the intended MONTHLY book (RebalanceConfig(execution="once")):
+                       ranked at the last session of the month, every name traded once from the next session. Fresh
+                       ₹10L; the rank at M_START's close sets the first targets, so the first trades are on the first
+                       session of January 2027 (owner go-ahead 2026-12-04).
   blend_70_30_vt15     paper record. 70% of the momentum record's daily returns / 30% of the live swing paper book's, with
                        the 15% volatility target (pipelines/lifecycle/core.py::vol_target_blend).
   live_swing           LINKED from results/portfolio_history_weekly.csv (its existing record; nothing recomputed).
@@ -37,6 +41,8 @@ RECORDS = ROOT / "forward" / "records"
 STAGES = ROOT / "forward" / "lifecycle" / "stages.json"
 TRI_FILE = ROOT / "diagnostics" / "research" / "benchmarks" / "tri" / "nifty_midcap150_momentum_50_tri.csv"
 CAPITAL = 1_000_000.0
+M_START = "2026-12-31"      # 0001-m: last session of Dec 2026; its close sets the targets traded from the first January session
+M_FREEZE = "2026-12-31"     # the as-coded 0001 record takes no week after this date (frozen as history)
 
 
 def warn(msg: str) -> None:
@@ -135,7 +141,7 @@ def chain(path: Path, rebuilt: pd.Series, extra, tri: pd.Series, note: str, dry:
 
 
 # ------------------------------------------------------------------------------------------------ strategies
-def momentum_run(start: str):
+def momentum_run(start: str, execution: str = "persistent"):
     """Pre-reg 0001's book on the live scan's OHLCV cache, fresh capital at `start`. Returns (daily NAV, curve, trades)."""
     import run_0001_xsec_momentum as M
     from nq.data.membership import load_membership
@@ -148,7 +154,7 @@ def momentum_run(start: str):
     p = M.add_signals(build_universe(ohlcv, load_membership(), start=str(first.date()), end=str(last.date())))
     b = p[p["ticker"].isin(p.loc[p["size_band"] == M.BAND, "ticker"].unique())].copy()
     b["rank"] = np.where(b["eligible"] & (b["size_band"] == M.BAND) & b["nms"].notna(), b["nms"], np.nan)
-    bt = simulate_rebalance_book(b, cfg=RebalanceConfig(**M.BOOK), start=start, end=str(last.date()), initial_capital=CAPITAL)
+    bt = simulate_rebalance_book(b, cfg=RebalanceConfig(**{**M.BOOK, "execution": execution}), start=start, end=str(last.date()), initial_capital=CAPITAL)
     cur = pd.DataFrame(bt["equity_curve"])
     cur["date"] = pd.to_datetime(cur["date"])
     return cur.set_index("date")["equity"].astype(float), cur.set_index("date"), pd.DataFrame(bt["trades"])
@@ -173,9 +179,40 @@ def do_momentum(tri: pd.Series, dry: bool) -> pd.Series | None:
             sold = tr[(x > prev) & (x <= d)]
             to = round(float((sold["exit"] * sold["qty"]).sum() / nav.get(d, np.nan)), 4) if len(sold) else 0.0
         return {"holdings": hold, "turnover": to}
-    n = chain(path, nav, extra, tri, "paper; pre-reg 0001 book on the live scan cache", dry)
+    frozen = nav[nav.index <= pd.Timestamp(M_FREEZE)]
+    n = chain(path, frozen, extra, tri, "paper; pre-reg 0001 book AS CODED (daily re-trade) on the live scan cache; "
+              f"frozen as history after {M_FREEZE}, superseded by xsec_momentum_0001m", dry)
     log_stage("xsec_momentum_0001", "PAPER", start, "paper record started by pipelines/lifecycle/update_records.py (ADR-0020)", dry)
     sys.stdout.write(f"xsec_momentum_0001: {n} row(s) appended; holdings now {int(cur['n_positions'].iloc[-1]) if 'n_positions' in cur else '?'}\n")
+    return nav
+
+
+def do_momentum_m(tri: pd.Series, dry: bool) -> pd.Series | None:
+    """0001-m: the intended monthly book as a NEW record version (owner 2026-12-04). Writes nothing until the scan cache
+    holds a session after M_START; its first row is the first week-end on or after M_START."""
+    path = RECORDS / "xsec_momentum_0001m.csv"
+    from nq.data.ohlcv import OHLCV_CACHE, load_ohlcv_cache
+    last_bar = max(d.index.max() for d in load_ohlcv_cache(OHLCV_CACHE).values())
+    if last_bar <= pd.Timestamp(M_START):
+        sys.stdout.write(f"xsec_momentum_0001m: waiting (scan cache ends {last_bar.date()}, record starts {M_START})\n")
+        return None
+    nav, cur, tr = momentum_run(M_START, execution="once")
+    if not len(nav):
+        warn("momentum 0001-m: the engine returned an empty curve")
+        return None
+
+    def extra(d, prev):
+        hold = int(cur["n_positions"].get(d, 0)) if "n_positions" in cur else None
+        to = None
+        if prev is not None and len(tr) and "exit_date" in tr:
+            x = pd.to_datetime(tr["exit_date"])
+            sold = tr[(x > prev) & (x <= d)]
+            to = round(float((sold["exit"] * sold["qty"]).sum() / nav.get(d, np.nan)), 4) if len(sold) else 0.0
+        return {"holdings": hold, "turnover": to}
+    n = chain(path, nav, extra, tri, "paper; 0001-m: pre-reg 0001 book, MONTHLY execution (execution=once) on the live scan cache", dry)
+    log_stage("xsec_momentum_0001m", "PAPER", M_START, "0001-m record version, owner go-ahead 2026-12-04; the as-coded "
+              "xsec_momentum_0001 record is frozen as history after " + M_FREEZE, dry)
+    sys.stdout.write(f"xsec_momentum_0001m: {n} row(s) appended\n")
     return nav
 
 
@@ -247,6 +284,10 @@ def main() -> int:
         mom = do_momentum(tri, a.dry_run)
     except Exception as exc:                                                  # noqa: BLE001
         warn(f"momentum record failed ({type(exc).__name__}: {exc})")
+    try:
+        do_momentum_m(tri, a.dry_run)
+    except Exception as exc:                                                  # noqa: BLE001
+        warn(f"momentum 0001-m record failed ({type(exc).__name__}: {exc})")
     try:
         do_blend(mom, tri, a.dry_run)
     except Exception as exc:                                                  # noqa: BLE001
