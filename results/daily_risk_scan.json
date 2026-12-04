@@ -987,6 +987,992 @@
     "surveillance_last": "2026-12-03",
     "book_log_as_of": "2026-11-27"
    }
+  },
+  "2026-12-04": {
+   "date": "2026-12-04",
+   "level": "RED",
+   "counts": {
+    "RED": 2,
+    "AMBER": 2,
+    "GREEN": 19
+   },
+   "red_names": [
+    "APLAPOLLO"
+   ],
+   "book": {
+    "equity_inr": 814257.48,
+    "as_of": "2026-11-27",
+    "n_positions": 6,
+    "heat_pct": 8.1,
+    "largest_name": {
+     "ticker": "TECHM",
+     "risk_pct": 2.347
+    },
+    "largest_cluster": {
+     "cluster": "IT",
+     "risk_pct": 2.347,
+     "basis": "sector"
+    },
+    "data_missing": {},
+    "flags": {
+     "red": [
+      "book heat 8.10% > 8%"
+     ],
+     "amber": []
+    },
+    "level": "RED"
+   },
+   "positions": [
+    {
+     "book": "10L",
+     "id": "CUB:2026-07-06",
+     "ticker": "CUB",
+     "entry_date": "2026-07-06",
+     "entry": 210.03230362144456,
+     "stop": 197.3511053628887,
+     "shares": 190.44689464576223,
+     "sector": "Banking",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-04",
+     "last_close": 212.5,
+     "unit": 15.0441,
+     "pnl_inr": 469.97,
+     "pnl_pct": 1.175,
+     "open_r": 0.164,
+     "excess_pct": 2.016,
+     "stop_dist_pct": 7.129,
+     "stop_dist_atr": 0.754,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-04"
+     },
+     "band_pct": null,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "10L",
+     "id": "MCX:2026-08-17",
+     "ticker": "MCX",
+     "entry_date": "2026-08-17",
+     "entry": 2905.9797929272354,
+     "stop": 2615.381813634512,
+     "shares": 13.798230379147302,
+     "sector": "Finance_NBFC",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-04",
+     "last_close": 4112.3,
+     "unit": 290.598,
+     "pnl_inr": 16645.08,
+     "pnl_pct": 41.512,
+     "open_r": 4.151,
+     "excess_pct": 44.535,
+     "stop_dist_pct": 36.401,
+     "stop_dist_atr": 5.459,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-04"
+     },
+     "band_pct": null,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "10L",
+     "id": "APLAPOLLO:2026-08-17",
+     "ticker": "APLAPOLLO",
+     "entry_date": "2026-08-17",
+     "entry": 2084.9682860010053,
+     "stop": 1944.2103422380612,
+     "shares": 96.1582459771224,
+     "sector": "Metals",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-04",
+     "last_close": 1587.7,
+     "unit": 140.7579,
+     "pnl_inr": -47816.45,
+     "pnl_pct": -23.85,
+     "open_r": -3.533,
+     "excess_pct": -20.827,
+     "stop_dist_pct": -22.455,
+     "stop_dist_atr": -1.77,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-04"
+     },
+     "band_pct": null,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "flags": {
+      "red": [
+       "open loss -3.53R, beyond 1.5R (gap through the stop)"
+      ],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "RED"
+    },
+    {
+     "book": "10L",
+     "id": "TECHM:2026-10-19",
+     "ticker": "TECHM",
+     "entry_date": "2026-10-19",
+     "entry": 872.7833,
+     "stop": 785.505,
+     "shares": 218.9624,
+     "sector": "IT",
+     "mark_source": "bhavcopy",
+     "basis_factor": 0.5,
+     "last_date": "2026-12-04",
+     "last_close": 913.9,
+     "unit": 87.2783,
+     "pnl_inr": 9003.0,
+     "pnl_pct": 4.711,
+     "open_r": 0.471,
+     "excess_pct": -1.022,
+     "stop_dist_pct": 14.049,
+     "stop_dist_atr": 2.442,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-04"
+     },
+     "band_pct": null,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "flags": {
+      "red": [],
+      "amber": [
+       "corporate action since entry (BONUS 1:1): entry, stop and shares restated x0.5 on the vendor's adjusted basis for this report; the record is unadjusted"
+      ],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "AMBER"
+    },
+    {
+     "book": "10L",
+     "id": "FEDERALBNK:2026-10-26",
+     "ticker": "FEDERALBNK",
+     "entry_date": "2026-10-26",
+     "entry": 341.0,
+     "stop": 321.3500061035156,
+     "shares": 534.0980956169213,
+     "sector": "Banking",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-04",
+     "last_close": 355.9,
+     "unit": 19.65,
+     "pnl_inr": 7958.06,
+     "pnl_pct": 4.37,
+     "open_r": 0.758,
+     "excess_pct": -4.832,
+     "stop_dist_pct": 9.708,
+     "stop_dist_atr": 1.861,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-04"
+     },
+     "band_pct": null,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "10L",
+     "id": "GRAPHITE:2026-11-20",
+     "ticker": "GRAPHITE",
+     "entry_date": "2026-11-20",
+     "entry": 785.8499755859375,
+     "stop": 725.0499877929688,
+     "shares": 221.90396345863616,
+     "sector": "Industrials",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-04",
+     "last_close": 826.25,
+     "unit": 71.8154,
+     "pnl_inr": 8964.93,
+     "pnl_pct": 5.141,
+     "open_r": 0.563,
+     "excess_pct": 5.337,
+     "stop_dist_pct": 12.248,
+     "stop_dist_atr": 1.399,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-04"
+     },
+     "band_pct": 20.0,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "call",
+     "id": "TVSMOTOR:2026-07-24",
+     "ticker": "TVSMOTOR",
+     "entry_date": "2026-07-27",
+     "entry": 3905.0,
+     "stop": 3550.1,
+     "shares": 51.2164,
+     "sector": "Auto",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-04",
+     "last_close": 4375.0,
+     "unit": 354.9,
+     "pnl_inr": 24071.71,
+     "pnl_pct": 12.036,
+     "open_r": 1.324,
+     "excess_pct": 12.795,
+     "stop_dist_pct": 18.855,
+     "stop_dist_atr": 3.249,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-04"
+     },
+     "band_pct": null,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "call",
+     "id": "ENGINERSIN:2026-08-07",
+     "ticker": "ENGINERSIN",
+     "entry_date": "2026-08-10",
+     "entry": 238.64,
+     "stop": 222.38,
+     "shares": 838.0825,
+     "sector": "Industrials",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-04",
+     "last_close": 299.05,
+     "unit": 19.8927,
+     "pnl_inr": 50628.56,
+     "pnl_pct": 25.314,
+     "open_r": 3.037,
+     "excess_pct": 28.386,
+     "stop_dist_pct": 25.638,
+     "stop_dist_atr": 2.42,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-04"
+     },
+     "band_pct": 20.0,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "call",
+     "id": "PTCIL:2026-08-07",
+     "ticker": "PTCIL",
+     "entry_date": "2026-08-10",
+     "entry": 19299.0,
+     "stop": 17776.0,
+     "shares": 10.3632,
+     "sector": "Metals",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-04",
+     "last_close": 27625.0,
+     "unit": 1523.0,
+     "pnl_inr": 86284.0,
+     "pnl_pct": 43.142,
+     "open_r": 5.467,
+     "excess_pct": 46.214,
+     "stop_dist_pct": 35.652,
+     "stop_dist_atr": 5.191,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-04"
+     },
+     "band_pct": 20.0,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "call",
+     "id": "ADANIPORTS:2026-08-14",
+     "ticker": "ADANIPORTS",
+     "entry_date": "2026-08-17",
+     "entry": 1700.0,
+     "stop": 1640.4,
+     "shares": 117.6471,
+     "sector": "Energy",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-04",
+     "last_close": 1917.0,
+     "unit": 78.8918,
+     "pnl_inr": 25529.42,
+     "pnl_pct": 12.765,
+     "open_r": 2.751,
+     "excess_pct": 15.788,
+     "stop_dist_pct": 14.429,
+     "stop_dist_atr": 2.775,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-04"
+     },
+     "band_pct": null,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "call",
+     "id": "APLAPOLLO:2026-08-14",
+     "ticker": "APLAPOLLO",
+     "entry_date": "2026-08-17",
+     "entry": 2084.97,
+     "stop": 1951.7,
+     "shares": 95.9246,
+     "sector": "Metals",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-04",
+     "last_close": 1587.7,
+     "unit": 133.27,
+     "pnl_inr": -47700.43,
+     "pnl_pct": -23.85,
+     "open_r": -3.731,
+     "excess_pct": -20.827,
+     "stop_dist_pct": -22.926,
+     "stop_dist_atr": -1.807,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-04"
+     },
+     "band_pct": null,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "flags": {
+      "red": [
+       "open loss -3.73R, beyond 1.5R (gap through the stop)"
+      ],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "corporate action pending on the issued-call record",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "RED"
+    },
+    {
+     "book": "call",
+     "id": "MCX:2026-08-14",
+     "ticker": "MCX",
+     "entry_date": "2026-08-17",
+     "entry": 2905.98,
+     "stop": 2620.35,
+     "shares": 68.8236,
+     "sector": "Finance_NBFC",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-04",
+     "last_close": 4112.3,
+     "unit": 285.63,
+     "pnl_inr": 83023.29,
+     "pnl_pct": 41.512,
+     "open_r": 4.223,
+     "excess_pct": 44.535,
+     "stop_dist_pct": 36.28,
+     "stop_dist_atr": 5.441,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-04"
+     },
+     "band_pct": null,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "call",
+     "id": "GESHIP:2026-09-11",
+     "ticker": "GESHIP",
+     "entry_date": "2026-09-15",
+     "entry": 1400.94,
+     "stop": 1352.0,
+     "shares": 142.7613,
+     "sector": "Infrastructure",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-04",
+     "last_close": 1683.7,
+     "unit": 104.8286,
+     "pnl_inr": 40367.19,
+     "pnl_pct": 20.184,
+     "open_r": 2.697,
+     "excess_pct": 18.495,
+     "stop_dist_pct": 19.701,
+     "stop_dist_atr": 3.442,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-04"
+     },
+     "band_pct": 20.0,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "call",
+     "id": "STARHEALTH:2026-09-25",
+     "ticker": "STARHEALTH",
+     "entry_date": "2026-09-28",
+     "entry": 550.8,
+     "stop": 513.0,
+     "shares": 363.1082,
+     "sector": "Finance_NBFC",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-04",
+     "last_close": 589.0,
+     "unit": 37.8,
+     "pnl_inr": 13870.73,
+     "pnl_pct": 6.935,
+     "open_r": 1.011,
+     "excess_pct": 3.925,
+     "stop_dist_pct": 12.903,
+     "stop_dist_atr": 1.978,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-04"
+     },
+     "band_pct": 20.0,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "call",
+     "id": "NUVAMA:2026-10-01",
+     "ticker": "NUVAMA",
+     "entry_date": "2026-10-05",
+     "entry": 1709.4,
+     "stop": 1605.1,
+     "shares": 117.0001,
+     "sector": "Finance_NBFC",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-04",
+     "last_close": 1822.6,
+     "unit": 152.5615,
+     "pnl_inr": 13244.41,
+     "pnl_pct": 6.622,
+     "open_r": 0.742,
+     "excess_pct": 2.133,
+     "stop_dist_pct": 11.934,
+     "stop_dist_atr": 1.468,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-04"
+     },
+     "band_pct": 20.0,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "call",
+     "id": "TECHM:2026-10-16",
+     "ticker": "TECHM",
+     "entry_date": "2026-10-19",
+     "entry": 872.785,
+     "stop": 805.5,
+     "shares": 229.1516,
+     "sector": "IT",
+     "mark_source": "bhavcopy",
+     "basis_factor": 0.5,
+     "last_date": "2026-12-04",
+     "last_close": 913.9,
+     "unit": 67.285,
+     "pnl_inr": 9421.57,
+     "pnl_pct": 4.711,
+     "open_r": 0.611,
+     "excess_pct": -1.022,
+     "stop_dist_pct": 11.861,
+     "stop_dist_atr": 2.062,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-04"
+     },
+     "band_pct": null,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "flags": {
+      "red": [],
+      "amber": [
+       "corporate action since entry (BONUS 1:1): entry, stop and shares restated x0.5 on the vendor's adjusted basis for this report; the record is unadjusted"
+      ],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "corporate action pending on the issued-call record",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "AMBER"
+    },
+    {
+     "book": "call",
+     "id": "ACE:2026-11-08",
+     "ticker": "ACE",
+     "entry_date": "2026-11-09",
+     "entry": 1160.6,
+     "stop": 1044.54,
+     "shares": 172.3247,
+     "sector": "Infrastructure",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-04",
+     "last_close": 1320.7,
+     "unit": 116.06,
+     "pnl_inr": 27589.18,
+     "pnl_pct": 13.795,
+     "open_r": 1.379,
+     "excess_pct": 12.436,
+     "stop_dist_pct": 20.91,
+     "stop_dist_atr": 2.58,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-04"
+     },
+     "band_pct": 20.0,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "call",
+     "id": "BALRAMCHIN:2026-11-08",
+     "ticker": "BALRAMCHIN",
+     "entry_date": "2026-11-11",
+     "entry": 659.0,
+     "stop": 602.33,
+     "shares": 303.4901,
+     "sector": "Chemicals",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-04",
+     "last_close": 697.2,
+     "unit": 78.952,
+     "pnl_inr": 11593.32,
+     "pnl_pct": 5.797,
+     "open_r": 0.484,
+     "excess_pct": 5.296,
+     "stop_dist_pct": 13.607,
+     "stop_dist_atr": 1.485,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-04"
+     },
+     "band_pct": 20.0,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "call",
+     "id": "RBLBANK:2026-11-13",
+     "ticker": "RBLBANK",
+     "entry_date": "2026-11-16",
+     "entry": 386.2,
+     "stop": 374.05,
+     "shares": 517.8664,
+     "sector": "Banking",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-04",
+     "last_close": 408.9,
+     "unit": 26.1192,
+     "pnl_inr": 11755.57,
+     "pnl_pct": 5.878,
+     "open_r": 0.869,
+     "excess_pct": 5.338,
+     "stop_dist_pct": 8.523,
+     "stop_dist_atr": 1.307,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-04"
+     },
+     "band_pct": null,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "call",
+     "id": "UNIONBANK:2026-11-13",
+     "ticker": "UNIONBANK",
+     "entry_date": "2026-11-16",
+     "entry": 203.19,
+     "stop": 186.8,
+     "shares": 984.3004,
+     "sector": "Banking",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-04",
+     "last_close": 208.97,
+     "unit": 16.39,
+     "pnl_inr": 5689.26,
+     "pnl_pct": 2.845,
+     "open_r": 0.353,
+     "excess_pct": 2.305,
+     "stop_dist_pct": 10.609,
+     "stop_dist_atr": 1.994,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-04"
+     },
+     "band_pct": null,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "call",
+     "id": "ADANIENSOL:2026-11-20",
+     "ticker": "ADANIENSOL",
+     "entry_date": "2026-11-23",
+     "entry": 1512.6,
+     "stop": 1417.0,
+     "shares": 132.2227,
+     "sector": "Energy",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-04",
+     "last_close": 1353.0,
+     "unit": 127.7846,
+     "pnl_inr": -21102.74,
+     "pnl_pct": -10.551,
+     "open_r": -1.249,
+     "excess_pct": -11.278,
+     "stop_dist_pct": -4.73,
+     "stop_dist_atr": -0.477,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-04"
+     },
+     "band_pct": null,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "call",
+     "id": "APOLLOHOSP:2026-11-20",
+     "ticker": "APOLLOHOSP",
+     "entry_date": "2026-11-23",
+     "entry": 9280.0,
+     "stop": 8534.5,
+     "shares": 21.5517,
+     "sector": "Pharma",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-04",
+     "last_close": 9281.0,
+     "unit": 745.5,
+     "pnl_inr": 21.55,
+     "pnl_pct": 0.011,
+     "open_r": 0.001,
+     "excess_pct": -0.716,
+     "stop_dist_pct": 8.043,
+     "stop_dist_atr": 1.608,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-04"
+     },
+     "band_pct": null,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "call",
+     "id": "GLAXO:2026-11-20",
+     "ticker": "GLAXO",
+     "entry_date": "2026-11-23",
+     "entry": 2740.0,
+     "stop": 2595.9,
+     "shares": 72.9927,
+     "sector": "Pharma",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-04",
+     "last_close": 2913.3,
+     "unit": 196.0385,
+     "pnl_inr": 12649.63,
+     "pnl_pct": 6.325,
+     "open_r": 0.884,
+     "excess_pct": 5.598,
+     "stop_dist_pct": 10.895,
+     "stop_dist_atr": 1.704,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-04"
+     },
+     "band_pct": 20.0,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    }
+   ],
+   "sources": {
+    "reachable": {
+     "bhavcopy": true,
+     "vendor_prices": true,
+     "results_calendar": true,
+     "corporate_actions": true,
+     "surveillance_record": true
+    },
+    "feeds": {
+     "results_calendar": "nse_archive_pr_bm",
+     "corporate_actions": "nse_archive_pr_bc",
+     "pr_zips": "21/23 PR zips",
+     "tri": "niftyindices_backpage"
+    },
+    "surveillance_last": "2026-12-04",
+    "book_log_as_of": "2026-11-27"
+   }
   }
  }
 }
