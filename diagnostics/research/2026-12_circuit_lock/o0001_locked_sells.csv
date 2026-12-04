@@ -1,0 +1,5 @@
+ticker,entry_date,exit_date,entry,exit,qty,days_held,reason,return_pct,pnl,l_full,l_open,year
+BOMDYEING,2018-08-01,2018-10-01,235.9015,153.4102,162,39,rebalance_exit,-34.9685,-13363.5951,True,True,2018
+AUBANK,2020-03-02,2020-05-04,416.4207,256.339,91,39,rebalance_exit,-38.4423,-14567.4393,True,True,2020
+CREDITACC,2019-12-02,2020-05-04,574.9434,462.1012,51,102,rebalance_exit,-19.6267,-5754.9519,False,True,2020
+TRIDENT,2021-09-01,2022-05-02,32.7875,47.7188,1666,164,rebalance_exit,45.5394,24875.4463,False,True,2022

@@ -52,6 +52,7 @@ Source: owner, 2026-12-02. Change a line only on the owner's word.
 - **IDEA-26** hybrid R = max(entry − stop, 1x weekly ATR)
 - **IDEA-27** trade grader (pre-trade skip only; post-trade process vs outcome)
 - **IDEA-28** daily EOD risk scan (no price-based exits)
+- **IDEA-33** circuit-lock realism: fills at a price-band lock (measured 2026-12, `diagnostics/research/2026-12_circuit_lock/`)
 
 ## KILLED — deprioritised, not prohibited
 

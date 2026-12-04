@@ -1,0 +1,532 @@
+{
+ "cut": "2024-06-30",
+ "last_bar": "2024-06-28",
+ "anchors": {
+  "s_unc_pre_guard_trades": 655,
+  "s_unc_expected": 655,
+  "s_cap_trades": 80,
+  "s_cap_pre_tax_cagr_pct": 23.02,
+  "s_cap_expected": [
+   80,
+   23.02
+  ],
+  "ok": "True"
+ },
+ "s_file_sim_match": {
+  "file_rows_closed_by_cut": 523,
+  "matched_key": 523,
+  "matched_R_0.01": 523,
+  "share": 1.0
+ },
+ "s_unc": {
+  "inert": {
+   "trades_all": 652,
+   "trades_window": 508,
+   "sum_R_window": 249.61000000000004,
+   "open_at_cut_window": 84,
+   "stop_exits_window": 218,
+   "nav": {
+    "cagr_pct": 61.705545261242854,
+    "sharpe": 1.1286719412762078,
+    "maxdd_pct": -88.27165645734088,
+    "nav_first": "2019-01-01",
+    "nav_last": "2024-06-28"
+   },
+   "engine_trades": 652
+  },
+  "base": {
+   "trades_all": 652,
+   "trades_window": 508,
+   "sum_R_window": 249.61000000000004,
+   "open_at_cut_window": 84,
+   "stop_exits_window": 218,
+   "nav": {
+    "cagr_pct": 61.705545261242854,
+    "sharpe": 1.1286719412762078,
+    "maxdd_pct": -88.27165645734088,
+    "nav_first": "2019-01-01",
+    "nav_last": "2024-06-28"
+   },
+   "engine_trades": 652
+  },
+  "cf_exit": {
+   "trades_all": 652,
+   "trades_window": 508,
+   "sum_R_window": 248.131,
+   "open_at_cut_window": 84,
+   "stop_exits_window": 218,
+   "nav": {
+    "cagr_pct": 64.36933876121083,
+    "sharpe": 1.1068154688435372,
+    "maxdd_pct": -91.37046238863624,
+    "nav_first": "2019-01-01",
+    "nav_last": "2024-06-28"
+   },
+   "engine_trades": 652,
+   "delta_vs_base": {
+    "sum_R_window": -1.4790000000000418,
+    "trades_window": 0,
+    "cagr_pp": 2.663793499967973,
+    "sharpe": -0.021856472432670637,
+    "maxdd_pp": -3.0988059312953595
+   },
+   "n_exit_blocks": 14,
+   "n_exit_blocks_friday": 2,
+   "n_entry_refusals": 0
+  },
+  "cf_entry": {
+   "trades_all": 652,
+   "trades_window": 508,
+   "sum_R_window": 249.61000000000004,
+   "open_at_cut_window": 84,
+   "stop_exits_window": 218,
+   "nav": {
+    "cagr_pct": 61.705545261242854,
+    "sharpe": 1.1286719412762078,
+    "maxdd_pct": -88.27165645734088,
+    "nav_first": "2019-01-01",
+    "nav_last": "2024-06-28"
+   },
+   "engine_trades": 652,
+   "delta_vs_base": {
+    "sum_R_window": 0.0,
+    "trades_window": 0,
+    "cagr_pp": 0.0,
+    "sharpe": 0.0,
+    "maxdd_pp": 0.0
+   },
+   "n_exit_blocks": 0,
+   "n_exit_blocks_friday": 0,
+   "n_entry_refusals": 0
+  },
+  "cf_both": {
+   "trades_all": 652,
+   "trades_window": 508,
+   "sum_R_window": 248.131,
+   "open_at_cut_window": 84,
+   "stop_exits_window": 218,
+   "nav": {
+    "cagr_pct": 64.36933876121083,
+    "sharpe": 1.1068154688435372,
+    "maxdd_pct": -91.37046238863624,
+    "nav_first": "2019-01-01",
+    "nav_last": "2024-06-28"
+   },
+   "engine_trades": 652,
+   "delta_vs_base": {
+    "sum_R_window": -1.4790000000000418,
+    "trades_window": 0,
+    "cagr_pp": 2.663793499967973,
+    "sharpe": -0.021856472432670637,
+    "maxdd_pp": -3.0988059312953595
+   },
+   "n_exit_blocks": 14,
+   "n_exit_blocks_friday": 2,
+   "n_entry_refusals": 0
+  },
+  "cf_both_open": {
+   "trades_all": 652,
+   "trades_window": 508,
+   "sum_R_window": 247.49100000000007,
+   "open_at_cut_window": 84,
+   "stop_exits_window": 218,
+   "nav": {
+    "cagr_pct": 64.10268065962306,
+    "sharpe": 1.1067006860675683,
+    "maxdd_pct": -90.63152955351441,
+    "nav_first": "2019-01-01",
+    "nav_last": "2024-06-28"
+   },
+   "engine_trades": 652,
+   "delta_vs_base": {
+    "sum_R_window": -2.1189999999999714,
+    "trades_window": 0,
+    "cagr_pp": 2.3971353983802075,
+    "sharpe": -0.021971255208639517,
+    "maxdd_pp": -2.35987309617353
+   },
+   "n_exit_blocks": 20,
+   "n_exit_blocks_friday": 3,
+   "n_entry_refusals": 1
+  },
+  "cf_both_strict": {
+   "trades_all": 652,
+   "trades_window": 508,
+   "sum_R_window": 246.88500000000002,
+   "open_at_cut_window": 84,
+   "stop_exits_window": 218,
+   "nav": {
+    "cagr_pct": 64.34574550331604,
+    "sharpe": 1.1024391271816572,
+    "maxdd_pct": -91.37046238863624,
+    "nav_first": "2019-01-01",
+    "nav_last": "2024-06-28"
+   },
+   "engine_trades": 652,
+   "delta_vs_base": {
+    "sum_R_window": -2.7250000000000227,
+    "trades_window": 0,
+    "cagr_pp": 2.6402002420731847,
+    "sharpe": -0.026232814094550694,
+    "maxdd_pp": -3.0988059312953595
+   },
+   "n_exit_blocks": 16,
+   "n_exit_blocks_friday": 2,
+   "n_entry_refusals": 0
+  },
+  "inert_ok": true,
+  "counts_window": {
+   "trades": 508,
+   "stop_exits": 218,
+   "stop_exits_on_l_full": 1,
+   "stop_exits_on_l_open": 1,
+   "all_exits_on_l_full": 1,
+   "all_exits_on_l_open": 3,
+   "entries_on_u_full": 0,
+   "entries_on_u_open": 1,
+   "queued_sells_on_l_full_any_entry_date": 2,
+   "fill_attempts_on_u_full_any_entry_date": 0
+  }
+ },
+ "s_cap": {
+  "inert": {
+   "trades_all": 80,
+   "trades_window": 80,
+   "sum_R_window": 96.613,
+   "open_at_cut_window": 11,
+   "stop_exits_window": 32,
+   "nav": {
+    "cagr_pct": 23.023330928733877,
+    "sharpe": 1.1662608901484899,
+    "maxdd_pct": -40.5082692481469,
+    "nav_first": "2019-01-01",
+    "nav_last": "2024-06-28"
+   },
+   "engine_trades": 80
+  },
+  "base": {
+   "trades_all": 80,
+   "trades_window": 80,
+   "sum_R_window": 96.613,
+   "open_at_cut_window": 11,
+   "stop_exits_window": 32,
+   "nav": {
+    "cagr_pct": 23.023330928733877,
+    "sharpe": 1.1662608901484899,
+    "maxdd_pct": -40.5082692481469,
+    "nav_first": "2019-01-01",
+    "nav_last": "2024-06-28"
+   },
+   "engine_trades": 80
+  },
+  "cf_exit": {
+   "trades_all": 80,
+   "trades_window": 80,
+   "sum_R_window": 96.613,
+   "open_at_cut_window": 11,
+   "stop_exits_window": 32,
+   "nav": {
+    "cagr_pct": 23.023330928733877,
+    "sharpe": 1.1662608901484899,
+    "maxdd_pct": -40.5082692481469,
+    "nav_first": "2019-01-01",
+    "nav_last": "2024-06-28"
+   },
+   "engine_trades": 80,
+   "delta_vs_base": {
+    "sum_R_window": 0.0,
+    "trades_window": 0,
+    "cagr_pp": 0.0,
+    "sharpe": 0.0,
+    "maxdd_pp": 0.0
+   },
+   "n_exit_blocks": 0,
+   "n_exit_blocks_friday": 0,
+   "n_entry_refusals": 0
+  },
+  "cf_entry": {
+   "trades_all": 80,
+   "trades_window": 80,
+   "sum_R_window": 96.613,
+   "open_at_cut_window": 11,
+   "stop_exits_window": 32,
+   "nav": {
+    "cagr_pct": 23.023330928733877,
+    "sharpe": 1.1662608901484899,
+    "maxdd_pct": -40.5082692481469,
+    "nav_first": "2019-01-01",
+    "nav_last": "2024-06-28"
+   },
+   "engine_trades": 80,
+   "delta_vs_base": {
+    "sum_R_window": 0.0,
+    "trades_window": 0,
+    "cagr_pp": 0.0,
+    "sharpe": 0.0,
+    "maxdd_pp": 0.0
+   },
+   "n_exit_blocks": 0,
+   "n_exit_blocks_friday": 0,
+   "n_entry_refusals": 0
+  },
+  "cf_both": {
+   "trades_all": 80,
+   "trades_window": 80,
+   "sum_R_window": 96.613,
+   "open_at_cut_window": 11,
+   "stop_exits_window": 32,
+   "nav": {
+    "cagr_pct": 23.023330928733877,
+    "sharpe": 1.1662608901484899,
+    "maxdd_pct": -40.5082692481469,
+    "nav_first": "2019-01-01",
+    "nav_last": "2024-06-28"
+   },
+   "engine_trades": 80,
+   "delta_vs_base": {
+    "sum_R_window": 0.0,
+    "trades_window": 0,
+    "cagr_pp": 0.0,
+    "sharpe": 0.0,
+    "maxdd_pp": 0.0
+   },
+   "n_exit_blocks": 0,
+   "n_exit_blocks_friday": 0,
+   "n_entry_refusals": 0
+  },
+  "cf_both_open": {
+   "trades_all": 80,
+   "trades_window": 80,
+   "sum_R_window": 112.306,
+   "open_at_cut_window": 11,
+   "stop_exits_window": 35,
+   "nav": {
+    "cagr_pct": 27.182684929394906,
+    "sharpe": 1.323774795592804,
+    "maxdd_pct": -39.24048233260101,
+    "nav_first": "2019-01-01",
+    "nav_last": "2024-06-28"
+   },
+   "engine_trades": 80,
+   "delta_vs_base": {
+    "sum_R_window": 15.692999999999998,
+    "trades_window": 0,
+    "cagr_pp": 4.159354000661029,
+    "sharpe": 0.1575139054443142,
+    "maxdd_pp": 1.2677869155458907
+   },
+   "n_exit_blocks": 1,
+   "n_exit_blocks_friday": 0,
+   "n_entry_refusals": 1
+  },
+  "cf_both_strict": {
+   "trades_all": 80,
+   "trades_window": 80,
+   "sum_R_window": 96.613,
+   "open_at_cut_window": 11,
+   "stop_exits_window": 32,
+   "nav": {
+    "cagr_pct": 23.023330928733877,
+    "sharpe": 1.1662608901484899,
+    "maxdd_pct": -40.5082692481469,
+    "nav_first": "2019-01-01",
+    "nav_last": "2024-06-28"
+   },
+   "engine_trades": 80,
+   "delta_vs_base": {
+    "sum_R_window": 0.0,
+    "trades_window": 0,
+    "cagr_pp": 0.0,
+    "sharpe": 0.0,
+    "maxdd_pp": 0.0
+   },
+   "n_exit_blocks": 0,
+   "n_exit_blocks_friday": 0,
+   "n_entry_refusals": 0
+  },
+  "inert_ok": true,
+  "counts_window": {
+   "trades": 80,
+   "stop_exits": 32,
+   "stop_exits_on_l_full": 0,
+   "stop_exits_on_l_open": 0,
+   "all_exits_on_l_full": 0,
+   "all_exits_on_l_open": 1,
+   "entries_on_u_full": 0,
+   "entries_on_u_open": 0,
+   "queued_sells_on_l_full_any_entry_date": 0,
+   "fill_attempts_on_u_full_any_entry_date": 0
+  }
+ },
+ "s_file_sim": {
+  "inert": {
+   "trades_all": 713,
+   "trades_window": 558,
+   "sum_R_window": -279.48199999999986,
+   "open_at_cut_window": 35,
+   "stop_exits_window": 242,
+   "nav": {
+    "cagr_pct": 48.77490334397652,
+    "sharpe": 1.1068966614541944,
+    "maxdd_pct": -69.67060124971528,
+    "nav_first": "2019-01-01",
+    "nav_last": "2024-06-28"
+   },
+   "engine_trades": 713
+  },
+  "base": {
+   "trades_all": 713,
+   "trades_window": 558,
+   "sum_R_window": -279.48199999999986,
+   "open_at_cut_window": 35,
+   "stop_exits_window": 242,
+   "nav": {
+    "cagr_pct": 48.77490334397652,
+    "sharpe": 1.1068966614541944,
+    "maxdd_pct": -69.67060124971528,
+    "nav_first": "2019-01-01",
+    "nav_last": "2024-06-28"
+   },
+   "engine_trades": 713
+  },
+  "cf_exit": {
+   "trades_all": 713,
+   "trades_window": 558,
+   "sum_R_window": -279.48199999999986,
+   "open_at_cut_window": 35,
+   "stop_exits_window": 242,
+   "nav": {
+    "cagr_pct": 50.853832261248755,
+    "sharpe": 1.0888978139819132,
+    "maxdd_pct": -72.34792989681733,
+    "nav_first": "2019-01-01",
+    "nav_last": "2024-06-28"
+   },
+   "engine_trades": 713,
+   "delta_vs_base": {
+    "sum_R_window": 0.0,
+    "trades_window": 0,
+    "cagr_pp": 2.0789289172722363,
+    "sharpe": -0.0179988474722812,
+    "maxdd_pp": -2.6773286471020583
+   },
+   "n_exit_blocks": 13,
+   "n_exit_blocks_friday": 2,
+   "n_entry_refusals": 0
+  },
+  "cf_entry": {
+   "trades_all": 713,
+   "trades_window": 558,
+   "sum_R_window": -279.48199999999986,
+   "open_at_cut_window": 35,
+   "stop_exits_window": 242,
+   "nav": {
+    "cagr_pct": 48.77490334397652,
+    "sharpe": 1.1068966614541944,
+    "maxdd_pct": -69.67060124971528,
+    "nav_first": "2019-01-01",
+    "nav_last": "2024-06-28"
+   },
+   "engine_trades": 713,
+   "delta_vs_base": {
+    "sum_R_window": 0.0,
+    "trades_window": 0,
+    "cagr_pp": 0.0,
+    "sharpe": 0.0,
+    "maxdd_pp": 0.0
+   },
+   "n_exit_blocks": 0,
+   "n_exit_blocks_friday": 0,
+   "n_entry_refusals": 0
+  },
+  "cf_both": {
+   "trades_all": 713,
+   "trades_window": 558,
+   "sum_R_window": -279.48199999999986,
+   "open_at_cut_window": 35,
+   "stop_exits_window": 242,
+   "nav": {
+    "cagr_pct": 50.853832261248755,
+    "sharpe": 1.0888978139819132,
+    "maxdd_pct": -72.34792989681733,
+    "nav_first": "2019-01-01",
+    "nav_last": "2024-06-28"
+   },
+   "engine_trades": 713,
+   "delta_vs_base": {
+    "sum_R_window": 0.0,
+    "trades_window": 0,
+    "cagr_pp": 2.0789289172722363,
+    "sharpe": -0.0179988474722812,
+    "maxdd_pp": -2.6773286471020583
+   },
+   "n_exit_blocks": 13,
+   "n_exit_blocks_friday": 2,
+   "n_entry_refusals": 0
+  },
+  "cf_both_open": {
+   "trades_all": 713,
+   "trades_window": 558,
+   "sum_R_window": -276.23799999999994,
+   "open_at_cut_window": 35,
+   "stop_exits_window": 241,
+   "nav": {
+    "cagr_pct": 50.89446906438728,
+    "sharpe": 1.1102908615515463,
+    "maxdd_pct": -68.60755846684465,
+    "nav_first": "2019-01-01",
+    "nav_last": "2024-06-28"
+   },
+   "engine_trades": 713,
+   "delta_vs_base": {
+    "sum_R_window": 3.2439999999999145,
+    "trades_window": 0,
+    "cagr_pp": 2.119565720410762,
+    "sharpe": 0.003394200097351918,
+    "maxdd_pp": 1.0630427828706246
+   },
+   "n_exit_blocks": 17,
+   "n_exit_blocks_friday": 3,
+   "n_entry_refusals": 1
+  },
+  "cf_both_strict": {
+   "trades_all": 713,
+   "trades_window": 558,
+   "sum_R_window": -279.48199999999986,
+   "open_at_cut_window": 35,
+   "stop_exits_window": 242,
+   "nav": {
+    "cagr_pct": 50.853832261248755,
+    "sharpe": 1.0888978139819132,
+    "maxdd_pct": -72.34792989681733,
+    "nav_first": "2019-01-01",
+    "nav_last": "2024-06-28"
+   },
+   "engine_trades": 713,
+   "delta_vs_base": {
+    "sum_R_window": 0.0,
+    "trades_window": 0,
+    "cagr_pp": 2.0789289172722363,
+    "sharpe": -0.0179988474722812,
+    "maxdd_pp": -2.6773286471020583
+   },
+   "n_exit_blocks": 13,
+   "n_exit_blocks_friday": 2,
+   "n_entry_refusals": 0
+  },
+  "inert_ok": true,
+  "counts_window": {
+   "trades": 558,
+   "stop_exits": 242,
+   "stop_exits_on_l_full": 0,
+   "stop_exits_on_l_open": 1,
+   "all_exits_on_l_full": 0,
+   "all_exits_on_l_open": 1,
+   "entries_on_u_full": 0,
+   "entries_on_u_open": 1,
+   "queued_sells_on_l_full_any_entry_date": 1,
+   "fill_attempts_on_u_full_any_entry_date": 0
+  }
+ },
+ "seconds": 281
+}
