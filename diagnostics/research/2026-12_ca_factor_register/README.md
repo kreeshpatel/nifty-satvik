@@ -73,4 +73,4 @@ UNDECIDED (binder §10).
 - **What changes:**
   - the E2 audit's classification: 11 disagreements become 0 against the corrected record;
   - the CA engine's shadow behaviour under `provisional=True`: gap-only factors become holds;
-  - the demerger register, from 59 rows to 63.
+  - the demerger register, from 38 events to 42.
