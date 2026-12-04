@@ -1,0 +1,30 @@
+name: diag-feed-probe
+
+# Feed reachability probe (owner request 2026-12-03, item A3). Dispatch only: no schedule, no commit, no artifact.
+# Writes ONLY the job summary: HTTP status, content-type and a structural note per URL, no market data.
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "file date YYYY-MM-DD (default: previous weekday)"
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Probe
+        env:
+          PROBE_DATE: ${{ github.event.inputs.date }}
+        run: |
+          if [ -n "$PROBE_DATE" ]; then python scripts/diag_feed_probe.py --date "$PROBE_DATE"
+          else python scripts/diag_feed_probe.py; fi
