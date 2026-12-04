@@ -38,6 +38,8 @@ dashboard/backend/.env
 # file above, which nq.data.ohlcv reads to decide cleaning. Producer:
 # scripts/build_demerger_register.py — prerequisite for the binder section-10 decision.
 !data/corporate_actions_demerger_register.csv
+# Exchange-record corrections of the gap-test factors (owner item D, 2026-12-04); read by tests/test_ca_factor_corrections.py.
+!data/corporate_actions_factor_corrections.csv
 # Corporate actions confirmed AFTER the 2026Q3 audit's NSE harvest (which ends 2026-06-24), each
 # with its own measurement and source. The register above is regenerated in full from the audit
 # parquets, so an event past the harvest lives ONLY here — ignored-and-untracked, it would vanish

@@ -1,0 +1,23 @@
+# NiftyQuant - corporate-action factor corrections (owner item D, 2026-12-04; E2 data audit, register rows 23 and 26).
+#
+# One row per event where the E2 gap test's factor disagreed with the vendor's adjustment. Each row gives the
+# exchange's own record (the bc file of the daily PR zip on nsearchives, file name in `evidence`; read
+# 2026-12-04 by pipelines/diagnostics/ca_evidence_bc_2026_12.py, no raw file committed), the kind it really was,
+# and the correct price factor. `factor_basis` says how the factor is derived:
+#   bonus a:b            b / (a + b)                                  (nq.data.ca_engine.bonus_factor)
+#   rights n:m @ X       (m * P_cum + n * X) / ((m + n) * P_cum)      theoretical ex-rights price over P_cum
+#   demerger             vendor back-adjustment measured at the ex-date (the demerger register's convention)
+#   none                 no share-count event: 1.0 (an interim dividend went ex that day)
+# DESCRIPTIVE, like corporate_actions_demerger_register.csv: no engine reads this file to clean a series.
+symbol,ex_date,gap_test_kind,gap_test_factor,true_kind,record,factor,factor_basis,vendor_factor,evidence
+BORORENEW,2020-03-06,BONUS 3:1,0.250000,DEMERGER,DEMERGER (record 2020-03-09),0.251589,demerger,0.251589,Bc200220.csv
+BRIGADE,2020-03-23,BONUS 1:5,0.833333,NONE,INT DIV-RE 1 PER SH (record 2020-03-24),1.000000,none,0.993619,Bc180320.csv
+HAL,2020-03-23,BONUS 1:5,0.833333,NONE,INT DIV-RS 33.25 PER SH (record 2020-03-24),1.000000,none,0.941166,Bc190320.csv
+ONGC,2020-03-23,BONUS 1:5,0.833333,NONE,INT DIV-RS 5 PER SH (record 2020-03-24),1.000000,none,0.930891,Bc180320.csv
+CONCOR,2019-02-04,BONUS 1:5,0.833333,BONUS,BONUS 1:4 (record 2019-02-05),0.800000,bonus 1:4,0.800000,Bc240119.csv
+HERITGFOOD,2023-01-20,BONUS 1:1,0.500000,RIGHTS,RIGHTS 1:1 @ PRM RS 0 (record 2023-01-20),0.507112,rights 1:1 @ 5 (face value; P_cum 351.50),0.507112,Bc130123.csv
+IIFL,2019-05-30,BONUS 1:1,0.500000,DEMERGER,SCHEME OF ARRANGEMENT (record 2019-05-31),0.555043,demerger,0.555043,Bc200519.csv
+PNBHOUSING,2023-04-05,BONUS 1:5,0.833333,RIGHTS,RGHTS 29:54 @ PRM RS 265 (record 2023-04-05),0.828240,rights 29:54 @ 275 (FV 10 + 265; P_cum 540.90),0.828240,Bc310323.csv
+RITES,2019-08-08,BONUS 1:5,0.833333,BONUS,BONUS 1:4 (record 2019-08-11),0.800000,bonus 1:4,0.800000,Bc250719.csv
+SIEMENS,2025-04-07,BONUS 1:1,0.500000,DEMERGER,DEMERGER (record 2025-04-07),0.586999,demerger,0.586999,Bc270325.csv
+SONATSOFTW,2022-09-08,BONUS 1:5,0.833333,BONUS,BONUS 1:3 (record 2022-09-10),0.750000,bonus 1:3,0.750000,Bc050922.csv

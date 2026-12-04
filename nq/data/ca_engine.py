@@ -71,6 +71,7 @@ SHARE_EVENT_SESSIONS = 10  # GENUINE_MOVE: no share-count-changing event announc
 VENDOR_GAP = 0.15        # vendor close-to-close move that needs an explanation
 VENDOR_DIFF = 0.01       # vendor vs exchange close disagreement
 RELEASE_SESSIONS = 5     # vendor must agree within VENDOR_DIFF this many sessions to leave quarantine
+RECORD_SESSIONS = 5      # record-date guard: a bc entry this many sessions either side of the gap
 
 # The owner's PROVISIONAL list (2026-11-29): bonus a:b and face-value splits x->y.
 STANDARD_BONUS = [(1, 1), (1, 2), (2, 1), (3, 1), (4, 1), (1, 5), (1, 10)]
@@ -238,7 +239,8 @@ def _fmt(f):
 def classify(symbol: str, date, f: float | None, ann: dict | None, *, ann_reachable: bool,
              vendor_close: float | None = None, exchange_close: float | None = None,
              vendor_move: float | None = None, last_close: float | None = None,
-             ann2: dict | None = None, provisional: bool = True, share_event_near: bool = False) -> Decision | None:
+             ann2: dict | None = None, provisional: bool = True, share_event_near: bool = False,
+             record_entry: dict | None = None) -> Decision | None:
     """One (symbol, date). f = the exchange's raw ex-date gap (open / previous close). None = nothing to resolve."""
     d = str(pd.Timestamp(date).date())
     src = {"exchange_gap": None if f is None else round(float(f), 6), "announcement": ann.get("subject") if ann else None,
@@ -283,12 +285,18 @@ def classify(symbol: str, date, f: float | None, ann: dict | None, *, ann_reacha
                         "share-count-changing event within 10 sessions: hold released")
     if big_gap and not ann_reachable:
         std = match_standard(f)
-        if std and provisional:
+        # RECORD-DATE GUARD (owner, 2026-12-04; E2 data audit). The raw gap alone may not create a bonus/split factor:
+        # on 2020-03-23 BRIGADE, HAL and ONGC opened ~16% down in the crash and matched a 1:5 bonus. PROVISIONAL now
+        # needs a record-date entry of the same kind from the exchange's bc file within RECORD_SESSIONS sessions
+        # (`record_entry`); without one the event HOLDs. Only ever turns an apply into a hold.
+        rec_ok = (record_entry is not None and std is not None and record_entry.get("kind") == std[0])
+        if std and provisional and rec_ok:
             return Decision(symbol, d, std[0], "PROVISIONAL", std[2], std[1], None, src,
                             "single source: the exchange gap matches a standard ratio and no announcement source "
                             "was reachable; re-confirm next scan")
         return Decision(symbol, d, std[0] if std else "UNEXPLAINED", "HOLD", f, std[1] if std else None, None, src,
-                        "unexplained exchange gap, sources unreachable",
+                        "unexplained exchange gap, sources unreachable" if not std or rec_ok or not provisional else
+                        "gap matches a standard ratio but no record-date entry supports it (record-date guard)",
                         f"{symbol} {d}: the exchange opened at {f:.4f} x the previous close, "
                         + (f"matching {std[0]} {std[1]} (PROVISIONAL is off)" if std else "matching no standard ratio")
                         + ", and no announcement source was reachable. What happened?")
@@ -429,6 +437,19 @@ def decide(names, bhav: pd.DataFrame, ann: pd.DataFrame | None, *, ann_reachable
         else:
             lo, hi = day - pd.Timedelta(days=15), day + pd.Timedelta(days=15)
         return any(lo <= x <= hi for x in ds)
+    def _record_near(sym, day, n=RECORD_SESSIONS):
+        """A bc-file (ann2) BONUS/SPLIT entry for sym within n sessions of day, else None (record-date guard)."""
+        sess = sym_sessions_all.get(sym) or []
+        if day in sess:
+            i = sess.index(day)
+            lo, hi = sess[max(0, i - n)], sess[min(len(sess) - 1, i + n)]
+        else:
+            lo, hi = day - pd.Timedelta(days=10), day + pd.Timedelta(days=10)
+        for (s2, d2), v in by_key2.items():
+            if s2 == sym and lo <= d2 <= hi and v["kind"] in ("BONUS", "SPLIT"):
+                return v
+        return None
+    sym_sessions_all = {sym: list(g["date"]) for sym, g in ef.groupby("symbol")} if by_key2 else {}
     mask = (ef["f"] - 1).abs() > MOVE_FLAG
     mask |= pd.Series([(s, d) in keys for s, d in zip(ef["symbol"], ef["date"])], index=ef.index)
     mask |= ef["symbol"].isin(set(vendor))
@@ -445,6 +466,7 @@ def decide(names, bhav: pd.DataFrame, ann: pd.DataFrame | None, *, ann_reachable
             vm = vc / float(prev.iloc[-1]) - 1 if len(prev) else None
         dec = classify(r.symbol, r.date, float(r.f), an, ann2=an2, ann_reachable=ann_reachable, vendor_close=vc,
                        provisional=provisional, share_event_near=_share_near(r.symbol, k[1]),
+                       record_entry=_record_near(r.symbol, k[1]),
                        exchange_close=float(r.close) * (_div_scale(r.symbol, k[1]) if vc is not None else 1.0),
                        vendor_move=vm, last_close=float(r.last_close))
         if dec:

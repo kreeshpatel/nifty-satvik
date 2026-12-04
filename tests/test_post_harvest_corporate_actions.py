@@ -115,10 +115,14 @@ def test_audit_rows_keep_the_audit_source():
     """The paired negative: adding the addendum must not blank out the 37 audit rows' provenance.
     An earlier revision of the producer set them all to the string 'nan'."""
     r = _register()
-    audit = r[r.ticker != "HEG"]
+    rest = r[r.ticker != "HEG"]
+    # The demergers the 2026Q3 audit missed (owner item D, 2026-12-04) carry their own provenance: the bc-file record.
+    miss = rest["source"].astype(str).str.startswith("AUDIT MISS:")
+    audit = rest[~miss]
     assert len(audit) >= 37
     assert audit["source"].astype(str).str.contains("2026Q3 foundation audit").all()
-    assert not audit["source"].astype(str).str.strip().isin({"nan", ""}).any()
+    assert rest.loc[miss, "source"].astype(str).str.contains("bc file").all()
+    assert not rest["source"].astype(str).str.strip().isin({"nan", ""}).any()
 
 
 def test_an_unsourced_row_is_refused(tmp_path, monkeypatch):
