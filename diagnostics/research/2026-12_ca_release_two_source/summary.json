@@ -1,0 +1,391 @@
+{
+ "window": [
+  "2019-01-01",
+  "2026-06-24"
+ ],
+ "bc_files_read": 1975,
+ "bc_rows": 36814,
+ "rules": {
+  "original": {
+   "historical_holds": {
+    "n": 5544,
+    "released": 1837,
+    "correct_releases": 1831,
+    "wrong_releases": 6,
+    "held": 3707,
+    "held_real_ca": 723,
+    "held_no_real_ca": 2984,
+    "released_red_ratio_shaped": 0,
+    "www_released": 3410,
+    "www_wrong_releases": 54,
+    "kept_that_www_would_free": 2062,
+    "released_that_www_kept": 489,
+    "max_hold_sessions_released": 5,
+    "max_hold_held": "unbounded: until owner review"
+   },
+   "known_events": {
+    "n": 208,
+    "released": 0,
+    "correct_releases": 0,
+    "wrong_releases": 0,
+    "held": 208,
+    "held_real_ca": 205,
+    "held_no_real_ca": 3,
+    "released_red_ratio_shaped": 0,
+    "www_released": 2,
+    "www_wrong_releases": 0,
+    "kept_that_www_would_free": 2,
+    "released_that_www_kept": 0,
+    "max_hold_sessions_released": 5,
+    "max_hold_held": "unbounded: until owner review"
+   },
+   "known_events_by_class": {
+    "demerger": {
+     "n": 37,
+     "released": 0,
+     "correct_releases": 0,
+     "wrong_releases": 0,
+     "held": 37,
+     "held_real_ca": 37,
+     "held_no_real_ca": 0,
+     "released_red_ratio_shaped": 0,
+     "www_released": 0,
+     "www_wrong_releases": 0,
+     "kept_that_www_would_free": 0,
+     "released_that_www_kept": 0,
+     "max_hold_sessions_released": 5,
+     "max_hold_held": "unbounded: until owner review"
+    },
+    "standard_bonus": {
+     "n": 155,
+     "released": 0,
+     "correct_releases": 0,
+     "wrong_releases": 0,
+     "held": 155,
+     "held_real_ca": 152,
+     "held_no_real_ca": 3,
+     "released_red_ratio_shaped": 0,
+     "www_released": 2,
+     "www_wrong_releases": 0,
+     "kept_that_www_would_free": 2,
+     "released_that_www_kept": 0,
+     "max_hold_sessions_released": 5,
+     "max_hold_held": "unbounded: until owner review"
+    },
+    "standard_split": {
+     "n": 16,
+     "released": 0,
+     "correct_releases": 0,
+     "wrong_releases": 0,
+     "held": 16,
+     "held_real_ca": 16,
+     "held_no_real_ca": 0,
+     "released_red_ratio_shaped": 0,
+     "www_released": 0,
+     "www_wrong_releases": 0,
+     "kept_that_www_would_free": 0,
+     "released_that_www_kept": 0,
+     "max_hold_sessions_released": 5,
+     "max_hold_held": "unbounded: until owner review"
+    }
+   },
+   "held_reasons": {
+    "gap is CA": 2723,
+    "bc entry": 963,
+    "bc file missing": 12,
+    "pending": 9
+   },
+   "wrong_list": [
+    {
+     "symbol": "ESSENTIA",
+     "date": "2024-01-11",
+     "set": "hold",
+     "real_ca": "harvest Bonus 1:1",
+     "close_ratio": 0.522449,
+     "in_nifty500": false
+    },
+    {
+     "symbol": "KAMOPAINTS",
+     "date": "2023-08-01",
+     "set": "hold",
+     "real_ca": "harvest Bonus 1:1",
+     "close_ratio": 0.521478,
+     "in_nifty500": false
+    },
+    {
+     "symbol": "KAMOPAINTS",
+     "date": "2024-06-14",
+     "set": "hold",
+     "real_ca": "harvest Face Value Split (Sub-Division) - From R",
+     "close_ratio": 0.210508,
+     "in_nifty500": false
+    },
+    {
+     "symbol": "NAVKARURB",
+     "date": "2025-04-24",
+     "set": "hold",
+     "real_ca": "harvest Bonus 3:2",
+     "close_ratio": 0.419556,
+     "in_nifty500": false
+    },
+    {
+     "symbol": "NAVKARURB",
+     "date": "2025-05-09",
+     "set": "hold",
+     "real_ca": "harvest Face Value Split (Sub-Division) - From R",
+     "close_ratio": 0.52381,
+     "in_nifty500": false
+    },
+    {
+     "symbol": "NINSYS",
+     "date": "2023-08-03",
+     "set": "hold",
+     "real_ca": "harvest Bonus 4:5",
+     "close_ratio": 0.583296,
+     "in_nifty500": false
+    }
+   ],
+   "wrong_in_nifty500": 0,
+   "www_wrong_in_nifty500": 0,
+   "pass_zero_wrong": false
+  },
+  "revised": {
+   "historical_holds": {
+    "n": 5544,
+    "released": 4573,
+    "correct_releases": 4555,
+    "wrong_releases": 18,
+    "held": 971,
+    "held_real_ca": 711,
+    "held_no_real_ca": 260,
+    "released_red_ratio_shaped": 2731,
+    "www_released": 3410,
+    "www_wrong_releases": 54,
+    "kept_that_www_would_free": 255,
+    "released_that_www_kept": 1418,
+    "max_hold_sessions_released": 2,
+    "max_hold_held": "until the CA engine restates; RED issue at the next weekly close"
+   },
+   "known_events": {
+    "n": 208,
+    "released": 2,
+    "correct_releases": 0,
+    "wrong_releases": 2,
+    "held": 206,
+    "held_real_ca": 203,
+    "held_no_real_ca": 3,
+    "released_red_ratio_shaped": 2,
+    "www_released": 2,
+    "www_wrong_releases": 0,
+    "kept_that_www_would_free": 2,
+    "released_that_www_kept": 2,
+    "max_hold_sessions_released": 2,
+    "max_hold_held": "until the CA engine restates; RED issue at the next weekly close"
+   },
+   "known_events_by_class": {
+    "demerger": {
+     "n": 37,
+     "released": 0,
+     "correct_releases": 0,
+     "wrong_releases": 0,
+     "held": 37,
+     "held_real_ca": 37,
+     "held_no_real_ca": 0,
+     "released_red_ratio_shaped": 0,
+     "www_released": 0,
+     "www_wrong_releases": 0,
+     "kept_that_www_would_free": 0,
+     "released_that_www_kept": 0,
+     "max_hold_sessions_released": 2,
+     "max_hold_held": "until the CA engine restates; RED issue at the next weekly close"
+    },
+    "standard_bonus": {
+     "n": 155,
+     "released": 2,
+     "correct_releases": 0,
+     "wrong_releases": 2,
+     "held": 153,
+     "held_real_ca": 150,
+     "held_no_real_ca": 3,
+     "released_red_ratio_shaped": 2,
+     "www_released": 2,
+     "www_wrong_releases": 0,
+     "kept_that_www_would_free": 2,
+     "released_that_www_kept": 2,
+     "max_hold_sessions_released": 2,
+     "max_hold_held": "until the CA engine restates; RED issue at the next weekly close"
+    },
+    "standard_split": {
+     "n": 16,
+     "released": 0,
+     "correct_releases": 0,
+     "wrong_releases": 0,
+     "held": 16,
+     "held_real_ca": 16,
+     "held_no_real_ca": 0,
+     "released_red_ratio_shaped": 0,
+     "www_released": 0,
+     "www_wrong_releases": 0,
+     "kept_that_www_would_free": 0,
+     "released_that_www_kept": 0,
+     "max_hold_sessions_released": 2,
+     "max_hold_held": "until the CA engine restates; RED issue at the next weekly close"
+    }
+   },
+   "held_reasons": {
+    "bc entry": 961,
+    "bc file missing": 10
+   },
+   "wrong_list": [
+    {
+     "symbol": "360ONE",
+     "date": "2023-03-02",
+     "set": "hold+standard_bonus",
+     "real_ca": "harvest Face Value Split (Sub-Division) - From R",
+     "close_ratio": 0.248717,
+     "in_nifty500": true
+    },
+    {
+     "symbol": "AGIIL",
+     "date": "2025-02-07",
+     "set": "hold",
+     "real_ca": "harvest Face Value Split (Sub-Division) - From R",
+     "close_ratio": 0.504242,
+     "in_nifty500": false
+    },
+    {
+     "symbol": "DAVANGERE",
+     "date": "2024-05-31",
+     "set": "hold",
+     "real_ca": "harvest Face Value Split (Sub-Division) - From R",
+     "close_ratio": 0.107071,
+     "in_nifty500": false
+    },
+    {
+     "symbol": "DOLPHIN",
+     "date": "2024-01-29",
+     "set": "hold",
+     "real_ca": "harvest Face Value Split (Sub-Division) - From R",
+     "close_ratio": 0.101988,
+     "in_nifty500": false
+    },
+    {
+     "symbol": "ESSENTIA",
+     "date": "2024-01-11",
+     "set": "hold",
+     "real_ca": "harvest Bonus 1:1",
+     "close_ratio": 0.522449,
+     "in_nifty500": false
+    },
+    {
+     "symbol": "KAMOPAINTS",
+     "date": "2023-08-01",
+     "set": "hold",
+     "real_ca": "harvest Bonus 1:1",
+     "close_ratio": 0.521478,
+     "in_nifty500": false
+    },
+    {
+     "symbol": "KAMOPAINTS",
+     "date": "2024-06-14",
+     "set": "hold",
+     "real_ca": "harvest Face Value Split (Sub-Division) - From R",
+     "close_ratio": 0.210508,
+     "in_nifty500": false
+    },
+    {
+     "symbol": "KEEPLEARN",
+     "date": "2024-05-15",
+     "set": "hold",
+     "real_ca": "harvest Rights 7:9 @ Premium Rs 0/-",
+     "close_ratio": 0.661157,
+     "in_nifty500": false
+    },
+    {
+     "symbol": "MOTISONS",
+     "date": "2024-11-08",
+     "set": "hold",
+     "real_ca": "harvest Face Value Split (Sub-Division) - From R",
+     "close_ratio": 0.104793,
+     "in_nifty500": false
+    },
+    {
+     "symbol": "NAVKARURB",
+     "date": "2025-04-24",
+     "set": "hold",
+     "real_ca": "harvest Bonus 3:2",
+     "close_ratio": 0.419556,
+     "in_nifty500": false
+    },
+    {
+     "symbol": "NAVKARURB",
+     "date": "2025-05-09",
+     "set": "hold",
+     "real_ca": "harvest Face Value Split (Sub-Division) - From R",
+     "close_ratio": 0.52381,
+     "in_nifty500": false
+    },
+    {
+     "symbol": "NINSYS",
+     "date": "2023-08-03",
+     "set": "hold",
+     "real_ca": "harvest Bonus 4:5",
+     "close_ratio": 0.583296,
+     "in_nifty500": false
+    },
+    {
+     "symbol": "PDSL",
+     "date": "2022-08-26",
+     "set": "hold",
+     "real_ca": "harvest Face Value Split (Sub-Division) - From R",
+     "close_ratio": 0.198618,
+     "in_nifty500": false
+    },
+    {
+     "symbol": "RPEL",
+     "date": "2024-11-29",
+     "set": "hold",
+     "real_ca": "harvest Bonus 1:1",
+     "close_ratio": 0.474294,
+     "in_nifty500": false
+    },
+    {
+     "symbol": "SBGLP",
+     "date": "2024-04-18",
+     "set": "hold",
+     "real_ca": "harvest Face Value Split (Sub-Division) - From R",
+     "close_ratio": 0.1114,
+     "in_nifty500": false
+    },
+    {
+     "symbol": "SHRIRAMFIN",
+     "date": "2025-01-10",
+     "set": "hold+standard_bonus",
+     "real_ca": "harvest Face Value Split (Sub-Division) - From R",
+     "close_ratio": 0.189334,
+     "in_nifty500": true
+    },
+    {
+     "symbol": "TVSHLTD",
+     "date": "2023-08-24",
+     "set": "hold",
+     "real_ca": "harvest Demerger",
+     "close_ratio": 0.8674,
+     "in_nifty500": false
+    },
+    {
+     "symbol": "WEL",
+     "date": "2024-11-12",
+     "set": "hold",
+     "real_ca": "harvest Face Value Split (Sub-Division) - From R",
+     "close_ratio": 0.097967,
+     "in_nifty500": false
+    }
+   ],
+   "wrong_in_nifty500": 2,
+   "www_wrong_in_nifty500": 0,
+   "pass_zero_wrong": false
+  }
+ },
+ "live_holds_since_ca_engine": 0
+}
