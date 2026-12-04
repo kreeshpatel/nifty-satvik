@@ -64,13 +64,23 @@ UNDECIDED (binder §10).
   - PROVISIONAL still fires with a same-kind record one session away.
 - `tests/test_demerger_register.py`, 7 tests: AUDIT MISS rows must cite the bc file and lie inside the audit window.
 
-## Downstream results that change (from B, `diagnostics/research/2026-12_usage_lists/`)
+## Every committed result that changes (old -> new)
 
-- **Swing engine and studies: none** [inferred]. The engine reads vendor prices, and the vendor already used the
-  correct factor in all 11 cases. The two substrate trades touching these events (PNBHOUSING 2023-04-03, RITES
-  2019-09-09) priced on the correct factor.
-- **The 4 demergers:** no engine trade (the symbols are not in the vendor cache).
-- **What changes:**
-  - the E2 audit's classification: 11 disagreements become 0 against the corrected record;
-  - the CA engine's shadow behaviour under `provisional=True`: gap-only factors become holds;
-  - the demerger register, from 38 events to 42.
+Search: every committed result that reads the CA engine, the factor register or the E2 classification
+(`diagnostics/research/2026-12_usage_lists/`, plus a grep for the replay outputs).
+
+| committed result | field | old | new | source |
+|---|---|---|---|---|
+| `diagnostics/research/explore/2026-11-29_ca_engine_replay.json` (2019-01..2026-06, exchange-only reading) | PROVISIONAL factors created from the gap alone | 1,849 | **0** | [measured] `ca_engine_replay_2019_2026_with_guard.json` |
+| same | false-positive PROVISIONAL (no BONUS/SPLIT announced within ±3 sessions) | 1,553 (DEMERGER 14, RIGHTS 11, DIVIDEND 6, SCHEME 1, none 1,521) | **0** | same |
+| same | recall of real events by the gap alone | 52.08% all / 59.26% standard | **0% / 0%** (they HOLD instead) | same |
+| same | HOLD decisions | 4,772 | **6,621** | same |
+| same, FULL reading (announcements reachable, `provisional=False`) | every field | — | **unchanged** | same |
+| `..._ca_engine_replay_2021_2026.json` (exchange-only) | PROVISIONAL / false positives / HOLD | 690 / 424 / 1,862 | **0 / 0 / 2,552** | [measured] `ca_engine_replay_2021_2026_with_guard.json` |
+| `diagnostics/research/2026-12_independent_audit/data_audit/summary.json` | `standard_ca_vendor_disagrees` | 11 | **0** against the corrected record | [inferred] from `data/corporate_actions_factor_corrections.csv` |
+| same | `by_class.standard_bonus` | 158 | **150** (3 dividend days, 2 rights, 3 demergers/schemes leave the class) | [inferred] |
+| `data/corporate_actions_demerger_register.csv` | events | 38 | **42** | [measured] |
+| swing engine, substrate, every swing study, 0001, RP-04 | any number | — | **unchanged**: they read vendor prices, and the vendor already used the correct factor in all 11 cases | [inferred] from `2026-12_usage_lists` (2 substrate trades touch these events, both priced on the correct factor) |
+
+**Live: unchanged** [inferred]. The live CA engine runs with `provisional: false` (`config/ca_engine.json`), so it
+never takes the exchange-only path the guard closes.
