@@ -86,7 +86,10 @@ def main(bc_path, an_path, vendor_path, anchor_dir, out_dir) -> dict:
     b = b[b["series"].isin(["EQ", "BE", "BZ"]) & (b["date"] <= pd.Timestamp(HI) + pd.Timedelta(days=30))]
     b = b.sort_values(["symbol", "date"]).drop_duplicates(["symbol", "date"])
     cal = pd.DatetimeIndex(sorted(b["date"].unique()))
-    px = b.set_index(["symbol", "date"])[["open", "close", "prev_close"]]
+    # previous close = the symbol's previous SESSION close in this file, as GM.hold_candidates uses; the bhavcopy
+    # prev_close column is exchange-ADJUSTED on ex-dates, so a real split would show no gap (found before reporting)
+    b["prev_session_close"] = b.groupby("symbol")["close"].shift(1)
+    px = b.set_index(["symbol", "date"])[["open", "close", "prev_session_close"]]
     qty = {s: g.set_index("date")["volume"] for s, g in b.groupby("symbol")}
 
     src, bc = sources_by_symbol(bc_path, an_path, vendor_path)
@@ -100,8 +103,8 @@ def main(bc_path, an_path, vendor_path, anchor_dir, out_dir) -> dict:
         sym, day = h.symbol, pd.Timestamp(h.date)
         p = px.loc[(sym, day)] if (sym, day) in px.index else None
         prev = None
-        if p is not None and pd.notna(p["prev_close"]):
-            prev = float(p["prev_close"])
+        if p is not None and pd.notna(p["prev_session_close"]):
+            prev = float(p["prev_session_close"])
         names = GM.aliases(sym, changes)
         ss = [s for n in names for s in src.get(n, [])]
         vol = C.volume_ratio(qty[sym], day) if sym in qty else None

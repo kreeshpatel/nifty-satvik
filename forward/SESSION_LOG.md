@@ -262,3 +262,24 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
 - 2026-12-04 · PR · #272 lists every changed result old -> new (guard zeroes the exchange-only PROVISIONAL path:
   1,849 -> 0); merge on owner go-ahead after green CI.
 - 2026-12-04 · OPEN · G: Saturday 2026-12-05 checklist not run yet (the scan has not happened).
+- 2026-12-04 · MERGE · #273 (583f7e8) and #274 (7ac6e35) after green CI, owner decision 1.
+- 2026-12-04 · DECIDE · Owner decisions of 2026-12-04 recorded in `forward/drafts/2027-01/decisions.md` (#276):
+  - the CA hold keeps the www rule;
+  - 0001-m starts with the first January 2027 session;
+  - swing conformance is deferred (RP-21).
+- 2026-12-04 · PR · #275: the exporter `grade` column is renamed to `first_day_fill` (809 True / 162 False). No study
+  changes.
+- 2026-12-04 · PR · #276: `RebalanceConfig.execution="once"`.
+  - The record `xsec_momentum_0001m` starts from the 2026-12-31 close.
+  - The as-coded record is frozen as history.
+  - Check: once 21.64% / 1.127, persistent 21.73% / 1.130 (anchor).
+- 2026-12-04 · PR · #277 (B, circuit-lock):
+  - 0 locked stop exits in the live record and the capped book;
+  - uncapped −1.48R;
+  - 0001 21.73% → 21.49%.
+- 2026-12-04 · PR · #278 (C, pre-trade grade shadow): the grade is flat, UNDERPOWERED (2024H1 Brier 0.2494 vs base
+  rate 0.2518); 51 calls backfilled.
+- 2026-12-04 · PR · A (feat/ca-confirm-or-exit): the confirm-or-exit rule in shadow FAILS 0-crashes-held, with 39
+  (11 in the Nifty 500), all on announcement-only confirmations. Compare www 1,004, #274 original 1,703, #274 revised
+  176. Not merged; no live switch.
+- 2026-12-04 · OPEN · D: the Saturday 2026-12-05 checklist has not run yet (the scan has not happened as of 01:40 IST).
