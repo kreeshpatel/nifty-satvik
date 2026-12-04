@@ -1,7 +1,7 @@
 {
-  "generated_utc": "2026-12-03T10:49:50.931839+00:00",
-  "generated_ist": "2026-12-03 16:19",
-  "as_of": "2026-12-03",
+  "generated_utc": "2026-12-04T10:47:06.823661+00:00",
+  "generated_ist": "2026-12-04 16:17",
+  "as_of": "2026-12-04",
   "model": "weekly-swing-0094-rank-P",
   "source": "signals_today_weekly.json",
   "note": "OBSERVATIONAL re-pricing of the frozen Saturday weekly signals \u2014 live current_price + intra-week event flags mapped to the frozen exit tranches. Does NOT recompute signals or move any frozen level; the paper record is untouched and the weekly decision cadence is unchanged. ONLY the +2R target tranche (a resting broker limit) is actionable intra-week; the blow-off pattern and the 44w-SMA runner are decided ONLY at the Saturday weekly recompute and are flagged here as WATCH-only, never actionable.",
@@ -12,22 +12,22 @@
     {
       "ticker": "J&KBANK",
       "kind": "buy",
-      "current_price": 145.63,
+      "current_price": 148.68,
       "frozen_price": 166.39,
-      "sma20": 142.83,
-      "as_of": "2026-12-03",
+      "sma20": 144.2,
+      "as_of": "2026-12-04",
       "entry_low": 166.39,
       "entry_high": 168.0,
       "buy_window_until": "2026-12-04",
       "buy_window_open": true,
       "window_basis": {
-        "compared_against": "2026-12-03",
-        "data_as_of": "2026-12-03",
+        "compared_against": "2026-12-04",
+        "data_as_of": "2026-12-04",
         "feed_behind": false
       },
       "filled_today": false,
       "expired": false,
-      "today_open": 150.0,
+      "today_open": 146.0,
       "window_filled": true,
       "filled_on": "2026-11-30",
       "filled_price": 166.5
@@ -35,22 +35,22 @@
     {
       "ticker": "SOLARINDS",
       "kind": "buy",
-      "current_price": 20550.0,
+      "current_price": 20040.0,
       "frozen_price": 19450.0,
-      "sma20": 19098.75,
-      "as_of": "2026-12-03",
+      "sma20": 19131.1,
+      "as_of": "2026-12-04",
       "entry_low": 19450.0,
       "entry_high": 19520.0,
       "buy_window_until": "2026-12-04",
       "buy_window_open": true,
       "window_basis": {
-        "compared_against": "2026-12-03",
-        "data_as_of": "2026-12-03",
+        "compared_against": "2026-12-04",
+        "data_as_of": "2026-12-04",
         "feed_behind": false
       },
       "filled_today": false,
       "expired": false,
-      "today_open": 20330.0,
+      "today_open": 20510.0,
       "window_filled": true,
       "filled_on": "2026-11-30",
       "filled_price": 19472.0
@@ -58,22 +58,22 @@
     {
       "ticker": "TORNTPHARM",
       "kind": "buy",
-      "current_price": 5067.0,
+      "current_price": 5000.5,
       "frozen_price": 5034.0,
-      "sma20": 4825.44,
-      "as_of": "2026-12-03",
+      "sma20": 4838.54,
+      "as_of": "2026-12-04",
       "entry_low": 5034.0,
       "entry_high": 5055.0,
       "buy_window_until": "2026-12-04",
       "buy_window_open": true,
       "window_basis": {
-        "compared_against": "2026-12-03",
-        "data_as_of": "2026-12-03",
+        "compared_against": "2026-12-04",
+        "data_as_of": "2026-12-04",
         "feed_behind": false
       },
       "filled_today": false,
       "expired": false,
-      "today_open": 5076.0,
+      "today_open": 5067.0,
       "window_filled": false,
       "filled_on": null,
       "filled_price": null
@@ -81,22 +81,22 @@
     {
       "ticker": "ZENTEC",
       "kind": "buy",
-      "current_price": 1982.8,
+      "current_price": 1934.4,
       "frozen_price": 1793.2,
-      "sma20": 1765.45,
-      "as_of": "2026-12-03",
+      "sma20": 1775.71,
+      "as_of": "2026-12-04",
       "entry_low": 1793.2,
       "entry_high": 1812.0,
       "buy_window_until": "2026-12-04",
       "buy_window_open": true,
       "window_basis": {
-        "compared_against": "2026-12-03",
-        "data_as_of": "2026-12-03",
+        "compared_against": "2026-12-04",
+        "data_as_of": "2026-12-04",
         "feed_behind": false
       },
       "filled_today": false,
       "expired": false,
-      "today_open": 1941.0,
+      "today_open": 1989.9,
       "window_filled": true,
       "filled_on": "2026-11-30",
       "filled_price": 1804.4
@@ -104,29 +104,29 @@
     {
       "ticker": "CUB",
       "kind": "hold",
-      "current_price": 225.4,
+      "current_price": 212.5,
       "frozen_price": 233.1,
-      "sma20": 232.16,
-      "as_of": "2026-12-03",
+      "sma20": 232.11,
+      "as_of": "2026-12-04",
       "entry": 210.03,
       "stop": 197.35,
       "target": 235.39,
-      "pnl_pct": 7.32,
-      "dist_to_stop_pct": 14.21,
-      "dist_to_target_pct": 4.43,
-      "r_multiple": 1.21,
+      "pnl_pct": 1.18,
+      "dist_to_stop_pct": 7.68,
+      "dist_to_target_pct": 10.77,
+      "r_multiple": 0.19,
       "stop_breached": false,
       "target_reached": false,
-      "implied_trail_sma20": 222.87,
+      "implied_trail_sma20": 222.82,
       "tranches": [
         {
           "type": "target",
           "pct": 40,
           "level": 235.39,
-          "actionable": true,
-          "status": "reached \u2014 your resting limit to sell 40% should fill",
-          "hit": true,
-          "dist_pct": 4.43
+          "actionable": false,
+          "status": "10.8% away",
+          "hit": false,
+          "dist_pct": 10.77
         },
         {
           "type": "pattern",
@@ -136,7 +136,7 @@
           "status": "watching \u2014 sells 40% on a blow-off weekly close (Sat decides)",
           "hit": false,
           "armed": false,
-          "r_multiple": 1.21,
+          "r_multiple": 0.19,
           "weak_close_today": true
         },
         {
@@ -144,14 +144,14 @@
           "pct": 20,
           "level": 209.6,
           "actionable": false,
-          "status": "+7.5% vs the 44w-SMA 209.6; hold the last 20% runner",
+          "status": "+1.4% vs the 44w-SMA 209.6; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 7.54
+          "dist_pct": 1.38
         }
       ],
       "plan_tags": [
-        "Sell 40% at Rs 235.39 (+2R) \u2014 resting limit (REACHED)",
+        "Sell 40% at Rs 235.39 (+2R) \u2014 resting limit",
         "Sell 40% on a blow-off/exhaustion WEEKLY close (Sat decides)",
         "Hold 20% runner to the 44w-SMA 209.6"
       ]
@@ -159,29 +159,29 @@
     {
       "ticker": "TVSMOTOR",
       "kind": "hold",
-      "current_price": 4390.0,
+      "current_price": 4375.0,
       "frozen_price": 4526.5,
-      "sma20": 4491.7,
-      "as_of": "2026-12-03",
+      "sma20": 4493.89,
+      "as_of": "2026-12-04",
       "entry": 3905.0,
       "stop": 3550.1,
       "target": 4614.8,
-      "pnl_pct": 12.42,
-      "dist_to_stop_pct": 23.66,
-      "dist_to_target_pct": 5.12,
-      "r_multiple": 1.37,
+      "pnl_pct": 12.04,
+      "dist_to_stop_pct": 23.24,
+      "dist_to_target_pct": 5.48,
+      "r_multiple": 1.32,
       "stop_breached": false,
       "target_reached": false,
-      "implied_trail_sma20": 4312.03,
+      "implied_trail_sma20": 4314.13,
       "tranches": [
         {
           "type": "target",
           "pct": 40,
           "level": 4614.8,
           "actionable": false,
-          "status": "5.1% away",
+          "status": "5.5% away",
           "hit": false,
-          "dist_pct": 5.12
+          "dist_pct": 5.48
         },
         {
           "type": "pattern",
@@ -191,7 +191,7 @@
           "status": "watching \u2014 sells 40% on a blow-off weekly close (Sat decides)",
           "hit": false,
           "armed": false,
-          "r_multiple": 1.37,
+          "r_multiple": 1.32,
           "weak_close_today": true
         },
         {
@@ -199,10 +199,10 @@
           "pct": 20,
           "level": 3859.6,
           "actionable": false,
-          "status": "+13.7% vs the 44w-SMA 3859.6; hold the last 20% runner",
+          "status": "+13.3% vs the 44w-SMA 3859.6; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 13.74
+          "dist_pct": 13.35
         }
       ],
       "plan_tags": [
@@ -214,20 +214,20 @@
     {
       "ticker": "GRAPHITE",
       "kind": "hold",
-      "current_price": 834.4,
+      "current_price": 826.25,
       "frozen_price": 792.0,
-      "sma20": 785.53,
-      "as_of": "2026-12-03",
+      "sma20": 789.77,
+      "as_of": "2026-12-04",
       "entry": 675.8,
       "stop": 618.6,
       "target": 790.2,
-      "pnl_pct": 23.47,
-      "dist_to_stop_pct": 34.89,
-      "dist_to_target_pct": -5.3,
-      "r_multiple": 2.77,
+      "pnl_pct": 22.26,
+      "dist_to_stop_pct": 33.57,
+      "dist_to_target_pct": -4.36,
+      "r_multiple": 2.63,
       "stop_breached": false,
       "target_reached": true,
-      "implied_trail_sma20": 754.11,
+      "implied_trail_sma20": 758.18,
       "tranches": [
         {
           "type": "target",
@@ -236,7 +236,7 @@
           "actionable": true,
           "status": "reached \u2014 your resting limit to sell 40% should fill",
           "hit": true,
-          "dist_pct": -5.3
+          "dist_pct": -4.36
         },
         {
           "type": "pattern",
@@ -246,18 +246,18 @@
           "status": "watching \u2014 sells 40% on a blow-off weekly close (Sat decides)",
           "hit": false,
           "armed": false,
-          "r_multiple": 2.77,
-          "weak_close_today": false
+          "r_multiple": 2.63,
+          "weak_close_today": true
         },
         {
           "type": "runner",
           "pct": 20,
           "level": 698.76,
           "actionable": false,
-          "status": "+19.4% vs the 44w-SMA 698.76; hold the last 20% runner",
+          "status": "+18.2% vs the 44w-SMA 698.76; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 19.41
+          "dist_pct": 18.25
         }
       ],
       "plan_tags": [
@@ -269,20 +269,20 @@
     {
       "ticker": "ENGINERSIN",
       "kind": "hold",
-      "current_price": 310.45,
+      "current_price": 299.05,
       "frozen_price": 300.75,
-      "sma20": 302.95,
-      "as_of": "2026-12-03",
+      "sma20": 302.93,
+      "as_of": "2026-12-04",
       "entry": 238.64,
       "stop": 220.56,
       "target": 274.78,
-      "pnl_pct": 30.09,
-      "dist_to_stop_pct": 40.76,
-      "dist_to_target_pct": -11.49,
-      "r_multiple": 3.97,
+      "pnl_pct": 25.31,
+      "dist_to_stop_pct": 35.59,
+      "dist_to_target_pct": -8.12,
+      "r_multiple": 3.34,
       "stop_breached": false,
       "target_reached": true,
-      "implied_trail_sma20": 290.83,
+      "implied_trail_sma20": 290.81,
       "tranches": [
         {
           "type": "target",
@@ -291,7 +291,7 @@
           "actionable": true,
           "status": "reached \u2014 your resting limit to sell 40% should fill",
           "hit": true,
-          "dist_pct": -11.49
+          "dist_pct": -8.12
         },
         {
           "type": "pattern",
@@ -301,7 +301,7 @@
           "status": "watching \u2014 sells 40% on a blow-off weekly close (Sat decides)",
           "hit": false,
           "armed": false,
-          "r_multiple": 3.97,
+          "r_multiple": 3.34,
           "weak_close_today": true
         },
         {
@@ -309,10 +309,10 @@
           "pct": 20,
           "level": 240.98,
           "actionable": false,
-          "status": "+28.8% vs the 44w-SMA 240.98; hold the last 20% runner",
+          "status": "+24.1% vs the 44w-SMA 240.98; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 28.83
+          "dist_pct": 24.1
         }
       ],
       "plan_tags": [
@@ -324,20 +324,20 @@
     {
       "ticker": "PTCIL",
       "kind": "hold",
-      "current_price": 27405.0,
+      "current_price": 27625.0,
       "frozen_price": 25460.0,
-      "sma20": 24725.5,
-      "as_of": "2026-12-03",
+      "sma20": 24886.25,
+      "as_of": "2026-12-04",
       "entry": 19299.0,
       "stop": 17776.0,
       "target": 22345.0,
-      "pnl_pct": 42.0,
-      "dist_to_stop_pct": 54.17,
-      "dist_to_target_pct": -18.46,
-      "r_multiple": 5.32,
+      "pnl_pct": 43.14,
+      "dist_to_stop_pct": 55.41,
+      "dist_to_target_pct": -19.11,
+      "r_multiple": 5.47,
       "stop_breached": false,
       "target_reached": true,
-      "implied_trail_sma20": 23736.48,
+      "implied_trail_sma20": 23890.8,
       "tranches": [
         {
           "type": "target",
@@ -346,7 +346,7 @@
           "actionable": true,
           "status": "reached \u2014 your resting limit to sell 40% should fill",
           "hit": true,
-          "dist_pct": -18.46
+          "dist_pct": -19.11
         },
         {
           "type": "pattern",
@@ -356,7 +356,7 @@
           "status": "watching \u2014 sells 40% on a blow-off weekly close (Sat decides)",
           "hit": false,
           "armed": false,
-          "r_multiple": 5.32,
+          "r_multiple": 5.47,
           "weak_close_today": false
         },
         {
@@ -364,10 +364,10 @@
           "pct": 20,
           "level": 19377.52,
           "actionable": false,
-          "status": "+41.4% vs the 44w-SMA 19377.52; hold the last 20% runner",
+          "status": "+42.6% vs the 44w-SMA 19377.52; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 41.43
+          "dist_pct": 42.56
         }
       ],
       "plan_tags": [
@@ -379,20 +379,20 @@
     {
       "ticker": "MCX",
       "kind": "hold",
-      "current_price": 4070.0,
+      "current_price": 4112.3,
       "frozen_price": 3900.0,
-      "sma20": 3696.13,
-      "as_of": "2026-12-03",
+      "sma20": 3736.0,
+      "as_of": "2026-12-04",
       "entry": 2905.98,
       "stop": 2615.38,
       "target": 3487.18,
-      "pnl_pct": 40.06,
-      "dist_to_stop_pct": 55.62,
-      "dist_to_target_pct": -14.32,
-      "r_multiple": 4.01,
+      "pnl_pct": 41.51,
+      "dist_to_stop_pct": 57.24,
+      "dist_to_target_pct": -15.2,
+      "r_multiple": 4.15,
       "stop_breached": false,
       "target_reached": true,
-      "implied_trail_sma20": 3548.28,
+      "implied_trail_sma20": 3586.56,
       "tranches": [
         {
           "type": "target",
@@ -401,7 +401,7 @@
           "actionable": true,
           "status": "reached \u2014 your resting limit to sell 40% should fill",
           "hit": true,
-          "dist_pct": -14.32
+          "dist_pct": -15.2
         },
         {
           "type": "pattern",
@@ -411,7 +411,7 @@
           "status": "watching \u2014 sells 40% on a blow-off weekly close (Sat decides)",
           "hit": false,
           "armed": false,
-          "r_multiple": 4.01,
+          "r_multiple": 4.15,
           "weak_close_today": false
         },
         {
@@ -419,10 +419,10 @@
           "pct": 20,
           "level": 2931.0,
           "actionable": false,
-          "status": "+38.9% vs the 44w-SMA 2931.0; hold the last 20% runner",
+          "status": "+40.3% vs the 44w-SMA 2931.0; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 38.86
+          "dist_pct": 40.3
         }
       ],
       "plan_tags": [
@@ -434,29 +434,29 @@
     {
       "ticker": "APLAPOLLO",
       "kind": "hold",
-      "current_price": 1575.0,
+      "current_price": 1587.7,
       "frozen_price": 1509.5,
-      "sma20": 1941.43,
-      "as_of": "2026-12-03",
+      "sma20": 1910.82,
+      "as_of": "2026-12-04",
       "entry": 2084.97,
       "stop": 1944.21,
       "target": 2366.48,
-      "pnl_pct": -24.46,
-      "dist_to_stop_pct": -18.99,
-      "dist_to_target_pct": 50.25,
-      "r_multiple": -3.62,
+      "pnl_pct": -23.85,
+      "dist_to_stop_pct": -18.34,
+      "dist_to_target_pct": 49.05,
+      "r_multiple": -3.53,
       "stop_breached": true,
       "target_reached": false,
-      "implied_trail_sma20": 1863.77,
+      "implied_trail_sma20": 1834.39,
       "tranches": [
         {
           "type": "target",
           "pct": 40,
           "level": 2366.48,
           "actionable": false,
-          "status": "50.2% away",
+          "status": "49.0% away",
           "hit": false,
-          "dist_pct": 50.25
+          "dist_pct": 49.05
         },
         {
           "type": "pattern",
@@ -466,18 +466,18 @@
           "status": "watching \u2014 sells 40% on a blow-off weekly close (Sat decides)",
           "hit": false,
           "armed": false,
-          "r_multiple": -3.62,
-          "weak_close_today": true
+          "r_multiple": -3.53,
+          "weak_close_today": false
         },
         {
           "type": "runner",
           "pct": 20,
           "level": 2013.75,
           "actionable": false,
-          "status": "below the 44w-SMA 2013.75 intra-week (-21.8%) \u2014 only a Friday weekly close confirms the runner exit (Sat decides)",
+          "status": "below the 44w-SMA 2013.75 intra-week (-21.2%) \u2014 only a Friday weekly close confirms the runner exit (Sat decides)",
           "hit": false,
           "below_sma": true,
-          "dist_pct": -21.79
+          "dist_pct": -21.16
         }
       ],
       "plan_tags": [
@@ -489,20 +489,20 @@
     {
       "ticker": "ADANIPORTS",
       "kind": "hold",
-      "current_price": 1921.9,
+      "current_price": 1917.0,
       "frozen_price": 1880.0,
-      "sma20": 1907.25,
-      "as_of": "2026-12-03",
+      "sma20": 1907.6,
+      "as_of": "2026-12-04",
       "entry": 1700.0,
       "stop": 1640.4,
       "target": 1819.2,
-      "pnl_pct": 13.05,
-      "dist_to_stop_pct": 17.16,
-      "dist_to_target_pct": -5.34,
-      "r_multiple": 3.72,
+      "pnl_pct": 12.76,
+      "dist_to_stop_pct": 16.86,
+      "dist_to_target_pct": -5.1,
+      "r_multiple": 3.64,
       "stop_breached": false,
       "target_reached": true,
-      "implied_trail_sma20": 1830.96,
+      "implied_trail_sma20": 1831.3,
       "tranches": [
         {
           "type": "target",
@@ -511,7 +511,7 @@
           "actionable": true,
           "status": "reached \u2014 your resting limit to sell 40% should fill",
           "hit": true,
-          "dist_pct": -5.34
+          "dist_pct": -5.1
         },
         {
           "type": "pattern",
@@ -521,18 +521,18 @@
           "status": "watching \u2014 sells 40% on a blow-off weekly close (Sat decides)",
           "hit": false,
           "armed": false,
-          "r_multiple": 3.72,
-          "weak_close_today": false
+          "r_multiple": 3.64,
+          "weak_close_today": true
         },
         {
           "type": "runner",
           "pct": 20,
           "level": 1689.86,
           "actionable": false,
-          "status": "+13.7% vs the 44w-SMA 1689.86; hold the last 20% runner",
+          "status": "+13.4% vs the 44w-SMA 1689.86; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 13.73
+          "dist_pct": 13.44
         }
       ],
       "plan_tags": [
@@ -544,20 +544,20 @@
     {
       "ticker": "GESHIP",
       "kind": "hold",
-      "current_price": 1647.0,
+      "current_price": 1683.7,
       "frozen_price": 1550.6,
-      "sma20": 1528.27,
-      "as_of": "2026-12-03",
+      "sma20": 1534.64,
+      "as_of": "2026-12-04",
       "entry": 1400.94,
       "stop": 1338.57,
       "target": 1525.69,
-      "pnl_pct": 17.56,
-      "dist_to_stop_pct": 23.04,
-      "dist_to_target_pct": -7.37,
-      "r_multiple": 3.95,
+      "pnl_pct": 20.18,
+      "dist_to_stop_pct": 25.78,
+      "dist_to_target_pct": -9.38,
+      "r_multiple": 4.53,
       "stop_breached": false,
       "target_reached": true,
-      "implied_trail_sma20": 1467.14,
+      "implied_trail_sma20": 1473.26,
       "tranches": [
         {
           "type": "target",
@@ -566,7 +566,7 @@
           "actionable": true,
           "status": "reached \u2014 your resting limit to sell 40% should fill",
           "hit": true,
-          "dist_pct": -7.37
+          "dist_pct": -9.38
         },
         {
           "type": "pattern",
@@ -576,7 +576,7 @@
           "status": "watching \u2014 sells 40% on a blow-off weekly close (Sat decides)",
           "hit": false,
           "armed": false,
-          "r_multiple": 3.95,
+          "r_multiple": 4.53,
           "weak_close_today": false
         },
         {
@@ -584,10 +584,10 @@
           "pct": 20,
           "level": 1406.11,
           "actionable": false,
-          "status": "+17.1% vs the 44w-SMA 1406.11; hold the last 20% runner",
+          "status": "+19.7% vs the 44w-SMA 1406.11; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 17.13
+          "dist_pct": 19.74
         }
       ],
       "plan_tags": [
@@ -599,29 +599,29 @@
     {
       "ticker": "STARHEALTH",
       "kind": "hold",
-      "current_price": 572.05,
+      "current_price": 589.0,
       "frozen_price": 570.45,
-      "sma20": 562.65,
-      "as_of": "2026-12-03",
+      "sma20": 565.58,
+      "as_of": "2026-12-04",
       "entry": 550.8,
       "stop": 513.0,
       "target": 626.4,
-      "pnl_pct": 3.86,
-      "dist_to_stop_pct": 11.51,
-      "dist_to_target_pct": 9.5,
-      "r_multiple": 0.56,
+      "pnl_pct": 6.94,
+      "dist_to_stop_pct": 14.81,
+      "dist_to_target_pct": 6.35,
+      "r_multiple": 1.01,
       "stop_breached": false,
       "target_reached": false,
-      "implied_trail_sma20": 540.14,
+      "implied_trail_sma20": 542.95,
       "tranches": [
         {
           "type": "target",
           "pct": 40,
           "level": 626.4,
           "actionable": false,
-          "status": "9.5% away",
+          "status": "6.3% away",
           "hit": false,
-          "dist_pct": 9.5
+          "dist_pct": 6.35
         },
         {
           "type": "pattern",
@@ -631,18 +631,18 @@
           "status": "watching \u2014 sells 40% on a blow-off weekly close (Sat decides)",
           "hit": false,
           "armed": false,
-          "r_multiple": 0.56,
-          "weak_close_today": true
+          "r_multiple": 1.01,
+          "weak_close_today": false
         },
         {
           "type": "runner",
           "pct": 20,
           "level": 530.62,
           "actionable": false,
-          "status": "+7.8% vs the 44w-SMA 530.62; hold the last 20% runner",
+          "status": "+11.0% vs the 44w-SMA 530.62; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 7.81
+          "dist_pct": 11.0
         }
       ],
       "plan_tags": [
@@ -654,29 +654,29 @@
     {
       "ticker": "NUVAMA",
       "kind": "hold",
-      "current_price": 1854.0,
+      "current_price": 1822.6,
       "frozen_price": 1835.0,
-      "sma20": 1844.85,
-      "as_of": "2026-12-03",
+      "sma20": 1843.66,
+      "as_of": "2026-12-04",
       "entry": 1709.4,
       "stop": 1605.1,
       "target": 1918.0,
-      "pnl_pct": 8.46,
-      "dist_to_stop_pct": 15.51,
-      "dist_to_target_pct": 3.45,
-      "r_multiple": 1.39,
+      "pnl_pct": 6.62,
+      "dist_to_stop_pct": 13.55,
+      "dist_to_target_pct": 5.23,
+      "r_multiple": 1.09,
       "stop_breached": false,
       "target_reached": false,
-      "implied_trail_sma20": 1771.06,
+      "implied_trail_sma20": 1769.91,
       "tranches": [
         {
           "type": "target",
           "pct": 40,
           "level": 1918.0,
           "actionable": false,
-          "status": "3.5% away",
+          "status": "5.2% away",
           "hit": false,
-          "dist_pct": 3.45
+          "dist_pct": 5.23
         },
         {
           "type": "pattern",
@@ -686,18 +686,18 @@
           "status": "watching \u2014 sells 40% on a blow-off weekly close (Sat decides)",
           "hit": false,
           "armed": false,
-          "r_multiple": 1.39,
-          "weak_close_today": false
+          "r_multiple": 1.09,
+          "weak_close_today": true
         },
         {
           "type": "runner",
           "pct": 20,
           "level": 1582.22,
           "actionable": false,
-          "status": "+17.2% vs the 44w-SMA 1582.22; hold the last 20% runner",
+          "status": "+15.2% vs the 44w-SMA 1582.22; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 17.18
+          "dist_pct": 15.19
         }
       ],
       "plan_tags": [
@@ -709,20 +709,20 @@
     {
       "ticker": "FEDERALBNK",
       "kind": "hold",
-      "current_price": 349.0,
+      "current_price": 355.9,
       "frozen_price": 360.0,
-      "sma20": 357.43,
-      "as_of": "2026-12-03",
+      "sma20": 358.46,
+      "as_of": "2026-12-04",
       "entry": 330.0,
       "stop": 317.05,
       "target": 355.9,
-      "pnl_pct": 5.76,
-      "dist_to_stop_pct": 10.08,
-      "dist_to_target_pct": 1.98,
-      "r_multiple": 1.47,
+      "pnl_pct": 7.85,
+      "dist_to_stop_pct": 12.25,
+      "dist_to_target_pct": 0.0,
+      "r_multiple": 2.0,
       "stop_breached": false,
       "target_reached": false,
-      "implied_trail_sma20": 343.13,
+      "implied_trail_sma20": 344.12,
       "tranches": [
         {
           "type": "target",
@@ -731,7 +731,7 @@
           "actionable": true,
           "status": "reached \u2014 your resting limit to sell 40% should fill",
           "hit": true,
-          "dist_pct": 1.98
+          "dist_pct": 0.0
         },
         {
           "type": "pattern",
@@ -741,18 +741,18 @@
           "status": "watching \u2014 sells 40% on a blow-off weekly close (Sat decides)",
           "hit": false,
           "armed": false,
-          "r_multiple": 1.47,
-          "weak_close_today": true
+          "r_multiple": 2.0,
+          "weak_close_today": false
         },
         {
           "type": "runner",
           "pct": 20,
           "level": 316.86,
           "actionable": false,
-          "status": "+10.1% vs the 44w-SMA 316.86; hold the last 20% runner",
+          "status": "+12.3% vs the 44w-SMA 316.86; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 10.14
+          "dist_pct": 12.32
         }
       ],
       "plan_tags": [
@@ -764,29 +764,29 @@
     {
       "ticker": "TECHM",
       "kind": "hold",
-      "current_price": 896.0,
+      "current_price": 913.9,
       "frozen_price": 906.95,
-      "sma20": 898.2,
-      "as_of": "2026-12-03",
+      "sma20": 899.32,
+      "as_of": "2026-12-04",
       "entry": 1745.57,
       "stop": 1571.01,
       "target": 2094.68,
-      "pnl_pct": -48.67,
-      "dist_to_stop_pct": -42.97,
-      "dist_to_target_pct": 133.78,
-      "r_multiple": -4.87,
+      "pnl_pct": -47.64,
+      "dist_to_stop_pct": -41.83,
+      "dist_to_target_pct": 129.2,
+      "r_multiple": -4.76,
       "stop_breached": true,
       "target_reached": false,
-      "implied_trail_sma20": 862.27,
+      "implied_trail_sma20": 863.35,
       "tranches": [
         {
           "type": "target",
           "pct": 40,
           "level": 2094.68,
           "actionable": false,
-          "status": "133.8% away",
+          "status": "129.2% away",
           "hit": false,
-          "dist_pct": 133.78
+          "dist_pct": 129.2
         },
         {
           "type": "pattern",
@@ -796,7 +796,7 @@
           "status": "watching \u2014 sells 40% on a blow-off weekly close (Sat decides)",
           "hit": false,
           "armed": false,
-          "r_multiple": -4.87,
+          "r_multiple": -4.76,
           "weak_close_today": true
         },
         {
@@ -804,10 +804,10 @@
           "pct": 20,
           "level": 1471.94,
           "actionable": false,
-          "status": "below the 44w-SMA 1471.94 intra-week (-39.1%) \u2014 only a Friday weekly close confirms the runner exit (Sat decides)",
+          "status": "below the 44w-SMA 1471.94 intra-week (-37.9%) \u2014 only a Friday weekly close confirms the runner exit (Sat decides)",
           "hit": false,
           "below_sma": true,
-          "dist_pct": -39.13
+          "dist_pct": -37.91
         }
       ],
       "plan_tags": [
@@ -819,20 +819,20 @@
     {
       "ticker": "NAVINFLUOR",
       "kind": "hold",
-      "current_price": 10785.0,
+      "current_price": 10699.0,
       "frozen_price": 10456.5,
-      "sma20": 9958.55,
-      "as_of": "2026-12-03",
+      "sma20": 10054.65,
+      "as_of": "2026-12-04",
       "entry": 8592.17,
       "stop": 7732.95,
       "target": 10310.6,
-      "pnl_pct": 25.52,
-      "dist_to_stop_pct": 39.47,
-      "dist_to_target_pct": -4.4,
-      "r_multiple": 2.55,
+      "pnl_pct": 24.52,
+      "dist_to_stop_pct": 38.36,
+      "dist_to_target_pct": -3.63,
+      "r_multiple": 2.45,
       "stop_breached": false,
       "target_reached": true,
-      "implied_trail_sma20": 9560.21,
+      "implied_trail_sma20": 9652.46,
       "tranches": [
         {
           "type": "target",
@@ -841,7 +841,7 @@
           "actionable": true,
           "status": "reached \u2014 your resting limit to sell 40% should fill",
           "hit": true,
-          "dist_pct": -4.4
+          "dist_pct": -3.63
         },
         {
           "type": "pattern",
@@ -851,18 +851,18 @@
           "status": "watching \u2014 sells 40% on a blow-off weekly close (Sat decides)",
           "hit": false,
           "armed": false,
-          "r_multiple": 2.55,
-          "weak_close_today": false
+          "r_multiple": 2.45,
+          "weak_close_today": true
         },
         {
           "type": "runner",
           "pct": 20,
           "level": 7538.93,
           "actionable": false,
-          "status": "+43.1% vs the 44w-SMA 7538.93; hold the last 20% runner",
+          "status": "+41.9% vs the 44w-SMA 7538.93; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 43.06
+          "dist_pct": 41.92
         }
       ],
       "plan_tags": [
@@ -874,29 +874,29 @@
     {
       "ticker": "KARURVYSYA",
       "kind": "hold",
-      "current_price": 332.0,
+      "current_price": 327.5,
       "frozen_price": 371.1,
-      "sma20": 370.83,
-      "as_of": "2026-12-03",
+      "sma20": 370.01,
+      "as_of": "2026-12-04",
       "entry": 353.0,
       "stop": 326.1,
       "target": 406.8,
-      "pnl_pct": -5.95,
-      "dist_to_stop_pct": 1.81,
-      "dist_to_target_pct": 22.53,
-      "r_multiple": -0.78,
+      "pnl_pct": -7.22,
+      "dist_to_stop_pct": 0.43,
+      "dist_to_target_pct": 24.21,
+      "r_multiple": -0.95,
       "stop_breached": false,
       "target_reached": false,
-      "implied_trail_sma20": 356.0,
+      "implied_trail_sma20": 355.21,
       "tranches": [
         {
           "type": "target",
           "pct": 40,
           "level": 406.8,
           "actionable": false,
-          "status": "22.5% away",
+          "status": "24.2% away",
           "hit": false,
-          "dist_pct": 22.53
+          "dist_pct": 24.21
         },
         {
           "type": "pattern",
@@ -906,7 +906,7 @@
           "status": "watching \u2014 sells 40% on a blow-off weekly close (Sat decides)",
           "hit": false,
           "armed": false,
-          "r_multiple": -0.78,
+          "r_multiple": -0.95,
           "weak_close_today": true
         },
         {
@@ -914,10 +914,10 @@
           "pct": 20,
           "level": 316.51,
           "actionable": false,
-          "status": "+4.9% vs the 44w-SMA 316.51; hold the last 20% runner",
+          "status": "+3.5% vs the 44w-SMA 316.51; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 4.89
+          "dist_pct": 3.47
         }
       ],
       "plan_tags": [
@@ -929,29 +929,29 @@
     {
       "ticker": "ZYDUSLIFE",
       "kind": "hold",
-      "current_price": 1205.8,
+      "current_price": 1188.0,
       "frozen_price": 1156.9,
       "sma20": 1197.78,
-      "as_of": "2026-12-03",
+      "as_of": "2026-12-04",
       "entry": 1200.0,
       "stop": 1093.5,
       "target": 1413.0,
-      "pnl_pct": 0.48,
-      "dist_to_stop_pct": 10.27,
-      "dist_to_target_pct": 17.18,
-      "r_multiple": 0.05,
+      "pnl_pct": -1.0,
+      "dist_to_stop_pct": 8.64,
+      "dist_to_target_pct": 18.94,
+      "r_multiple": -0.11,
       "stop_breached": false,
       "target_reached": false,
-      "implied_trail_sma20": 1149.87,
+      "implied_trail_sma20": 1149.86,
       "tranches": [
         {
           "type": "target",
           "pct": 40,
           "level": 1413.0,
           "actionable": false,
-          "status": "17.2% away",
+          "status": "18.9% away",
           "hit": false,
-          "dist_pct": 17.18
+          "dist_pct": 18.94
         },
         {
           "type": "pattern",
@@ -961,18 +961,18 @@
           "status": "watching \u2014 sells 40% on a blow-off weekly close (Sat decides)",
           "hit": false,
           "armed": false,
-          "r_multiple": 0.05,
-          "weak_close_today": false
+          "r_multiple": -0.11,
+          "weak_close_today": true
         },
         {
           "type": "runner",
           "pct": 20,
           "level": 1054.58,
           "actionable": false,
-          "status": "+14.3% vs the 44w-SMA 1054.58; hold the last 20% runner",
+          "status": "+12.7% vs the 44w-SMA 1054.58; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 14.34
+          "dist_pct": 12.65
         }
       ],
       "plan_tags": [
@@ -984,29 +984,29 @@
     {
       "ticker": "PHOENIXLTD",
       "kind": "hold",
-      "current_price": 2240.0,
+      "current_price": 2253.0,
       "frozen_price": 2229.7,
-      "sma20": 2227.01,
-      "as_of": "2026-12-03",
+      "sma20": 2235.68,
+      "as_of": "2026-12-04",
       "entry": 2132.2,
       "stop": 1918.98,
       "target": 2558.64,
-      "pnl_pct": 5.06,
-      "dist_to_stop_pct": 16.73,
-      "dist_to_target_pct": 14.22,
-      "r_multiple": 0.51,
+      "pnl_pct": 5.67,
+      "dist_to_stop_pct": 17.41,
+      "dist_to_target_pct": 13.57,
+      "r_multiple": 0.57,
       "stop_breached": false,
       "target_reached": false,
-      "implied_trail_sma20": 2137.92,
+      "implied_trail_sma20": 2146.25,
       "tranches": [
         {
           "type": "target",
           "pct": 40,
           "level": 2558.64,
           "actionable": false,
-          "status": "14.2% away",
+          "status": "13.6% away",
           "hit": false,
-          "dist_pct": 14.22
+          "dist_pct": 13.57
         },
         {
           "type": "pattern",
@@ -1016,7 +1016,7 @@
           "status": "watching \u2014 sells 40% on a blow-off weekly close (Sat decides)",
           "hit": false,
           "armed": false,
-          "r_multiple": 0.51,
+          "r_multiple": 0.57,
           "weak_close_today": false
         },
         {
@@ -1024,10 +1024,10 @@
           "pct": 20,
           "level": 1854.5,
           "actionable": false,
-          "status": "+20.8% vs the 44w-SMA 1854.5; hold the last 20% runner",
+          "status": "+21.5% vs the 44w-SMA 1854.5; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 20.79
+          "dist_pct": 21.49
         }
       ],
       "plan_tags": [
@@ -1039,29 +1039,29 @@
     {
       "ticker": "ACE",
       "kind": "hold",
-      "current_price": 1322.2,
+      "current_price": 1320.7,
       "frozen_price": 1325.7,
-      "sma20": 1217.16,
-      "as_of": "2026-12-03",
+      "sma20": 1227.96,
+      "as_of": "2026-12-04",
       "entry": 1160.6,
       "stop": 1044.54,
       "target": 1392.72,
-      "pnl_pct": 13.92,
-      "dist_to_stop_pct": 26.58,
-      "dist_to_target_pct": 5.33,
-      "r_multiple": 1.39,
+      "pnl_pct": 13.79,
+      "dist_to_stop_pct": 26.44,
+      "dist_to_target_pct": 5.45,
+      "r_multiple": 1.38,
       "stop_breached": false,
       "target_reached": false,
-      "implied_trail_sma20": 1168.48,
+      "implied_trail_sma20": 1178.84,
       "tranches": [
         {
           "type": "target",
           "pct": 40,
           "level": 1392.72,
           "actionable": false,
-          "status": "5.3% away",
+          "status": "5.5% away",
           "hit": false,
-          "dist_pct": 5.33
+          "dist_pct": 5.45
         },
         {
           "type": "pattern",
@@ -1071,18 +1071,18 @@
           "status": "watching \u2014 sells 40% on a blow-off weekly close (Sat decides)",
           "hit": false,
           "armed": false,
-          "r_multiple": 1.39,
-          "weak_close_today": true
+          "r_multiple": 1.38,
+          "weak_close_today": false
         },
         {
           "type": "runner",
           "pct": 20,
           "level": 1004.09,
           "actionable": false,
-          "status": "+31.7% vs the 44w-SMA 1004.09; hold the last 20% runner",
+          "status": "+31.5% vs the 44w-SMA 1004.09; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 31.68
+          "dist_pct": 31.53
         }
       ],
       "plan_tags": [
@@ -1094,29 +1094,29 @@
     {
       "ticker": "BALRAMCHIN",
       "kind": "hold",
-      "current_price": 674.3,
+      "current_price": 697.2,
       "frozen_price": 675.45,
-      "sma20": 654.46,
-      "as_of": "2026-12-03",
+      "sma20": 655.84,
+      "as_of": "2026-12-04",
       "entry": 659.0,
       "stop": 593.1,
       "target": 790.8,
-      "pnl_pct": 2.32,
-      "dist_to_stop_pct": 13.69,
-      "dist_to_target_pct": 17.28,
-      "r_multiple": 0.23,
+      "pnl_pct": 5.8,
+      "dist_to_stop_pct": 17.55,
+      "dist_to_target_pct": 13.43,
+      "r_multiple": 0.58,
       "stop_breached": false,
       "target_reached": false,
-      "implied_trail_sma20": 628.28,
+      "implied_trail_sma20": 629.61,
       "tranches": [
         {
           "type": "target",
           "pct": 40,
           "level": 790.8,
           "actionable": false,
-          "status": "17.3% away",
+          "status": "13.4% away",
           "hit": false,
-          "dist_pct": 17.28
+          "dist_pct": 13.43
         },
         {
           "type": "pattern",
@@ -1126,7 +1126,7 @@
           "status": "watching \u2014 sells 40% on a blow-off weekly close (Sat decides)",
           "hit": false,
           "armed": false,
-          "r_multiple": 0.23,
+          "r_multiple": 0.58,
           "weak_close_today": true
         },
         {
@@ -1134,10 +1134,10 @@
           "pct": 20,
           "level": 568.48,
           "actionable": false,
-          "status": "+18.6% vs the 44w-SMA 568.48; hold the last 20% runner",
+          "status": "+22.6% vs the 44w-SMA 568.48; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 18.61
+          "dist_pct": 22.64
         }
       ],
       "plan_tags": [
@@ -1149,29 +1149,29 @@
     {
       "ticker": "UNIONBANK",
       "kind": "hold",
-      "current_price": 207.45,
+      "current_price": 208.97,
       "frozen_price": 211.1,
-      "sma20": 205.4,
-      "as_of": "2026-12-03",
+      "sma20": 206.65,
+      "as_of": "2026-12-04",
       "entry": 203.19,
       "stop": 186.8,
       "target": 235.97,
-      "pnl_pct": 2.1,
-      "dist_to_stop_pct": 11.05,
-      "dist_to_target_pct": 13.75,
-      "r_multiple": 0.26,
+      "pnl_pct": 2.84,
+      "dist_to_stop_pct": 11.87,
+      "dist_to_target_pct": 12.92,
+      "r_multiple": 0.35,
       "stop_breached": false,
       "target_reached": false,
-      "implied_trail_sma20": 197.18,
+      "implied_trail_sma20": 198.39,
       "tranches": [
         {
           "type": "target",
           "pct": 40,
           "level": 235.97,
           "actionable": false,
-          "status": "13.8% away",
+          "status": "12.9% away",
           "hit": false,
-          "dist_pct": 13.75
+          "dist_pct": 12.92
         },
         {
           "type": "pattern",
@@ -1181,18 +1181,18 @@
           "status": "watching \u2014 sells 40% on a blow-off weekly close (Sat decides)",
           "hit": false,
           "armed": false,
-          "r_multiple": 0.26,
-          "weak_close_today": true
+          "r_multiple": 0.35,
+          "weak_close_today": false
         },
         {
           "type": "runner",
           "pct": 20,
           "level": 176.66,
           "actionable": false,
-          "status": "+17.4% vs the 44w-SMA 176.66; hold the last 20% runner",
+          "status": "+18.3% vs the 44w-SMA 176.66; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 17.43
+          "dist_pct": 18.29
         }
       ],
       "plan_tags": [
@@ -1204,29 +1204,29 @@
     {
       "ticker": "RBLBANK",
       "kind": "hold",
-      "current_price": 390.0,
+      "current_price": 408.9,
       "frozen_price": 390.0,
-      "sma20": 387.04,
-      "as_of": "2026-12-03",
+      "sma20": 389.25,
+      "as_of": "2026-12-04",
       "entry": 386.2,
       "stop": 374.05,
       "target": 410.5,
-      "pnl_pct": 0.98,
-      "dist_to_stop_pct": 4.26,
-      "dist_to_target_pct": 5.26,
-      "r_multiple": 0.31,
+      "pnl_pct": 5.88,
+      "dist_to_stop_pct": 9.32,
+      "dist_to_target_pct": 0.39,
+      "r_multiple": 1.87,
       "stop_breached": false,
       "target_reached": false,
-      "implied_trail_sma20": 371.56,
+      "implied_trail_sma20": 373.68,
       "tranches": [
         {
           "type": "target",
           "pct": 40,
           "level": 410.5,
-          "actionable": false,
-          "status": "5.3% away",
-          "hit": false,
-          "dist_pct": 5.26
+          "actionable": true,
+          "status": "reached \u2014 your resting limit to sell 40% should fill",
+          "hit": true,
+          "dist_pct": 0.39
         },
         {
           "type": "pattern",
@@ -1236,22 +1236,22 @@
           "status": "watching \u2014 sells 40% on a blow-off weekly close (Sat decides)",
           "hit": false,
           "armed": false,
-          "r_multiple": 0.31,
-          "weak_close_today": true
+          "r_multiple": 1.87,
+          "weak_close_today": false
         },
         {
           "type": "runner",
           "pct": 20,
           "level": 355.86,
           "actionable": false,
-          "status": "+9.6% vs the 44w-SMA 355.86; hold the last 20% runner",
+          "status": "+14.9% vs the 44w-SMA 355.86; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 9.59
+          "dist_pct": 14.9
         }
       ],
       "plan_tags": [
-        "Sell 40% at Rs 410.5 (+2R) \u2014 resting limit",
+        "Sell 40% at Rs 410.5 (+2R) \u2014 resting limit (REACHED)",
         "Sell 40% on a blow-off/exhaustion WEEKLY close (Sat decides)",
         "Hold 20% runner to the 44w-SMA 355.86"
       ]
@@ -1259,29 +1259,29 @@
     {
       "ticker": "APOLLOHOSP",
       "kind": "hold",
-      "current_price": 9384.0,
+      "current_price": 9281.0,
       "frozen_price": 9128.0,
-      "sma20": 8872.85,
-      "as_of": "2026-12-03",
+      "sma20": 8906.92,
+      "as_of": "2026-12-04",
       "entry": 9280.0,
       "stop": 8534.5,
       "target": 10771.0,
-      "pnl_pct": 1.12,
-      "dist_to_stop_pct": 9.95,
-      "dist_to_target_pct": 14.78,
-      "r_multiple": 0.14,
+      "pnl_pct": 0.01,
+      "dist_to_stop_pct": 8.75,
+      "dist_to_target_pct": 16.05,
+      "r_multiple": 0.0,
       "stop_breached": false,
       "target_reached": false,
-      "implied_trail_sma20": 8517.94,
+      "implied_trail_sma20": 8550.65,
       "tranches": [
         {
           "type": "target",
           "pct": 40,
           "level": 10771.0,
           "actionable": false,
-          "status": "14.8% away",
+          "status": "16.1% away",
           "hit": false,
-          "dist_pct": 14.78
+          "dist_pct": 16.05
         },
         {
           "type": "pattern",
@@ -1291,18 +1291,18 @@
           "status": "watching \u2014 sells 40% on a blow-off weekly close (Sat decides)",
           "hit": false,
           "armed": false,
-          "r_multiple": 0.14,
-          "weak_close_today": false
+          "r_multiple": 0.0,
+          "weak_close_today": true
         },
         {
           "type": "runner",
           "pct": 20,
           "level": 8228.59,
           "actionable": false,
-          "status": "+14.0% vs the 44w-SMA 8228.59; hold the last 20% runner",
+          "status": "+12.8% vs the 44w-SMA 8228.59; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 14.04
+          "dist_pct": 12.79
         }
       ],
       "plan_tags": [
@@ -1314,29 +1314,29 @@
     {
       "ticker": "ADANIENSOL",
       "kind": "hold",
-      "current_price": 1364.2,
+      "current_price": 1353.0,
       "frozen_price": 1337.0,
-      "sma20": 1421.91,
-      "as_of": "2026-12-03",
+      "sma20": 1418.86,
+      "as_of": "2026-12-04",
       "entry": 1512.6,
       "stop": 1417.0,
       "target": 1703.8,
-      "pnl_pct": -9.81,
-      "dist_to_stop_pct": -3.73,
-      "dist_to_target_pct": 24.89,
-      "r_multiple": -1.55,
+      "pnl_pct": -10.55,
+      "dist_to_stop_pct": -4.52,
+      "dist_to_target_pct": 25.93,
+      "r_multiple": -1.67,
       "stop_breached": true,
       "target_reached": false,
-      "implied_trail_sma20": 1365.03,
+      "implied_trail_sma20": 1362.11,
       "tranches": [
         {
           "type": "target",
           "pct": 40,
           "level": 1703.8,
           "actionable": false,
-          "status": "24.9% away",
+          "status": "25.9% away",
           "hit": false,
-          "dist_pct": 24.89
+          "dist_pct": 25.93
         },
         {
           "type": "pattern",
@@ -1346,7 +1346,7 @@
           "status": "watching \u2014 sells 40% on a blow-off weekly close (Sat decides)",
           "hit": false,
           "armed": false,
-          "r_multiple": -1.55,
+          "r_multiple": -1.67,
           "weak_close_today": false
         },
         {
@@ -1354,10 +1354,10 @@
           "pct": 20,
           "level": 1342.38,
           "actionable": false,
-          "status": "+1.6% vs the 44w-SMA 1342.38; hold the last 20% runner",
+          "status": "+0.8% vs the 44w-SMA 1342.38; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 1.63
+          "dist_pct": 0.79
         }
       ],
       "plan_tags": [
@@ -1369,29 +1369,29 @@
     {
       "ticker": "GLAXO",
       "kind": "hold",
-      "current_price": 2980.1,
+      "current_price": 2913.3,
       "frozen_price": 2770.4,
-      "sma20": 2713.47,
-      "as_of": "2026-12-03",
+      "sma20": 2732.54,
+      "as_of": "2026-12-04",
       "entry": 2740.0,
       "stop": 2595.9,
       "target": 3028.2,
-      "pnl_pct": 8.76,
-      "dist_to_stop_pct": 14.8,
-      "dist_to_target_pct": 1.61,
-      "r_multiple": 1.67,
+      "pnl_pct": 6.32,
+      "dist_to_stop_pct": 12.23,
+      "dist_to_target_pct": 3.94,
+      "r_multiple": 1.2,
       "stop_breached": false,
       "target_reached": false,
-      "implied_trail_sma20": 2604.93,
+      "implied_trail_sma20": 2623.24,
       "tranches": [
         {
           "type": "target",
           "pct": 40,
           "level": 3028.2,
           "actionable": false,
-          "status": "1.6% away",
+          "status": "3.9% away",
           "hit": false,
-          "dist_pct": 1.61
+          "dist_pct": 3.94
         },
         {
           "type": "pattern",
@@ -1401,18 +1401,18 @@
           "status": "watching \u2014 sells 40% on a blow-off weekly close (Sat decides)",
           "hit": false,
           "armed": false,
-          "r_multiple": 1.67,
-          "weak_close_today": false
+          "r_multiple": 1.2,
+          "weak_close_today": true
         },
         {
           "type": "runner",
           "pct": 20,
           "level": 2505.62,
           "actionable": false,
-          "status": "+18.9% vs the 44w-SMA 2505.62; hold the last 20% runner",
+          "status": "+16.3% vs the 44w-SMA 2505.62; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 18.94
+          "dist_pct": 16.27
         }
       ],
       "plan_tags": [
@@ -1424,40 +1424,34 @@
   ],
   "flags": [
     {
-      "ticker": "CUB",
-      "event": "TRANCHE_TARGET_2R",
-      "severity": "action",
-      "message": "CUB: +2R target 235.39 reached (last 225.40) \u2014 your resting limit to sell 40% should fill (intra-week OK)."
-    },
-    {
       "ticker": "GRAPHITE",
       "event": "TRANCHE_TARGET_2R",
       "severity": "action",
-      "message": "GRAPHITE: +2R target 790.2 reached (last 834.40) \u2014 your resting limit to sell 40% should fill (intra-week OK)."
+      "message": "GRAPHITE: +2R target 790.2 reached (last 826.25) \u2014 your resting limit to sell 40% should fill (intra-week OK)."
     },
     {
       "ticker": "ENGINERSIN",
       "event": "TRANCHE_TARGET_2R",
       "severity": "action",
-      "message": "ENGINERSIN: +2R target 274.78 reached (last 310.45) \u2014 your resting limit to sell 40% should fill (intra-week OK)."
+      "message": "ENGINERSIN: +2R target 274.78 reached (last 299.05) \u2014 your resting limit to sell 40% should fill (intra-week OK)."
     },
     {
       "ticker": "PTCIL",
       "event": "TRANCHE_TARGET_2R",
       "severity": "action",
-      "message": "PTCIL: +2R target 22345.0 reached (last 27405.00) \u2014 your resting limit to sell 40% should fill (intra-week OK)."
+      "message": "PTCIL: +2R target 22345.0 reached (last 27625.00) \u2014 your resting limit to sell 40% should fill (intra-week OK)."
     },
     {
       "ticker": "MCX",
       "event": "TRANCHE_TARGET_2R",
       "severity": "action",
-      "message": "MCX: +2R target 3487.18 reached (last 4070.00) \u2014 your resting limit to sell 40% should fill (intra-week OK)."
+      "message": "MCX: +2R target 3487.18 reached (last 4112.30) \u2014 your resting limit to sell 40% should fill (intra-week OK)."
     },
     {
       "ticker": "APLAPOLLO",
       "event": "RUNNER_BELOW_SMA",
       "severity": "warn",
-      "message": "APLAPOLLO: closed 1575.00 below its 44w-SMA runner line 2013.75 intra-week. NOT actionable \u2014 only a FRIDAY WEEKLY close confirms the runner exit; the Saturday recompute decides."
+      "message": "APLAPOLLO: closed 1587.70 below its 44w-SMA runner line 2013.75 intra-week. NOT actionable \u2014 only a FRIDAY WEEKLY close confirms the runner exit; the Saturday recompute decides."
     },
     {
       "ticker": "APLAPOLLO",
@@ -1469,25 +1463,25 @@
       "ticker": "ADANIPORTS",
       "event": "TRANCHE_TARGET_2R",
       "severity": "action",
-      "message": "ADANIPORTS: +2R target 1819.2 reached (last 1921.90) \u2014 your resting limit to sell 40% should fill (intra-week OK)."
+      "message": "ADANIPORTS: +2R target 1819.2 reached (last 1917.00) \u2014 your resting limit to sell 40% should fill (intra-week OK)."
     },
     {
       "ticker": "GESHIP",
       "event": "TRANCHE_TARGET_2R",
       "severity": "action",
-      "message": "GESHIP: +2R target 1525.69 reached (last 1647.00) \u2014 your resting limit to sell 40% should fill (intra-week OK)."
+      "message": "GESHIP: +2R target 1525.69 reached (last 1683.70) \u2014 your resting limit to sell 40% should fill (intra-week OK)."
     },
     {
       "ticker": "FEDERALBNK",
       "event": "TRANCHE_TARGET_2R",
       "severity": "action",
-      "message": "FEDERALBNK: +2R target 355.9 reached (last 349.00) \u2014 your resting limit to sell 40% should fill (intra-week OK)."
+      "message": "FEDERALBNK: +2R target 355.9 reached (last 355.90) \u2014 your resting limit to sell 40% should fill (intra-week OK)."
     },
     {
       "ticker": "TECHM",
       "event": "RUNNER_BELOW_SMA",
       "severity": "warn",
-      "message": "TECHM: closed 896.00 below its 44w-SMA runner line 1471.94 intra-week. NOT actionable \u2014 only a FRIDAY WEEKLY close confirms the runner exit; the Saturday recompute decides."
+      "message": "TECHM: closed 913.90 below its 44w-SMA runner line 1471.94 intra-week. NOT actionable \u2014 only a FRIDAY WEEKLY close confirms the runner exit; the Saturday recompute decides."
     },
     {
       "ticker": "TECHM",
@@ -1499,235 +1493,241 @@
       "ticker": "NAVINFLUOR",
       "event": "TRANCHE_TARGET_2R",
       "severity": "action",
-      "message": "NAVINFLUOR: +2R target 10310.6 reached (last 10785.00) \u2014 your resting limit to sell 40% should fill (intra-week OK)."
+      "message": "NAVINFLUOR: +2R target 10310.6 reached (last 10699.00) \u2014 your resting limit to sell 40% should fill (intra-week OK)."
     },
     {
       "ticker": "KARURVYSYA",
       "event": "NEAR_STOP",
       "severity": "warn",
-      "message": "KARURVYSYA is 1.8% above its stop 326.10"
+      "message": "KARURVYSYA is 0.4% above its stop 326.10"
+    },
+    {
+      "ticker": "RBLBANK",
+      "event": "TRANCHE_TARGET_2R",
+      "severity": "action",
+      "message": "RBLBANK: +2R target 410.5 reached (last 408.90) \u2014 your resting limit to sell 40% should fill (intra-week OK)."
     },
     {
       "ticker": "ADANIENSOL",
       "event": "STOP_BREACH",
       "severity": "high",
-      "message": "ADANIENSOL closed 1364.20 at/under its stop 1417.00 \u2014 the weekly close will confirm the exit"
+      "message": "ADANIENSOL closed 1353.00 at/under its stop 1417.00 \u2014 the weekly close will confirm the exit"
     },
     {
       "ticker": "DELHIVERY",
       "event": "MISSED_EXIT",
       "severity": "high",
-      "message": "The model sold DELHIVERY on 2026-08-17 at Rs 458.70 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 460.70 (+0.4% vs the model's exit)."
+      "message": "The model sold DELHIVERY on 2026-08-17 at Rs 458.70 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 459.75 (+0.2% vs the model's exit)."
     },
     {
       "ticker": "NLCINDIA",
       "event": "MISSED_EXIT",
       "severity": "high",
-      "message": "The model sold NLCINDIA on 2026-08-17 at Rs 274.08 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 229.75 (-16.2% vs the model's exit)."
+      "message": "The model sold NLCINDIA on 2026-08-17 at Rs 274.08 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 229.28 (-16.3% vs the model's exit)."
     },
     {
       "ticker": "GESHIP",
       "event": "MISSED_EXIT",
       "severity": "high",
-      "message": "The model sold GESHIP on 2026-08-17 at Rs 1,268.37 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 1,647.00 (+29.9% vs the model's exit)."
+      "message": "The model sold GESHIP on 2026-08-17 at Rs 1,268.37 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 1,683.70 (+32.7% vs the model's exit)."
     },
     {
       "ticker": "CCL",
       "event": "MISSED_EXIT",
       "severity": "high",
-      "message": "The model sold CCL on 2026-08-24 at Rs 1,079.99 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 962.55 (-10.9% vs the model's exit)."
+      "message": "The model sold CCL on 2026-08-24 at Rs 1,079.99 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 981.40 (-9.1% vs the model's exit)."
     },
     {
       "ticker": "BIOCON",
       "event": "MISSED_EXIT",
       "severity": "high",
-      "message": "The model sold BIOCON on 2026-09-07 at Rs 396.50 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 378.80 (-4.5% vs the model's exit)."
+      "message": "The model sold BIOCON on 2026-09-07 at Rs 396.50 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 377.00 (-4.9% vs the model's exit)."
     },
     {
       "ticker": "HINDZINC",
       "event": "MISSED_EXIT",
       "severity": "high",
-      "message": "The model sold HINDZINC on 2026-09-15 at Rs 574.95 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 546.55 (-4.9% vs the model's exit)."
+      "message": "The model sold HINDZINC on 2026-09-15 at Rs 574.95 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 538.10 (-6.4% vs the model's exit)."
     },
     {
       "ticker": "NESTLEIND",
       "event": "MISSED_EXIT",
       "severity": "high",
-      "message": "The model sold NESTLEIND on 2026-09-21 at Rs 1,360.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 1,290.00 (-5.1% vs the model's exit)."
+      "message": "The model sold NESTLEIND on 2026-09-21 at Rs 1,360.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 1,294.20 (-4.8% vs the model's exit)."
     },
     {
       "ticker": "MRPL",
       "event": "MISSED_EXIT",
       "severity": "high",
-      "message": "The model sold MRPL on 2026-09-21 at Rs 164.56 \u2014 the weekly close broke the 44-week SMA \u2014 the runner's trend is gone. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 162.76 (-1.1% vs the model's exit)."
+      "message": "The model sold MRPL on 2026-09-21 at Rs 164.56 \u2014 the weekly close broke the 44-week SMA \u2014 the runner's trend is gone. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 161.41 (-1.9% vs the model's exit)."
     },
     {
       "ticker": "INDUSINDBK",
       "event": "MISSED_EXIT",
       "severity": "high",
-      "message": "The model sold INDUSINDBK on 2026-09-28 at Rs 912.20 \u2014 the weekly close broke the 44-week SMA \u2014 the runner's trend is gone. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 926.00 (+1.5% vs the model's exit)."
+      "message": "The model sold INDUSINDBK on 2026-09-28 at Rs 912.20 \u2014 the weekly close broke the 44-week SMA \u2014 the runner's trend is gone. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 919.35 (+0.8% vs the model's exit)."
     },
     {
       "ticker": "LTF",
       "event": "MISSED_EXIT",
       "severity": "high",
-      "message": "The model sold LTF on 2026-09-28 at Rs 282.75 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 267.00 (-5.6% vs the model's exit)."
+      "message": "The model sold LTF on 2026-09-28 at Rs 282.75 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 263.30 (-6.9% vs the model's exit)."
     },
     {
       "ticker": "M&MFIN",
       "event": "MISSED_EXIT",
       "severity": "high",
-      "message": "The model sold M&MFIN on 2026-09-28 at Rs 333.00 \u2014 the weekly close broke the 44-week SMA \u2014 the runner's trend is gone. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 277.65 (-16.6% vs the model's exit)."
+      "message": "The model sold M&MFIN on 2026-09-28 at Rs 333.00 \u2014 the weekly close broke the 44-week SMA \u2014 the runner's trend is gone. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 275.20 (-17.4% vs the model's exit)."
     },
     {
       "ticker": "HINDALCO",
       "event": "MISSED_EXIT",
       "severity": "high",
-      "message": "The model sold HINDALCO on 2026-09-28 at Rs 972.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 914.25 (-5.9% vs the model's exit)."
+      "message": "The model sold HINDALCO on 2026-09-28 at Rs 972.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 907.50 (-6.6% vs the model's exit)."
     },
     {
       "ticker": "CHOLAFIN",
       "event": "MISSED_EXIT",
       "severity": "high",
-      "message": "The model sold CHOLAFIN on 2026-09-28 at Rs 1,655.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 1,775.00 (+7.3% vs the model's exit)."
+      "message": "The model sold CHOLAFIN on 2026-09-28 at Rs 1,655.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 1,732.70 (+4.7% vs the model's exit)."
     },
     {
       "ticker": "ANGELONE",
       "event": "MISSED_EXIT",
       "severity": "high",
-      "message": "The model sold ANGELONE on 2026-09-28 at Rs 285.03 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 393.50 (+38.1% vs the model's exit)."
+      "message": "The model sold ANGELONE on 2026-09-28 at Rs 285.03 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 389.45 (+36.6% vs the model's exit)."
     },
     {
       "ticker": "BAJAJ-AUTO",
       "event": "MISSED_EXIT",
       "severity": "high",
-      "message": "The model sold BAJAJ-AUTO on 2026-10-05 at Rs 10,036.00 \u2014 the weekly close broke the 44-week SMA \u2014 the runner's trend is gone. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 10,170.00 (+1.3% vs the model's exit)."
+      "message": "The model sold BAJAJ-AUTO on 2026-10-05 at Rs 10,036.00 \u2014 the weekly close broke the 44-week SMA \u2014 the runner's trend is gone. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 10,027.00 (-0.1% vs the model's exit)."
     },
     {
       "ticker": "UNIONBANK",
       "event": "MISSED_EXIT",
       "severity": "high",
-      "message": "The model sold UNIONBANK on 2026-10-05 at Rs 169.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 207.45 (+22.8% vs the model's exit)."
+      "message": "The model sold UNIONBANK on 2026-10-05 at Rs 169.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 208.97 (+23.7% vs the model's exit)."
     },
     {
       "ticker": "JSWSTEEL",
       "event": "MISSED_EXIT",
       "severity": "high",
-      "message": "The model sold JSWSTEEL on 2026-10-05 at Rs 1,233.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 1,318.30 (+6.9% vs the model's exit)."
+      "message": "The model sold JSWSTEEL on 2026-10-05 at Rs 1,233.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 1,303.60 (+5.7% vs the model's exit)."
     },
     {
       "ticker": "IDFCFIRSTB",
       "event": "MISSED_EXIT",
       "severity": "high",
-      "message": "The model sold IDFCFIRSTB on 2026-10-05 at Rs 80.76 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 85.43 (+5.8% vs the model's exit)."
+      "message": "The model sold IDFCFIRSTB on 2026-10-05 at Rs 80.76 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 86.50 (+7.1% vs the model's exit)."
     },
     {
       "ticker": "ASTERDM",
       "event": "MISSED_EXIT",
       "severity": "high",
-      "message": "The model sold ASTERDM on 2026-10-05 at Rs 708.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 772.95 (+9.2% vs the model's exit)."
+      "message": "The model sold ASTERDM on 2026-10-05 at Rs 708.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 771.95 (+9.0% vs the model's exit)."
     },
     {
       "ticker": "ABCAPITAL",
       "event": "MISSED_EXIT",
       "severity": "high",
-      "message": "The model sold ABCAPITAL on 2026-10-05 at Rs 375.95 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 411.50 (+9.5% vs the model's exit)."
+      "message": "The model sold ABCAPITAL on 2026-10-05 at Rs 375.95 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 421.00 (+12.0% vs the model's exit)."
     },
     {
       "ticker": "MANAPPURAM",
       "event": "MISSED_EXIT",
       "severity": "high",
-      "message": "The model sold MANAPPURAM on 2026-10-05 at Rs 311.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 265.00 (-14.8% vs the model's exit)."
+      "message": "The model sold MANAPPURAM on 2026-10-05 at Rs 311.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 266.85 (-14.2% vs the model's exit)."
     },
     {
       "ticker": "IKS",
       "event": "MISSED_EXIT",
       "severity": "high",
-      "message": "The model sold IKS on 2026-10-12 at Rs 1,716.60 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 1,630.40 (-5.0% vs the model's exit)."
+      "message": "The model sold IKS on 2026-10-12 at Rs 1,716.60 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 1,590.70 (-7.3% vs the model's exit)."
     },
     {
       "ticker": "PHOENIXLTD",
       "event": "MISSED_EXIT",
       "severity": "high",
-      "message": "The model sold PHOENIXLTD on 2026-10-12 at Rs 1,804.80 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 2,240.00 (+24.1% vs the model's exit)."
+      "message": "The model sold PHOENIXLTD on 2026-10-12 at Rs 1,804.80 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 2,253.00 (+24.8% vs the model's exit)."
     },
     {
       "ticker": "BANDHANBNK",
       "event": "MISSED_EXIT",
       "severity": "high",
-      "message": "The model sold BANDHANBNK on 2026-10-12 at Rs 157.80 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 161.50 (+2.3% vs the model's exit)."
+      "message": "The model sold BANDHANBNK on 2026-10-12 at Rs 157.80 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 157.15 (-0.4% vs the model's exit)."
     },
     {
       "ticker": "OBEROIRLTY",
       "event": "MISSED_EXIT",
       "severity": "high",
-      "message": "The model sold OBEROIRLTY on 2026-10-12 at Rs 1,695.91 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 1,908.00 (+12.5% vs the model's exit)."
+      "message": "The model sold OBEROIRLTY on 2026-10-12 at Rs 1,695.91 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 1,934.00 (+14.0% vs the model's exit)."
     },
     {
       "ticker": "GVT&D",
       "event": "MISSED_EXIT",
       "severity": "high",
-      "message": "The model sold GVT&D on 2026-10-19 at Rs 3,968.00 \u2014 the weekly close broke the 44-week SMA \u2014 the runner's trend is gone. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 4,395.00 (+10.8% vs the model's exit)."
+      "message": "The model sold GVT&D on 2026-10-19 at Rs 3,968.00 \u2014 the weekly close broke the 44-week SMA \u2014 the runner's trend is gone. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 4,268.00 (+7.6% vs the model's exit)."
     },
     {
       "ticker": "POWERINDIA",
       "event": "MISSED_EXIT",
       "severity": "high",
-      "message": "The model sold POWERINDIA on 2026-10-19 at Rs 28,990.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 32,700.00 (+12.8% vs the model's exit)."
+      "message": "The model sold POWERINDIA on 2026-10-19 at Rs 28,990.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 32,260.00 (+11.3% vs the model's exit)."
     },
     {
       "ticker": "SIEMENS",
       "event": "MISSED_EXIT",
       "severity": "high",
-      "message": "The model sold SIEMENS on 2026-10-26 at Rs 3,225.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 3,765.00 (+16.7% vs the model's exit)."
+      "message": "The model sold SIEMENS on 2026-10-26 at Rs 3,225.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 3,665.00 (+13.6% vs the model's exit)."
     },
     {
       "ticker": "SAIL",
       "event": "MISSED_EXIT",
       "severity": "high",
-      "message": "The model sold SAIL on 2026-10-26 at Rs 164.10 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 160.00 (-2.5% vs the model's exit)."
+      "message": "The model sold SAIL on 2026-10-26 at Rs 164.10 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 159.20 (-3.0% vs the model's exit)."
     },
     {
       "ticker": "USHAMART",
       "event": "MISSED_EXIT",
       "severity": "high",
-      "message": "The model sold USHAMART on 2026-10-26 at Rs 455.65 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 452.20 (-0.8% vs the model's exit)."
+      "message": "The model sold USHAMART on 2026-10-26 at Rs 455.65 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 449.80 (-1.3% vs the model's exit)."
     },
     {
       "ticker": "IIFL",
       "event": "MISSED_EXIT",
       "severity": "high",
-      "message": "The model sold IIFL on 2026-10-26 at Rs 529.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 549.95 (+4.0% vs the model's exit)."
+      "message": "The model sold IIFL on 2026-10-26 at Rs 529.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 541.10 (+2.3% vs the model's exit)."
     },
     {
       "ticker": "TATATECH",
       "event": "MISSED_EXIT",
       "severity": "high",
-      "message": "The model sold TATATECH on 2026-10-26 at Rs 650.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 706.55 (+8.7% vs the model's exit)."
+      "message": "The model sold TATATECH on 2026-10-26 at Rs 650.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 709.45 (+9.1% vs the model's exit)."
     },
     {
       "ticker": "AARTIIND",
       "event": "MISSED_EXIT",
       "severity": "high",
-      "message": "The model sold AARTIIND on 2026-10-26 at Rs 427.55 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 460.60 (+7.7% vs the model's exit)."
+      "message": "The model sold AARTIIND on 2026-10-26 at Rs 427.55 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 449.10 (+5.0% vs the model's exit)."
     },
     {
       "ticker": "APARINDS",
       "event": "MISSED_EXIT",
       "severity": "high",
-      "message": "The model sold APARINDS on 2026-11-09 at Rs 14,600.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 15,701.00 (+7.5% vs the model's exit)."
+      "message": "The model sold APARINDS on 2026-11-09 at Rs 14,600.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 15,567.00 (+6.6% vs the model's exit)."
     },
     {
       "ticker": "ADANIENSOL",
       "event": "MISSED_EXIT",
       "severity": "high",
-      "message": "The model sold ADANIENSOL on 2026-11-27 at Rs 1,388.80 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 1,364.20 (-1.8% vs the model's exit)."
+      "message": "The model sold ADANIENSOL on 2026-11-27 at Rs 1,388.80 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 1,353.00 (-2.6% vs the model's exit)."
     },
     {
       "ticker": "FEDERALBNK",
       "event": "MISSED_EXIT",
       "severity": "action",
-      "message": "The model sold FEDERALBNK on 2026-11-27 at Rs 358.00 \u2014 the model's profit target was reached. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 349.00 (-2.5% vs the model's exit)."
+      "message": "The model sold FEDERALBNK on 2026-11-27 at Rs 358.00 \u2014 the model's profit target was reached. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 355.90 (-0.6% vs the model's exit)."
     }
   ],
   "n_missed_exits": 36,
@@ -1741,13 +1741,13 @@
       "cause": "the weekly close broke its stop",
       "due_date": "2026-08-17",
       "due_price": 458.7,
-      "last_close": 460.7,
-      "as_of": "2026-12-03",
-      "drift_pct": 0.44,
+      "last_close": 459.75,
+      "as_of": "2026-12-04",
+      "drift_pct": 0.23,
       "entry": 510.95,
       "stop": null,
       "r_at_exit": -1.05,
-      "do": "The model sold DELHIVERY on 2026-08-17 at Rs 458.70 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 460.70 (+0.4% vs the model's exit).",
+      "do": "The model sold DELHIVERY on 2026-08-17 at Rs 458.70 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 459.75 (+0.2% vs the model's exit).",
       "source": "booked"
     },
     {
@@ -1759,13 +1759,13 @@
       "cause": "the weekly close broke its stop",
       "due_date": "2026-08-17",
       "due_price": 274.08,
-      "last_close": 229.75,
-      "as_of": "2026-12-03",
-      "drift_pct": -16.17,
+      "last_close": 229.28,
+      "as_of": "2026-12-04",
+      "drift_pct": -16.35,
       "entry": 307.84,
       "stop": null,
       "r_at_exit": -1.97,
-      "do": "The model sold NLCINDIA on 2026-08-17 at Rs 274.08 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 229.75 (-16.2% vs the model's exit).",
+      "do": "The model sold NLCINDIA on 2026-08-17 at Rs 274.08 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 229.28 (-16.3% vs the model's exit).",
       "source": "booked"
     },
     {
@@ -1777,13 +1777,13 @@
       "cause": "the weekly close broke its stop",
       "due_date": "2026-08-17",
       "due_price": 1268.37,
-      "last_close": 1647.0,
-      "as_of": "2026-12-03",
-      "drift_pct": 29.85,
+      "last_close": 1683.7,
+      "as_of": "2026-12-04",
+      "drift_pct": 32.75,
       "entry": 1409.54,
       "stop": null,
       "r_at_exit": -1.46,
-      "do": "The model sold GESHIP on 2026-08-17 at Rs 1,268.37 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 1,647.00 (+29.9% vs the model's exit).",
+      "do": "The model sold GESHIP on 2026-08-17 at Rs 1,268.37 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 1,683.70 (+32.7% vs the model's exit).",
       "source": "booked"
     },
     {
@@ -1795,13 +1795,13 @@
       "cause": "the weekly close broke its stop",
       "due_date": "2026-08-24",
       "due_price": 1079.99,
-      "last_close": 962.55,
-      "as_of": "2026-12-03",
-      "drift_pct": -10.87,
+      "last_close": 981.4,
+      "as_of": "2026-12-04",
+      "drift_pct": -9.13,
       "entry": 1141.22,
       "stop": null,
       "r_at_exit": -2.18,
-      "do": "The model sold CCL on 2026-08-24 at Rs 1,079.99 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 962.55 (-10.9% vs the model's exit).",
+      "do": "The model sold CCL on 2026-08-24 at Rs 1,079.99 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 981.40 (-9.1% vs the model's exit).",
       "source": "booked"
     },
     {
@@ -1813,13 +1813,13 @@
       "cause": "the weekly close broke its stop",
       "due_date": "2026-09-07",
       "due_price": 396.5,
-      "last_close": 378.8,
-      "as_of": "2026-12-03",
-      "drift_pct": -4.46,
+      "last_close": 377.0,
+      "as_of": "2026-12-04",
+      "drift_pct": -4.92,
       "entry": 440.4,
       "stop": null,
       "r_at_exit": -1.16,
-      "do": "The model sold BIOCON on 2026-09-07 at Rs 396.50 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 378.80 (-4.5% vs the model's exit).",
+      "do": "The model sold BIOCON on 2026-09-07 at Rs 396.50 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 377.00 (-4.9% vs the model's exit).",
       "source": "booked"
     },
     {
@@ -1831,13 +1831,13 @@
       "cause": "the weekly close broke its stop",
       "due_date": "2026-09-15",
       "due_price": 574.95,
-      "last_close": 546.55,
-      "as_of": "2026-12-03",
-      "drift_pct": -4.94,
+      "last_close": 538.1,
+      "as_of": "2026-12-04",
+      "drift_pct": -6.41,
       "entry": 602.9,
       "stop": null,
       "r_at_exit": -1.74,
-      "do": "The model sold HINDZINC on 2026-09-15 at Rs 574.95 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 546.55 (-4.9% vs the model's exit).",
+      "do": "The model sold HINDZINC on 2026-09-15 at Rs 574.95 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 538.10 (-6.4% vs the model's exit).",
       "source": "booked"
     },
     {
@@ -1849,13 +1849,13 @@
       "cause": "the weekly close broke its stop",
       "due_date": "2026-09-21",
       "due_price": 1360.0,
-      "last_close": 1290.0,
-      "as_of": "2026-12-03",
-      "drift_pct": -5.15,
+      "last_close": 1294.2,
+      "as_of": "2026-12-04",
+      "drift_pct": -4.84,
       "entry": 1450.13,
       "stop": null,
       "r_at_exit": -1.2,
-      "do": "The model sold NESTLEIND on 2026-09-21 at Rs 1,360.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 1,290.00 (-5.1% vs the model's exit).",
+      "do": "The model sold NESTLEIND on 2026-09-21 at Rs 1,360.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 1,294.20 (-4.8% vs the model's exit).",
       "source": "booked"
     },
     {
@@ -1867,13 +1867,13 @@
       "cause": "the weekly close broke the 44-week SMA \u2014 the runner's trend is gone",
       "due_date": "2026-09-21",
       "due_price": 164.56,
-      "last_close": 162.76,
-      "as_of": "2026-12-03",
-      "drift_pct": -1.09,
+      "last_close": 161.41,
+      "as_of": "2026-12-04",
+      "drift_pct": -1.91,
       "entry": 169.03,
       "stop": null,
       "r_at_exit": -0.29,
-      "do": "The model sold MRPL on 2026-09-21 at Rs 164.56 \u2014 the weekly close broke the 44-week SMA \u2014 the runner's trend is gone. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 162.76 (-1.1% vs the model's exit).",
+      "do": "The model sold MRPL on 2026-09-21 at Rs 164.56 \u2014 the weekly close broke the 44-week SMA \u2014 the runner's trend is gone. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 161.41 (-1.9% vs the model's exit).",
       "source": "booked"
     },
     {
@@ -1885,13 +1885,13 @@
       "cause": "the weekly close broke the 44-week SMA \u2014 the runner's trend is gone",
       "due_date": "2026-09-28",
       "due_price": 912.2,
-      "last_close": 926.0,
-      "as_of": "2026-12-03",
-      "drift_pct": 1.51,
+      "last_close": 919.35,
+      "as_of": "2026-12-04",
+      "drift_pct": 0.78,
       "entry": 968.0,
       "stop": null,
       "r_at_exit": -0.93,
-      "do": "The model sold INDUSINDBK on 2026-09-28 at Rs 912.20 \u2014 the weekly close broke the 44-week SMA \u2014 the runner's trend is gone. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 926.00 (+1.5% vs the model's exit).",
+      "do": "The model sold INDUSINDBK on 2026-09-28 at Rs 912.20 \u2014 the weekly close broke the 44-week SMA \u2014 the runner's trend is gone. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 919.35 (+0.8% vs the model's exit).",
       "source": "booked"
     },
     {
@@ -1903,13 +1903,13 @@
       "cause": "the weekly close broke its stop",
       "due_date": "2026-09-28",
       "due_price": 282.75,
-      "last_close": 267.0,
-      "as_of": "2026-12-03",
-      "drift_pct": -5.57,
+      "last_close": 263.3,
+      "as_of": "2026-12-04",
+      "drift_pct": -6.88,
       "entry": 314.75,
       "stop": null,
       "r_at_exit": -1.85,
-      "do": "The model sold LTF on 2026-09-28 at Rs 282.75 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 267.00 (-5.6% vs the model's exit).",
+      "do": "The model sold LTF on 2026-09-28 at Rs 282.75 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 263.30 (-6.9% vs the model's exit).",
       "source": "booked"
     },
     {
@@ -1921,13 +1921,13 @@
       "cause": "the weekly close broke the 44-week SMA \u2014 the runner's trend is gone",
       "due_date": "2026-09-28",
       "due_price": 333.0,
-      "last_close": 277.65,
-      "as_of": "2026-12-03",
-      "drift_pct": -16.62,
+      "last_close": 275.2,
+      "as_of": "2026-12-04",
+      "drift_pct": -17.36,
       "entry": 361.0,
       "stop": null,
       "r_at_exit": -0.78,
-      "do": "The model sold M&MFIN on 2026-09-28 at Rs 333.00 \u2014 the weekly close broke the 44-week SMA \u2014 the runner's trend is gone. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 277.65 (-16.6% vs the model's exit).",
+      "do": "The model sold M&MFIN on 2026-09-28 at Rs 333.00 \u2014 the weekly close broke the 44-week SMA \u2014 the runner's trend is gone. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 275.20 (-17.4% vs the model's exit).",
       "source": "booked"
     },
     {
@@ -1939,13 +1939,13 @@
       "cause": "the weekly close broke its stop",
       "due_date": "2026-09-28",
       "due_price": 972.0,
-      "last_close": 914.25,
-      "as_of": "2026-12-03",
-      "drift_pct": -5.94,
+      "last_close": 907.5,
+      "as_of": "2026-12-04",
+      "drift_pct": -6.64,
       "entry": 1053.4,
       "stop": null,
       "r_at_exit": -1.13,
-      "do": "The model sold HINDALCO on 2026-09-28 at Rs 972.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 914.25 (-5.9% vs the model's exit).",
+      "do": "The model sold HINDALCO on 2026-09-28 at Rs 972.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 907.50 (-6.6% vs the model's exit).",
       "source": "booked"
     },
     {
@@ -1957,13 +1957,13 @@
       "cause": "the weekly close broke its stop",
       "due_date": "2026-09-28",
       "due_price": 1655.0,
-      "last_close": 1775.0,
-      "as_of": "2026-12-03",
-      "drift_pct": 7.25,
+      "last_close": 1732.7,
+      "as_of": "2026-12-04",
+      "drift_pct": 4.69,
       "entry": 1834.8,
       "stop": null,
       "r_at_exit": -4.53,
-      "do": "The model sold CHOLAFIN on 2026-09-28 at Rs 1,655.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 1,775.00 (+7.3% vs the model's exit).",
+      "do": "The model sold CHOLAFIN on 2026-09-28 at Rs 1,655.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 1,732.70 (+4.7% vs the model's exit).",
       "source": "booked"
     },
     {
@@ -1975,13 +1975,13 @@
       "cause": "the weekly close broke its stop",
       "due_date": "2026-09-28",
       "due_price": 285.03,
-      "last_close": 393.5,
-      "as_of": "2026-12-03",
-      "drift_pct": 38.06,
+      "last_close": 389.45,
+      "as_of": "2026-12-04",
+      "drift_pct": 36.63,
       "entry": 304.99,
       "stop": null,
       "r_at_exit": -1.15,
-      "do": "The model sold ANGELONE on 2026-09-28 at Rs 285.03 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 393.50 (+38.1% vs the model's exit).",
+      "do": "The model sold ANGELONE on 2026-09-28 at Rs 285.03 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 389.45 (+36.6% vs the model's exit).",
       "source": "booked"
     },
     {
@@ -1993,13 +1993,13 @@
       "cause": "the weekly close broke the 44-week SMA \u2014 the runner's trend is gone",
       "due_date": "2026-10-05",
       "due_price": 10036.0,
-      "last_close": 10170.0,
-      "as_of": "2026-12-03",
-      "drift_pct": 1.34,
+      "last_close": 10027.0,
+      "as_of": "2026-12-04",
+      "drift_pct": -0.09,
       "entry": 10080.0,
       "stop": null,
       "r_at_exit": 3.12,
-      "do": "The model sold BAJAJ-AUTO on 2026-10-05 at Rs 10,036.00 \u2014 the weekly close broke the 44-week SMA \u2014 the runner's trend is gone. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 10,170.00 (+1.3% vs the model's exit).",
+      "do": "The model sold BAJAJ-AUTO on 2026-10-05 at Rs 10,036.00 \u2014 the weekly close broke the 44-week SMA \u2014 the runner's trend is gone. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 10,027.00 (-0.1% vs the model's exit).",
       "source": "booked"
     },
     {
@@ -2011,13 +2011,13 @@
       "cause": "the weekly close broke its stop",
       "due_date": "2026-10-05",
       "due_price": 169.0,
-      "last_close": 207.45,
-      "as_of": "2026-12-03",
-      "drift_pct": 22.75,
+      "last_close": 208.97,
+      "as_of": "2026-12-04",
+      "drift_pct": 23.65,
       "entry": 183.69,
       "stop": null,
       "r_at_exit": -1.2,
-      "do": "The model sold UNIONBANK on 2026-10-05 at Rs 169.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 207.45 (+22.8% vs the model's exit).",
+      "do": "The model sold UNIONBANK on 2026-10-05 at Rs 169.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 208.97 (+23.7% vs the model's exit).",
       "source": "booked"
     },
     {
@@ -2029,13 +2029,13 @@
       "cause": "the weekly close broke its stop",
       "due_date": "2026-10-05",
       "due_price": 1233.0,
-      "last_close": 1318.3,
-      "as_of": "2026-12-03",
-      "drift_pct": 6.92,
+      "last_close": 1303.6,
+      "as_of": "2026-12-04",
+      "drift_pct": 5.73,
       "entry": 1298.0,
       "stop": null,
       "r_at_exit": -1.37,
-      "do": "The model sold JSWSTEEL on 2026-10-05 at Rs 1,233.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 1,318.30 (+6.9% vs the model's exit).",
+      "do": "The model sold JSWSTEEL on 2026-10-05 at Rs 1,233.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 1,303.60 (+5.7% vs the model's exit).",
       "source": "booked"
     },
     {
@@ -2047,13 +2047,13 @@
       "cause": "the weekly close broke its stop",
       "due_date": "2026-10-05",
       "due_price": 80.76,
-      "last_close": 85.43,
-      "as_of": "2026-12-03",
-      "drift_pct": 5.78,
+      "last_close": 86.5,
+      "as_of": "2026-12-04",
+      "drift_pct": 7.11,
       "entry": 86.29,
       "stop": null,
       "r_at_exit": -1.46,
-      "do": "The model sold IDFCFIRSTB on 2026-10-05 at Rs 80.76 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 85.43 (+5.8% vs the model's exit).",
+      "do": "The model sold IDFCFIRSTB on 2026-10-05 at Rs 80.76 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 86.50 (+7.1% vs the model's exit).",
       "source": "booked"
     },
     {
@@ -2065,13 +2065,13 @@
       "cause": "the weekly close broke its stop",
       "due_date": "2026-10-05",
       "due_price": 708.0,
-      "last_close": 772.95,
-      "as_of": "2026-12-03",
-      "drift_pct": 9.17,
+      "last_close": 771.95,
+      "as_of": "2026-12-04",
+      "drift_pct": 9.03,
       "entry": 786.0,
       "stop": null,
       "r_at_exit": -1.91,
-      "do": "The model sold ASTERDM on 2026-10-05 at Rs 708.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 772.95 (+9.2% vs the model's exit).",
+      "do": "The model sold ASTERDM on 2026-10-05 at Rs 708.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 771.95 (+9.0% vs the model's exit).",
       "source": "booked"
     },
     {
@@ -2083,13 +2083,13 @@
       "cause": "the weekly close broke its stop",
       "due_date": "2026-10-05",
       "due_price": 375.95,
-      "last_close": 411.5,
-      "as_of": "2026-12-03",
-      "drift_pct": 9.46,
+      "last_close": 421.0,
+      "as_of": "2026-12-04",
+      "drift_pct": 11.98,
       "entry": 405.1,
       "stop": null,
       "r_at_exit": -1.08,
-      "do": "The model sold ABCAPITAL on 2026-10-05 at Rs 375.95 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 411.50 (+9.5% vs the model's exit).",
+      "do": "The model sold ABCAPITAL on 2026-10-05 at Rs 375.95 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 421.00 (+12.0% vs the model's exit).",
       "source": "booked"
     },
     {
@@ -2101,13 +2101,13 @@
       "cause": "the weekly close broke its stop",
       "due_date": "2026-10-05",
       "due_price": 311.0,
-      "last_close": 265.0,
-      "as_of": "2026-12-03",
-      "drift_pct": -14.79,
+      "last_close": 266.85,
+      "as_of": "2026-12-04",
+      "drift_pct": -14.2,
       "entry": 328.0,
       "stop": null,
       "r_at_exit": -1.15,
-      "do": "The model sold MANAPPURAM on 2026-10-05 at Rs 311.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 265.00 (-14.8% vs the model's exit).",
+      "do": "The model sold MANAPPURAM on 2026-10-05 at Rs 311.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 266.85 (-14.2% vs the model's exit).",
       "source": "booked"
     },
     {
@@ -2119,13 +2119,13 @@
       "cause": "the weekly close broke its stop",
       "due_date": "2026-10-12",
       "due_price": 1716.6,
-      "last_close": 1630.4,
-      "as_of": "2026-12-03",
-      "drift_pct": -5.02,
+      "last_close": 1590.7,
+      "as_of": "2026-12-04",
+      "drift_pct": -7.33,
       "entry": 1830.2,
       "stop": null,
       "r_at_exit": -1.08,
-      "do": "The model sold IKS on 2026-10-12 at Rs 1,716.60 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 1,630.40 (-5.0% vs the model's exit).",
+      "do": "The model sold IKS on 2026-10-12 at Rs 1,716.60 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 1,590.70 (-7.3% vs the model's exit).",
       "source": "booked"
     },
     {
@@ -2137,13 +2137,13 @@
       "cause": "the weekly close broke its stop",
       "due_date": "2026-10-12",
       "due_price": 1804.8,
-      "last_close": 2240.0,
-      "as_of": "2026-12-03",
-      "drift_pct": 24.11,
+      "last_close": 2253.0,
+      "as_of": "2026-12-04",
+      "drift_pct": 24.83,
       "entry": 1913.57,
       "stop": null,
       "r_at_exit": -0.83,
-      "do": "The model sold PHOENIXLTD on 2026-10-12 at Rs 1,804.80 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 2,240.00 (+24.1% vs the model's exit).",
+      "do": "The model sold PHOENIXLTD on 2026-10-12 at Rs 1,804.80 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 2,253.00 (+24.8% vs the model's exit).",
       "source": "booked"
     },
     {
@@ -2155,13 +2155,13 @@
       "cause": "the weekly close broke its stop",
       "due_date": "2026-10-12",
       "due_price": 157.8,
-      "last_close": 161.5,
-      "as_of": "2026-12-03",
-      "drift_pct": 2.34,
+      "last_close": 157.15,
+      "as_of": "2026-12-04",
+      "drift_pct": -0.41,
       "entry": 177.0,
       "stop": null,
       "r_at_exit": -1.25,
-      "do": "The model sold BANDHANBNK on 2026-10-12 at Rs 157.80 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 161.50 (+2.3% vs the model's exit).",
+      "do": "The model sold BANDHANBNK on 2026-10-12 at Rs 157.80 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 157.15 (-0.4% vs the model's exit).",
       "source": "booked"
     },
     {
@@ -2173,13 +2173,13 @@
       "cause": "the weekly close broke its stop",
       "due_date": "2026-10-12",
       "due_price": 1695.91,
-      "last_close": 1908.0,
-      "as_of": "2026-12-03",
-      "drift_pct": 12.51,
+      "last_close": 1934.0,
+      "as_of": "2026-12-04",
+      "drift_pct": 14.04,
       "entry": 1852.62,
       "stop": null,
       "r_at_exit": -1.56,
-      "do": "The model sold OBEROIRLTY on 2026-10-12 at Rs 1,695.91 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 1,908.00 (+12.5% vs the model's exit).",
+      "do": "The model sold OBEROIRLTY on 2026-10-12 at Rs 1,695.91 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 1,934.00 (+14.0% vs the model's exit).",
       "source": "booked"
     },
     {
@@ -2191,13 +2191,13 @@
       "cause": "the weekly close broke the 44-week SMA \u2014 the runner's trend is gone",
       "due_date": "2026-10-19",
       "due_price": 3968.0,
-      "last_close": 4395.0,
-      "as_of": "2026-12-03",
-      "drift_pct": 10.76,
+      "last_close": 4268.0,
+      "as_of": "2026-12-04",
+      "drift_pct": 7.56,
       "entry": 4312.33,
       "stop": null,
       "r_at_exit": -0.96,
-      "do": "The model sold GVT&D on 2026-10-19 at Rs 3,968.00 \u2014 the weekly close broke the 44-week SMA \u2014 the runner's trend is gone. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 4,395.00 (+10.8% vs the model's exit).",
+      "do": "The model sold GVT&D on 2026-10-19 at Rs 3,968.00 \u2014 the weekly close broke the 44-week SMA \u2014 the runner's trend is gone. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 4,268.00 (+7.6% vs the model's exit).",
       "source": "booked"
     },
     {
@@ -2209,13 +2209,13 @@
       "cause": "the weekly close broke its stop",
       "due_date": "2026-10-19",
       "due_price": 28990.0,
-      "last_close": 32700.0,
-      "as_of": "2026-12-03",
-      "drift_pct": 12.8,
+      "last_close": 32260.0,
+      "as_of": "2026-12-04",
+      "drift_pct": 11.28,
       "entry": 32480.0,
       "stop": null,
       "r_at_exit": -1.23,
-      "do": "The model sold POWERINDIA on 2026-10-19 at Rs 28,990.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 32,700.00 (+12.8% vs the model's exit).",
+      "do": "The model sold POWERINDIA on 2026-10-19 at Rs 28,990.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 32,260.00 (+11.3% vs the model's exit).",
       "source": "booked"
     },
     {
@@ -2227,13 +2227,13 @@
       "cause": "the weekly close broke its stop",
       "due_date": "2026-10-26",
       "due_price": 3225.0,
-      "last_close": 3765.0,
-      "as_of": "2026-12-03",
-      "drift_pct": 16.74,
+      "last_close": 3665.0,
+      "as_of": "2026-12-04",
+      "drift_pct": 13.64,
       "entry": 3633.15,
       "stop": null,
       "r_at_exit": -0.35,
-      "do": "The model sold SIEMENS on 2026-10-26 at Rs 3,225.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 3,765.00 (+16.7% vs the model's exit).",
+      "do": "The model sold SIEMENS on 2026-10-26 at Rs 3,225.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 3,665.00 (+13.6% vs the model's exit).",
       "source": "booked"
     },
     {
@@ -2245,13 +2245,13 @@
       "cause": "the weekly close broke its stop",
       "due_date": "2026-10-26",
       "due_price": 164.1,
-      "last_close": 160.0,
-      "as_of": "2026-12-03",
-      "drift_pct": -2.5,
+      "last_close": 159.2,
+      "as_of": "2026-12-04",
+      "drift_pct": -2.99,
       "entry": 172.54,
       "stop": null,
       "r_at_exit": 0.03,
-      "do": "The model sold SAIL on 2026-10-26 at Rs 164.10 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 160.00 (-2.5% vs the model's exit).",
+      "do": "The model sold SAIL on 2026-10-26 at Rs 164.10 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 159.20 (-3.0% vs the model's exit).",
       "source": "booked"
     },
     {
@@ -2263,13 +2263,13 @@
       "cause": "the weekly close broke its stop",
       "due_date": "2026-10-26",
       "due_price": 455.65,
-      "last_close": 452.2,
-      "as_of": "2026-12-03",
-      "drift_pct": -0.76,
+      "last_close": 449.8,
+      "as_of": "2026-12-04",
+      "drift_pct": -1.28,
       "entry": 493.9,
       "stop": null,
       "r_at_exit": -0.74,
-      "do": "The model sold USHAMART on 2026-10-26 at Rs 455.65 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 452.20 (-0.8% vs the model's exit).",
+      "do": "The model sold USHAMART on 2026-10-26 at Rs 455.65 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 449.80 (-1.3% vs the model's exit).",
       "source": "booked"
     },
     {
@@ -2281,13 +2281,13 @@
       "cause": "the weekly close broke its stop",
       "due_date": "2026-10-26",
       "due_price": 529.0,
-      "last_close": 549.95,
-      "as_of": "2026-12-03",
-      "drift_pct": 3.96,
+      "last_close": 541.1,
+      "as_of": "2026-12-04",
+      "drift_pct": 2.29,
       "entry": 606.0,
       "stop": null,
       "r_at_exit": -1.94,
-      "do": "The model sold IIFL on 2026-10-26 at Rs 529.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 549.95 (+4.0% vs the model's exit).",
+      "do": "The model sold IIFL on 2026-10-26 at Rs 529.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 541.10 (+2.3% vs the model's exit).",
       "source": "booked"
     },
     {
@@ -2299,13 +2299,13 @@
       "cause": "the weekly close broke its stop",
       "due_date": "2026-10-26",
       "due_price": 650.0,
-      "last_close": 706.55,
-      "as_of": "2026-12-03",
-      "drift_pct": 8.7,
+      "last_close": 709.45,
+      "as_of": "2026-12-04",
+      "drift_pct": 9.15,
       "entry": 717.0,
       "stop": null,
       "r_at_exit": -0.53,
-      "do": "The model sold TATATECH on 2026-10-26 at Rs 650.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 706.55 (+8.7% vs the model's exit).",
+      "do": "The model sold TATATECH on 2026-10-26 at Rs 650.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 709.45 (+9.1% vs the model's exit).",
       "source": "booked"
     },
     {
@@ -2317,13 +2317,13 @@
       "cause": "the weekly close broke its stop",
       "due_date": "2026-10-26",
       "due_price": 427.55,
-      "last_close": 460.6,
-      "as_of": "2026-12-03",
-      "drift_pct": 7.73,
+      "last_close": 449.1,
+      "as_of": "2026-12-04",
+      "drift_pct": 5.04,
       "entry": 495.0,
       "stop": null,
       "r_at_exit": -1.95,
-      "do": "The model sold AARTIIND on 2026-10-26 at Rs 427.55 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 460.60 (+7.7% vs the model's exit).",
+      "do": "The model sold AARTIIND on 2026-10-26 at Rs 427.55 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 449.10 (+5.0% vs the model's exit).",
       "source": "booked"
     },
     {
@@ -2335,13 +2335,13 @@
       "cause": "the weekly close broke its stop",
       "due_date": "2026-11-09",
       "due_price": 14600.0,
-      "last_close": 15701.0,
-      "as_of": "2026-12-03",
-      "drift_pct": 7.54,
+      "last_close": 15567.0,
+      "as_of": "2026-12-04",
+      "drift_pct": 6.62,
       "entry": 15710.0,
       "stop": null,
       "r_at_exit": -0.71,
-      "do": "The model sold APARINDS on 2026-11-09 at Rs 14,600.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 15,701.00 (+7.5% vs the model's exit).",
+      "do": "The model sold APARINDS on 2026-11-09 at Rs 14,600.00 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is now at Rs 15,567.00 (+6.6% vs the model's exit).",
       "source": "booked"
     },
     {
@@ -2353,14 +2353,14 @@
       "cause": "the weekly close broke its stop",
       "due_date": "2026-11-27",
       "due_price": 1388.8,
-      "last_close": 1364.2,
-      "as_of": "2026-12-03",
-      "drift_pct": -1.77,
+      "last_close": 1353.0,
+      "as_of": "2026-12-04",
+      "drift_pct": -2.58,
       "entry": 1512.6,
       "stop": 1417.0,
       "r_at_exit": -1.29,
-      "r_now": -1.55,
-      "do": "The model sold ADANIENSOL on 2026-11-27 at Rs 1,388.80 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 1,364.20 (-1.8% vs the model's exit).",
+      "r_now": -1.67,
+      "do": "The model sold ADANIENSOL on 2026-11-27 at Rs 1,388.80 \u2014 the weekly close broke its stop. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 1,353.00 (-2.6% vs the model's exit).",
       "source": "issued"
     },
     {
@@ -2372,21 +2372,21 @@
       "cause": "the model's profit target was reached",
       "due_date": "2026-11-27",
       "due_price": 358.0,
-      "last_close": 349.0,
-      "as_of": "2026-12-03",
-      "drift_pct": -2.51,
+      "last_close": 355.9,
+      "as_of": "2026-12-04",
+      "drift_pct": -0.59,
       "entry": 330.0,
       "stop": 317.05,
       "r_at_exit": 2.16,
-      "r_now": 1.47,
-      "do": "The model sold FEDERALBNK on 2026-11-27 at Rs 358.00 \u2014 the model's profit target was reached. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 349.00 (-2.5% vs the model's exit).",
+      "r_now": 2.0,
+      "do": "The model sold FEDERALBNK on 2026-11-27 at Rs 358.00 \u2014 the model's profit target was reached. If you did not sell, you are holding a position the record is flat on: sell the remainder at market at the next open. It is still at Rs 355.90 (-0.6% vs the model's exit).",
       "source": "issued"
     }
   ],
   "n_missed_unpriceable": 0,
   "missed_unpriceable": [],
   "scheduler_health": {
-    "checked_utc": "2026-12-03T10:49:50.933845+00:00",
+    "checked_utc": "2026-12-04T10:47:06.825173+00:00",
     "overall": "CONTRACT_BREACH",
     "source_of_truth": "actions-run-log",
     "jobs": [
@@ -2400,7 +2400,7 @@
         "last_fired_utc": "2026-11-28T12:34:13+00:00",
         "artifact_last_utc": "2026-11-27T00:00:00+00:00",
         "artifact_corroborates": true,
-        "age_days": 4.93,
+        "age_days": 5.93,
         "overdue_after_days": 9,
         "status": "OK"
       },
@@ -2410,9 +2410,9 @@
         "cadence": "weekday",
         "proof": "forward_accum_health.json",
         "source": "run-log",
-        "run_id": 46864921809,
-        "last_fired_utc": "2026-12-02T10:48:41+00:00",
-        "artifact_last_utc": "2026-12-02T10:49:33+00:00",
+        "run_id": 47089834299,
+        "last_fired_utc": "2026-12-03T10:49:11+00:00",
+        "artifact_last_utc": "2026-12-03T10:49:54+00:00",
         "artifact_corroborates": true,
         "age_days": 1.0,
         "overdue_after_days": 5,
@@ -2426,9 +2426,9 @@
         "source": "run-log",
         "run_id": 46145308110,
         "last_fired_utc": "2026-11-28T12:34:13+00:00",
-        "artifact_last_utc": "2026-12-03T10:49:20.232916+00:00",
+        "artifact_last_utc": "2026-12-04T10:46:35.344410+00:00",
         "artifact_corroborates": false,
-        "age_days": 4.93,
+        "age_days": 5.93,
         "overdue_after_days": 9,
         "status": "OK"
       },
@@ -2440,9 +2440,9 @@
         "source": "run-log",
         "run_id": 46145308110,
         "last_fired_utc": "2026-11-28T12:34:13+00:00",
-        "artifact_last_utc": "2026-12-03T10:49:20.217422+00:00",
+        "artifact_last_utc": "2026-12-04T10:46:35.330438+00:00",
         "artifact_corroborates": false,
-        "age_days": 4.93,
+        "age_days": 5.93,
         "overdue_after_days": 9,
         "status": "OK"
       },
@@ -2452,9 +2452,9 @@
         "cadence": "weekday",
         "proof": "intraday_scan",
         "source": "run-log",
-        "run_id": 46869168464,
-        "last_fired_utc": "2026-12-02T11:14:08+00:00",
-        "artifact_last_utc": "2026-12-03T10:49:20.224916+00:00",
+        "run_id": 47093901855,
+        "last_fired_utc": "2026-12-03T11:13:59+00:00",
+        "artifact_last_utc": "2026-12-04T10:46:35.336404+00:00",
         "artifact_corroborates": false,
         "age_days": 0.98,
         "overdue_after_days": 5,
@@ -2466,11 +2466,11 @@
         "cadence": "weekday",
         "proof": "paper_portfolio.json",
         "source": "run-log",
-        "run_id": 46887465406,
-        "last_fired_utc": "2026-12-02T13:03:38+00:00",
-        "artifact_last_utc": "2026-12-03T10:49:20.229916+00:00",
+        "run_id": 47111852561,
+        "last_fired_utc": "2026-12-03T13:03:59+00:00",
+        "artifact_last_utc": "2026-12-04T10:46:35.341404+00:00",
         "artifact_corroborates": false,
-        "age_days": 0.91,
+        "age_days": 0.9,
         "overdue_after_days": 5,
         "status": "OK"
       }
@@ -2479,11 +2479,11 @@
     "note": "Dead-man reconstruction produced by the daily monitor (the proven weekday heartbeat). Firing truth is the Actions run log; committed artifacts corroborate only. If THIS block's checked_utc is itself stale, the monitor has stopped and every downstream freshness claim is suspect.",
     "output_contracts": {
       "overall": "RED",
-      "checked_at": "2026-12-03T10:49:53.495656+00:00",
+      "checked_at": "2026-12-04T10:47:08.812421+00:00",
       "history": {
         "adequate": true,
         "shallow": false,
-        "n_commits": 1476,
+        "n_commits": 1535,
         "oldest_commit": "2026-06-29T03:34:14+05:30",
         "reaches_back_past_cadence": false
       },
@@ -2493,7 +2493,7 @@
           "status": "OK",
           "last_commit": "c573423e",
           "committed_at": "2026-11-28T12:38:19Z",
-          "age_days": 4.92,
+          "age_days": 5.92,
           "missing_required": [],
           "missing_conditional": [],
           "n_paths_in_commit": 1
@@ -2503,7 +2503,7 @@
           "status": "OK_WITH_WARN",
           "last_commit": "d4023069",
           "committed_at": "2026-11-28T12:36:54Z",
-          "age_days": 4.93,
+          "age_days": 5.92,
           "missing_required": [],
           "missing_conditional": [
             "results/stop_record_weekly.json",
@@ -2518,8 +2518,8 @@
         {
           "job": "forward-accumulators",
           "status": "OK",
-          "last_commit": "c980bd08",
-          "committed_at": "2026-12-02T10:49:37Z",
+          "last_commit": "5cb0b228",
+          "committed_at": "2026-12-03T10:49:57Z",
           "age_days": 1.0,
           "missing_required": [],
           "missing_conditional": [],
@@ -2528,8 +2528,8 @@
         {
           "job": "intraday-scan",
           "status": "OK",
-          "last_commit": "44033e79",
-          "committed_at": "2026-12-02T11:15:08Z",
+          "last_commit": "bad4433e",
+          "committed_at": "2026-12-03T11:15:01Z",
           "age_days": 0.98,
           "missing_required": [],
           "missing_conditional": [],
@@ -2538,9 +2538,9 @@
         {
           "job": "forward-wall-log",
           "status": "CONTRACT_BREACH",
-          "last_commit": "93a2dd91",
-          "committed_at": "2026-12-02T13:05:30Z",
-          "age_days": 0.91,
+          "last_commit": "8d80b894",
+          "committed_at": "2026-12-03T13:06:09Z",
+          "age_days": 0.9,
           "missing_required": [],
           "missing_conditional": [
             "results/scheduler_health.json"
@@ -2552,7 +2552,7 @@
           "status": "OK_WITH_WARN",
           "last_commit": "08d17706",
           "committed_at": "2026-11-30T14:03:53-05:00",
-          "age_days": 2.66,
+          "age_days": 3.66,
           "missing_required": [],
           "missing_conditional": [
             "results/forward_record/amendments.json"
@@ -2562,16 +2562,31 @@
         {
           "job": "surveillance-feed",
           "status": "OK",
-          "last_commit": "677cb7d3",
-          "committed_at": "2026-12-02T13:39:29Z",
+          "last_commit": "841e71df",
+          "committed_at": "2026-12-03T13:41:02Z",
           "age_days": 0.88,
           "missing_required": [],
           "missing_conditional": [],
           "n_paths_in_commit": 1
+        },
+        {
+          "job": "eod-risk-scan",
+          "status": "OK",
+          "last_commit": "c7417f3c",
+          "committed_at": "2026-12-03T20:32:37Z",
+          "age_days": 0.59,
+          "missing_required": [],
+          "missing_conditional": [],
+          "n_paths_in_commit": 1
+        },
+        {
+          "job": "core-paper-book",
+          "status": "NO_COMMIT",
+          "detail": "no commit matching 'chore(core): core allocator paper book' in history"
         }
       ],
       "breaches": [
-        "forward-wall-log: has stopped updating results/forward_wall_start.json (last written 112d ago, bound 20d)"
+        "forward-wall-log: has stopped updating results/forward_wall_start.json (last written 113d ago, bound 20d)"
       ],
       "warnings": [
         "weekly-scanner: conditional artifact(s) not persisted: results/stop_record_weekly.json, results/issued_calls.json, results/paper_trades_10l.jsonl, diagnostics/research/benchmarks/tri/nifty_midcap_150_tri.csv, results/call_tranches.json, results/sentiment_forward.jsonl",
