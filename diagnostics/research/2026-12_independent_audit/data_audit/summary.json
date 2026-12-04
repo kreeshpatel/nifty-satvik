@@ -1,0 +1,83 @@
+{
+ "window": [
+  "2019-01-01",
+  "2026-06-29"
+ ],
+ "threshold_abs_d": 0.005,
+ "names": 710,
+ "names_with_exchange_rows": 710,
+ "stock_days_compared": 1094904,
+ "flagged_days": 4796,
+ "by_class": {
+  "dividend_sized_unrecorded": 2616,
+  "vendor_stale_bar": 756,
+  "vendor_stale_reversal": 731,
+  "vendor_one_day_blip": 175,
+  "vendor_blip_reversal": 175,
+  "standard_bonus": 158,
+  "unexplained": 155,
+  "standard_split": 16,
+  "registered_ca": 14
+ },
+ "standard_ca_events": 174,
+ "standard_ca_vendor_disagrees": 11,
+ "unexplained_days": 155,
+ "unexplained_names": 91,
+ "unexplained_abs_d_pct_quantiles": [
+  6.883,
+  33.333,
+  592.0,
+  1000.0
+ ],
+ "unexplained_by_year": {
+  "2019": 17,
+  "2020": 34,
+  "2021": 20,
+  "2022": 32,
+  "2023": 15,
+  "2024": 15,
+  "2025": 17,
+  "2026": 5
+ },
+ "unexplained_top_names": {
+  "VEDL": 7,
+  "HINDZINC": 6,
+  "PTC": 6,
+  "NMDC": 5,
+  "RECLTD": 5,
+  "COALINDIA": 4,
+  "JAGRAN": 4,
+  "OFSS": 4,
+  "PFC": 4,
+  "ASTRAL": 3,
+  "BALMLAWRIE": 3,
+  "CESC": 3,
+  "SJVN": 3,
+  "BPCL": 2,
+  "CASTROLIND": 2
+ },
+ "unexplained_top_dates": {
+  "2024-01-01": 3,
+  "2024-06-10": 2,
+  "2020-03-17": 2,
+  "2020-03-19": 2,
+  "2020-11-19": 2,
+  "2022-11-21": 2,
+  "2020-02-17": 2,
+  "2020-05-19": 2,
+  "2021-12-14": 2,
+  "2022-05-13": 2
+ },
+ "vendor_stale_bar_dates": {
+  "2025-03-18": 610,
+  "2024-01-15": 86,
+  "2022-10-24": 12,
+  "2022-09-12": 8,
+  "2025-09-08": 5,
+  "2019-12-02": 4,
+  "2025-09-09": 3,
+  "2024-07-15": 2,
+  "2024-07-16": 2,
+  "2021-08-11": 1
+ }
+}

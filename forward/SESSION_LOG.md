@@ -214,3 +214,23 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
 - 2026-12-03 · PR · Build 3 core allocator paper book, PROVISIONAL design D1 (feat/core-allocator-paper). MID150 =
   AMFI 147622 (lowest |TD| in #247 alt_leg_td). Paper only, no trial. Not merged: owner approves.
 - 2026-12-03 · OPEN · Saturday 2026-12-05 checklist: not run yet (the 12-05 scan has not happened).
+
+## 2026-12-04 (owner batch: feeds, core book, formula library, independent audit)
+
+- 2026-12-04 · MERGE · #264 core allocator paper book, PROVISIONAL D1, with the AMFI cross-check (mfapi vs AMFI NAV
+  history; > 0.01% → AMFI, row flagged; live check 2026-09-01..12-03: 186 NAVs compared, 0 differ) · owner go-ahead
+  (paper only) · 29552a8. Book start = first NAV after its first Actions run; none yet (first schedule 12-04 19:30 IST).
+- 2026-12-04 · MERGE · #265 dispatch-only feed probe (c5ff088), run 47246953524; #267 probe adds niftyindices
+  `/BackPage/` (6011179), run 47250120765. Archives index/PR zip 200; archives bm/results guesses 404; www 403 at the
+  cookie page; niftyindices `/BackPage/` JSON for both indices, `/Backpage.aspx/` HTML; BSE api 403.
+- 2026-12-04 · CORRECTION · TRI was not blind from Actions: only the EOD scan's `/Backpage.aspx/` endpoint was stale.
+  Recorded in #266 and in `forward/FAULT_REGISTER.md` row 17.
+- 2026-12-04 · PR · #266 EOD scan feed swap to the archive PR zip (bm results calendar, bc corporate actions, source per
+  row) and niftyindices `/BackPage/` TRI; feed diagnosis; January dossier decision 10 BLOCKER (CA listing API blind
+  from Actions). Not merged.
+- 2026-12-04 · PR · #268 formula library stage 1 + parity report. Not merged. beta126 definition flagged for the owner.
+- 2026-12-04 · PR · #269 Fly fetcher (feat/fly-bom-feeds), option 2 (throwaway machine; Fly lists no Mumbai region).
+  [unverified] until FLY_API_TOKEN exists. Not merged, not deployed.
+- 2026-12-04 · PR · independent audit (research/independent-audit): clean-room engine, vendor-vs-bhavcopy data audit,
+  `forward/FAULT_REGISTER.md` (26 rows) + CLAUDE.md rule. Measurement only. Not merged.
+- 2026-12-04 · OPEN · Saturday 2026-12-05 checklist: not run yet.
