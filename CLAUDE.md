@@ -31,7 +31,8 @@ starting.**
 6. **Label every claim** in a final message as **[measured]** (with artifact path), **[inferred]** or **[assumed]**.
    No unlabelled facts.
 7. **Corrections are loud.** When a later finding overturns an earlier claim, the final message opens with
-   **"Correction:"**, naming the claim, the PR and what replaces it.
+   **"Correction:"**, naming the claim, the PR and what replaces it. Every future correction also gets a row in
+   [`forward/FAULT_REGISTER.md`](forward/FAULT_REGISTER.md), in the same PR (owner, 2026-12-03).
 8. **Owner decisions are listed separately at the end**, each with the options and the evidence for each. Do not
    merge, sign or change capital without the owner's explicit word naming the item.
 
