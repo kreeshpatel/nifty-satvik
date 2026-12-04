@@ -1,0 +1,148 @@
+{
+ "universe_names": 710,
+ "window": [
+  "2019-01-01",
+  "2026-06-29"
+ ],
+ "tolerance": 1e-09,
+ "weekly_candles_vs_weekly_py": {
+  "impl": "nq/data/weekly.build_weekly_panel (ISO week, = prep_weekly_rank)",
+  "params": "ISO week; sma44 n=44",
+  "fields": {
+   "o": {
+    "rows": 243222,
+    "compared": 243222,
+    "both_nan": 0,
+    "nan_mismatch": 0,
+    "max_abs_diff": 0.0,
+    "mismatch_rows": 0
+   },
+   "h": {
+    "rows": 243222,
+    "compared": 243222,
+    "both_nan": 0,
+    "nan_mismatch": 0,
+    "max_abs_diff": 0.0,
+    "mismatch_rows": 0
+   },
+   "l": {
+    "rows": 243222,
+    "compared": 243222,
+    "both_nan": 0,
+    "nan_mismatch": 0,
+    "max_abs_diff": 0.0,
+    "mismatch_rows": 0
+   },
+   "c": {
+    "rows": 243222,
+    "compared": 243222,
+    "both_nan": 0,
+    "nan_mismatch": 0,
+    "max_abs_diff": 0.0,
+    "mismatch_rows": 0
+   },
+   "v": {
+    "rows": 243222,
+    "compared": 243222,
+    "both_nan": 0,
+    "nan_mismatch": 0,
+    "max_abs_diff": 0.0,
+    "mismatch_rows": 0
+   },
+   "sma44": {
+    "rows": 243222,
+    "compared": 213767,
+    "both_nan": 29412,
+    "nan_mismatch": 43,
+    "max_abs_diff": 0.0,
+    "mismatch_rows": 43
+   }
+  },
+  "week_label_differs_rows": 439,
+  "cause_hint": "week label: the library labels a week by the PANEL's last trading date, weekly.py by the stock's own last trading date; values are compared on the calendar-week key"
+ },
+ "atr_daily_wilder_vs_indicators": {
+  "impl": "nq/data/indicators.atr (Wilder, Pine ta.atr)",
+  "params": "daily, n=14, tr[0]=H-L",
+  "stat": {
+   "rows": 1153541,
+   "compared": 1127339,
+   "both_nan": 9230,
+   "nan_mismatch": 16972,
+   "max_rel_diff": 3.30911468949495e-15,
+   "mismatch_rows": 16972
+  },
+  "names_with_panel_gaps": 407,
+  "cause_hint": "the repo runs each stock on its own dates (a missing day is skipped); the library runs on the panel's dates and stops the Wilder recursion at a gap"
+ },
+ "atr13_weekly_vs_call_metrics": {
+  "impl": "scripts/call_metrics.weekly_atr13_at (#244; EOD scan atr13 calls it)",
+  "params": "weekly ISO, TR SMA n=13, completed weeks before the entry week",
+  "stat": {
+   "rows": 775,
+   "compared": 749,
+   "both_nan": 26,
+   "nan_mismatch": 0,
+   "max_rel_diff": 0.0,
+   "mismatch_rows": 0
+  },
+  "trades": 775
+ },
+ "hybrid_r_unit_vs_sizing": {
+  "impl": "nq/risk/sizing.r_unit",
+  "params": "max(entry-stop, 1.0 x ATR13)",
+  "stat": {
+   "rows": 775,
+   "compared": 775,
+   "both_nan": 0,
+   "nan_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "mismatch_rows": 0
+  },
+  "trades": 775
+ },
+ "beta_vs_risk_features_beta126": {
+  "cause_check": {
+   "mismatch_rows": 20452,
+   "of_which_window_has_missing_stock_days": 20451,
+   "repo_definition_rebuilt_max_rel_diff_vs_repo": 0.0
+  },
+  "impl": "nq/data/risk_features.price_features beta126",
+  "params": "daily, 126 sessions, min 100, vs EW members",
+  "stat": {
+   "rows": 1314920,
+   "compared": 805220,
+   "both_nan": 499125,
+   "nan_mismatch": 10575,
+   "max_rel_diff": 0.8157621066593005,
+   "mismatch_rows": 20452
+  },
+  "cause_hint": "pandas rolling cov/var vs the library's masked OLS: differences are floating-point unless a window's valid-row set differs"
+ },
+ "circuit_vs_gap_stress": {
+  "impl": "nq/risk/sizing.gap_stress circuit leg",
+  "params": "price x (1-(1-band)^sessions) x shares",
+  "stat": {
+   "rows": 48,
+   "compared": 48,
+   "both_nan": 0,
+   "nan_mismatch": 0,
+   "max_abs_diff": 9.094947017729282e-13,
+   "mismatch_rows": 0
+  },
+  "grid_rows": 48
+ },
+ "excess_vs_eod_scan": {
+  "impl": "scripts/eod_risk_scan excess_pct (scan 2026-12-03)",
+  "params": "pnl% - Midcap 150 TRI % same dates",
+  "stat": {
+   "rows": 23,
+   "compared": 23,
+   "both_nan": 0,
+   "nan_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "mismatch_rows": 0
+  },
+  "rows": 23
+ }
+}
