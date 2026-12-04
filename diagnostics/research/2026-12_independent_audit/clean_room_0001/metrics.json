@@ -1,0 +1,27 @@
+{
+  "CAGR": 0.22051120008798697,
+  "Sharpe": 1.1431159825010482,
+  "MaxDD": -0.3726352186995243,
+  "n_trades": 2953,
+  "n_trades_breakdown": {
+    "sell_fill_rows_total": 2953,
+    "full_exits": 928,
+    "trims": 2024,
+    "stale": 1,
+    "buy_fills": 3116
+  },
+  "start_equity": 1000000.0,
+  "end_equity": 6622038.95916456,
+  "first_date": "2017-01-02",
+  "last_date": "2026-06-29",
+  "first_date_with_positions": "2018-02-01",
+  "n_sessions": 2348,
+  "n_rebalances": 113,
+  "membership_file": "C:\\nifty-satvik\\data\\nifty500_membership.csv",
+  "definitions": {
+    "CAGR": "(E_end/E_start)^(1/years)-1, years=(last date - first date).days/365.25, E = closing equity curve over every panel session 2017-01-02..2026-06-29, starting at 1,000,000",
+    "Sharpe": "mean(daily simple returns of closing equity)/std(ddof=0)*sqrt(252), all sessions incl. flat pre-trading ones, rf=0",
+    "MaxDD": "min(E/cummax(E)-1)",
+    "n_trades": "number of rows in trades.csv = every sell fill (full exit, trim, stale close)"
+  }
+}

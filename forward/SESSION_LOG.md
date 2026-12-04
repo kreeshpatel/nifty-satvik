@@ -234,3 +234,23 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
 - 2026-12-04 · PR · independent audit (research/independent-audit): clean-room engine, vendor-vs-bhavcopy data audit,
   `forward/FAULT_REGISTER.md` (26 rows) + CLAUDE.md rule. Measurement only. Not merged.
 - 2026-12-04 · OPEN · Saturday 2026-12-05 checklist: not run yet.
+
+## 2026-12-04 (owner decisions 1-4, items A-G)
+
+- 2026-12-04 · MERGE · #266 (9d186e4), #268 (d50545b), #270 (11f62f5) after green CI, owner decision 1. #269 stays open
+  until FLY_API_TOKEN exists.
+- 2026-12-04 · MEASURE · A: substrate `grade` column = "filled on the entry window's first session", not Grade A (all 971
+  rows are Grade A). No study read the column; delta 0 everywhere (`diagnostics/research/2026-12_grade_column/`).
+- 2026-12-04 · CORRECTION · draft claim that the E1 comparison filtered on `grade=='A'` was wrong (register row 27).
+- 2026-12-04 · MEASURE · B: beta126 feeds 6 results; the 11 CA disagreements touch 2 substrate trades, the 4 missing
+  demergers 0, stale 2024-01-15 11 trades (`diagnostics/research/2026-12_usage_lists/`).
+- 2026-12-04 · MEASURE · C: E1 rerun on the engine's dividend-adjusted prices: 35.6% identical, 70.8% entry match,
+  CAGR gap +1.4 pp; data cause 0. `forward/specs/swing_live.md` written from the live code; 216 ambiguity rows and 3
+  disagreements resolved to live. CLAUDE.md: price-basis standard, live-code rule, beta standard (owner decisions 2-4).
+- 2026-12-04 · PR · D: #272 CA factor corrections (vendor right in all 11), 4 AUDIT MISS demergers, record-date guard.
+  Not merged.
+- 2026-12-04 · MERGE · E: #271 `forward/specs/0001.md` (636ef51), owner-authorised after green CI. Clean-room 0001:
+  99.6% of positions, 98.6% of full exits, CAGR 22.05% vs engine 21.73% (+0.32 pp). Anchor reproduced in-process
+  (register row 29 corrects the anchors doc).
+- 2026-12-04 · PR · F: two-source CA hold release (feat/ca-release-two-source). Not merged; no live switch.
+- 2026-12-04 · OPEN · G: Saturday 2026-12-05 checklist not run yet (the scan has not happened).

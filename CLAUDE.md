@@ -101,6 +101,19 @@ pipeline, never from a chat transcript. Two hard-won corollaries:
 (`tests/test_stage2_golden.py`) stays byte-identical when off. After editing `nq/**` or `config.py`:
 regenerate the depgraph (above) **and** run the full suite before pushing.
 
+**Price basis for any new engine, 0153 included (owner, 2026-12-04).** Signals, stops and fills run on exchange
+prices adjusted for splits and bonuses and **not** adjusted for dividends. Dividends are credited as cash on the
+ex-date. The current swing engine runs on dividend-adjusted vendor prices (`forward/FAULT_REGISTER.md` row 28). It is
+conformed only in an owner-approved PR.
+
+**The live code defines the swing rule (owner, 2026-12-04).** When the written spec and the engine disagree, the
+weekly scan/card code is the rule. [`forward/specs/swing_live.md`](forward/specs/swing_live.md) is written from it,
+with `file:line` for each rule. The research engine is conformed later in an owner-approved PR.
+
+**beta standard (owner, 2026-12-04).** `nq.formulas.library.beta` (one consistent set of days for the covariance and
+the variance) is the definition from now on. `risk_features.beta126` keeps its mixed-sample definition until an
+owner-approved switch. Its consumers are listed in `diagnostics/research/2026-12_usage_lists/README.md`.
+
 **Live-change go-ahead (owner, 2026-11-29).** Any change to live behaviour — anything that alters what
 the live or paper book does, including a tightening, a safety fix or a fail-safe — needs the owner's explicit
 go-ahead naming that change **before it is merged**. A standing authorisation for one PR does not cover a
