@@ -196,9 +196,9 @@ def apply_shadow_grade(rows: list[dict], ohlcv: dict | None, prior: list[dict] |
         if src is not None:
             for k in FIELDS:
                 r[k] = src.get(k)
-    if need and ohlcv:
-        inp = inputs if inputs is not None else load_inputs(min(str(r["issued_date"]) for r in need if r.get("issued_date")),
-                                                            max(str(r["issued_date"]) for r in need if r.get("issued_date")))
+    dates = [str(r["issued_date"])[:10] for r in need if r.get("issued_date")]
+    if dates and ohlcv:
+        inp = inputs if inputs is not None else load_inputs(min(dates), max(dates))
         for r in need:
             d, t = r.get("issued_date"), r.get("ticker")
             if not d or not t or ohlcv.get(t) is None:

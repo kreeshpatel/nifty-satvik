@@ -99,6 +99,39 @@ def card_geometry(df: pd.DataFrame | None, d) -> tuple[float, float] | None:
     return entry, max(lo, entry * (1.0 - MAX_RISK_PCT))
 
 
+# ─────────────────────────────────────────────────────────────────────────────────────────── cut-offs
+def score_ext(pct: float) -> int:
+    return 2 if pct <= EXT_LO else (1 if pct <= EXT_HI else 0)
+
+
+def score_gap(count: int) -> int:
+    return 2 if count <= GAP_GOOD_MAX else (1 if count <= GAP_MID_MAX else 0)
+
+
+def score_liquidity(ratio: float) -> int:
+    return 2 if ratio < LIQ_GOOD else (1 if ratio < LIQ_BAD else 0)
+
+
+def score_event(results_in_window: bool, other_in_window: bool) -> int:
+    return 0 if results_in_window else (1 if other_in_window else 2)
+
+
+def score_crash(locks: int | None, surv_flag: bool | None) -> int:
+    if (locks is not None and locks >= 2) or surv_flag is True:
+        return 0
+    if locks is None or locks == 1 or surv_flag is None:
+        return 1
+    return 2
+
+
+def score_cluster(n_open_same: int) -> int:
+    return 2 if n_open_same == 0 else (1 if n_open_same == 1 else 0)
+
+
+def score_index(in_index: bool) -> int:
+    return 0 if in_index else 2
+
+
 # ─────────────────────────────────────────────────────────────────────────────────────────── factors
 def f_ext(df: pd.DataFrame | None, d) -> dict:
     """F1. pct = share of the prior 52 weekly extensions strictly below the signal week's extension."""
@@ -115,8 +148,7 @@ def f_ext(df: pd.DataFrame | None, d) -> dict:
     if len(ref) < EXT_MIN_REF:
         return {"score": UNKNOWN, "known": False, "ext": float(ext[-1])}
     pct = float(np.mean(ref < ext[-1]))
-    s = 2 if pct <= EXT_LO else (1 if pct <= EXT_HI else 0)
-    return {"score": s, "known": True, "ext": float(ext[-1]), "pct": pct, "n_ref": int(len(ref))}
+    return {"score": score_ext(pct), "known": True, "ext": float(ext[-1]), "pct": pct, "n_ref": int(len(ref))}
 
 
 def f_gap_through(df: pd.DataFrame | None, d) -> dict:
@@ -136,8 +168,7 @@ def f_gap_through(df: pd.DataFrame | None, d) -> dict:
     if n < MIN_SESSIONS:
         return {"score": UNKNOWN, "known": False}
     cnt = int(np.nansum(ev[-n:]))
-    s = 2 if cnt <= GAP_GOOD_MAX else (1 if cnt <= GAP_MID_MAX else 0)
-    return {"score": s, "known": True, "count": cnt, "sessions": int(n)}
+    return {"score": score_gap(cnt), "known": True, "count": cnt, "sessions": int(n)}
 
 
 def median_traded_value(df: pd.DataFrame | None, d, n: int = MTV_SESSIONS) -> float | None:
@@ -173,8 +204,7 @@ def f_liquidity(df: pd.DataFrame | None, d, entry: float | None = None, stop: fl
     if pos is None or not mtv or mtv <= 0:
         return {"score": UNKNOWN, "known": False, "position_inr": pos, "mtv20": mtv}
     r = pos / mtv
-    s = 2 if r < LIQ_GOOD else (1 if r < LIQ_BAD else 0)
-    return {"score": s, "known": True, "ratio": r, "position_inr": pos, "mtv20": mtv}
+    return {"score": score_liquidity(r), "known": True, "ratio": r, "position_inr": pos, "mtv20": mtv}
 
 
 def f_event(bm_rows: Iterable[Mapping] | None, d, covered: bool) -> dict:
@@ -192,8 +222,7 @@ def f_event(bm_rows: Iterable[Mapping] | None, d, covered: bool) -> dict:
                 res = True
             else:
                 other = True
-    s = 0 if res else (1 if other else 2)
-    return {"score": s, "known": True, "results_in_window": res, "other_in_window": other}
+    return {"score": score_event(res, other), "known": True, "results_in_window": res, "other_in_window": other}
 
 
 def lower_locks(df: pd.DataFrame | None, d) -> int | None:
@@ -215,13 +244,7 @@ def lower_locks(df: pd.DataFrame | None, d) -> int | None:
 def f_crash(df: pd.DataFrame | None, d, surv_flag: bool | None) -> dict:
     """F5. surv_flag: True = long-term ASM / GSM in force at d; False = covered and not flagged; None = no coverage."""
     locks = lower_locks(df, d)
-    if (locks is not None and locks >= 2) or surv_flag is True:
-        s = 0
-    elif locks is None or locks == 1 or surv_flag is None:
-        s = 1
-    else:
-        s = 2
-    return {"score": s, "known": locks is not None and surv_flag is not None, "locks": locks, "surv_flag": surv_flag}
+    return {"score": score_crash(locks, surv_flag), "known": locks is not None and surv_flag is not None, "locks": locks, "surv_flag": surv_flag}
 
 
 def f_cluster(cluster: int | None, open_clusters: Iterable[int | None]) -> dict:
@@ -229,7 +252,7 @@ def f_cluster(cluster: int | None, open_clusters: Iterable[int | None]) -> dict:
     if cluster is None:
         return {"score": UNKNOWN, "known": False}
     n = sum(1 for c in open_clusters if c is not None and int(c) == int(cluster))
-    return {"score": 2 if n == 0 else (1 if n == 1 else 0), "known": True, "cluster": int(cluster), "n_open_same": n}
+    return {"score": score_cluster(n), "known": True, "cluster": int(cluster), "n_open_same": n}
 
 
 def f_index_overlap(ticker: str | None, constituents: Iterable[str] | None) -> dict:
@@ -237,7 +260,7 @@ def f_index_overlap(ticker: str | None, constituents: Iterable[str] | None) -> d
     if not ticker or constituents is None:
         return {"score": UNKNOWN, "known": False}
     inside = str(ticker) in set(constituents)
-    return {"score": 0 if inside else 2, "known": True, "in_index": inside}
+    return {"score": score_index(inside), "known": True, "in_index": inside}
 
 
 # ─────────────────────────────────────────────────────────────────────────────────────────── grade

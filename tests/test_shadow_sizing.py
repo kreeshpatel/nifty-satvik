@@ -46,7 +46,9 @@ def test_every_committed_call_is_backfilled_with_both_outputs():
     for r in rows:
         for k in SS.SHADOW_FIELDS:
             assert k in r, (r["id"], k)
-        assert not any(k.startswith("shadow_") for k in r), r["id"]                  # the old single output is gone
+        # the old single output (shadow_size_* / shadow_risk_* / ...) is gone; IDEA-27's shadow_grade* / shadow_p_win are
+        # a separate owner-only output (tests/test_pretrade_grade.py)
+        assert not any(k.startswith("shadow_") and not k.startswith(("shadow_grade", "shadow_p_win")) for k in r), r["id"]
     sized = [r for r in rows if r["standalone_size_binding_cap"] is not None]
     assert len(sized) >= 50
     assert all(r["standalone_size_risk_inr"] <= 10_000 + 0.01 for r in sized)       # 1% of the Rs 10L base
