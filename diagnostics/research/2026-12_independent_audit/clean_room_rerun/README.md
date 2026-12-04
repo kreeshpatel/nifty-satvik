@@ -120,3 +120,29 @@ exit fill.
 `FROZEN_BEFORE_COMPARISON.sha256` · `comparison_summary.json` (+ `_raw`) · `mismatches.csv` (both runs;
 `spec_rule`, `reading_clean`, `reading_engine` columns) · `mismatches_{bhav,vendor}.csv` ·
 `diagnosis_{bhav,vendor}.csv` · `equity_*`, `run_summary_*`. No raw price data is stored here.
+
+## Addendum (lead-quant item 4, 2026-12-04): the all-grades uncapped list
+
+**Question.** The E1 primary comparison is already uncapped: no cash and no seat limit on either side. Both ledgers
+still apply the Grade-A top-5 rank, so an entry missed on one side can move which names reach the top 5. Both also hold
+one position per name. To separate rule differences from that cascade, the comparison is repeated on **every signal**
+(all grades, uncapped) on the engine's own vendor prices.
+
+**Inputs.**
+- Clean room: `trades_P2_disc_ALL_v2_vendor.csv`, from the same frozen run.
+- Engine: `pipelines/report/export_all_trades.py all`, the all-grades uncapped ledger.
+  - The engine file is kept outside the repo. Its sealed rows (entries after 2024-06-30) are dropped on load by `compare.py`.
+- Window, key and identity definition: unchanged from `compare.py`.
+- Script: `compare_allgrades.py`. Output: `comparison_allgrades.json` [measured].
+
+| list | union | entry match | identical | identical among common entries |
+|---|---|---|---|---|
+| Grade A (E1 primary) | 480 | 70.8% | 35.6% (171) | 50.3% (171/340) |
+| **all grades, uncapped** | 1,291 | **89.2%** | **48.4%** (625) | **54.3%** (625/1,152) |
+
+**Reading.**
+- **The rank cascade explains most of the entry gap.** Without the top-5 filter, entry agreement rises from 71% to 89%.
+  The remaining 11% is mainly the universe (backfill names) and per-name blocking [inferred].
+- **Exits are a rule difference, not a cascade.** Among trades both engines entered on the same day, only about half
+  are identical under either list. These mismatches resolve to the A19/A16/A10b rules in `forward/specs/swing_live.md`,
+  chiefly the +2R tranche filled as a resting limit [inferred from the E1 cause tags].

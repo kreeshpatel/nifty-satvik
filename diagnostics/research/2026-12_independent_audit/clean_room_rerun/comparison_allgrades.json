@@ -1,0 +1,30 @@
+{
+ "A": {
+  "tag": "P2_disc_A_v2_vendor|primary",
+  "window": "2020-04-01..2024-06-30",
+  "union": 480,
+  "matched_pairs": 340,
+  "identical": 171,
+  "clean_only": 61,
+  "engine_only": 79,
+  "match_pct_identical": 0.35625,
+  "match_pct_entry": 0.7083333333333334,
+  "rbook_cagr_clean": 0.5949666764926635,
+  "rbook_cagr_engine": 0.5804876663941088,
+  "identical_of_common_entries": 0.5029
+ },
+ "ALL": {
+  "tag": "P2_disc_ALL_v2_vendor|primary",
+  "window": "2020-04-01..2024-06-30",
+  "union": 1291,
+  "matched_pairs": 1152,
+  "identical": 625,
+  "clean_only": 44,
+  "engine_only": 95,
+  "match_pct_identical": 0.48412083656080557,
+  "match_pct_entry": 0.8923315259488769,
+  "rbook_cagr_clean": 1.374276796581559,
+  "rbook_cagr_engine": 1.2103983912754201,
+  "identical_of_common_entries": 0.5425
+ }
+}
