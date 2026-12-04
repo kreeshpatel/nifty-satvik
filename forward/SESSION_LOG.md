@@ -252,5 +252,13 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
 - 2026-12-04 · MERGE · E: #271 `forward/specs/0001.md` (636ef51), owner-authorised after green CI. Clean-room 0001:
   99.6% of positions, 98.6% of full exits, CAGR 22.05% vs engine 21.73% (+0.32 pp). Anchor reproduced in-process
   (register row 29 corrects the anchors doc).
-- 2026-12-04 · PR · F: two-source CA hold release (feat/ca-release-two-source). Not merged; no live switch.
+- 2026-12-04 · PR · F: #274 two-source CA hold release (feat/ca-release-two-source), owner's rule and the lead quant's
+  revision side by side. Both FAIL 0-wrong: original 6 wrong (0 in Nifty 500), revised 18 (2 in Nifty 500). The bc
+  file misses some splits/bonuses (SHRIRAMFIN 2025-01-10). Not merged; no live switch.
+- 2026-12-04 · CORRECTION · #227's "0 real CA released" holds only on harvest truth; on bc truth 54 (0 in Nifty 500).
+  Register row 32.
+- 2026-12-04 · MEASURE · 0001 monthly vs as-coded: after tax 17.93% vs 17.84%, trades/yr 158 vs 311; paper record runs
+  as coded. Register row 31. Swing all-grades uncapped match: entry 89.2%, identical 48.4%.
+- 2026-12-04 · PR · #272 lists every changed result old -> new (guard zeroes the exchange-only PROVISIONAL path:
+  1,849 -> 0); merge on owner go-ahead after green CI.
 - 2026-12-04 · OPEN · G: Saturday 2026-12-05 checklist not run yet (the scan has not happened).
