@@ -174,3 +174,49 @@ def test_comparators_are_rebased_to_the_book_start():
     assert c["after_tax_60_40_st01"]["rows"][-1]["index"] == pytest.approx(105.0)
     assert c["midcap150_momentum50_tri"]["rows"][-1]["index"] == pytest.approx(110.0)
     json.dumps(doc)
+
+
+# ------------------------------------------------------------------------------------------------ AMFI cross-check
+def test_amfi_cross_check_uses_amfi_and_flags_a_difference_above_0_01pct():
+    mf = {"MOM50": [("2026-06-01", 10.0), ("2026-06-02", 10.0)], "MID150": [("2026-06-01", 20.0)],
+          "ARB": [("2026-06-01", 30.0), ("2026-06-02", 30.0)]}
+    amfi = {150738: [("2026-06-01", 10.0009), ("2026-06-02", 10.002)],      # 0.009% passes, 0.02% flags
+            147622: [("2026-06-01", 20.0), ("2026-06-02", 20.1)],          # AMFI-only on 06-02: fallback
+            119771: [("2026-06-01", 30.0)]}                                 # mfapi-only on 06-02: unchecked
+    navs, chk = C.reconcile_navs(mf, amfi, "2026-05-25")
+    assert dict(navs["MOM50"]) == {"2026-06-01": 10.0009, "2026-06-02": 10.002}
+    assert [m["date"] for m in chk["mismatches"]] == ["2026-06-02"] and chk["compared"] == 4
+    assert dict(navs["MID150"])["2026-06-02"] == 20.1
+    flags = {(x["fund"], d): x["flag"] for d, xs in chk["flags_by_date"].items() for x in xs}
+    assert "AMFI used" in flags[("MOM50", "2026-06-02")] and ("MOM50", "2026-06-01") not in flags
+    assert "AMFI only" in flags[("MID150", "2026-06-02")] and "unchecked" in flags[("ARB", "2026-06-02")]
+
+
+def test_the_flag_shows_on_the_book_row_and_amfi_down_leaves_mfapi_unflagged():
+    navs = _navs("2026-06-01", "2026-06-10")
+    amfi = {C.FUNDS[f]: list(v) for f, v in navs.items()}
+    d, v = amfi[150738][3]
+    amfi[150738][3] = (d, v * 1.001)
+    merged, chk = C.reconcile_navs(navs, amfi, "2026-05-25")
+    doc = C.run(merged, "2026-05-29", "2026-06-10", nav_check=chk)
+    row = next(r for r in doc["curve"] if r["date"] == d)
+    assert row["nav_flags"][0]["fund"] == "MOM50" and doc["nav_check"]["mismatches"][0]["date"] == d
+    assert "flags_by_date" not in doc["nav_check"]
+    merged, chk = C.reconcile_navs(navs, None, "2026-05-25")
+    assert merged == {f: sorted(v) for f, v in navs.items()} and chk["amfi_reachable"] is False
+
+
+def test_fetch_amfi_parses_only_the_three_schemes_in_windows():
+    calls = []
+
+    class Resp:
+        status_code = 200
+        text = ("Scheme Code;NAV Name;Plan;Option;ISIN;ISIN2;Net Asset Value;Date\n\nOpen Ended\n"
+                "150738;Tata;Direct Plan;Growth;X;;18.5;02-Jun-2026\n999999;Other;D;G;Y;;1.0;02-Jun-2026\n")
+
+    class Sess:
+        def get(self, url, params=None, **kw):
+            calls.append(params)
+            return Resp()
+    out = C.fetch_amfi(C.FUNDS.values(), "2026-01-01", "2026-06-10", session=Sess(), sleep=lambda s: None)
+    assert len(calls) == 2 and out[150738][0] == ("2026-06-02", 18.5) and 999999 not in out

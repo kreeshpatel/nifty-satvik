@@ -15,6 +15,7 @@ decides its weights.
 | funds | MOM50 = AMFI 150738 (Tata Nifty Midcap150 Momentum 50 Index, Direct Growth: the ST-01 fund). MID150 = AMFI 147622 (Motilal Oswal Nifty Midcap 150 Index, Direct Growth). ARB = AMFI 119771 (Kotak Arbitrage, Direct Growth) | `scripts/core_paper_book.py:55` |
 | MID150 choice | the lowest absolute tracking difference among the Midcap 150 funds in #247 `alt_leg_td` (−0.279% a year) [measured, `diagnostics/research/2026-12_rp02b_weekly/rp02b.json`] | — |
 | NAV source | api.mfapi.in, the AMFI mirror the ST-01 60/40 record already uses; fetched in memory, nothing raw committed | `fetch_navs`, `:368` |
+| NAV cross-check | AMFI's NAV history report (portal.amfiindia.com) is fetched for [start_after − 10 days, run date] and checks mfapi on every date. If they differ by > 0.01%, AMFI's NAV is used and the curve row is flagged. An AMFI-only NAV is a flagged fallback; an mfapi-only NAV is flagged unchecked. Live check 2026-09-01..12-03: 186 NAVs compared, **0 mismatches**, and AMFI had 12-03 before mfapi [measured, laptop run 2026-12-03] | `reconcile_navs`, `fetch_amfi` |
 | start | the first date on which all three funds have a NAV, strictly after `start_after`. `start_after` is fixed by the book's first run (after merge) and persisted in the output | `run`, `:231`; `main`, `:409` |
 | long term | the sell date is after the buy date plus 12 calendar months (`DateOffset`), never "> 365 days" (the RP-04 bug class) | `is_long_term`, `:78` |
 | financial year | April–March; a date in April or later belongs to FY year+1 | `fy_of`, `:75` |

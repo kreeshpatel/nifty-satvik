@@ -31,6 +31,10 @@ were sold today, after-tax NAV (both branches), the daily curve, the comparators
 ledger, Nifty Midcap150 Momentum 50 TRI) rebased to the book's start, and this week's core instructions: "no action"
 or the exact units to buy or sell per fund with the tax cost of each step.
 
+NAV CROSS-CHECK (owner, 2026-12-03): AMFI's official NAV history report is fetched for the book's window and checks
+api.mfapi.in on every date. A difference above 0.01% uses AMFI's NAV and flags the curve row; a NAV only AMFI has is
+used as a flagged fallback; a NAV only mfapi has stands, flagged unchecked (reconcile_navs).
+
 FAIL-OPEN: a fund without a NAV within 3 calendar days of the run date makes the book AMBER "data missing" and the
 instructions say so instead of giving a trade.
 
@@ -228,7 +232,8 @@ def drift_breach(share: float) -> bool:
     return share < BAND[0] or share > BAND[1]
 
 
-def run(navs: dict, start_after: str, run_date: str, *, comparators: dict | None = None) -> dict:
+def run(navs: dict, start_after: str, run_date: str, *, comparators: dict | None = None,
+        nav_check: dict | None = None) -> dict:
     """Pure. Replays the book from its start to the latest NAV date. Deterministic: same inputs, same output."""
     df = nav_frame(navs)
     last_seen = {f: (str(max(pd.Timestamp(d) for d, _ in navs[f]).date()) if navs.get(f) else None) for f in FUNDS}
@@ -239,6 +244,9 @@ def run(navs: dict, start_after: str, run_date: str, *, comparators: dict | None
             "capital_inr": CAPITAL, "start_after": start_after, "run_date": run_date,
             "nav_last_date": last_seen, "data_missing": missing,
             "status": "AMBER" if missing else "GREEN"}
+    if nav_check is not None:
+        base["nav_check"] = {k: v for k, v in nav_check.items() if k != "flags_by_date"}
+    flags_by_date = (nav_check or {}).get("flags_by_date", {})
     full = df.dropna()
     days = full[full.index > pd.Timestamp(start_after)]
     if days.empty:
@@ -270,6 +278,8 @@ def run(navs: dict, start_after: str, run_date: str, *, comparators: dict | None
             b.do_rebalance(nav, d, why)
             rebal.append({"date": str(d.date()), "why": why})
         curve.append(_mark(b, nav, d))
+        if str(d.date()) in flags_by_date:
+            curve[-1]["nav_flags"] = flags_by_date[str(d.date())]
     d, nav = days.index[-1], days.iloc[-1].to_dict()
     mark = curve[-1]
     lots = []
@@ -379,6 +389,80 @@ def fetch_navs(code: int, session=None):
         return None
 
 
+NAV_TOL = 0.0001          # 0.01%: owner, 2026-12-03
+
+
+def fetch_amfi(codes, start: str, end: str, session=None, sleep=None):
+    """{code: [(date, nav)]} from AMFI's own NAV history report (portal.amfiindia.com), the official daily NAV file
+    that api.mfapi.in mirrors. Fetched in <= 90-day windows, one request each, >= 1.1 s apart; parsed in memory,
+    nothing written. None when unreachable."""
+    import time
+
+    import requests
+    sleep = sleep or time.sleep
+    want, out = {str(c) for c in codes}, {int(c): [] for c in codes}
+    lo, hi = pd.Timestamp(start), pd.Timestamp(end)
+    try:
+        while lo <= hi:
+            to = min(hi, lo + pd.Timedelta(days=89))
+            r = (session or requests).get(
+                "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx",
+                params={"frmdt": lo.strftime("%d-%b-%Y"), "todt": to.strftime("%d-%b-%Y")},
+                timeout=120, headers={"User-Agent": "nifty-satvik-core-paper/1.0"})
+            if r.status_code != 200:
+                raise RuntimeError(f"HTTP {r.status_code}")
+            for line in r.text.splitlines():
+                x = line.split(";")
+                if len(x) >= 8 and x[0].strip() in want:
+                    try:
+                        out[int(x[0])].append((str(pd.to_datetime(x[-1].strip(), format="%d-%b-%Y").date()),
+                                               float(x[-2])))
+                    except ValueError:
+                        continue
+            lo = to + pd.Timedelta(days=1)
+            sleep(1.1)
+    except Exception as exc:  # noqa: BLE001 - the mfapi series stands alone, flagged
+        print(f"::warning::AMFI NAV history unreachable ({type(exc).__name__}: {exc})", flush=True)
+        return None
+    return out
+
+
+def reconcile_navs(mf: dict, amfi: dict | None, window_start: str) -> tuple[dict, dict]:
+    """Pure. AMFI's official file cross-checks api.mfapi.in on every date from window_start on. Where both have a NAV
+    and they differ by more than 0.01%, AMFI's is used and the date is flagged; where only AMFI has one, AMFI's is
+    used (flagged as a fallback); where only mfapi has one, mfapi's stands, flagged as unchecked. Before window_start
+    the mfapi series is used as is (the book never reads it)."""
+    ws = pd.Timestamp(window_start)
+    out, flags, compared, mism = {}, {}, 0, []
+    for f, code in FUNDS.items():
+        m = {d: v for d, v in (mf.get(f) or [])}
+        a = {d: v for d, v in ((amfi or {}).get(code) or [])} if amfi is not None else {}
+        merged = {}
+        for d in sorted(set(m) | set(a)):
+            if pd.Timestamp(d) < ws or amfi is None:
+                if d in m:
+                    merged[d] = m[d]
+                continue
+            if d in m and d in a:
+                compared += 1
+                rel = abs(a[d] / m[d] - 1) if m[d] else float("inf")
+                merged[d] = a[d]
+                if rel > NAV_TOL:
+                    mism.append({"fund": f, "date": d, "mfapi": m[d], "amfi": a[d], "rel_diff": round(rel, 8)})
+                    flags.setdefault(d, []).append({"fund": f, "flag": "mfapi differs from AMFI; AMFI used"})
+            elif d in a:
+                merged[d] = a[d]
+                flags.setdefault(d, []).append({"fund": f, "flag": "AMFI only (mfapi missing); AMFI used"})
+            else:
+                merged[d] = m[d]
+                flags.setdefault(d, []).append({"fund": f, "flag": "mfapi only; AMFI file had no NAV (unchecked)"})
+        out[f] = sorted(merged.items())
+    check = {"primary": "api.mfapi.in", "cross_check": "AMFI NAV history report (portal.amfiindia.com)",
+             "tolerance": NAV_TOL, "amfi_reachable": amfi is not None, "window_start": str(ws.date()),
+             "compared": compared, "mismatches": mism, "flags_by_date": flags}
+    return out, check
+
+
 def load_comparators() -> dict:
     out = {}
     if LEDGER_6040.exists():
@@ -411,9 +495,14 @@ def main(argv=None) -> int:
     for f, code in FUNDS.items():
         x = fetch_navs(code)
         navs[f] = [(d, v) for d, v in (x or []) if d <= run_date]
-    doc = run(navs, start_after, run_date, comparators=load_comparators())
+    win = str((pd.Timestamp(start_after) - pd.Timedelta(days=10)).date())
+    amfi = fetch_amfi(FUNDS.values(), win, run_date)
+    if amfi is not None:
+        amfi = {c: [(d, v) for d, v in s if d <= run_date] for c, s in amfi.items()}
+    navs, check = reconcile_navs(navs, amfi, win)
+    doc = run(navs, start_after, run_date, comparators=load_comparators(), nav_check=check)
     print(json.dumps({k: doc.get(k) for k in ("state", "status", "start", "as_of", "data_missing", "instructions")} |
-                     {"mark": doc.get("mark")}, indent=1, ensure_ascii=False))
+                     {"mark": doc.get("mark"), "nav_check": doc.get("nav_check")}, indent=1, ensure_ascii=False))
     if not a.no_write:
         write(doc)
     return 0
