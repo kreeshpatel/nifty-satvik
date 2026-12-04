@@ -23,6 +23,7 @@ class S:
 
     def request(self, method, url, **kw):
         self.calls.append(url)
+        self.keys = getattr(self, "keys", []) + [(method, url, kw.get("data"))]
         host = url.split("/")[2]
         return R(self.codes.get(host, 200))
 
@@ -35,7 +36,7 @@ def test_a_403_stops_that_host_and_every_url_waits():
     assert www[0]["status"] == 403 and all("skipped" in str(r["status"]) for r in www[1:])
     assert sum("www.nseindia.com" in u for u in s.calls) == 1
     assert len(sleeps) == len(s.calls) and all(x >= 1.0 for x in sleeps)
-    assert len(set(s.calls)) == len(s.calls)                      # one request per URL
+    assert len(set(s.keys)) == len(s.keys)                        # one request per URL (and POST body)
 
 
 def test_the_summary_has_no_body_content():

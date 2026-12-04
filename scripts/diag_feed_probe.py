@@ -108,6 +108,15 @@ def run(d: date, p: Prober | None = None) -> list[dict]:
                    "Content-Type": "application/json; charset=UTF-8"},
           data=json.dumps({"cinfo": f"{{'name':'{name}','startDate':'{s0}','endDate':'{s1}','indexName':'{name}'}}"}),
           note=_json_note)
+    # the endpoint pipelines/lifecycle/update_records.update_tri uses (it topped up the Momentum 50 TRI from Actions on
+    # 2026-11-28); it returns the JSON list directly, not wrapped in "d"
+    for nm in ("NIFTY MIDCAP150 MOMENTUM 50", "NIFTY MIDCAP 150"):
+        p.get("niftyindices", f"BackPage/getTotalReturnIndexString ({nm})", f"{N}/BackPage/getTotalReturnIndexString",
+              method="POST", headers={"Referer": f"{N}/reports/historical-data", "X-Requested-With": "XMLHttpRequest",
+                                      "Origin": N, "Content-Type": "application/json; charset=utf-8",
+                                      "Accept": "application/json, text/javascript, */*; q=0.01"},
+              data=json.dumps({"cinfo": f"{{'name':'{nm}','startDate':'{s0}','endDate':'{s1}','indexName':'{nm}'}}"}),
+              note=_json_note)
     # ---- (ii) BSE public equivalents (corporate actions; board meetings / results). Not for Nifty TRI.
     B = "https://api.bseindia.com/BseIndiaAPI/api"
     bh = {"Referer": "https://www.bseindia.com/", "Origin": "https://www.bseindia.com", "Accept": "application/json, text/plain, */*"}
