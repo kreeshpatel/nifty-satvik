@@ -1,0 +1,26 @@
+{
+  "engine_rows": 2951,
+  "clean_rows": 2953,
+  "matched_on_key": 931,
+  "identical_exit_within_0p5pct": 931,
+  "identical_pct_of_engine": 31.55,
+  "ticker_exitdate_overlap_pct_of_engine": 79.97,
+  "engine_only": 2020,
+  "clean_only": 2022,
+  "engine": {
+    "CAGR": 21.731,
+    "Sharpe": 1.1298,
+    "MaxDD": -37.168,
+    "end": 6458910.75
+  },
+  "clean": {
+    "CAGR": 22.051,
+    "Sharpe": 1.1431,
+    "MaxDD": -37.264,
+    "end": 6622038.96
+  },
+  "daily_equity_max_abs_rel_diff_pct": 2.701,
+  "daily_equity_median_abs_rel_diff_pct": 2.3097,
+  "cagr_gap_pp": 0.32,
+  "exit_price_diff_median_pct": 0.1302
+}

@@ -1,0 +1,40 @@
+{
+ "P2_disc_A_v2_vendor": {
+  "n": 558,
+  "sumR": -226.52261995068636,
+  "reasons": {
+   "stop": 249,
+   "blowoff": 190,
+   "trail20d": 96,
+   "wk20_trail": 19,
+   "time_52w": 4
+  },
+  "capital_book": {
+   "cagr": 0.2913904396126077,
+   "sharpe": 1.378219455521711,
+   "maxdd": -0.271241035328715,
+   "start": "2020-03-02",
+   "end": "2024-07-01",
+   "yearly": {
+    "2020": 0.18094089332303898,
+    "2021": 0.30617539583909537,
+    "2022": -0.010142478836738356,
+    "2023": 0.7537874559031692,
+    "2024": 0.13042591557643313
+   }
+  }
+ },
+ "P2_disc_ALL_v2_vendor": {
+  "n": 1500,
+  "sumR": 1357.9325720733018,
+  "reasons": {
+   "stop": 671,
+   "blowoff": 501,
+   "trail20d": 248,
+   "wk20_trail": 76,
+   "time_52w": 4
+  }
+ },
+ "gap_dates": [],
+ "bhav_path": "C:\\Users\\KREES~1.KRE\\AppData\\Local\\Temp\\claude\\400943839c61c410\\75c41d29-358f-44bc-b3d6-04a71129af6c\\scratchpad\\bhavcopy_snapshot.parquet"
+}

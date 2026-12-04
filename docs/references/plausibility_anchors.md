@@ -127,7 +127,7 @@ Source: [`diagnostics/research/2026-11-17_total_r_convention_reconciliation.md`]
 | `baseline_v1` 0.667 / 15.46% / −46.26% | long-horizon book, **gross** of tax, NAV-based; trades 1,279 counted at close; window 2017-01-01..2026-06-30 |
 | `baseline_v0` (§2) | superseded pin; quoted only as the cautionary contrast |
 | frozen 0094 ~1.132 / 24.7% / −42.4% | swing book, **capped ₹10L**, NAV-based, calendar annualisation; not a total-R figure |
-| 0001 momentum 21.73% / 1.130 / −37.17% | cloud **run of record**, calendar-annualised, survivor-biased universe (§7); **not reproducible in-process** — quote it, do not claim to have reproduced it |
+| 0001 momentum 21.73% / 1.130 / −37.17% | cloud **run of record**, calendar-annualised, survivor-biased universe (§7); reproduced in-process on the pin 2026-12-04 (21.73 / 1.130 / −37.17, 2,951 sell rows; clean-room build +0.32 pp, `diagnostics/research/2026-12_independent_audit/clean_room_0001/`; fault register row 29) |
 | live A total R 650.2 / 525 trades | uncapped swing book, **filtered** (stop ≥ 0.5%), **marked-at-cut**; closed-only is +273.929 — see §6b |
 | Nifty Midcap150 Momentum 50 TRI 33.8% | TRI, **net of a 0.4% fee assumption**, 2019-03-01..2024-06-28 |
 
