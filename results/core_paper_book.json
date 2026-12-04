@@ -1,0 +1,48 @@
+{
+ "schema_version": 1,
+ "label": "PROVISIONAL: design D1 weights are fixed only until the January pre-registration (RP-20 / RP-26). Paper only; no trial; no capital.",
+ "provisional": true,
+ "design": "D1",
+ "funds": {
+  "MOM50": {
+   "amfi": 150738,
+   "name": "Tata Nifty Midcap 150 Momentum 50 Index Fund - Direct Growth",
+   "target": 0.2
+  },
+  "MID150": {
+   "amfi": 147622,
+   "name": "Motilal Oswal Nifty Midcap 150 Index Fund - Direct Growth",
+   "target": 0.2
+  },
+  "ARB": {
+   "amfi": 119771,
+   "name": "Kotak Arbitrage Fund - Direct Growth",
+   "target": 0.6
+  }
+ },
+ "capital_inr": 1000000.0,
+ "start_after": "2026-12-04",
+ "run_date": "2026-12-04",
+ "nav_last_date": {
+  "MOM50": "2026-12-03",
+  "MID150": "2026-12-03",
+  "ARB": "2026-12-03"
+ },
+ "data_missing": [],
+ "status": "GREEN",
+ "nav_check": {
+  "primary": "api.mfapi.in",
+  "cross_check": "AMFI NAV history report (portal.amfiindia.com)",
+  "tolerance": 0.0001,
+  "amfi_reachable": true,
+  "window_start": "2026-11-24",
+  "compared": 19,
+  "mismatches": []
+ },
+ "state": "PENDING_START",
+ "start": null,
+ "instructions": {
+  "action": "none",
+  "text": "Book not started: waiting for the first NAV date after 2026-12-04 on which all three funds have a NAV."
+ }
+}
