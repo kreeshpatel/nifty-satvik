@@ -18,7 +18,10 @@ ROOT = Path(__file__).resolve().parents[1]
 REGISTER = ROOT / "data" / "corporate_actions_demerger_register.csv"
 PRESCRIPTIVE = ROOT / "data" / "corporate_actions_demergers.csv"
 
-VALID_TREATMENTS = {"BACK_ADJUSTED", "LEFT_AS_CLIFF", "UNRESOLVED"}
+VALID_TREATMENTS = {"BACK_ADJUSTED", "LEFT_AS_CLIFF", "UNRESOLVED", "NOT_IN_VENDOR_CACHE"}
+# AUDIT MISS (2026-12-04, fault register row 23): demergers inside the harvest window that the audit omitted, found
+# by the independent audit. Each must cite the exchange record it was read from.
+AUDIT_MISS = "AUDIT MISS:"
 
 
 def _rows() -> list[dict]:
@@ -61,6 +64,9 @@ def test_post_harvest_rows_are_sourced_and_dated_after_the_harvest():
     harvest window — otherwise it is a duplicate of a row the audit already measured."""
     for r in _rows():
         if AUDIT_SOURCE in r["source"]:
+            continue
+        if r["source"].startswith(AUDIT_MISS):
+            assert "bc file" in r["source"] and r["ex_date"] <= "2026-06-24", r
             continue
         assert len(r["source"].strip()) > 60, f"{r['ticker']}: post-harvest row lacks a real source"
         assert r["ex_date"] > "2026-06-24", (

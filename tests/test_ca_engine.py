@@ -129,7 +129,10 @@ def test_hold_filter_meetings_buybacks_and_interest_never_create_an_event():
 
 def test_provisional_apply_then_revert():
     b = _bhav("P", [300, 306, 153, 154], prev_closes=[np.nan, 300, 153, 153])
-    (d,) = E.decide(["P"], b, None, ann_reachable=False)
+    # record-date guard (2026-12-04): a bc-file entry of the same kind within 5 sessions is required. Here the bc
+    # file read earlier carries the bonus one session late; no source answered today.
+    ds = E.decide(["P"], b, None, ann_reachable=False, ann2=_ann("P", b.date[3], "BONUS 1:1"))
+    (d,) = [x for x in ds if x.date == str(b.date[2].date())]
     assert d.rule == "PROVISIONAL" and d.classification == "BONUS" and d.ratio == "1:1"
     ev = [{"symbol": "P", "date": d.date, "rule": "PROVISIONAL", "classification": "BONUS", "factor": d.factor, "ratio": "1:1"}]
     (r,) = E.provisional_reverts(ev, _ann("P", b.date[2], "Demerger"), ann_reachable=True)
@@ -137,6 +140,25 @@ def test_provisional_apply_then_revert():
     (c,) = E.provisional_reverts(ev, _ann("P", b.date[2], "Bonus 1:1"), ann_reachable=True)
     assert c.rule == "CONFIRMED"
     assert E.provisional_reverts(ev, None, ann_reachable=False) == []
+
+
+def test_record_date_guard_gap_alone_creates_no_factor():
+    b = _bhav("P", [300, 306, 153, 154], prev_closes=[np.nan, 300, 153, 153])
+    (d,) = E.decide(["P"], b, None, ann_reachable=False, provisional=True)
+    assert d.rule == "HOLD" and "record-date guard" in d.note
+    # an entry of a different kind (a dividend) does not satisfy the guard
+    (d2,) = E.decide(["P"], b, None, ann_reachable=False, ann2=_ann("P", b.date[2], "DIVIDEND - RS 2 PER SHARE"))
+    assert d2.rule != "PROVISIONAL"
+
+
+def test_crash_day_creates_no_factors():
+    """2020-03-23: BRIGADE, HAL and ONGC opened ~16% down and matched a 1:5 bonus (E2 data audit). No record date."""
+    frames = [_bhav(s, [c0, c0, c0 * g, c0 * g], prev_closes=[np.nan, c0, c0, c0 * g], start="2020-03-18")
+              for s, c0, g in (("BRIGADE", 200.0, 0.843), ("HAL", 700.0, 0.8316), ("ONGC", 80.0, 0.8383))]
+    b = pd.concat(frames, ignore_index=True)
+    ds = E.decide(["BRIGADE", "HAL", "ONGC"], b, None, ann_reachable=False, provisional=True)
+    assert len(ds) == 3 and all(d.rule == "HOLD" for d in ds)
+    assert not any(d.rule in ("PROVISIONAL", "AUTO_APPLY") for d in ds)
 
 
 def test_demerger_goes_to_hold_with_an_owner_question():
