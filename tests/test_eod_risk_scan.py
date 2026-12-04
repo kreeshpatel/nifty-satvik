@@ -364,3 +364,24 @@ def test_a_results_row_names_its_source():
     row = entry["positions"][0]
     assert row["next_results"] == "2026-12-04" and row["next_results_source"] == "nse_archive_pr_bm"
     assert any("results on 2026-12-04" in x for x in row["flags"]["amber"])
+
+
+def test_tri_comes_from_the_backpage_endpoint_and_parses_in_memory():
+    import json as _json
+
+    class Sess:
+        def __init__(self):
+            self.posts = []
+
+        def get(self, url, **kw):
+            return None
+
+        def post(self, url, **kw):
+            self.posts.append(url)
+
+            class R:
+                text = _json.dumps([{"Date": "03 Dec 2026", "TotalReturnsIndex": "29200.25"}])
+            return R()
+    s = Sess()
+    assert S.fetch_tri_live("NIFTY MIDCAP 150", "2026-11-01", "2026-12-03", session=s) == [("2026-12-03", 29200.25)]
+    assert s.posts == ["https://www.niftyindices.com/BackPage/getTotalReturnIndexString"]

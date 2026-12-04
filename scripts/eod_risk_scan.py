@@ -559,20 +559,50 @@ def fetch_marks(today: str, tickers, session=None):
                        "series": r.series} for r in df.itertuples()}
 
 
+TRI_URL = "https://www.niftyindices.com/BackPage/getTotalReturnIndexString"
+
+
+def fetch_tri_live(name: str, start: str, end: str, session=None) -> list[tuple[str, float]] | None:
+    """[(date, tri)] from niftyindices' /BackPage/ endpoint: the one pipelines/lifecycle/update_records.update_tri
+    uses, which answers GitHub Actions (diag-feed-probe run 47250120765, 2026-12-03: JSON for Midcap 150 and
+    Momentum 50). The older /Backpage.aspx/ endpoint this scan used returns HTML there. In memory only. None on
+    failure."""
+    import json as _json
+
+    import requests
+    h = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36",
+         "Accept": "application/json, text/javascript, */*; q=0.01", "Content-Type": "application/json; charset=utf-8",
+         "X-Requested-With": "XMLHttpRequest", "Origin": "https://www.niftyindices.com",
+         "Referer": "https://www.niftyindices.com/reports/historical-data"}
+    try:
+        s = session or requests.Session()
+        s.get("https://www.niftyindices.com/reports/historical-data", headers=h, timeout=30)
+        cinfo = "{'name':'%s','startDate':'%s','endDate':'%s','indexName':'%s'}" % (
+            name, pd.Timestamp(start).strftime("%d-%b-%Y"), pd.Timestamp(end).strftime("%d-%b-%Y"), name)
+        r = s.post(TRI_URL, headers=h, data=_json.dumps({"cinfo": cinfo}), timeout=60)
+        rows = _json.loads(r.text)
+        if isinstance(rows, dict) and "d" in rows:
+            rows = _json.loads(rows["d"])
+        return [(str(pd.to_datetime(x["Date"], format="%d %b %Y").date()), float(x["TotalReturnsIndex"]))
+                for x in rows if x.get("TotalReturnsIndex") not in (None, "", "-")]
+    except Exception as exc:  # noqa: BLE001
+        print(f"::warning::TRI fetch failed ({type(exc).__name__}); using the committed series", flush=True)
+        return None
+
+
 def fetch_tri(today: str):
+    """The committed Nifty Midcap 150 TRI series, topped up in memory from niftyindices (fetch_tri_live). The source
+    used is left on ``fetch_tri.last_source`` for the scan's sources block."""
     import call_metrics as CM
     tri = CM.load_tri()
-    try:
-        sys.path.insert(0, str(ROOT / "pipelines" / "build"))
-        import fetch_benchmark_tri as FB
-        df = FB.fetch_tri("NIFTY MIDCAP 150", pd.Timestamp(today) - pd.Timedelta(days=200), pd.Timestamp(today))
+    live = fetch_tri_live("NIFTY MIDCAP 150", str((pd.Timestamp(today) - pd.Timedelta(days=200)).date()), today)
+    if live:
         have = dict(tri)
-        for d, v in zip(df["date"], df["tri_close"]):
-            if v == v:
-                have[str(pd.Timestamp(d).date())] = float(v)
+        have.update(live)
         tri = sorted(have.items())
-    except Exception as exc:  # noqa: BLE001 - the committed series is the fallback; staleness is reported per row
-        print(f"::warning::TRI fetch failed ({type(exc).__name__}); using the committed series", flush=True)
+        fetch_tri.last_source = "niftyindices_backpage"
+    else:
+        fetch_tri.last_source = "committed_csv"
     return tri
 
 
@@ -606,7 +636,9 @@ def main(argv=None) -> int:
     surv = SV.load_record()
     reach = {"bhavcopy": marks is not None, "vendor_prices": prices is not None, "results_calendar": rc is not None,
              "corporate_actions": ca is not None, "surveillance_record": bool(surv.get("lists") or surv.get("bands"))}
-    entry = scan(today, positions, meta, prices=prices, marks=marks, tri=fetch_tri(today), surveillance=surv,
+    tri = fetch_tri(today)
+    feed_src["tri"] = getattr(fetch_tri, "last_source", None)
+    entry = scan(today, positions, meta, prices=prices, marks=marks, tri=tri, surveillance=surv,
                  results_cal=rc, ca_events=ca, calendar=cal, sources={"reachable": reach, "feeds": feed_src})
     print(json.dumps({"date": entry["date"], "level": entry["level"], "counts": entry["counts"],
                       "sources": entry["sources"], "data_missing": entry["book"].get("data_missing"),
