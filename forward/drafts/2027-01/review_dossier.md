@@ -228,6 +228,14 @@ of 2026-12-03.
     engine" row).
   - The bar is 4 clean shadow weeks. Week 1 is the 5 December scan.
   - TECHM's 1:1 bonus was confirmed and restated (PR #235).
+- **BLOCKER (added 2026-12-03, feed diagnosis).** On 2026-12-03 the scan's runner (GitHub Actions) was refused
+  (HTTP 403) by www.nseindia.com, which serves the engine's first announcement source (the corporate-actions
+  listing API). Diag-feed-probe run 47246953524 measured this; the 2026-11-29 probe had reached it. The archive-host
+  bc file, the bhavcopy gap and the vendor signal still reach the engine. So every shadow week from 5 December is
+  likely measured on ONE announcement source [inferred]. The two-source ratio cross-check (a disagreement leads to
+  HOLD) cannot fire, and the live GENUINE_MOVE release, which needs the listing API, fails safe: holds stay. Before
+  "auto", either accept a bc-file-only shadow record, or restore a second source (owner route (iii), a Fly fetcher
+  in Mumbai, is [unverified]) and count clean weeks from then.
 - **Recommendation:** none on file. The roadmap says the switch is your decision at this review.
 - **What to write:** "CA engine: auto" or "CA engine: shadow".
 
