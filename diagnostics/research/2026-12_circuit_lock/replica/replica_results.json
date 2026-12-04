@@ -1,0 +1,198 @@
+{
+ "q1_flag_counts": {
+  "L_FULL": 18331,
+  "U_FULL": 20676,
+  "L_OPEN": 40782,
+  "U_OPEN": 72452
+ },
+ "q1_rows": 3999919,
+ "q1_full_subset_of_open": {
+  "L": true,
+  "U": true
+ },
+ "q1_full_not_open": {
+  "L": 0,
+  "U": 0
+ },
+ "q2_nse_validation": {
+  "L_FULL": {
+   "n": 3295,
+   "share_listed_same_side_any_series": 0.9666160849772383,
+   "share_listed_same_side_EQ": 0.9666160849772383
+  },
+  "U_FULL": {
+   "n": 6664,
+   "share_listed_same_side_any_series": 0.9854441776710684,
+   "share_listed_same_side_EQ": 0.9854441776710684
+  },
+  "L_OPEN": {
+   "n": 14814,
+   "share_listed_same_side_any_series": 0.46489806939381667,
+   "share_listed_same_side_EQ": 0.4647630619684083
+  },
+  "U_OPEN": {
+   "n": 42390,
+   "share_listed_same_side_any_series": 0.37313045529606037,
+   "share_listed_same_side_EQ": 0.37310686482661004
+  }
+ },
+ "q3_sfile": {
+  "rows": 558,
+  "sum_R": -266.57,
+  "reason_counts": {
+   "stop": 247,
+   "blowoff_half": 161,
+   "trail": 119,
+   "wk20": 15,
+   "blowoff": 7,
+   "time": 5,
+   "stop_half": 2,
+   "wk20_half": 1,
+   "eos": 1
+  },
+  "stop_exits": 249,
+  "stop_exits_L_FULL": 0,
+  "stop_exits_L_OPEN": 1,
+  "all_exits_L_FULL_incl_eos": 0,
+  "all_exits_L_FULL_excl_eos": 0,
+  "all_exits_L_OPEN_excl_eos": 1,
+  "entries_U_FULL": 0,
+  "entries_U_OPEN": 1,
+  "unmatched_ticker_dates": 21,
+  "unmatched": [
+   [
+    "ADANIENSOL",
+    "2022-07-04"
+   ],
+   [
+    "ADANIENSOL",
+    "2022-10-03"
+   ],
+   [
+    "ATGL",
+    "2020-01-06"
+   ],
+   [
+    "ATGL",
+    "2020-03-02"
+   ],
+   [
+    "ATUL",
+    "2019-09-30"
+   ],
+   [
+    "COFORGE",
+    "2019-01-21"
+   ],
+   [
+    "COFORGE",
+    "2019-11-11"
+   ],
+   [
+    "COFORGE",
+    "2019-12-16"
+   ],
+   [
+    "COFORGE",
+    "2020-03-02"
+   ],
+   [
+    "GMRAIRPORT",
+    "2020-06-22"
+   ],
+   [
+    "GMRAIRPORT",
+    "2020-12-21"
+   ],
+   [
+    "INOXLEISUR",
+    "2019-09-30"
+   ],
+   [
+    "PGHH",
+    "2019-09-30"
+   ],
+   [
+    "PVR",
+    "2019-09-30"
+   ],
+   [
+    "SHRIRAMFIN",
+    "2021-11-08"
+   ],
+   [
+    "SHRIRAMFIN",
+    "2021-11-29"
+   ],
+   [
+    "UNITDSPR",
+    "2024-04-15"
+   ],
+   [
+    "UNOMINDA",
+    "2020-01-13"
+   ],
+   [
+    "UNOMINDA",
+    "2020-03-09"
+   ],
+   [
+    "ZYDUSLIFE",
+    "2021-04-15"
+   ],
+   [
+    "ZYDUSLIFE",
+    "2021-05-17"
+   ]
+  ],
+  "detail_L_FULL_exits": [],
+  "detail_U_FULL_entries": []
+ },
+ "q4_price_source": "scripts.run_bhanushali_path1.corrected_universe()",
+ "q4_dR_L_FULL": {
+  "sum_dR": 0.0,
+  "n": 0,
+  "trades": []
+ },
+ "q4_dR_L_OPEN": {
+  "sum_dR": 1.3135,
+  "n": 1,
+  "trades": [
+   {
+    "tkr": "VBL",
+    "exit_date": "2020-03-23",
+    "reason": "stop",
+    "exit_px": 42.1,
+    "entry": 65.04,
+    "stop": 58.54,
+    "new_date": "2020-03-24",
+    "open_new": 50.637670580093854,
+    "w": 1.0,
+    "dR": 1.3135
+   }
+  ]
+ },
+ "q5_issued_calls": {
+  "rows_with_entry": 39,
+  "rows_with_exit": 22,
+  "entries_U_FULL": [],
+  "entries_U_OPEN": [],
+  "exits_L_FULL": [],
+  "exits_L_OPEN": [],
+  "unmatched": []
+ },
+ "q5_paper_trades_10l": {
+  "rows_with_entry": 11,
+  "rows_with_exit": 6,
+  "entries_U_FULL": [],
+  "entries_U_OPEN": [],
+  "exits_L_FULL": [],
+  "exits_L_OPEN": [],
+  "unmatched": [
+   [
+    "CHOLAFIN",
+    "2026-09-14"
+   ]
+  ]
+ }
+}
