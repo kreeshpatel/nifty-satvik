@@ -138,12 +138,12 @@ def main():
             D, s = compare(m, e, REASON_MAP, w0=w0, tag=f"{tag}|{lab}")
             ew = e[(e.entry_date >= w0) & (e.entry_date <= W1)]
             s["engine_rows_in_window"] = len(ew)
-            s["engine_grade_counts_in_window"] = ew["grade"].value_counts().to_dict()
+            s["engine_first_day_fill_counts_in_window"] = ew["first_day_fill"].value_counts().to_dict()
             summaries.append(s)
             out[(tag, lab)] = D
     S = pd.DataFrame(summaries)
     pd.set_option("display.width", 250)
-    print(S.drop(columns=["rbook_yearly_clean", "rbook_yearly_engine", "engine_grade_counts_in_window"]).to_string())
+    print(S.drop(columns=["rbook_yearly_clean", "rbook_yearly_engine", "engine_first_day_fill_counts_in_window"]).to_string())
     return out, S, e
 
 
