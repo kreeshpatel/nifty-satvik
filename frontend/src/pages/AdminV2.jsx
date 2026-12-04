@@ -15,7 +15,7 @@
 import React, { useContext, useMemo, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import {
-  Activity, AlertCircle, AlertTriangle, Check, Clock, Database, Inbox, KeyRound,
+  Activity, AlertCircle, AlertTriangle, Check, Clock, Database, Inbox, KeyRound, PieChart,
   PlayCircle, Plug, RefreshCcw, Search, Shield, Trash2, UserPlus, X, Zap,
 } from 'lucide-react';
 import { toast } from 'sonner';
@@ -28,6 +28,7 @@ import {
   useAdminUsers, useAdminAuditLogs, useAdminKiteStatus, useAdminSystemHealth,
   useAdminAccessRequests, useAdminUserMutation, useAdminCreateUserMutation,
   useAdminRefreshKiteMutation, useAdminRunScanMutation, useAdminAccessRequestMutations, useAdminRiskScan,
+  useAdminCoreBook,
 } from '@/hooks/queries/useAdmin';
 import { useSignals } from '@/hooks/queries/useSignals';
 import { AuthContext } from '@/context/AuthContext';
@@ -39,6 +40,7 @@ const TABS = [
   { value: 'system',    label: 'System',          icon: Activity },
   { value: 'operations', label: 'Operations',     icon: PlayCircle },
   { value: 'risk',      label: 'Risk scan',       icon: AlertTriangle },
+  { value: 'core',      label: 'Core book',       icon: PieChart },
 ];
 
 export default function AdminV2() {
@@ -126,6 +128,8 @@ export default function AdminV2() {
       {tab === 'system'     && <SystemTab health={health} />}
       {tab === 'operations' && <OperationsTab />}
       {tab === 'risk'       && <RiskScanTab />}
+
+      {tab === 'core'       && <CoreBookTab />}
     </PageShell>
   );
 }
@@ -1152,7 +1156,7 @@ export function RiskScanTab() {
     return (
       <ShellCard>
         <EmptyState icon={<AlertTriangle />} title="No risk scan yet"
-          body="The end-of-day risk scan runs on weekdays at 16:30 IST and writes results/daily_risk_scan.json." />
+          body="The end-of-day risk scan runs on weekdays after the 19:00 IST surveillance fetch and writes results/daily_risk_scan.json." />
       </ShellCard>
     );
   }
@@ -1203,6 +1207,68 @@ export function RiskScanTab() {
         Report-only. RED: lower circuit locked, surveillance stage up, corporate-action ex-date within 2 sessions,
         open loss beyond 1.5R, or book heat above 8%. AMBER: results within 5 sessions, price band cut, or data
         missing or stale. A RED scan opens one GitHub issue; the next scan without RED closes it.
+      </p>
+    </div>
+  );
+}
+
+// ── Core allocator paper book (owner-only, PROVISIONAL) ───────────────────
+// scripts/core_paper_book.py (Build track item 3). Paper only; weights fixed until the January pre-registration.
+const fmtInr = (v) => (v == null ? '—' : `₹${Math.round(v).toLocaleString('en-IN')}`);
+const FUND_LABEL = { MOM50: 'Midcap150 Momentum 50 (150738)', MID150: 'Midcap 150 (147622)', ARB: 'Arbitrage (119771)' };
+
+export function CoreBookTab() {
+  const q = useAdminCoreBook();
+  const d = q.data;
+  if (q.isLoading) return <TableSkeleton rows={4} cols={5} />;
+  if (!d?.available) {
+    return (
+      <ShellCard>
+        <EmptyState icon={<PieChart />} title="No core book yet"
+          body="The core allocator paper book starts at the first NAV date after its first run." />
+      </ShellCard>
+    );
+  }
+  const ins = d.instructions || {};
+  const m = d.mark || {};
+  const comp = d.comparators_last || {};
+  const holdings = Object.entries(d.holdings || {}).map(([f, h]) => ({ id: f, fund: f, ...h }));
+  return (
+    <div className="flex flex-col" style={{ gap: 16 }}>
+      <div data-testid="core-label" className="t-ui-footnote" style={{ color: 'var(--warn)' }}>{d.label}</div>
+      <DetailCard title="Core instructions this week" icon={<PieChart />} tone={ins.action === 'rebalance' ? 'warn' : 'bull'}>
+        <p data-testid="core-instruction" className="t-ui-body" style={{ color: 'var(--text-1)', margin: '8px 0' }}>{ins.text}</p>
+        {(ins.steps || []).map((s) => (
+          <DetailRow key={`${s.fund}-${s.side}`} label={`${s.side} ${FUND_LABEL[s.fund] || s.fund}`}
+            value={`${s.units.toFixed(3)} units · ${fmtInr(s.value)} · tax ${fmtInr(s.tax_cost)}`} />
+        ))}
+      </DetailCard>
+      {d.state === 'RUNNING' && (
+        <>
+          <section className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 16 }}>
+            <KPICard label={`Value ${d.as_of}`} value={fmtInr(m.value)} context={`start ${d.start} · ${fmtInr(d.capital_inr)}`} />
+            <KPICard label="After-tax value (arbitrage as equity)" value={fmtInr(m.after_tax_value)}
+              context={`debt branch ${fmtInr(m.after_tax_value_debt_branch)} [assumed]`} />
+            <KPICard label="Equity share" value={`${(100 * (m.equity_share || 0)).toFixed(1)}%`} context="band 35–45%" />
+            <KPICard label="Since start (after tax, =100)"
+              value={comp.book_after_tax ? comp.book_after_tax.index.toFixed(2) : '—'}
+              context={`60/40 ${comp.after_tax_60_40_st01 ? comp.after_tax_60_40_st01.index.toFixed(2) : '—'} · Mom50 TRI ${comp.midcap150_momentum50_tri ? comp.midcap150_momentum50_tri.index.toFixed(2) : '—'}`} />
+          </section>
+          <DataTable
+            rows={holdings}
+            columns={[
+              { key: 'fund', header: 'Fund', render: (v) => FUND_LABEL[v] || v },
+              { key: 'units', header: 'Units', render: (v) => <span className="t-num-body">{Number(v).toFixed(4)}</span> },
+              { key: 'nav', header: 'NAV', render: (v) => <span className="t-num-body">{Number(v).toFixed(4)}</span> },
+              { key: 'value', header: 'Value', render: (v) => <span className="t-num-body">{fmtInr(v)}</span> },
+              { key: 'weight', header: 'Weight', render: (v) => <span className="t-num-body">{(100 * v).toFixed(1)}%</span> },
+            ]}
+          />
+        </>
+      )}
+      <p className="t-ui-footnote" style={{ color: 'var(--text-3)', margin: 0 }}>
+        Design D1: 20% Momentum 50 + 20% Midcap 150 + 60% arbitrage. Rebalance on the anniversary or outside 35–45%
+        equity; FIFO redemptions; STCG 20% within 12 months, LTCG 12.5% above ₹1.25L a year, cess 4%.
       </p>
     </div>
   );
