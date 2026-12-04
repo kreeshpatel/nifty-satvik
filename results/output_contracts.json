@@ -136,6 +136,18 @@
         "results/core_paper_book.json"
       ],
       "note": "Core allocator paper book, PROVISIONAL (Build track item 3, owner 2026-12-03), second job of cron-eod-risk-scan. must_update stays empty until the first book has landed; promote it then."
+    },
+    {
+      "job": "fly-feeds",
+      "workflow": "fly-feeds",
+      "commit_prefix": "chore(feeds): Fly feed fetch",
+      "cadence_days": 4,
+      "must_update": [],
+      "must_update_if_produced": [
+        "results/fly_feeds.json",
+        "results/fly_feeds_state.json"
+      ],
+      "note": "Fly fetcher for the www.nseindia.com APIs (feat/fly-bom-feeds), dispatch-only and [unverified] until FLY_API_TOKEN exists. must_update stays empty until it runs on a schedule."
     }
   ]
 }
