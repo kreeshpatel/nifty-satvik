@@ -289,8 +289,10 @@ def scan(today: str, positions: list[dict], book_meta: dict, *, prices: dict | N
                 f"price band {'cut' if b_now < b_prev else 'widened'} {b_prev:.0%} -> {b_now:.0%} ({k_prev} -> {k_now})")
         # results within 5 sessions
         if results_cal is not None:
-            nxt = sorted(e for e in results_cal.get(t, []) if e >= today)
+            evs = [e if isinstance(e, dict) else {"date": e, "source": None} for e in results_cal.get(t, [])]
+            nxt = sorted(e["date"] for e in evs if e["date"] >= today)
             row["next_results"] = nxt[0] if nxt else None
+            row["next_results_source"] = next((e["source"] for e in evs if nxt and e["date"] == nxt[0]), None)
             if nxt and sessions_after(today, nxt[0], calendar) <= RESULTS_WINDOW:
                 amber.append(f"results on {nxt[0]} (within {RESULTS_WINDOW} sessions)")
         # corporate actions
@@ -401,9 +403,83 @@ def _sector_of():
     return lambda t: SECTOR_MAP.get(t) or SECTOR_MAP.get(f"{t}.NS") or "unknown"
 
 
-def fetch_results_calendar(start: str, end: str):
-    """{symbol: [event dates]} of board meetings whose purpose names results, from NSE's board-meetings listing
-    (the source pipelines/build/harvest_earnings.py banks). None when unreachable."""
+PR_LOOKBACK_DAYS = 30     # an intimation (bm) or a record date (bc) is published days to weeks before the event
+
+
+def fetch_pr_feeds(today: str, lookback_days: int = PR_LOOKBACK_DAYS, session=None):
+    """(bm_rows, bc_rows, note) from the exchange's daily PR zip on the ARCHIVE host (the host Actions reaches for the
+    bhavcopy; owner route (i), 2026-12-03). Each session's zip carries bmDDMMYYYY.txt (board-meeting intimations
+    made that day: symbol, meeting date, purpose) and bcDDMMYYYY.csv (record / ex-dates announced: series, symbol,
+    ex-date, purpose). The last ``lookback_days`` of zips together give the forward calendar. Read in memory only:
+    nothing cached or written. Same host, headers and politeness as nq.data.bhavcopy (<= 2 requests a second, stop
+    after 10 minutes of 403s). (None, None, note) when no zip could be read."""
+    import io
+    import zipfile
+
+    from nq.data import bhavcopy as BC
+    pol = BC._Polite(session)
+    end = pd.Timestamp(today)
+    bm, bc, got, days = [], [], 0, 0
+    for ts in pd.bdate_range(end - pd.Timedelta(days=lookback_days), end):
+        days += 1
+        try:
+            code, body = pol.get(f"{BC.HOST}/archives/equities/bhavcopy/pr/PR{ts:%d%m%y}.zip")
+        except BC.SourceBlocked as exc:
+            print(f"::warning::archive PR zips blocked ({exc})", flush=True)
+            break
+        if code != 200 or body[:2] != b"PK":
+            continue
+        got += 1
+        z = zipfile.ZipFile(io.BytesIO(body))
+        for n in z.namelist():
+            low = n.split("/")[-1].lower()
+            if low.startswith("bm"):
+                for line in z.read(n).decode("latin1").splitlines()[1:]:
+                    parts = [x.strip() for x in line.split(" : ", 2)]
+                    if len(parts) == 3 and parts[0]:
+                        bm.append({"symbol": parts[0].split()[-1], "bm_date": parts[1], "purpose": parts[2],
+                                   "file_date": str(ts.date())})
+            elif low.startswith("bc"):
+                df = pd.read_csv(io.BytesIO(z.read(n)), dtype=str)
+                for r in df[df["SERIES"].str.strip() == "EQ"].itertuples(index=False):
+                    bc.append({"symbol": r.SYMBOL.strip(), "exDate": r.EX_DT, "subject": str(r.PURPOSE).strip(),
+                               "file_date": str(ts.date())})
+    note = f"{got}/{days} PR zips"
+    return (bm, bc, note) if got else (None, None, note)
+
+
+def results_from_bm(bm_rows, start: str, end: str) -> dict:
+    """{symbol: [{date, source}]} of board meetings whose purpose names results, meeting date in [start, end].
+    A later intimation for the same symbol and purpose replaces nothing: every distinct date is kept [assumed:
+    a postponement is a new intimation; the old date stays until it passes]."""
+    out: dict[str, list] = {}
+    for x in bm_rows or []:
+        d = pd.to_datetime(x["bm_date"], format="%d-%b-%Y", errors="coerce")
+        if "result" in x["purpose"].lower() and not pd.isna(d) and start <= str(d.date()) <= end:
+            e = {"date": str(d.date()), "source": "nse_archive_pr_bm"}
+            if e not in out.setdefault(x["symbol"], []):
+                out[x["symbol"]].append(e)
+    return out
+
+
+def ca_from_rows(rows, start: str, end: str, source: str) -> dict:
+    """{symbol: [{ex_date, kind, source}]} of share-count or price events with ex-date in [start, end], classified
+    by nq.data.ca_engine.parse_announcement (the CA engine's own classifier; NONE purposes dropped)."""
+    from nq.data import ca_engine as E
+    out: dict[str, list] = {}
+    for x in rows or []:
+        a = E.parse_announcement(x.get("subject"))
+        d = E._exdate(x.get("exDate"))
+        if a["kind"] != "NONE" and x.get("symbol") and not pd.isna(d) and start <= str(d.date()) <= end:
+            e = {"ex_date": str(d.date()), "kind": a["kind"], "source": source}
+            if e not in out.setdefault(str(x["symbol"]).strip(), []):
+                out[str(x["symbol"]).strip()].append(e)
+    return out
+
+
+def fetch_results_calendar_api(start: str, end: str):
+    """FALLBACK: {symbol: [{date, source}]} from NSE's www board-meetings API (refused from Actions on 2026-12-03:
+    HTTP 403, diag-feed-probe run 47246953524). None when unreachable."""
     import requests
     hdr = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36",
            "Referer": "https://www.nseindia.com/", "Accept": "application/json, text/plain, */*"}
@@ -419,29 +495,38 @@ def fetch_results_calendar(start: str, end: str):
         rec = j if isinstance(j, list) else j.get("data", [])
     except Exception:  # noqa: BLE001 - unreachable is a recorded state
         return None
-    out: dict[str, list] = {}
-    for x in rec:
-        purpose = f"{x.get('bm_purpose') or ''} {x.get('bm_desc') or ''}".lower()
-        d = pd.to_datetime(x.get("bm_date"), format="%d-%b-%Y", errors="coerce")
-        if "result" in purpose and x.get("bm_symbol") and not pd.isna(d):
-            out.setdefault(str(x["bm_symbol"]).strip(), []).append(str(d.date()))
+    rows = [{"symbol": str(x.get("bm_symbol") or "").strip(), "bm_date": x.get("bm_date") or "",
+             "purpose": f"{x.get('bm_purpose') or ''} {x.get('bm_desc') or ''}"} for x in rec if x.get("bm_symbol")]
+    out = results_from_bm(rows, start, end)
+    for v in out.values():
+        for e in v:
+            e["source"] = "nse_api_board_meetings"
     return out
 
 
-def fetch_ca_events(start: str, end: str):
-    """{symbol: [{ex_date, kind}]} of share-count or price events (nq.data.ca_engine's announcement source and
-    classifier; dividends included as an ex-date event). None when unreachable."""
+def fetch_ca_events_api(start: str, end: str):
+    """FALLBACK: {symbol: [{ex_date, kind, source}]} from NSE's www corporate-actions API (refused from Actions on
+    2026-12-03). None when unreachable."""
     from nq.data import ca_engine as E
     rows, ok, _ = E.fetch_announcements(start, end)
-    if not ok:
-        return None
-    out: dict[str, list] = {}
-    for x in rows:
-        a = E.parse_announcement(x.get("subject"))
-        d = pd.to_datetime(x.get("exDate"), format="%d-%b-%Y", errors="coerce")
-        if a["kind"] != "NONE" and x.get("symbol") and not pd.isna(d):
-            out.setdefault(str(x["symbol"]).strip(), []).append({"ex_date": str(d.date()), "kind": a["kind"]})
-    return out
+    return ca_from_rows(rows, start, end, "nse_api_corporate_actions") if ok else None
+
+
+def fetch_calendars(today: str, horizon: str, pr=None, api_results=None, api_ca=None):
+    """(results_cal, ca_events, sources): the archive-host PR zips first (route (i)); the www APIs only for a feed the
+    archive could not give. Each event carries its source; ``sources`` names the one used per feed."""
+    bm, bc, note = (pr or fetch_pr_feeds)(today)
+    rc = results_from_bm(bm, today, horizon) if bm is not None else None
+    ca = ca_from_rows(bc, today, horizon, "nse_archive_pr_bc") if bc is not None else None
+    src = {"results_calendar": "nse_archive_pr_bm" if rc is not None else None,
+           "corporate_actions": "nse_archive_pr_bc" if ca is not None else None, "pr_zips": note}
+    if rc is None:
+        rc = (api_results or fetch_results_calendar_api)(today, horizon)
+        src["results_calendar"] = "nse_api_board_meetings" if rc is not None else None
+    if ca is None:
+        ca = (api_ca or fetch_ca_events_api)(today, horizon)
+        src["corporate_actions"] = "nse_api_corporate_actions" if ca is not None else None
+    return rc, ca, src
 
 
 def fetch_marks(today: str, tickers, session=None):
@@ -474,20 +559,50 @@ def fetch_marks(today: str, tickers, session=None):
                        "series": r.series} for r in df.itertuples()}
 
 
+TRI_URL = "https://www.niftyindices.com/BackPage/getTotalReturnIndexString"
+
+
+def fetch_tri_live(name: str, start: str, end: str, session=None) -> list[tuple[str, float]] | None:
+    """[(date, tri)] from niftyindices' /BackPage/ endpoint: the one pipelines/lifecycle/update_records.update_tri
+    uses, which answers GitHub Actions (diag-feed-probe run 47250120765, 2026-12-03: JSON for Midcap 150 and
+    Momentum 50). The older /Backpage.aspx/ endpoint this scan used returns HTML there. In memory only. None on
+    failure."""
+    import json as _json
+
+    import requests
+    h = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36",
+         "Accept": "application/json, text/javascript, */*; q=0.01", "Content-Type": "application/json; charset=utf-8",
+         "X-Requested-With": "XMLHttpRequest", "Origin": "https://www.niftyindices.com",
+         "Referer": "https://www.niftyindices.com/reports/historical-data"}
+    try:
+        s = session or requests.Session()
+        s.get("https://www.niftyindices.com/reports/historical-data", headers=h, timeout=30)
+        cinfo = "{'name':'%s','startDate':'%s','endDate':'%s','indexName':'%s'}" % (
+            name, pd.Timestamp(start).strftime("%d-%b-%Y"), pd.Timestamp(end).strftime("%d-%b-%Y"), name)
+        r = s.post(TRI_URL, headers=h, data=_json.dumps({"cinfo": cinfo}), timeout=60)
+        rows = _json.loads(r.text)
+        if isinstance(rows, dict) and "d" in rows:
+            rows = _json.loads(rows["d"])
+        return [(str(pd.to_datetime(x["Date"], format="%d %b %Y").date()), float(x["TotalReturnsIndex"]))
+                for x in rows if x.get("TotalReturnsIndex") not in (None, "", "-")]
+    except Exception as exc:  # noqa: BLE001
+        print(f"::warning::TRI fetch failed ({type(exc).__name__}); using the committed series", flush=True)
+        return None
+
+
 def fetch_tri(today: str):
+    """The committed Nifty Midcap 150 TRI series, topped up in memory from niftyindices (fetch_tri_live). The source
+    used is left on ``fetch_tri.last_source`` for the scan's sources block."""
     import call_metrics as CM
     tri = CM.load_tri()
-    try:
-        sys.path.insert(0, str(ROOT / "pipelines" / "build"))
-        import fetch_benchmark_tri as FB
-        df = FB.fetch_tri("NIFTY MIDCAP 150", pd.Timestamp(today) - pd.Timedelta(days=200), pd.Timestamp(today))
+    live = fetch_tri_live("NIFTY MIDCAP 150", str((pd.Timestamp(today) - pd.Timedelta(days=200)).date()), today)
+    if live:
         have = dict(tri)
-        for d, v in zip(df["date"], df["tri_close"]):
-            if v == v:
-                have[str(pd.Timestamp(d).date())] = float(v)
+        have.update(live)
         tri = sorted(have.items())
-    except Exception as exc:  # noqa: BLE001 - the committed series is the fallback; staleness is reported per row
-        print(f"::warning::TRI fetch failed ({type(exc).__name__}); using the committed series", flush=True)
+        fetch_tri.last_source = "niftyindices_backpage"
+    else:
+        fetch_tri.last_source = "committed_csv"
     return tri
 
 
@@ -517,12 +632,14 @@ def main(argv=None) -> int:
     cal = lambda x, y: TC.sessions_between(x, y)  # noqa: E731
     horizon = str((pd.Timestamp(today) + pd.Timedelta(days=14)).date())
     marks = fetch_marks(today, tickers)
-    rc, ca = fetch_results_calendar(today, horizon), fetch_ca_events(today, horizon)
+    rc, ca, feed_src = fetch_calendars(today, horizon)
     surv = SV.load_record()
     reach = {"bhavcopy": marks is not None, "vendor_prices": prices is not None, "results_calendar": rc is not None,
              "corporate_actions": ca is not None, "surveillance_record": bool(surv.get("lists") or surv.get("bands"))}
-    entry = scan(today, positions, meta, prices=prices, marks=marks, tri=fetch_tri(today), surveillance=surv,
-                 results_cal=rc, ca_events=ca, calendar=cal, sources={"reachable": reach})
+    tri = fetch_tri(today)
+    feed_src["tri"] = getattr(fetch_tri, "last_source", None)
+    entry = scan(today, positions, meta, prices=prices, marks=marks, tri=tri, surveillance=surv,
+                 results_cal=rc, ca_events=ca, calendar=cal, sources={"reachable": reach, "feeds": feed_src})
     print(json.dumps({"date": entry["date"], "level": entry["level"], "counts": entry["counts"],
                       "sources": entry["sources"], "data_missing": entry["book"].get("data_missing"),
                       "red_names": entry["red_names"], "book": {k: entry["book"].get(k) for k in

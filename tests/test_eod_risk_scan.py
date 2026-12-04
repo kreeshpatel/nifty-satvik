@@ -230,8 +230,7 @@ def test_only_the_scan_file_and_the_issue_are_written(tmp_path, monkeypatch):
     monkeypatch.setattr(SV, "load_record", lambda *a, **k: SURV)
     monkeypatch.setattr(S, "book_positions", lambda log, sec: ([], {"as_of": "2026-11-27", "equity": 1e6}))
     monkeypatch.setattr(S, "call_positions", lambda rows, sec: pos)
-    monkeypatch.setattr(S, "fetch_results_calendar", lambda a, b: {})
-    monkeypatch.setattr(S, "fetch_ca_events", lambda a, b: {})
+    monkeypatch.setattr(S, "fetch_calendars", lambda a, b: ({}, {}, {"results_calendar": "x", "corporate_actions": "x"}))
     monkeypatch.setattr(S, "fetch_tri", lambda d: TRI)
     monkeypatch.setattr(S, "fetch_marks", lambda d, t: _marks({"A": _px(90.0)}))
 
@@ -296,3 +295,93 @@ def test_fetch_marks_reads_the_bhavcopy_in_memory_and_writes_nothing(monkeypatch
         status_code, content = 200, body.replace(b"03-Dec-2026", b"02-Dec-2026")
 
     assert S.fetch_marks(TODAY, ["A"], session=type("S2", (), {"get": lambda self, *a, **k: Stale()})()) is None
+
+
+# ------------------------------------------------------------------------------------------------ archive PR zips
+def _pr_zip(day: str) -> bytes:
+    import io
+    import zipfile
+    d = pd.Timestamp(day)
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr(f"bm{d:%d%m%Y}.txt", "\n".join([
+            "COMPANY NAME    SYMBOL     : BM DATE    : BM PURPOSE",
+            "Alpha Limited ALPHA : 08-DEC-2026 : Financial Results To consider the results",
+            "Beta Limited BETA : 07-DEC-2026 : Fund Raising/Other business matters", ""]))
+        z.writestr(f"bc{d:%d%m%Y}.csv", "\n".join([
+            "SERIES,SYMBOL,SECURITY,RECORD_DT,BC_STRT_DT,BC_END_DT,EX_DT,ND_STRT_DT,ND_END_DT,PURPOSE",
+            "EQ,GAMMA,Gamma Ltd,2026-12-09,,,2026-12-09,,,BONUS 1:1",
+            "EQ,DELTA,Delta Ltd,2026-12-10,,,2026-12-10,,,ANNUAL GENERAL MEETING",
+            "N1,NCD1,Some NCD,2026-12-10,,,2026-12-10,,,INTEREST PAYMENT", ""]))
+    return buf.getvalue()
+
+
+class _ArcSession:
+    def __init__(self, codes=None):
+        self.urls, self.codes = [], codes or {}
+
+    def get(self, url, headers=None, timeout=None):
+        self.urls.append(url)
+
+        class R:
+            pass
+        r = R()
+        name = url.rsplit("/", 1)[-1]
+        r.status_code = self.codes.get(name, 200)
+        r.content = _pr_zip(f"20{name[6:8]}-{name[4:6]}-{name[2:4]}") if r.status_code == 200 else b""
+        return r
+
+
+def test_archive_pr_zips_give_the_results_calendar_and_ca_events_with_source(monkeypatch):
+    import nq.data.bhavcopy as BC
+    monkeypatch.setattr(BC, "MIN_INTERVAL_S", 0.0)
+    sess = _ArcSession()
+    bm, bc, note = S.fetch_pr_feeds("2026-12-03", lookback_days=3, session=sess)
+    assert all("nsearchives.nseindia.com/archives/equities/bhavcopy/pr/PR" in u for u in sess.urls)
+    assert len(sess.urls) == len(set(sess.urls)) and note.startswith(f"{len(sess.urls)}/")
+    rc = S.results_from_bm(bm, "2026-12-03", "2026-12-17")
+    assert rc == {"ALPHA": [{"date": "2026-12-08", "source": "nse_archive_pr_bm"}]}
+    ca = S.ca_from_rows(bc, "2026-12-03", "2026-12-17", "nse_archive_pr_bc")
+    assert ca == {"GAMMA": [{"ex_date": "2026-12-09", "kind": "BONUS", "source": "nse_archive_pr_bc"}]}
+
+
+def test_archive_first_and_the_www_api_only_for_a_feed_it_could_not_give():
+    api_calls = []
+    pr_ok = lambda today: ([{"symbol": "A", "bm_date": "05-DEC-2026", "purpose": "Financial Results"}], [], "1/1")
+    rc, ca, src = S.fetch_calendars("2026-12-03", "2026-12-17", pr=pr_ok,
+                                    api_results=lambda a, b: api_calls.append("r"), api_ca=lambda a, b: api_calls.append("c"))
+    assert api_calls == [] and src["results_calendar"] == "nse_archive_pr_bm" and ca == {}
+    rc, ca, src = S.fetch_calendars("2026-12-03", "2026-12-17", pr=lambda today: (None, None, "0/22"),
+                                    api_results=lambda a, b: None, api_ca=lambda a, b: {"X": []})
+    assert rc is None and src["results_calendar"] is None and src["corporate_actions"] == "nse_api_corporate_actions"
+
+
+def test_a_results_row_names_its_source():
+    entry = S.scan("2026-12-03", [_pos(t="A", entry=100.0, stop=90.0)], {"as_of": "2026-12-03", "equity": 1e6},
+                   prices={"A": _px(100.0)}, tri=TRI, surveillance=SURV,
+                   results_cal={"A": [{"date": "2026-12-04", "source": "nse_archive_pr_bm"}]}, ca_events={},
+                   calendar=CAL, marks=_marks({"A": _px(100.0)}))
+    row = entry["positions"][0]
+    assert row["next_results"] == "2026-12-04" and row["next_results_source"] == "nse_archive_pr_bm"
+    assert any("results on 2026-12-04" in x for x in row["flags"]["amber"])
+
+
+def test_tri_comes_from_the_backpage_endpoint_and_parses_in_memory():
+    import json as _json
+
+    class Sess:
+        def __init__(self):
+            self.posts = []
+
+        def get(self, url, **kw):
+            return None
+
+        def post(self, url, **kw):
+            self.posts.append(url)
+
+            class R:
+                text = _json.dumps([{"Date": "03 Dec 2026", "TotalReturnsIndex": "29200.25"}])
+            return R()
+    s = Sess()
+    assert S.fetch_tri_live("NIFTY MIDCAP 150", "2026-11-01", "2026-12-03", session=s) == [("2026-12-03", 29200.25)]
+    assert s.posts == ["https://www.niftyindices.com/BackPage/getTotalReturnIndexString"]
