@@ -43,7 +43,7 @@ Written by the weekly scanner (Saturday).
 | `ext_cap_pct` | FRESH | · | · | · | · | · | · | · | · | · | · | · | · | **0** |
 | `ext_pct_over_sma44` | FRESH | · | · | · | · | ✓ | · | · | · | · | · | · | · | **1** |
 | `fill_price` | ACTIVE,HIT_STOP,HIT_TARGET | · | · | · | ✓ | ✓ | · | · | · | · | · | · | · | **2** |
-| `grade` | ACTIVE,FRESH,HIT_STOP,HIT_TARGET | · | · | · | · | ✓ | · | · | ✓ | · | · | · | · | **2** |
+| `grade` | ACTIVE,FRESH,HIT_STOP,HIT_TARGET | ✓ | · | · | · | ✓ | · | · | ✓ | · | · | · | · | **3** |
 | `hold_days` | ACTIVE,FRESH,HIT_STOP,HIT_TARGET | · | · | · | · | · | · | · | · | · | ✓ | · | · | **1** |
 | `no_chase_above` | FRESH | · | · | · | ✓ | ✓ | · | · | · | · | · | · | · | **2** |
 | `nq_position_id` | ACTIVE,HIT_STOP,HIT_TARGET | · | · | ✓ | · | · | · | · | · | · | · | · | · | **1** |
