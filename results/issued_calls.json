@@ -796,7 +796,57 @@
       "standalone_size_circuit_x_budget": 8.733,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "B",
+      "shadow_p_win": 0.4946,
+      "shadow_grade_score": 9,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 1,
+          "known": true,
+          "ext": 0.081484,
+          "pct": 0.617647,
+          "n_ref": 34
+        },
+        "gap_through": {
+          "score": 1,
+          "known": true,
+          "count": 3,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 1,
+          "known": true,
+          "ratio": 0.001222,
+          "position_inr": 177500.0,
+          "mtv20": 145217087.5
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 2,
+          "known": true,
+          "cluster": 12,
+          "n_open_same": 0
+        },
+        "index_overlap": {
+          "score": 0,
+          "known": true,
+          "in_index": true
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "GESHIP",
@@ -889,7 +939,57 @@
       "standalone_size_circuit_x_budget": 4.677,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "A",
+      "shadow_p_win": 0.5102,
+      "shadow_grade_score": 12,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 2,
+          "known": true,
+          "ext": 0.12979,
+          "pct": 0.147059,
+          "n_ref": 34
+        },
+        "gap_through": {
+          "score": 0,
+          "known": true,
+          "count": 6,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 0.00017,
+          "position_inr": 97777.2,
+          "mtv20": 576468501.919556
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 2,
+          "known": true,
+          "cluster": 1,
+          "n_open_same": 0
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "HEG",
@@ -995,7 +1095,56 @@
       "standalone_size_circuit_x_budget": 4.896,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "B",
+      "shadow_p_win": 0.4946,
+      "shadow_grade_score": 10,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 1,
+          "known": false
+        },
+        "gap_through": {
+          "score": 1,
+          "known": false
+        },
+        "liquidity": {
+          "score": 1,
+          "known": false,
+          "position_inr": 100331.4,
+          "mtv20": null
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 1,
+          "known": false,
+          "locks": null,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 2,
+          "known": true,
+          "cluster": 2,
+          "n_open_same": 0
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [
+        "ext",
+        "gap_through",
+        "liquidity",
+        "crash"
+      ],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "M&MFIN",
@@ -1088,7 +1237,57 @@
       "standalone_size_circuit_x_budget": 4.88,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "A",
+      "shadow_p_win": 0.5102,
+      "shadow_grade_score": 11,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 1,
+          "known": true,
+          "ext": 0.102986,
+          "pct": 0.558824,
+          "n_ref": 34
+        },
+        "gap_through": {
+          "score": 0,
+          "known": true,
+          "count": 5,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 8.3e-05,
+          "position_inr": 91620.5,
+          "mtv20": 1098443373.09758
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 2,
+          "known": true,
+          "cluster": 10,
+          "n_open_same": 0
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "TVSMOTOR",
@@ -1181,7 +1380,57 @@
       "standalone_size_circuit_x_budget": 5.336,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "A",
+      "shadow_p_win": 0.5102,
+      "shadow_grade_score": 11,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 1,
+          "known": true,
+          "ext": 0.082023,
+          "pct": 0.5,
+          "n_ref": 34
+        },
+        "gap_through": {
+          "score": 0,
+          "known": true,
+          "count": 6,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 3.9e-05,
+          "position_inr": 119976.2,
+          "mtv20": 3046348845.472412
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 2,
+          "known": true,
+          "cluster": 7,
+          "n_open_same": 0
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "CHOLAFIN",
@@ -1274,7 +1523,57 @@
       "standalone_size_circuit_x_budget": 5.868,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "B",
+      "shadow_p_win": 0.4946,
+      "shadow_grade_score": 9,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 0,
+          "known": true,
+          "ext": 0.120322,
+          "pct": 0.942857,
+          "n_ref": 35
+        },
+        "gap_through": {
+          "score": 0,
+          "known": true,
+          "count": 9,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 5.1e-05,
+          "position_inr": 120243.5,
+          "mtv20": 2345177104.352051
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 1,
+          "known": true,
+          "cluster": 10,
+          "n_open_same": 1
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "GVT&D",
@@ -1367,7 +1666,57 @@
       "standalone_size_circuit_x_budget": 3.788,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "B",
+      "shadow_p_win": 0.4946,
+      "shadow_grade_score": 9,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 2,
+          "known": true,
+          "ext": 0.149774,
+          "pct": 0.085714,
+          "n_ref": 35
+        },
+        "gap_through": {
+          "score": 1,
+          "known": true,
+          "count": 2,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 2e-05,
+          "position_inr": 77819.4,
+          "mtv20": 3804517823.011963
+        },
+        "event": {
+          "score": 0,
+          "known": true,
+          "results_in_window": true,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 2,
+          "known": true,
+          "cluster": 4,
+          "n_open_same": 0
+        },
+        "index_overlap": {
+          "score": 0,
+          "known": true,
+          "in_index": true
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "ENGINERSIN",
@@ -1460,7 +1809,57 @@
       "standalone_size_circuit_x_budget": 5.846,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "B",
+      "shadow_p_win": 0.4946,
+      "shadow_grade_score": 9,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 1,
+          "known": true,
+          "ext": 0.133828,
+          "pct": 0.666667,
+          "n_ref": 36
+        },
+        "gap_through": {
+          "score": 0,
+          "known": true,
+          "count": 6,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 0.000488,
+          "position_inr": 120781.2,
+          "mtv20": 247506743.047989
+        },
+        "event": {
+          "score": 0,
+          "known": true,
+          "results_in_window": true,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 2,
+          "known": true,
+          "cluster": 28,
+          "n_open_same": 0
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "GRAPHITE",
@@ -1553,7 +1952,57 @@
       "standalone_size_circuit_x_budget": 5.717,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "A",
+      "shadow_p_win": 0.5102,
+      "shadow_grade_score": 12,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 1,
+          "known": true,
+          "ext": 0.125891,
+          "pct": 0.5,
+          "n_ref": 36
+        },
+        "gap_through": {
+          "score": 1,
+          "known": true,
+          "count": 4,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 0.000235,
+          "position_inr": 117141.75,
+          "mtv20": 499219600.480896
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 2,
+          "known": true,
+          "cluster": 2,
+          "n_open_same": 0
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "HINDALCO",
@@ -1646,7 +2095,57 @@
       "standalone_size_circuit_x_budget": 7.094,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "A",
+      "shadow_p_win": 0.5102,
+      "shadow_grade_score": 12,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 2,
+          "known": true,
+          "ext": 0.139685,
+          "pct": 0.25,
+          "n_ref": 36
+        },
+        "gap_through": {
+          "score": 0,
+          "known": true,
+          "count": 11,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 3.6e-05,
+          "position_inr": 158172.85,
+          "mtv20": 4375063063.089142
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 2,
+          "known": true,
+          "cluster": 2,
+          "n_open_same": 0
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "NATIONALUM",
@@ -1739,7 +2238,57 @@
       "standalone_size_circuit_x_budget": 6.055,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "B",
+      "shadow_p_win": 0.4946,
+      "shadow_grade_score": 10,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 2,
+          "known": true,
+          "ext": 0.118436,
+          "pct": 0.166667,
+          "n_ref": 36
+        },
+        "gap_through": {
+          "score": 0,
+          "known": true,
+          "count": 8,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 5.8e-05,
+          "position_inr": 124074.72,
+          "mtv20": 2121630543.607666
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 2,
+          "known": true,
+          "cluster": 2,
+          "n_open_same": 0
+        },
+        "index_overlap": {
+          "score": 0,
+          "known": true,
+          "in_index": true
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "PTCIL",
@@ -1832,7 +2381,57 @@
       "standalone_size_circuit_x_budget": 5.651,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "B",
+      "shadow_p_win": 0.4946,
+      "shadow_grade_score": 9,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 1,
+          "known": true,
+          "ext": 0.099372,
+          "pct": 0.527778,
+          "n_ref": 36
+        },
+        "gap_through": {
+          "score": 1,
+          "known": true,
+          "count": 3,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 0.000741,
+          "position_inr": 133532.0,
+          "mtv20": 180250998.5
+        },
+        "event": {
+          "score": 0,
+          "known": true,
+          "results_in_window": true,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 1,
+          "known": true,
+          "cluster": 1,
+          "n_open_same": 1
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "UNIONBANK",
@@ -1925,7 +2524,57 @@
       "standalone_size_circuit_x_budget": 7.288,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "A",
+      "shadow_p_win": 0.5102,
+      "shadow_grade_score": 11,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 1,
+          "known": true,
+          "ext": 0.124946,
+          "pct": 0.444444,
+          "n_ref": 36
+        },
+        "gap_through": {
+          "score": 0,
+          "known": true,
+          "count": 6,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 6.7e-05,
+          "position_inr": 150368.4,
+          "mtv20": 2233571869.058281
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 2,
+          "known": true,
+          "cluster": 8,
+          "n_open_same": 0
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "ADANIPORTS",
@@ -2018,7 +2667,57 @@
       "standalone_size_circuit_x_budget": 9.706,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "A",
+      "shadow_p_win": 0.5102,
+      "shadow_grade_score": 12,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 1,
+          "known": true,
+          "ext": 0.079053,
+          "pct": 0.351351,
+          "n_ref": 37
+        },
+        "gap_through": {
+          "score": 1,
+          "known": true,
+          "count": 3,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 6e-05,
+          "position_inr": 199231.2,
+          "mtv20": 3333633924.0
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 2,
+          "known": true,
+          "cluster": 5,
+          "n_open_same": 0
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "APLAPOLLO",
@@ -2140,7 +2839,57 @@
           "band_pct": 20.0,
           "band_source": "fallback_20"
         }
-      ]
+      ],
+      "shadow_grade": "A",
+      "shadow_p_win": 0.5102,
+      "shadow_grade_score": 11,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 1,
+          "known": true,
+          "ext": 0.088725,
+          "pct": 0.567568,
+          "n_ref": 37
+        },
+        "gap_through": {
+          "score": 2,
+          "known": true,
+          "count": 1,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 0.000161,
+          "position_inr": 156247.5,
+          "mtv20": 969822463.141113
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 2,
+          "known": true,
+          "cluster": 9,
+          "n_open_same": 0
+        },
+        "index_overlap": {
+          "score": 0,
+          "known": true,
+          "in_index": true
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "CCL",
@@ -2233,7 +2982,57 @@
       "standalone_size_circuit_x_budget": 7.908,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "A",
+      "shadow_p_win": 0.5102,
+      "shadow_grade_score": 11,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 2,
+          "known": true,
+          "ext": 0.086317,
+          "pct": 0.027027,
+          "n_ref": 37
+        },
+        "gap_through": {
+          "score": 0,
+          "known": true,
+          "count": 5,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 1,
+          "known": true,
+          "ratio": 0.001087,
+          "position_inr": 160942.8,
+          "mtv20": 148007571.08252
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 2,
+          "known": true,
+          "cluster": 23,
+          "n_open_same": 0
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "IKS",
@@ -2326,7 +3125,57 @@
       "standalone_size_circuit_x_budget": 6.877,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "A",
+      "shadow_p_win": 0.5102,
+      "shadow_grade_score": 12,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 0,
+          "known": true,
+          "ext": 0.133757,
+          "pct": 0.891892,
+          "n_ref": 37
+        },
+        "gap_through": {
+          "score": 2,
+          "known": true,
+          "count": 1,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 0.000564,
+          "position_inr": 141680.0,
+          "mtv20": 251059518.0
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 2,
+          "known": true,
+          "cluster": 12,
+          "n_open_same": 0
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "MCX",
@@ -2437,7 +3286,57 @@
           "band_pct": 20.0,
           "band_source": "fallback_20"
         }
-      ]
+      ],
+      "shadow_grade": "B",
+      "shadow_p_win": 0.4946,
+      "shadow_grade_score": 10,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 2,
+          "known": true,
+          "ext": 0.167479,
+          "pct": 0.108108,
+          "n_ref": 37
+        },
+        "gap_through": {
+          "score": 1,
+          "known": true,
+          "count": 4,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 2.4e-05,
+          "position_inr": 98991.0,
+          "mtv20": 4098892254.020996
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 1,
+          "known": true,
+          "cluster": 2,
+          "n_open_same": 1
+        },
+        "index_overlap": {
+          "score": 0,
+          "known": true,
+          "in_index": true
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "JSWSTEEL",
@@ -2530,7 +3429,57 @@
       "standalone_size_circuit_x_budget": 9.755,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "B",
+      "shadow_p_win": 0.4946,
+      "shadow_grade_score": 10,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 1,
+          "known": true,
+          "ext": 0.070954,
+          "pct": 0.368421,
+          "n_ref": 38
+        },
+        "gap_through": {
+          "score": 1,
+          "known": true,
+          "count": 3,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 0.000105,
+          "position_inr": 199229.8,
+          "mtv20": 1903734222.452087
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 0,
+          "known": true,
+          "cluster": 2,
+          "n_open_same": 2
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "SAIL",
@@ -2623,7 +3572,57 @@
       "standalone_size_circuit_x_budget": 6.61,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "C",
+      "shadow_p_win": 0.4741,
+      "shadow_grade_score": 8,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 2,
+          "known": true,
+          "ext": 0.082349,
+          "pct": 0.263158,
+          "n_ref": 38
+        },
+        "gap_through": {
+          "score": 0,
+          "known": true,
+          "count": 6,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 5.5e-05,
+          "position_inr": 136166.1,
+          "mtv20": 2470645030.653694
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 0,
+          "known": true,
+          "cluster": 2,
+          "n_open_same": 2
+        },
+        "index_overlap": {
+          "score": 0,
+          "known": true,
+          "in_index": true
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "HINDZINC",
@@ -2716,7 +3715,57 @@
       "standalone_size_circuit_x_budget": 7.238,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "B",
+      "shadow_p_win": 0.4946,
+      "shadow_grade_score": 9,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 1,
+          "known": true,
+          "ext": 0.1031,
+          "pct": 0.461538,
+          "n_ref": 39
+        },
+        "gap_through": {
+          "score": 0,
+          "known": true,
+          "count": 14,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 4.4e-05,
+          "position_inr": 153012.0,
+          "mtv20": 3472477488.974731
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 0,
+          "known": true,
+          "cluster": 2,
+          "n_open_same": 4
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "USHAMART",
@@ -2809,7 +3858,57 @@
       "standalone_size_circuit_x_budget": 7.52,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "A",
+      "shadow_p_win": 0.5102,
+      "shadow_grade_score": 12,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 1,
+          "known": true,
+          "ext": 0.091645,
+          "pct": 0.487179,
+          "n_ref": 39
+        },
+        "gap_through": {
+          "score": 1,
+          "known": true,
+          "count": 3,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 0.000804,
+          "position_inr": 153644.4,
+          "mtv20": 191043570.235046
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 2,
+          "known": true,
+          "cluster": 16,
+          "n_open_same": 0
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "ASTERDM",
@@ -2902,7 +4001,57 @@
       "standalone_size_circuit_x_budget": 6.406,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "A",
+      "shadow_p_win": 0.5102,
+      "shadow_grade_score": 12,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 1,
+          "known": true,
+          "ext": 0.126184,
+          "pct": 0.6,
+          "n_ref": 40
+        },
+        "gap_through": {
+          "score": 1,
+          "known": true,
+          "count": 2,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 0.000123,
+          "position_inr": 131220.25,
+          "mtv20": 1062874918.318665
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 2,
+          "known": true,
+          "cluster": 32,
+          "n_open_same": 0
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "IDFCFIRSTB",
@@ -2995,7 +4144,57 @@
       "standalone_size_circuit_x_budget": 9.757,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "B",
+      "shadow_p_win": 0.4946,
+      "shadow_grade_score": 9,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 0,
+          "known": true,
+          "ext": 0.122269,
+          "pct": 0.7,
+          "n_ref": 40
+        },
+        "gap_through": {
+          "score": 0,
+          "known": true,
+          "count": 5,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 0.00019,
+          "position_inr": 199953.26,
+          "mtv20": 1053390836.688736
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 1,
+          "known": true,
+          "cluster": 8,
+          "n_open_same": 1
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "ANGELONE",
@@ -3088,7 +4287,57 @@
       "standalone_size_circuit_x_budget": 6.608,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "A",
+      "shadow_p_win": 0.5102,
+      "shadow_grade_score": 11,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 1,
+          "known": true,
+          "ext": 0.076597,
+          "pct": 0.536585,
+          "n_ref": 41
+        },
+        "gap_through": {
+          "score": 0,
+          "known": true,
+          "count": 9,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 0.000105,
+          "position_inr": 135420.0,
+          "mtv20": 1290138008.86969
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 2,
+          "known": true,
+          "cluster": 11,
+          "n_open_same": 0
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "BANDHANBNK",
@@ -3181,7 +4430,57 @@
       "standalone_size_circuit_x_budget": 5.632,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "A",
+      "shadow_p_win": 0.5102,
+      "shadow_grade_score": 11,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 1,
+          "known": true,
+          "ext": 0.029193,
+          "pct": 0.536585,
+          "n_ref": 41
+        },
+        "gap_through": {
+          "score": 0,
+          "known": true,
+          "count": 6,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 0.000127,
+          "position_inr": 117562.32,
+          "mtv20": 925258137.762527
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 2,
+          "known": true,
+          "cluster": 29,
+          "n_open_same": 0
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "CHOLAFIN",
@@ -3299,7 +4598,57 @@
       "standalone_size_circuit_x_budget": 8.775,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "B",
+      "shadow_p_win": 0.4946,
+      "shadow_grade_score": 9,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 0,
+          "known": true,
+          "ext": 0.099602,
+          "pct": 0.731707,
+          "n_ref": 41
+        },
+        "gap_through": {
+          "score": 0,
+          "known": true,
+          "count": 8,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 0.000114,
+          "position_inr": 180898.2,
+          "mtv20": 1589943653.778076
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 1,
+          "known": true,
+          "cluster": 10,
+          "n_open_same": 1
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "GESHIP",
@@ -3392,7 +4741,57 @@
       "standalone_size_circuit_x_budget": 6.495,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "A",
+      "shadow_p_win": 0.5102,
+      "shadow_grade_score": 11,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 2,
+          "known": true,
+          "ext": 0.077222,
+          "pct": 0.170732,
+          "n_ref": 41
+        },
+        "gap_through": {
+          "score": 0,
+          "known": true,
+          "count": 5,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 0.000119,
+          "position_inr": 134159.0,
+          "mtv20": 1126561644.092773
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 1,
+          "known": true,
+          "cluster": 1,
+          "n_open_same": 1
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "ABCAPITAL",
@@ -3485,7 +4884,57 @@
       "standalone_size_circuit_x_budget": 7.295,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "C",
+      "shadow_p_win": 0.4741,
+      "shadow_grade_score": 7,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 1,
+          "known": true,
+          "ext": 0.13255,
+          "pct": 0.380952,
+          "n_ref": 42
+        },
+        "gap_through": {
+          "score": 0,
+          "known": true,
+          "count": 10,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 0.000195,
+          "position_inr": 182431.26,
+          "mtv20": 936592927.75946
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 0,
+          "known": true,
+          "cluster": 10,
+          "n_open_same": 2
+        },
+        "index_overlap": {
+          "score": 0,
+          "known": true,
+          "in_index": true
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "CARBORUNIV",
@@ -3578,7 +5027,57 @@
       "standalone_size_circuit_x_budget": 5.158,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "B",
+      "shadow_p_win": 0.4946,
+      "shadow_grade_score": 10,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 0,
+          "known": true,
+          "ext": 0.177786,
+          "pct": 0.714286,
+          "n_ref": 42
+        },
+        "gap_through": {
+          "score": 0,
+          "known": true,
+          "count": 6,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 0.000554,
+          "position_inr": 105693.6,
+          "mtv20": 190942622.518311
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 2,
+          "known": true,
+          "cluster": 30,
+          "n_open_same": 0
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "POWERINDIA",
@@ -3702,7 +5201,57 @@
           "band_pct": 20.0,
           "band_source": "fallback_20"
         }
-      ]
+      ],
+      "shadow_grade": "B",
+      "shadow_p_win": 0.4946,
+      "shadow_grade_score": 9,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 2,
+          "known": true,
+          "ext": 0.177025,
+          "pct": 0.261905,
+          "n_ref": 42
+        },
+        "gap_through": {
+          "score": 0,
+          "known": true,
+          "count": 5,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 3.4e-05,
+          "position_inr": 93517.5,
+          "mtv20": 2778038100.0
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 1,
+          "known": true,
+          "cluster": 4,
+          "n_open_same": 1
+        },
+        "index_overlap": {
+          "score": 0,
+          "known": true,
+          "in_index": true
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "MANAPPURAM",
@@ -3795,7 +5344,57 @@
       "standalone_size_circuit_x_budget": 6.563,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "B",
+      "shadow_p_win": 0.4946,
+      "shadow_grade_score": 9,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 1,
+          "known": true,
+          "ext": 0.08952,
+          "pct": 0.372093,
+          "n_ref": 43
+        },
+        "gap_through": {
+          "score": 0,
+          "known": true,
+          "count": 9,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 0.000118,
+          "position_inr": 136940.0,
+          "mtv20": 1159474403.145569
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 0,
+          "known": true,
+          "cluster": 2,
+          "n_open_same": 4
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "OBEROIRLTY",
@@ -3919,7 +5518,57 @@
           "band_pct": 20.0,
           "band_source": "fallback_20"
         }
-      ]
+      ],
+      "shadow_grade": "B",
+      "shadow_p_win": 0.4946,
+      "shadow_grade_score": 9,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 0,
+          "known": true,
+          "ext": 0.107467,
+          "pct": 0.837209,
+          "n_ref": 43
+        },
+        "gap_through": {
+          "score": 1,
+          "known": true,
+          "count": 4,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 0.000198,
+          "position_inr": 156114.0,
+          "mtv20": 789572335.395752
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 0,
+          "known": true,
+          "cluster": 10,
+          "n_open_same": 3
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "STARHEALTH",
@@ -4012,7 +5661,57 @@
       "standalone_size_circuit_x_budget": 7.096,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "A",
+      "shadow_p_win": 0.5102,
+      "shadow_grade_score": 11,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 1,
+          "known": true,
+          "ext": 0.09252,
+          "pct": 0.488372,
+          "n_ref": 43
+        },
+        "gap_through": {
+          "score": 0,
+          "known": true,
+          "count": 7,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 0.000542,
+          "position_inr": 123351.15,
+          "mtv20": 227765322.643494
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 2,
+          "known": true,
+          "cluster": 31,
+          "n_open_same": 0
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "NUVAMA",
@@ -4105,7 +5804,57 @@
       "standalone_size_circuit_x_budget": 5.422,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "A",
+      "shadow_p_win": 0.5102,
+      "shadow_grade_score": 11,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 1,
+          "known": true,
+          "ext": 0.120336,
+          "pct": 0.568182,
+          "n_ref": 44
+        },
+        "gap_through": {
+          "score": 0,
+          "known": true,
+          "count": 11,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 0.000249,
+          "position_inr": 110591.0,
+          "mtv20": 444670586.960815
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 2,
+          "known": true,
+          "cluster": 17,
+          "n_open_same": 0
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "AARTIIND",
@@ -4198,7 +5947,57 @@
       "standalone_size_circuit_x_budget": 6.86,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "B",
+      "shadow_p_win": 0.4946,
+      "shadow_grade_score": 10,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 1,
+          "known": true,
+          "ext": 0.110167,
+          "pct": 0.565217,
+          "n_ref": 46
+        },
+        "gap_through": {
+          "score": 0,
+          "known": true,
+          "count": 6,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 0.000433,
+          "position_inr": 118205.0,
+          "mtv20": 273205671.696838
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 1,
+          "known": true,
+          "cluster": 5,
+          "n_open_same": 1
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "TECHM",
@@ -4316,7 +6115,57 @@
           "band_pct": 20.0,
           "band_source": "fallback_20"
         }
-      ]
+      ],
+      "shadow_grade": "B",
+      "shadow_p_win": 0.4946,
+      "shadow_grade_score": 10,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 0,
+          "known": true,
+          "ext": 0.196711,
+          "pct": 1.0,
+          "n_ref": 46
+        },
+        "gap_through": {
+          "score": 0,
+          "known": true,
+          "count": 10,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 2.6e-05,
+          "position_inr": 98450.0,
+          "mtv20": 3807070631.06665
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 2,
+          "known": true,
+          "cluster": 18,
+          "n_open_same": 0
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "ACE",
@@ -4409,7 +6258,57 @@
       "standalone_size_circuit_x_budget": 4.871,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "C",
+      "shadow_p_win": 0.4741,
+      "shadow_grade_score": 8,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 0,
+          "known": true,
+          "ext": 0.193412,
+          "pct": 0.836735,
+          "n_ref": 49
+        },
+        "gap_through": {
+          "score": 0,
+          "known": true,
+          "count": 6,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 0.000343,
+          "position_inr": 99811.6,
+          "mtv20": 291022120.5
+        },
+        "event": {
+          "score": 0,
+          "known": true,
+          "results_in_window": true,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 2,
+          "known": true,
+          "cluster": 3,
+          "n_open_same": 0
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "BALRAMCHIN",
@@ -4502,7 +6401,57 @@
       "standalone_size_circuit_x_budget": 4.052,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "B",
+      "shadow_p_win": 0.4946,
+      "shadow_grade_score": 10,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 0,
+          "known": true,
+          "ext": 0.205327,
+          "pct": 0.734694,
+          "n_ref": 49
+        },
+        "gap_through": {
+          "score": 0,
+          "known": true,
+          "count": 5,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 0.00013,
+          "position_inr": 84325.5,
+          "mtv20": 648638027.904541
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 2,
+          "known": true,
+          "cluster": 21,
+          "n_open_same": 0
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "FINCABLES",
@@ -4595,7 +6544,57 @@
       "standalone_size_circuit_x_budget": 4.024,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "A",
+      "shadow_p_win": 0.5102,
+      "shadow_grade_score": 11,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 1,
+          "known": true,
+          "ext": 0.046246,
+          "pct": 0.346939,
+          "n_ref": 49
+        },
+        "gap_through": {
+          "score": 0,
+          "known": true,
+          "count": 5,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 0.000146,
+          "position_inr": 82467.0,
+          "mtv20": 565204638.775879
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 2,
+          "known": true,
+          "cluster": 4,
+          "n_open_same": 0
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "IIFL",
@@ -4688,7 +6687,57 @@
       "standalone_size_circuit_x_budget": 4.856,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "C",
+      "shadow_p_win": 0.4741,
+      "shadow_grade_score": 8,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 0,
+          "known": true,
+          "ext": 0.160599,
+          "pct": 0.714286,
+          "n_ref": 49
+        },
+        "gap_through": {
+          "score": 0,
+          "known": true,
+          "count": 12,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 9.3e-05,
+          "position_inr": 99500.5,
+          "mtv20": 1065449677.64328
+        },
+        "event": {
+          "score": 1,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": true
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 1,
+          "known": true,
+          "cluster": 2,
+          "n_open_same": 1
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "KALYANKJIL",
@@ -4781,7 +6830,57 @@
       "standalone_size_circuit_x_budget": 4.853,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "C",
+      "shadow_p_win": 0.4741,
+      "shadow_grade_score": 8,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 0,
+          "known": true,
+          "ext": 0.268244,
+          "pct": 0.795918,
+          "n_ref": 49
+        },
+        "gap_through": {
+          "score": 0,
+          "known": true,
+          "count": 7,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 4.7e-05,
+          "position_inr": 99456.0,
+          "mtv20": 2099127856.0
+        },
+        "event": {
+          "score": 0,
+          "known": true,
+          "results_in_window": true,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 2,
+          "known": true,
+          "cluster": 25,
+          "n_open_same": 0
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "RBLBANK",
@@ -4874,7 +6973,57 @@
       "standalone_size_circuit_x_budget": 7.199,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "A",
+      "shadow_p_win": 0.5102,
+      "shadow_grade_score": 12,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 2,
+          "known": true,
+          "ext": 0.096357,
+          "pct": 0.2,
+          "n_ref": 50
+        },
+        "gap_through": {
+          "score": 0,
+          "known": true,
+          "count": 7,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 0.000116,
+          "position_inr": 147356.5,
+          "mtv20": 1270787736.938354
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 2,
+          "known": true,
+          "cluster": 8,
+          "n_open_same": 0
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "UNIONBANK",
@@ -4967,7 +7116,57 @@
       "standalone_size_circuit_x_budget": 6.049,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "B",
+      "shadow_p_win": 0.4946,
+      "shadow_grade_score": 10,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 0,
+          "known": true,
+          "ext": 0.162747,
+          "pct": 0.74,
+          "n_ref": 50
+        },
+        "gap_through": {
+          "score": 0,
+          "known": true,
+          "count": 8,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 4.1e-05,
+          "position_inr": 125251.0,
+          "mtv20": 3082157106.943359
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 2,
+          "known": true,
+          "cluster": 8,
+          "n_open_same": 0
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "ADANIENSOL",
@@ -5060,7 +7259,57 @@
       "standalone_size_circuit_x_budget": 5.758,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "A",
+      "shadow_p_win": 0.5102,
+      "shadow_grade_score": 11,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 1,
+          "known": true,
+          "ext": 0.121264,
+          "pct": 0.411765,
+          "n_ref": 51
+        },
+        "gap_through": {
+          "score": 1,
+          "known": true,
+          "count": 3,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 6.1e-05,
+          "position_inr": 116360.4,
+          "mtv20": 1893085041.276428
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 1,
+          "known": true,
+          "cluster": 5,
+          "n_open_same": 1
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "APOLLOHOSP",
@@ -5153,7 +7402,57 @@
       "standalone_size_circuit_x_budget": 5.887,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "B",
+      "shadow_p_win": 0.4946,
+      "shadow_grade_score": 10,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 0,
+          "known": true,
+          "ext": 0.125332,
+          "pct": 0.803922,
+          "n_ref": 51
+        },
+        "gap_through": {
+          "score": 0,
+          "known": true,
+          "count": 5,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 3.2e-05,
+          "position_inr": 138000.0,
+          "mtv20": 4262777947.5
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 2,
+          "known": true,
+          "cluster": 13,
+          "n_open_same": 0
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "GLAXO",
@@ -5246,7 +7545,57 @@
       "standalone_size_circuit_x_budget": 6.819,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "A",
+      "shadow_p_win": 0.5102,
+      "shadow_grade_score": 11,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 0,
+          "known": true,
+          "ext": 0.093696,
+          "pct": 0.823529,
+          "n_ref": 51
+        },
+        "gap_through": {
+          "score": 1,
+          "known": true,
+          "count": 3,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 0.00065,
+          "position_inr": 139107.6,
+          "mtv20": 213885415.924072
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 2,
+          "known": true,
+          "cluster": 23,
+          "n_open_same": 0
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "J&KBANK",
@@ -5345,7 +7694,57 @@
       "standalone_size_circuit_x_budget": 4.872,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "record",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "B",
+      "shadow_p_win": 0.4946,
+      "shadow_grade_score": 10,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 0,
+          "known": true,
+          "ext": 0.200159,
+          "pct": 0.711538,
+          "n_ref": 52
+        },
+        "gap_through": {
+          "score": 2,
+          "known": true,
+          "count": 1,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 0.00031,
+          "position_inr": 99834.0,
+          "mtv20": 322381568.160652
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 0,
+          "known": true,
+          "cluster": 8,
+          "n_open_same": 2
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "SOLARINDS",
@@ -5444,7 +7843,57 @@
       "standalone_size_circuit_x_budget": 4.746,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "A",
+      "shadow_p_win": 0.5102,
+      "shadow_grade_score": 11,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 1,
+          "known": true,
+          "ext": 0.125754,
+          "pct": 0.519231,
+          "n_ref": 52
+        },
+        "gap_through": {
+          "score": 2,
+          "known": true,
+          "count": 1,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 5.2e-05,
+          "position_inr": 97250.0,
+          "mtv20": 1864561758.0
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 0,
+          "known": true,
+          "cluster": 1,
+          "n_open_same": 2
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "TORNTPHARM",
@@ -5543,7 +7992,57 @@
       "standalone_size_circuit_x_budget": 7.124,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "A",
+      "shadow_p_win": 0.5102,
+      "shadow_grade_score": 11,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 2,
+          "known": true,
+          "ext": 0.107731,
+          "pct": 0.230769,
+          "n_ref": 52
+        },
+        "gap_through": {
+          "score": 0,
+          "known": true,
+          "count": 5,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 8.9e-05,
+          "position_inr": 145986.0,
+          "mtv20": 1645974700.5
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 1,
+          "known": true,
+          "cluster": 13,
+          "n_open_same": 1
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     },
     {
       "ticker": "ZENTEC",
@@ -5642,7 +8141,57 @@
       "standalone_size_circuit_x_budget": 5.863,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "record",
-      "book_size_fills": null
+      "book_size_fills": null,
+      "shadow_grade": "B",
+      "shadow_p_win": 0.4946,
+      "shadow_grade_score": 9,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 1,
+          "known": true,
+          "ext": 0.099653,
+          "pct": 0.634615,
+          "n_ref": 52
+        },
+        "gap_through": {
+          "score": 0,
+          "known": true,
+          "count": 7,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 0.000269,
+          "position_inr": 120144.4,
+          "mtv20": 446481975.270996
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 0,
+          "known": true,
+          "cluster": 1,
+          "n_open_same": 2
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "backfilled"
     }
   ]
 }
