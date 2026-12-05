@@ -3,26 +3,26 @@
   "status": "SHADOW \u2014 computed beside the live book, never traded, never shown on a card",
   "authority": "diagnostics/research/explore/2026-11-03_giveback_solution_map.md; decided at a review, not here",
   "effective": "2026-11-09",
-  "as_of": "2026-11-27",
+  "as_of": "2026-12-04",
   "forward": {
-    "n_trades": 8,
-    "live_sum_R": 1.1,
-    "shadow_sum_R": 1.1,
+    "n_trades": 12,
+    "live_sum_R": 5.55,
+    "shadow_sum_R": 5.55,
     "shadow_minus_live_R": 0.0
   },
   "reconstructed_before_effective": {
     "n_trades": 55,
-    "live_sum_R": -30.7,
-    "shadow_sum_R": -24.32,
-    "shadow_minus_live_R": 6.37
+    "live_sum_R": -24.16,
+    "shadow_sum_R": -17.53,
+    "shadow_minus_live_R": 6.63
   },
   "paper_book": {
     "live": {
-      "equity": 814257.48,
-      "maxdd_pct": -23.706
+      "equity": 919582.93,
+      "maxdd_pct": -14.527
     },
     "shadow": {
-      "equity": 958324.12,
+      "equity": 1051023.65,
       "maxdd_pct": -10.263
     }
   },
@@ -32,7 +32,7 @@
       "entry_date": "2026-07-06",
       "forward": false,
       "live": {
-        "R": 1.709,
+        "R": 1.384,
         "status": "open"
       },
       "shadow": {
@@ -271,11 +271,11 @@
       "entry_date": "2026-07-27",
       "forward": false,
       "live": {
-        "R": 2.019,
+        "R": 2.378,
         "status": "open"
       },
       "shadow": {
-        "R": 2.019,
+        "R": 2.378,
         "status": "open"
       }
     },
@@ -299,7 +299,7 @@
       "entry_date": "2026-07-27",
       "forward": false,
       "live": {
-        "R": 1.851,
+        "R": 1.595,
         "status": "open"
       },
       "shadow": {
@@ -328,11 +328,11 @@
       "entry_date": "2026-08-10",
       "forward": false,
       "live": {
-        "R": 2.862,
+        "R": 2.856,
         "status": "open"
       },
       "shadow": {
-        "R": 2.862,
+        "R": 2.856,
         "status": "open"
       }
     },
@@ -341,11 +341,11 @@
       "entry_date": "2026-08-10",
       "forward": false,
       "live": {
-        "R": 3.022,
+        "R": 3.307,
         "status": "open"
       },
       "shadow": {
-        "R": 3.022,
+        "R": 3.307,
         "status": "open"
       }
     },
@@ -384,11 +384,11 @@
       "entry_date": "2026-08-17",
       "forward": false,
       "live": {
-        "R": 2.781,
+        "R": 2.905,
         "status": "open"
       },
       "shadow": {
-        "R": 2.781,
+        "R": 2.905,
         "status": "open"
       }
     },
@@ -397,8 +397,9 @@
       "entry_date": "2026-08-17",
       "forward": false,
       "live": {
-        "R": -4.088,
-        "status": "open"
+        "R": -3.766,
+        "status": "closed",
+        "exit_reason": "stop"
       },
       "shadow": {
         "R": -0.39,
@@ -426,11 +427,11 @@
       "entry_date": "2026-08-17",
       "forward": false,
       "live": {
-        "R": 2.35,
+        "R": 2.496,
         "status": "open"
       },
       "shadow": {
-        "R": 2.35,
+        "R": 2.496,
         "status": "open"
       }
     },
@@ -615,11 +616,11 @@
       "entry_date": "2026-09-15",
       "forward": false,
       "live": {
-        "R": 2.24,
+        "R": 3.52,
         "status": "open"
       },
       "shadow": {
-        "R": 2.24,
+        "R": 3.52,
         "status": "open"
       }
     },
@@ -699,11 +700,11 @@
       "entry_date": "2026-09-28",
       "forward": false,
       "live": {
-        "R": 0.52,
+        "R": 1.011,
         "status": "open"
       },
       "shadow": {
-        "R": 0.52,
+        "R": 1.011,
         "status": "open"
       }
     },
@@ -712,11 +713,11 @@
       "entry_date": "2026-10-05",
       "forward": false,
       "live": {
-        "R": 1.523,
+        "R": 1.451,
         "status": "open"
       },
       "shadow": {
-        "R": 1.523,
+        "R": 1.451,
         "status": "open"
       }
     },
@@ -725,11 +726,11 @@
       "entry_date": "2026-10-12",
       "forward": false,
       "live": {
-        "R": 2.19,
+        "R": 2.267,
         "status": "open"
       },
       "shadow": {
-        "R": 2.19,
+        "R": 2.267,
         "status": "open"
       }
     },
@@ -783,11 +784,11 @@
       "entry_date": "2026-10-19",
       "forward": false,
       "live": {
-        "R": -4.804,
+        "R": 0.471,
         "status": "open"
       },
       "shadow": {
-        "R": -4.804,
+        "R": 0.471,
         "status": "open"
       }
     },
@@ -797,7 +798,7 @@
       "forward": false,
       "live": null,
       "shadow": {
-        "R": 1.584,
+        "R": 1.029,
         "status": "open"
       }
     },
@@ -821,11 +822,11 @@
       "entry_date": "2026-11-02",
       "forward": false,
       "live": {
-        "R": 0.673,
+        "R": -0.948,
         "status": "open"
       },
       "shadow": {
-        "R": 0.673,
+        "R": -0.948,
         "status": "open"
       }
     },
@@ -834,11 +835,11 @@
       "entry_date": "2026-11-02",
       "forward": false,
       "live": {
-        "R": 2.102,
+        "R": 2.271,
         "status": "open"
       },
       "shadow": {
-        "R": 2.102,
+        "R": 2.271,
         "status": "open"
       }
     },
@@ -847,11 +848,11 @@
       "entry_date": "2026-11-05",
       "forward": false,
       "live": {
-        "R": -0.405,
+        "R": -0.113,
         "status": "open"
       },
       "shadow": {
-        "R": -0.405,
+        "R": -0.113,
         "status": "open"
       }
     },
@@ -860,11 +861,11 @@
       "entry_date": "2026-11-09",
       "forward": true,
       "live": {
-        "R": 1.423,
+        "R": 1.379,
         "status": "open"
       },
       "shadow": {
-        "R": 1.423,
+        "R": 1.379,
         "status": "open"
       }
     },
@@ -873,11 +874,11 @@
       "entry_date": "2026-11-09",
       "forward": true,
       "live": {
-        "R": 0.457,
+        "R": 1.14,
         "status": "open"
       },
       "shadow": {
-        "R": 0.457,
+        "R": 1.14,
         "status": "open"
       }
     },
@@ -886,11 +887,11 @@
       "entry_date": "2026-11-11",
       "forward": true,
       "live": {
-        "R": 0.25,
+        "R": 0.58,
         "status": "open"
       },
       "shadow": {
-        "R": 0.25,
+        "R": 0.58,
         "status": "open"
       }
     },
@@ -900,7 +901,7 @@
       "forward": true,
       "live": null,
       "shadow": {
-        "R": 0.046,
+        "R": -1.296,
         "status": "open"
       }
     },
@@ -909,11 +910,11 @@
       "entry_date": "2026-11-16",
       "forward": true,
       "live": {
-        "R": 0.313,
+        "R": 1.921,
         "status": "open"
       },
       "shadow": {
-        "R": 0.313,
+        "R": 1.921,
         "status": "open"
       }
     },
@@ -922,11 +923,11 @@
       "entry_date": "2026-11-16",
       "forward": true,
       "live": {
-        "R": 0.483,
+        "R": 0.353,
         "status": "open"
       },
       "shadow": {
-        "R": 0.483,
+        "R": 0.353,
         "status": "open"
       }
     },
@@ -935,12 +936,14 @@
       "entry_date": "2026-11-23",
       "forward": true,
       "live": {
-        "R": -1.837,
-        "status": "open"
+        "R": -1.604,
+        "status": "closed",
+        "exit_reason": "stop"
       },
       "shadow": {
-        "R": -1.837,
-        "status": "open"
+        "R": -1.604,
+        "status": "closed",
+        "exit_reason": "stop"
       }
     },
     {
@@ -948,11 +951,11 @@
       "entry_date": "2026-11-23",
       "forward": true,
       "live": {
-        "R": -0.204,
+        "R": 0.001,
         "status": "open"
       },
       "shadow": {
-        "R": -0.204,
+        "R": 0.001,
         "status": "open"
       }
     },
@@ -961,11 +964,63 @@
       "entry_date": "2026-11-23",
       "forward": true,
       "live": {
-        "R": 0.211,
+        "R": 1.203,
         "status": "open"
       },
       "shadow": {
-        "R": 0.211,
+        "R": 1.203,
+        "status": "open"
+      }
+    },
+    {
+      "ticker": "SOLARINDS",
+      "entry_date": "2026-11-30",
+      "forward": true,
+      "live": {
+        "R": 0.399,
+        "status": "open"
+      },
+      "shadow": {
+        "R": 0.399,
+        "status": "open"
+      }
+    },
+    {
+      "ticker": "TORNTPHARM",
+      "entry_date": "2026-11-30",
+      "forward": true,
+      "live": {
+        "R": -0.089,
+        "status": "open"
+      },
+      "shadow": {
+        "R": -0.089,
+        "status": "open"
+      }
+    },
+    {
+      "ticker": "ZENTEC",
+      "entry_date": "2026-11-30",
+      "forward": true,
+      "live": {
+        "R": 0.967,
+        "status": "open"
+      },
+      "shadow": {
+        "R": 0.967,
+        "status": "open"
+      }
+    },
+    {
+      "ticker": "J&KBANK",
+      "entry_date": "2026-12-01",
+      "forward": true,
+      "live": {
+        "R": -0.7,
+        "status": "open"
+      },
+      "shadow": {
+        "R": -0.7,
         "status": "open"
       }
     }
