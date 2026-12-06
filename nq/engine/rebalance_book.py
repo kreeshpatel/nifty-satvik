@@ -86,6 +86,12 @@ class RebalanceConfig:
     rebalance_band: float = 0.0       # no-trade band as a FRACTION OF TARGET (0 = off; see ENG-01)
     exposure: float = 1.0             # gross exposure multiplier (the vol-target / regime hook)
     cost_mult: float = 1.0            # scales EVERY friction term — see simulate_rebalance_book
+    # How targets are executed between two rebalances (owner 2026-12-04, fault register row 31):
+    #   "persistent" (default; byte-identical to every run before 2026-12-04) — targets stay armed, so the book
+    #       re-trades toward its standing weights on EVERY session an order clears min_trade_pct;
+    #   "once" — the intended monthly book (0001-m): each name in the target (and each holding) is traded ONCE,
+    #       at the first session after the rebalance on which it has a quote; an unquoted name keeps retrying.
+    execution: str = "persistent"
 
 
 @dataclass
@@ -200,6 +206,10 @@ def simulate_rebalance_book(
     # stock did not trade that morning.
     targets: dict[str, float] = {}
     armed = False                                 # True between a rebalance and the next
+    if cfg.execution not in ("persistent", "once"):
+        raise ValueError(f"execution must be 'persistent' or 'once', got {cfg.execution!r}")
+    once = cfg.execution == "once"
+    pending: set = set()                          # execution="once": names still to trade this period
 
     for t in dates:
         day = by_date[t]
@@ -245,6 +255,10 @@ def simulate_rebalance_book(
                     continue                     # no quote today: keep the target, retry tomorrow
                 if pos is not None:
                     pos.absent = 0
+                if once:
+                    if tkr not in pending:
+                        continue                 # already traded this period: no re-trade toward drifted weights
+                    pending.discard(tkr)
                 bar = day.loc[tkr]
                 px, adv = float(bar["open"]), float(bar.get("adv_rupees_20d", 0.0) or 0.0)
                 if not np.isfinite(px) or px <= 0:
@@ -428,6 +442,7 @@ def simulate_rebalance_book(
             targets = {tkr: 0.0 for tkr in book}
             targets.update({tkr: w for tkr in target})
             armed = True
+            pending = set(targets)
 
     # ── END-OF-RUN PnL RECONCILIATION ────────────────────────────────────────────────
     # Every rupee of return must be attributable to a realised trade or an open position. If

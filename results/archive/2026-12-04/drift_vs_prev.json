@@ -1,0 +1,62 @@
+{
+  "prev_snapshot": "2026-11-27",
+  "cur_snapshot": "2026-12-04",
+  "closed_prev": 39,
+  "closed_cur": 41,
+  "closed_delta": 2,
+  "nav_prev": 814257.48,
+  "nav_cur": 919582.93,
+  "nav_delta": 105325.45,
+  "n_restated": 2,
+  "restated": [
+    {
+      "trade": "MANAPPURAM|2026-09-28",
+      "changed": {
+        "entry": [
+          328.0,
+          326.89
+        ],
+        "close_price": [
+          311.0,
+          309.95
+        ]
+      }
+    },
+    {
+      "trade": "NATCOPHARM|2026-07-13",
+      "changed": {
+        "entry": [
+          982.4,
+          980.9
+        ],
+        "close_price": [
+          921.6,
+          920.2
+        ]
+      }
+    }
+  ],
+  "n_vanished": 0,
+  "vanished": [],
+  "n_appeared": 2,
+  "appeared": [
+    "ADANIENSOL|2026-11-23",
+    "APLAPOLLO|2026-08-17"
+  ],
+  "n_vanished_open": 0,
+  "vanished_open": [],
+  "inputs_changed": [
+    "nifty50_csv_sha256",
+    "ohlcv_cache_sha256",
+    "ohlcv_last_bar",
+    "ohlcv_n_names",
+    "ohlcv_n_rows"
+  ],
+  "clean": false,
+  "as_of": "2026-12-04",
+  "prev_as_of": "2026-11-27",
+  "gap_days": 7,
+  "backfilled": false,
+  "logged_utc": "2026-12-05T12:38:26.022830+00:00",
+  "is_baseline": false
+}
