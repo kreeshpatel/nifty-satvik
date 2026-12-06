@@ -92,6 +92,10 @@ class RebalanceConfig:
     #   "once" — the intended monthly book (0001-m): each name in the target (and each holding) is traded ONCE,
     #       at the first session after the rebalance on which it has a quote; an unquoted name keeps retrying.
     execution: str = "persistent"
+    # CIRCUIT-LOCK REALISM (IDEA-33, owner 2026-12-06): None = OFF for this existing engine (0001 stays
+    # byte-identical). A callable lock(tkr, session, delta) -> True skips that trade on that session (a sell
+    # on a lower-locked session, a buy at an upper-locked open); the target stays and retries next session.
+    lock: object = None
 
 
 @dataclass
@@ -292,6 +296,10 @@ def simulate_rebalance_book(
                 # is exactly "an adjustment to a position we are keeping".
                 if (cfg.rebalance_band > 0.0 and held_qty > 0 and tgt_w > 0.0
                         and abs(delta) < cfg.rebalance_band * tgt_qty):
+                    continue
+                if cfg.lock is not None and cfg.lock(tkr, t, delta):
+                    if once:
+                        pending.add(tkr)         # a locked session does not use up this period's trade
                     continue
                 plans.append((tkr, px, adv, delta, exiting))
 

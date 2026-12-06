@@ -106,6 +106,12 @@ prices adjusted for splits and bonuses and **not** adjusted for dividends. Divid
 ex-date. The current swing engine runs on dividend-adjusted vendor prices (`forward/FAULT_REGISTER.md` row 28). It is
 conformed only in an owner-approved PR.
 
+**Circuit-lock realism for any new engine, 0153 included (owner, 2026-12-06).** New engines run with realistic
+lock handling ON: a buy at an upper-locked open is refused (the order stays live), and an exit on a lower-locked
+session is deferred to the first session trading above the lower band (`nq/engine/circuit_lock.py`; evidence
+`diagnostics/research/2026-12_circuit_lock`). Existing engines keep it OFF by default (`lock_exit=None`,
+`RebalanceConfig.lock=None`), so their golden masters are unchanged.
+
 **The live code defines the swing rule (owner, 2026-12-04).** When the written spec and the engine disagree, the
 weekly scan/card code is the rule. [`forward/specs/swing_live.md`](forward/specs/swing_live.md) is written from it,
 with `file:line` for each rule. The research engine is conformed later in an owner-approved PR.
