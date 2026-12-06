@@ -454,6 +454,43 @@ def run_ca_engine_pass(sd: Path, ohlcv: dict, envelope: dict, portfolio: dict, g
         return None
 
 
+def run_ca_confirm_shadow(sd: Path, ohlcv: dict, portfolio: dict, generated_at: str) -> list | None:
+    """Confirm-or-exit corporate-action rule, SHADOW (owner 2026-12-04; nq/data/ca_confirm.py). Writes what the rule
+    WOULD do beside each live hold to results/ca_confirm_shadow.json for the owner's scan-health page. Nothing in the
+    book, the cards or the live hold reads it; the live release stays the www rule. Exchange files (bc, An), the
+    vendor split list and the register are fetched only when a held name has a 15% gap. Never aborts the scan."""
+    path = sd / "ca_confirm_shadow.json"
+    try:
+        import pandas as pd
+        from nq.data import ca_confirm as CC
+        positions = {t: {"entry_date": p.get("entry_date")} for t, p in (portfolio.get("positions") or {}).items()}
+        as_of = pd.Timestamp(generated_at[:10])
+        rows = CC.shadow_positions(ohlcv, positions, {}, as_of)
+        gaps = [r for r in rows if r.get("triggered")]
+        missing: list = []
+        if gaps:
+            first = min(pd.Timestamp(r["date"]) for r in gaps)
+            names = sorted({r["symbol"] for r in gaps})
+            ex, missing = CC.exchange_sources(pd.bdate_range(first - pd.Timedelta(days=135), as_of))
+            reg = CC.register_sources(ROOT / "data")
+            ven = CC.vendor_sources(names)
+            src = {n: ex.get(n, []) + reg.get(n, []) + ven.get(n, []) for n in names}
+            rows = CC.shadow_positions(ohlcv, positions, src, as_of)
+        rec = {"as_of": str(as_of.date()), "mode": "shadow", "rule": "confirm-or-exit v2 (owner 2026-12-06)",
+               "held": len(positions), "gaps": sum(1 for r in rows if r.get("triggered")),
+               "exchange_days_missing": missing, "decisions": rows}
+        path.write_text(json.dumps(rec, indent=1, default=str), encoding="utf-8")
+        print(f"ca confirm-or-exit (shadow): {rec['held']} held, {rec['gaps']} gap(s)", flush=True)
+        return rows
+    except Exception as exc:  # noqa: BLE001 - a shadow pass must never withhold the live book
+        print(f"::warning::ca confirm-or-exit shadow FAILED ({type(exc).__name__}: {exc})", flush=True)
+        try:
+            path.write_text(json.dumps({"mode": "shadow", "error": f"{type(exc).__name__}: {exc}"}), encoding="utf-8")
+        except Exception:  # noqa: BLE001
+            pass
+        return None
+
+
 def live_pretrade_refusal(sd: Path, P: dict, do_download: bool):
     """The live pre-trade refusals (owner-approved live change 2026-12-02; `live_pretrade_refusal` in
     models/bhanushali_weekly/config.json; nq/data/surveillance.py). Tops up results/surveillance_record.json with
@@ -1853,6 +1890,7 @@ def main(argv=None) -> int:
     (sd / "paper_portfolio_weekly.json").write_text(json.dumps(portfolio, indent=2, default=str), encoding="utf-8")
     hist_df.to_csv(sd / "portfolio_history_weekly.csv", index=False)
     run_ca_engine_pass(sd, ohlcv, envelope, portfolio, generated_at)
+    run_ca_confirm_shadow(sd, ohlcv, portfolio, generated_at)
     (sd / "base_swing_forward.json").write_text(
         json.dumps(_base_swing_record(out_base, led_base, args.start, generated_at),
                    indent=2, default=str), encoding="utf-8")

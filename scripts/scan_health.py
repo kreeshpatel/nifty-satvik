@@ -391,6 +391,34 @@ def check_ca_engine(path: Path | None = None) -> CheckResult:
     return CheckResult(name, desc, _worst(fs), True, 1 if fs else 0, fs, note=note)
 
 
+def check_ca_confirm_shadow(path: Path | None = None) -> CheckResult:
+    """The confirm-or-exit corporate-action rule in SHADOW (owner 2026-12-04; nq/data/ca_confirm.py,
+    results/ca_confirm_shadow.json): what it WOULD do beside each live hold. Owner page only. It never changes the
+    book, so its findings are AMBER; the live hold keeps its own RED line (ca-engine)."""
+    name = "ca-confirm-shadow"
+    desc = "confirm-or-exit CA rule (shadow): what it would do on each held gap"
+    p = path or ROOT / "results" / "ca_confirm_shadow.json"
+    if not p.exists():
+        f = Finding(f"{name}:not-run", AMBER, "no results/ca_confirm_shadow.json: the shadow pass did not run")
+        return CheckResult(name, desc, AMBER, True, 1, [f], note="ca confirm-or-exit (shadow): NOT RUN")
+    try:
+        rec = json.loads(p.read_text(encoding="utf-8"))
+    except Exception as exc:                          # noqa: BLE001
+        f = Finding(f"check-crashed:{name}", AMBER, f"could not read {p.name}: {exc}")
+        return CheckResult(name, desc, AMBER, False, None, [f], note="ca confirm-or-exit (shadow): unreadable")
+    fs: list[Finding] = []
+    if rec.get("error"):
+        fs.append(Finding(f"{name}:error", AMBER, f"confirm-or-exit shadow: {rec['error']}"))
+    for d in rec.get("decisions") or []:
+        if d.get("triggered") or d.get("amber_ca_expected"):
+            fs.append(Finding(f"{name}:{d.get('action')}:{d.get('symbol')}|{d.get('date')}", AMBER,
+                              f"{d.get('symbol')} {d.get('date')}: shadow would {d.get('action')} - {d.get('reason')}"))
+    note = (f"ca confirm-or-exit (shadow): {rec.get('held', 0)} held, {rec.get('gaps', 0)} gap(s)"
+            + (f", exchange days missing {len(rec['exchange_days_missing'])}" if rec.get("exchange_days_missing") else ""))
+    print(note)
+    return CheckResult(name, desc, _worst(fs), True, 1 if fs else 0, fs, note=note)
+
+
 SURV_STALE_SESSIONS = 2
 
 
@@ -442,6 +470,7 @@ CHECKS: list[tuple[str, Callable[[], CheckResult]]] = [
     ("data-quarantine", check_data_quarantine),
     ("degenerate-stop", check_degenerate_stops),
     ("ca-engine", check_ca_engine),
+    ("ca-confirm-shadow", check_ca_confirm_shadow),
     ("stop-record", check_stop_record),
     ("calendar-coverage", check_calendar),
     ("benchmark-tri", check_benchmark_tri),

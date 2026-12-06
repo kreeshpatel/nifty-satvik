@@ -262,3 +262,40 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
 - 2026-12-04 · PR · #272 lists every changed result old -> new (guard zeroes the exchange-only PROVISIONAL path:
   1,849 -> 0); merge on owner go-ahead after green CI.
 - 2026-12-04 · OPEN · G: Saturday 2026-12-05 checklist not run yet (the scan has not happened).
+- 2026-12-04 · MERGE · #273 (583f7e8) and #274 (7ac6e35) after green CI, owner decision 1.
+- 2026-12-04 · DECIDE · Owner decisions of 2026-12-04 recorded in `forward/drafts/2027-01/decisions.md` (#276):
+  - the CA hold keeps the www rule;
+  - 0001-m starts with the first January 2027 session;
+  - swing conformance is deferred (RP-21).
+- 2026-12-04 · PR · #275: the exporter `grade` column is renamed to `first_day_fill` (809 True / 162 False). No study
+  changes.
+- 2026-12-04 · PR · #276: `RebalanceConfig.execution="once"`.
+  - The record `xsec_momentum_0001m` starts from the 2026-12-31 close.
+  - The as-coded record is frozen as history.
+  - Check: once 21.64% / 1.127, persistent 21.73% / 1.130 (anchor).
+- 2026-12-04 · PR · #277 (B, circuit-lock):
+  - 0 locked stop exits in the live record and the capped book;
+  - uncapped −1.48R;
+  - 0001 21.73% → 21.49%.
+- 2026-12-04 · PR · #278 (C, pre-trade grade shadow): the grade is flat, UNDERPOWERED (2024H1 Brier 0.2494 vs base
+  rate 0.2518); 51 calls backfilled.
+- 2026-12-04 · PR · A (feat/ca-confirm-or-exit): the confirm-or-exit rule in shadow FAILS 0-crashes-held, with 39
+  (11 in the Nifty 500), all on announcement-only confirmations. Compare www 1,004, #274 original 1,703, #274 revised
+  176. Not merged; no live switch.
+- 2026-12-04 · OPEN · D: the Saturday 2026-12-05 checklist has not run yet (the scan has not happened as of 01:40 IST).
+- 2026-12-06 · MERGE · #275 (0e099b7), #276 (9978890), #277 (ffce21b, circuit-lock OFF by default for existing
+  engines; ON for any new engine, CLAUDE.md), #278 (0bc5765, grade as infrastructure, shown on no page). #277 and #278
+  merged with CI red only on the two tests already failing on main since the 12-05 scan.
+- 2026-12-06 · CHECK · Saturday 2026-12-05 checklist run. Refusals 0; tranches, stop record and core book GREEN; TRI
+  to 2026-12-04 (niftyindices_backpage); CA shadow RED VENDOR_ERROR on TECHM; APLAPOLLO exit booked at the 11-30 open
+  but the live card held it to the 12-07 open; scorecard flipped to "KILL (pre-committed)" at 41 closed trades,
+  22 weeks in (owner item: the 26-week rule); issue #263 still open.
+- 2026-12-06 · FAULT · Register row 33: the TECHM fill was restated to 872.78 against a stop of 1,611, so
+  `test_no_fill_at_or_below_stop` fails on main; with the stale J&KBANK snapshot in `test_buy_band_display`, main CI
+  is red. Not fixed: a record-writer fix is a live change.
+- 2026-12-06 · MEASURE · A v2 (#279): confirm-or-exit with ex-date-and-ratio confirmation holds 0 crashes (v1 39,
+  www 1,004), 189.4 unnecessary exits/yr (own book 2.41), 124 real CAs to normal stops. Blind replica within 4% on
+  every metric; it found that 0 is guaranteed by construction under the v1 truth set, and that the ATR tolerance is
+  wide (median 10.4%). Merged as SHADOW; the live hold stays www.
+- 2026-12-06 · PR · B: the 0153 L1 harness, LOCKED, #282, not merged. 17 gaps in 0153's L1 text; synthetic signal
+  found, null rejected; readiness counts only.
