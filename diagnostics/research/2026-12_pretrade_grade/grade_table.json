@@ -1,0 +1,29 @@
+{
+ "base_rate": 0.49085365853658536,
+ "n": 656,
+ "grades": {
+  "A": {
+   "n": 143,
+   "wins": 73,
+   "p": 0.5102186711522287
+  },
+  "B": {
+   "n": 281,
+   "wins": 139,
+   "p": 0.49463500818753764
+  },
+  "C": {
+   "n": 192,
+   "wins": 91,
+   "p": 0.47413251194367617
+  },
+  "D": {
+   "n": 40,
+   "wins": 19,
+   "p": 0.47575493612078973
+  }
+ },
+ "fit_window": "entry 2017-01-01..2023-12-31",
+ "formula": "p_g = (wins_g + 2 b) / (n_g + 2)",
+ "source": "pipelines/diagnostics/pretrade_grade_2026_12.py report; METHOD.md section 4"
+}

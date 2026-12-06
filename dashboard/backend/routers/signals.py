@@ -601,9 +601,15 @@ def get_issued_calls(
     book_visible = bool(user.is_admin) or is_public(current_trades(fetch_github_jsonl(TRADES)))
     if not book_visible:
         rows = [{k: v for k, v in r.items() if not k.startswith("book_10l")} for r in rows if isinstance(r, dict)]
+    # SHADOW pre-trade grade (IDEA-27: shadow_grade*, shadow_p_win*) is computed silently and shown to NOBODY, the
+    # owner included (owner 2026-12-06: uninformative in backtest, Brier 0.2494 vs base 0.2518). It stays in the
+    # committed record as a free forward check.
+    rows = [{k: v for k, v in r.items() if not k.startswith(("shadow_grade", "shadow_p_win"))}
+            for r in rows if isinstance(r, dict)]
     # SHADOW sizing (SYS-04 Build 1, owner 2026-12-03) is owner-only, whether or not the book is public.
     if not user.is_admin:
-        rows = [{k: v for k, v in r.items() if not k.startswith(("standalone_size_", "book_size_"))} for r in rows if isinstance(r, dict)]
+        rows = [{k: v for k, v in r.items() if not k.startswith(("standalone_size_", "book_size_"))}
+                for r in rows if isinstance(r, dict)]
     return {"as_of": rec.get("as_of"), "book": rec.get("book"), "summary": rec.get("summary") or {},
             "definitions": rec.get("definitions") or {}, "rows": rows, "book_10l_visible": book_visible,
             "risk_summary": rec.get("risk_summary") or {}, "breakdowns": rec.get("breakdowns") or {},
