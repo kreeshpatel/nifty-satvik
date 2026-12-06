@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-27",
+  "as_of": "2026-12-04",
   "rules": "skills/strategy-lifecycle/SKILL.md",
   "benchmark": "Nifty Midcap150 Momentum 50 TRI",
   "strategies": [
@@ -9,18 +9,18 @@
       "stage": "PILOT",
       "stage_from": "2026-11-14",
       "bands_file": "live_swing_bands_2026-11-13.json",
-      "weeks": 22,
+      "weeks": 23,
       "record_from": "2026-07-10",
-      "record_to": "2026-11-27",
-      "cum_return_pct": -18.57,
+      "record_to": "2026-12-04",
+      "cum_return_pct": -8.04,
       "drawdown_depth_pct": 21.9,
-      "weeks_in_stage": 2,
+      "weeks_in_stage": 3,
       "benchmark": {
         "name": "Nifty Midcap150 Momentum 50 TRI",
-        "return_pct": 0.42,
-        "strategy_same_dates_pct": -20.88,
+        "return_pct": 1.95,
+        "strategy_same_dates_pct": -10.65,
         "from": "2026-07-10",
-        "to": "2026-11-27",
+        "to": "2026-12-04",
         "trails_benchmark_52w": null
       },
       "horizon_weeks": 26,
@@ -33,15 +33,13 @@
       },
       "band_drawdown_p95_pct": 33.51,
       "drawdown_breaker_pct": 50.14,
-      "percentile": "below 5th",
-      "status": "RED",
+      "percentile": "5th-25th",
+      "status": "AMBER",
       "reasons": [
-        "return -18.6% is below the 5th percentile -15.9%"
+        "return -8.0% is between the 5th (-15.9%) and 25th (0.3%) percentile"
       ],
       "provisional": true,
-      "triggers": [
-        "RED, provisional (week 22 of 26): no verdict; check for a data or execution fault only"
-      ]
+      "triggers": []
     },
     {
       "strategy": "xsec_momentum_0001",
@@ -49,18 +47,18 @@
       "stage": "PAPER",
       "stage_from": "2026-11-13",
       "bands_file": "xsec_momentum_0001_bands_2026-11-13.json",
-      "weeks": 2,
+      "weeks": 3,
       "record_from": "2026-11-13",
-      "record_to": "2026-11-27",
-      "cum_return_pct": 0.0,
+      "record_to": "2026-12-04",
+      "cum_return_pct": 0.11,
       "drawdown_depth_pct": 0.0,
-      "weeks_in_stage": 2,
+      "weeks_in_stage": 3,
       "benchmark": {
         "name": "Nifty Midcap150 Momentum 50 TRI",
-        "return_pct": -1.36,
-        "strategy_same_dates_pct": 0.0,
+        "return_pct": 0.14,
+        "strategy_same_dates_pct": 0.11,
         "from": "2026-11-13",
-        "to": "2026-11-27",
+        "to": "2026-12-04",
         "trails_benchmark_52w": null
       },
       "horizon_weeks": 13,
@@ -85,18 +83,18 @@
       "stage": "PAPER",
       "stage_from": "2026-11-13",
       "bands_file": "blend_70_30_vt15_bands_2026-11-13.json",
-      "weeks": 2,
+      "weeks": 3,
       "record_from": "2026-11-13",
-      "record_to": "2026-11-27",
-      "cum_return_pct": -2.26,
+      "record_to": "2026-12-04",
+      "cum_return_pct": -1.84,
       "drawdown_depth_pct": 2.26,
-      "weeks_in_stage": 2,
+      "weeks_in_stage": 3,
       "benchmark": {
         "name": "Nifty Midcap150 Momentum 50 TRI",
-        "return_pct": -1.36,
-        "strategy_same_dates_pct": -2.26,
+        "return_pct": 0.14,
+        "strategy_same_dates_pct": -1.84,
         "from": "2026-11-13",
-        "to": "2026-11-27",
+        "to": "2026-12-04",
         "trails_benchmark_52w": null
       },
       "horizon_weeks": 13,
@@ -112,7 +110,7 @@
       "percentile": "5th-25th",
       "status": "AMBER",
       "reasons": [
-        "return -2.3% is between the 5th (-9.4%) and 25th (-1.2%) percentile"
+        "return -1.8% is between the 5th (-9.4%) and 25th (-1.2%) percentile"
       ],
       "provisional": true,
       "triggers": []
@@ -123,18 +121,18 @@
       "stage": "PAPER",
       "stage_from": "2026-08-12",
       "bands_file": "long_horizon_bands_2026-11-13.json",
-      "weeks": 15,
+      "weeks": 16,
       "record_from": "2026-08-14",
-      "record_to": "2026-11-27",
-      "cum_return_pct": 2.23,
+      "record_to": "2026-12-04",
+      "cum_return_pct": 3.42,
       "drawdown_depth_pct": 11.52,
-      "weeks_in_stage": 15,
+      "weeks_in_stage": 16,
       "benchmark": {
         "name": "Nifty Midcap150 Momentum 50 TRI",
-        "return_pct": -1.41,
-        "strategy_same_dates_pct": 1.38,
+        "return_pct": 0.08,
+        "strategy_same_dates_pct": 2.57,
         "from": "2026-08-14",
-        "to": "2026-11-27",
+        "to": "2026-12-04",
         "trails_benchmark_52w": null
       },
       "horizon_weeks": 13,

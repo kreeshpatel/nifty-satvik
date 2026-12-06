@@ -10,7 +10,8 @@ P(win) table is frozen in diagnostics/research/2026-12_pretrade_grade/grade_tabl
 Inputs, each read as known at the call's issued_date (the signal Friday), and each optional (a missing input makes
 its factor "unknown" = 1, listed in shadow_grade_missing, never an error):
   * daily OHLCV (the scan's own cache): F1 ext, F2 gap-through, F3 liquidity, F5 lower-circuit locks;
-  * NSE PR zips' Bm*.txt under <root>/.cache/bhavcopy/raw (local only; not in the Actions checkout): F4 event;
+  * NSE PR zips' Bm*.txt under <root>/.cache/bhavcopy/raw: F4 event. The live scan fetches missing zips from the
+    exchange archive host (#266 feed, reachable from Actions; owner 2026-12-06); research and the backfill read the cache;
   * results/surveillance_record.json lists (from 2026-12-02), else <root>/data/asm_events.parquet: F5 surveillance;
   * <root>/data/peer_clusters.parquet, else the committed 2026-06-29 snapshot: F6 cluster;
   * the committed Momentum 50 list [assumed current constituents]: F7.
@@ -61,11 +62,40 @@ def parse_bm(text: str, file_date) -> list[dict]:
     return out
 
 
-def load_bm(start, end, raw_dir: Path | None = None) -> tuple[dict[str, list[dict]], set]:
-    """({symbol: [intimations]}, {file dates read}) from pr_YYYYMMDD.zip dated in [start, end]."""
+def fetch_pr_zips(days, raw: Path) -> int:
+    """Fetch missing pr_YYYYMMDD.zip files from the exchange ARCHIVE host into raw, the host GitHub Actions reaches
+    (#266, scripts/eod_risk_scan.py). Polite and cached by nq.data.bhavcopy. Fail-open: a day that cannot be fetched
+    is skipped, and F4 then reads it as not covered (score 1, unknown). Returns the number fetched."""
+    from nq.data import bhavcopy as BC
+    raw.mkdir(parents=True, exist_ok=True)
+    pol, got = BC._Polite(), 0
+    for ts in days:
+        name = f"pr_{ts:%Y%m%d}.zip"
+        if (raw / name).exists():
+            continue
+        try:
+            code, body = BC._cached(pol, f"{BC.HOST}/archives/equities/bhavcopy/pr/PR{ts:%d%m%y}.zip", name)
+        except Exception:  # noqa: BLE001 - blocked/offline: the day stays uncovered
+            continue
+        if code == 200 and body[:2] == b"PK":
+            if not (raw / name).exists():
+                (raw / name).write_bytes(body)
+            got += 1
+    return got
+
+
+def load_bm(start, end, raw_dir: Path | None = None, fetch=None) -> tuple[dict[str, list[dict]], set]:
+    """({symbol: [intimations]}, {file dates read}) from pr_YYYYMMDD.zip dated in [start, end].
+    fetch: optional callable(days, raw_dir) that downloads missing zips first (the live scan passes fetch_pr_zips;
+    research and the backfill read the local cache only)."""
     raw = Path(raw_dir or DATA_ROOT / ".cache" / "bhavcopy" / "raw")
     by: dict[str, list[dict]] = {}
     days: set = set()
+    if fetch is not None:
+        try:
+            fetch(list(pd.bdate_range(pd.Timestamp(start), pd.Timestamp(end))), raw)
+        except Exception:  # noqa: BLE001 - fail-open
+            pass
     if not raw.is_dir():
         return by, days
     lo, hi = pd.Timestamp(start).strftime("%Y%m%d"), pd.Timestamp(end).strftime("%Y%m%d")
@@ -198,7 +228,8 @@ def apply_shadow_grade(rows: list[dict], ohlcv: dict | None, prior: list[dict] |
                 r[k] = src.get(k)
     dates = [str(r["issued_date"])[:10] for r in need if r.get("issued_date")]
     if dates and ohlcv:
-        inp = inputs if inputs is not None else load_inputs(min(dates), max(dates))
+        inp = inputs if inputs is not None else load_inputs(min(dates), max(dates),
+                                                         fetch=fetch_pr_zips if source == "live" else None)
         for r in need:
             d, t = r.get("issued_date"), r.get("ticker")
             if not d or not t or ohlcv.get(t) is None:
@@ -218,8 +249,9 @@ def apply_shadow_grade(rows: list[dict], ohlcv: dict | None, prior: list[dict] |
     return report
 
 
-def load_inputs(start: str, end: str) -> dict:
-    """Every non-price input, each fail-soft."""
+def load_inputs(start: str, end: str, fetch=None) -> dict:
+    """Every non-price input, each fail-soft. fetch: passed to load_bm (the live scan fetches missing PR zips from
+    the archive host, owner 2026-12-06: F4 from the #266 bm feed)."""
     def _try(f, default):
         try:
             return f()
@@ -227,7 +259,7 @@ def load_inputs(start: str, end: str) -> dict:
             print(f"::warning::shadow grade: input unavailable ({type(exc).__name__}: {exc})", flush=True)
             return default
     from nq.data.surveillance import load_record
-    bm, days = _try(lambda: load_bm(pd.Timestamp(start) - pd.Timedelta(days=PG.EVENT_LOOKBACK_DAYS), end), ({}, set()))
+    bm, days = _try(lambda: load_bm(pd.Timestamp(start) - pd.Timedelta(days=PG.EVENT_LOOKBACK_DAYS), end, fetch=fetch), ({}, set()))
     return {"bm": bm, "bm_days": days, "record": _try(load_record, None), "asm": _try(load_asm, None),
             "clusters": _try(load_clusters, Clusters(None)), "constituents": _try(load_constituents, None),
             "table": _try(load_table, None)}

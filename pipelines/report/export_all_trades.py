@@ -28,7 +28,7 @@ from run_bhanushali_path1 import corrected_universe
 from export_tv_review2 import find_splits, weekly_meta
 
 OUT = ROOT / "research" / "substrate" / "tv_review"; OUT.mkdir(parents=True, exist_ok=True)
-COLS = ["tv_symbol", "grade", "signal_week", "sig_ctl_pct", "sig_body_frac", "sig_range_pct",
+COLS = ["tv_symbol", "first_day_fill", "signal_week", "sig_ctl_pct", "sig_body_frac", "sig_range_pct",
         "entry_date", "entry", "stop", "risk_pct", "ext_vs_sma", "crs_rank",
         "exit_date", "exit_px", "pct_move", "R", "mfe_pct", "mfe_R", "mae_pct", "reason",
         "weeks_held", "split_flag"]
@@ -68,7 +68,10 @@ def main():
     a_dates = set()
     for tk, i in a_set:
         a_dates.add((tk, pd.Timestamp(P[tk]["dates"][i]).normalize()))
-    t["grade"] = ["A" if (r.ticker, r.entry_date.normalize()) in a_dates else "B" for r in t.itertuples()]
+    # first_day_fill: True when the entry filled on the first session of the signal's buy window (the (ticker, entry
+    # session) pair is in R94.grade_a_entries). It was exported as `grade` "A"/"B" until 2026-12-04, which read as the
+    # scan's Grade-A label; it is not one (diagnostics/research/2026-12_grade_column, owner decision 5, 2026-12-04).
+    t["first_day_fill"] = [(r.ticker, r.entry_date.normalize()) in a_dates for r in t.itertuples()]
 
     t["tv_symbol"] = "NSE:" + t.ticker
     t["risk_pct"] = (t.entry - t.stop) / t.entry * 100

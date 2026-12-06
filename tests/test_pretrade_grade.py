@@ -217,3 +217,20 @@ def test_build_record_grades_only_after_every_live_field_is_set(monkeypatch):
     strip = (lambda rec: json.dumps({**rec, "rows": [PG.strip_owner_only(r) for r in rec["rows"]]}, sort_keys=True,
                                     default=str))
     assert strip(a) == strip(b)
+
+
+def test_live_inputs_fetch_missing_pr_zips_from_the_archive_feed(tmp_path):
+    # owner 2026-12-06: F4 reads the archives bm feed (#266) on the live scan; research/backfill read the cache only
+    seen = []
+    PGL.load_bm("2026-12-01", "2026-12-04", raw_dir=tmp_path, fetch=lambda days, raw: seen.extend(days))
+    assert [d.strftime("%Y-%m-%d") for d in seen] == ["2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04"]
+    PGL.load_bm("2026-12-01", "2026-12-04", raw_dir=tmp_path,
+                fetch=lambda days, raw: (_ for _ in ()).throw(OSError("blocked")))   # fail-open
+    src = (ROOT / "scripts" / "pretrade_grade.py").read_text(encoding="utf-8")
+    assert 'fetch=fetch_pr_zips if source == "live" else None' in src
+
+
+def test_grade_hidden_from_everyone_on_the_api():
+    src = (ROOT / "dashboard" / "backend" / "routers" / "signals.py").read_text(encoding="utf-8")
+    i = src.index('if not k.startswith(("shadow_grade", "shadow_p_win"))')
+    assert "if not user.is_admin" not in src[src.rfind("\n", 0, i - 200):i]

@@ -61,3 +61,10 @@ E1 rerun shows the comparison used every engine row (`forward/FAULT_REGISTER.md`
    and every row is in `a_set`, so it is the A-only export.
 3. **Weekday vs window start.** A Tuesday window after a Monday holiday counts as the first session. The test uses
    the window's own start date, not the weekday.
+
+## Rename (owner decision 5, 2026-12-04)
+
+The exporter now writes this column as `first_day_fill` (True where it wrote "A", False where it wrote "B"). The
+committed `all_trades_uncapped.csv` was mapped in place: 809 True, 162 False, and no other value changed
+(`tests/test_first_day_fill_column.py`). The audit script above reads either name, so `rows.csv` reproduces. No study
+was rerun or changed.

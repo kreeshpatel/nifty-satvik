@@ -1,4 +1,5 @@
-"""Pre-trade grade (IDEA-27, Build track item 5). SHADOW ONLY: owner-only display, nothing live reads it.
+"""Pre-trade grade (IDEA-27, Build track item 5). SHADOW ONLY, displayed nowhere, and nothing live reads it.
+UNINFORMATIVE IN BACKTEST (Brier 0.2494 vs base 0.2518); computed silently as a forward check (owner 2026-12-06).
 
 Spec: diagnostics/research/2026-12_pretrade_grade/METHOD.md (committed before any outcome was read). Seven factors,
 each scored 0/1/2 (2 = the favourable, lower-risk side; 1 also means "unknown"), equal weights, summed 0-14 and

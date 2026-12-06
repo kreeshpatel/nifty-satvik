@@ -1,5 +1,12 @@
 # Pre-trade grade in SHADOW (IDEA-27, Build track item 5): report
 
+> **Uninformative in backtest (Brier 0.2494 vs base 0.2518).** Owner decision 2026-12-06: merged as infrastructure.
+> `shadow_grade` and `shadow_p_win` are computed silently each scan, as a free forward check, and are shown on no
+> page, the owner's included. Factor 4 (results date) is sourced from the archives bm feed (#266) on the live scan.
+> Factor 7 is unchanged: the factors were pre-stated, and nothing is edited after seeing results.
+> The 2026-12-06 re-backfill covers all 53 calls. It used the live cache to 2026-11-27, so the two 2026-12-04 calls
+> were graded on bars one week old.
+
 **Class: ENGINE (shadow) with a MEASUREMENT report.** Owner-only display. Nothing the live scan does is skipped,
 resized or reordered. No trial counter moves, no screen row, no sealed read. **Standing counts: screens 25 · sealed
 opens 4 · n_trials 3.**

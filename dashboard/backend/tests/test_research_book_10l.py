@@ -112,15 +112,14 @@ def test_issued_calls_shadow_sizing_is_owner_only(client: TestClient, make_user:
     assert a["rows"][0]["standalone_size_inr"] == 99000.0 and a["rows"][0]["book_size_fills"][0]["binding_cap"] == "heat"
 
 
-def test_issued_calls_shadow_grade_is_owner_only(client: TestClient, make_user: Any, auth_cookies: Any) -> None:
-    """IDEA-27 shadow pre-trade grade: members never see shadow_grade* / shadow_p_win*; the owner does."""
+def test_issued_calls_shadow_grade_is_shown_to_nobody(client: TestClient, make_user: Any, auth_cookies: Any) -> None:
+    """IDEA-27 shadow pre-trade grade: computed silently, shown to nobody, the owner included (owner 2026-12-06)."""
     member, admin = make_user(name="M4", is_admin=False), make_user(name="O4", is_admin=True)
     m = client.get("/api/signals/issued-calls", cookies=auth_cookies(member)).json()
     assert m["rows"] and not any(k.startswith(("shadow_grade", "shadow_p_win")) for r in m["rows"] for k in r)
     assert m["rows"][0]["ticker"] == "A"                                     # the rest of the row is untouched
     a = client.get("/api/signals/issued-calls", cookies=auth_cookies(admin)).json()
-    assert a["rows"][0]["shadow_grade"] == "B" and a["rows"][0]["shadow_p_win"] == 0.4946
-    assert a["rows"][0]["shadow_grade_source"] == "backfilled"
+    assert a["rows"] and not any(k.startswith(("shadow_grade", "shadow_p_win")) for r in a["rows"] for k in r)
 
 
 def test_realised_tax_splits_short_and_long_term_and_sets_off_in_order() -> None:

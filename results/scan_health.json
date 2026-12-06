@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-28T12:36:54Z",
-  "scan_as_of": "2026-11-27",
-  "status": "GREEN",
+  "generated_at": "2026-12-05T12:39:50Z",
+  "scan_as_of": "2026-12-04",
+  "status": "RED",
   "counts": {
-    "red": 0,
-    "amber": 0,
-    "checks_green": 6,
-    "checks_total": 6
+    "red": 1,
+    "amber": 1,
+    "checks_green": 9,
+    "checks_total": 11
   },
   "checks": [
     {
@@ -16,7 +16,7 @@
       "status": "GREEN",
       "ok": true,
       "exit_code": 0,
-      "duration_s": 0.75,
+      "duration_s": 1.08,
       "note": "",
       "findings": []
     },
@@ -26,7 +26,7 @@
       "status": "GREEN",
       "ok": true,
       "exit_code": 0,
-      "duration_s": 0.23,
+      "duration_s": 0.31,
       "note": "",
       "findings": []
     },
@@ -36,7 +36,7 @@
       "status": "GREEN",
       "ok": true,
       "exit_code": 0,
-      "duration_s": 0.03,
+      "duration_s": 0.04,
       "note": "",
       "findings": []
     },
@@ -61,18 +61,91 @@
       "findings": []
     },
     {
-      "name": "calendar-coverage",
-      "description": "NSE holiday calendar has runway",
+      "name": "ca-engine",
+      "description": "corporate actions recognised and resolved",
+      "status": "RED",
+      "ok": true,
+      "exit_code": 1,
+      "duration_s": 0.0,
+      "note": "corporate actions (shadow): 1 would be auto-applied, 0 would be provisional, 0 held (owner), 1 vendor errors would be quarantined, 2 dividends, 0 announced and pending, 3 genuine moves released | sources: bhavcopy ok, nse_announcements ok, 234 rows, exchange_bc_file ok, 17/19 PR zips, 104 EQ rows",
+      "findings": [
+        {
+          "key": "ca-engine:vendor_error:TECHM|2026-11-20",
+          "severity": "RED",
+          "message": "TECHM 2026-11-20: VENDOR_ERROR (shadow) on a HELD name - vendor close disagrees with the exchange by -50.0% with no bonus or split announced for this date; 5 session(s) 2026-11-20..2026-11-27"
+        }
+      ]
+    },
+    {
+      "name": "stop-record",
+      "description": "every new forward trade carries the engine's recorded stop",
       "status": "GREEN",
       "ok": true,
       "exit_code": 0,
-      "duration_s": 0.31,
+      "duration_s": 0.02,
+      "note": "stop record: 0 forward trade(s) without a recorded engine stop",
+      "findings": []
+    },
+    {
+      "name": "calendar-coverage",
+      "description": "NSE holiday calendar has runway",
+      "status": "AMBER",
+      "ok": true,
+      "exit_code": 1,
+      "duration_s": 0.41,
       "note": "",
+      "findings": [
+        {
+          "key": "calendar-coverage:expiring",
+          "severity": "AMBER",
+          "message": "NSE holiday calendar ends 2026-12-31 (26 days). Run `python scripts/build_nse_holidays.py --emit` once the next year is published and update config.py; until then holiday-shortened weeks cannot be detected."
+        }
+      ]
+    },
+    {
+      "name": "benchmark-tri",
+      "description": "Nifty Midcap 150 TRI no more than 5 sessions stale",
+      "status": "GREEN",
+      "ok": true,
+      "exit_code": 0,
+      "duration_s": 0.0,
+      "note": "benchmark TRI: last row 2026-12-04, 0 session(s) old",
+      "findings": []
+    },
+    {
+      "name": "call-tranches",
+      "description": "the call record's tranches were written this scan",
+      "status": "GREEN",
+      "ok": true,
+      "exit_code": 0,
+      "duration_s": 0.0,
+      "note": "call tranches: as of 2026-12-04",
+      "findings": []
+    },
+    {
+      "name": "surveillance-feed",
+      "description": "GSM/ASM and band lists no more than 2 sessions old; no refusal check failed open",
+      "status": "GREEN",
+      "ok": true,
+      "exit_code": 0,
+      "duration_s": 0.0,
+      "note": "surveillance feed: GSM/ASM lists 2026-12-05 (0 session(s) old); band lists 2026-12-04 (0 session(s) old); failed open 0",
       "findings": []
     }
   ],
   "issues": {
     "enabled": true,
-    "actions": []
+    "actions": [
+      {
+        "action": "create",
+        "key": "ca-engine:vendor_error:TECHM|2026-11-20",
+        "ok": true
+      },
+      {
+        "action": "create",
+        "key": "calendar-coverage:expiring",
+        "ok": true
+      }
+    ]
   }
 }
