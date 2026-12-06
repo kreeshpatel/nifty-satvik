@@ -1,0 +1,30 @@
+{
+ "anchor": {
+  "rows_in_window": 558,
+  "sum_R": -266.57,
+  "open_at_export_eos": 1
+ },
+ "counts": {
+  "stop_exits": 249,
+  "stop_exits_on_l_full": 0,
+  "stop_exits_on_l_open": 1,
+  "all_exits_on_l_full": 0,
+  "all_exits_on_l_open": 1,
+  "exit_reasons_on_l_full": {},
+  "entries": 558,
+  "entries_on_u_full": 0,
+  "entries_on_u_open": 1
+ },
+ "analytic_dR_l_full": {
+  "n": 0,
+  "sum_dR": 0.0
+ },
+ "analytic_dR_l_full_strict": {
+  "n": 0,
+  "sum_dR": 0.0
+ },
+ "analytic_dR_l_open": {
+  "n": 1,
+  "sum_dR": 1.313
+ }
+}

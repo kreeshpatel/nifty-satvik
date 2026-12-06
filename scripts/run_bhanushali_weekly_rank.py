@@ -652,7 +652,7 @@ def backtest(P, mem, *, cost_off: bool = False, ledger: list | None = None,
              log_fills: bool = False,
              min_rr_at_fill: float | None = None, whole_shares: bool = False,
              quarantine: dict | None = None, pretrade_refusal=None,
-             no_fill_at_or_below_stop: bool = False, stop_rule: str = "engine"):
+             no_fill_at_or_below_stop: bool = False, stop_rule: str = "engine", lock_exit=None):
     """W89's weekly engine with ONE change: fillable candidates are attempted strongest-CRS-first.
     start/return_state mirror W89's live kwargs (defaults preserve the 0094 run of record).
 
@@ -873,6 +873,13 @@ def backtest(P, mem, *, cost_off: bool = False, ledger: list | None = None,
                         _emit(t, p, "add", date=d, price=_apx, fraction=_ash, reason="add_at_r")
             if p["pending"] is not None:
                 act, rs = p["pending"]
+                # CIRCUIT-LOCK REALISM (IDEA-33, owner 2026-12-06): OFF (None) for this existing engine, so
+                # the golden master is byte-identical. lock_exit(t, d, act, rs) -> True defers a queued exit
+                # off a lower-locked session to the first session that trades above the band
+                # (nq/engine/circuit_lock.py; diagnostics/research/2026-12_circuit_lock). Entries use the
+                # existing pretrade_refusal hook (circuit_lock.EntryRefusal refuses an upper-locked open).
+                if lock_exit is not None and lock_exit(t, d, act, rs):
+                    continue
                 px = s["o"][i]
                 if act == "half":
                     half = _wsh(p["sh0"] * 0.5); hp = half * px

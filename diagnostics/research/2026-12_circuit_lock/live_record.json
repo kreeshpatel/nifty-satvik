@@ -1,0 +1,32 @@
+{
+ "issued_calls_as_of": "2026-11-27",
+ "issued_rows": 51,
+ "paper_10l_rows": 11,
+ "issued_calls": {
+  "fills": 39,
+  "exits": 22,
+  "entries_on_u_full": 0,
+  "entries_on_u_open": 0,
+  "exits_on_l_full": 0,
+  "exits_on_l_open": 0,
+  "stop_exits": 20,
+  "not_filled_rows": 12,
+  "not_filled_reasons": {
+   "outside_band": 3,
+   "guard_refused": 3,
+   "unknown": 1,
+   "no_chase_breached": 1
+  },
+  "unfilled_window_sessions_locked_up": 0
+ },
+ "paper_10l": {
+  "fills": 11,
+  "exits": 6,
+  "entries_on_u_full": 0,
+  "entries_on_u_open": 0,
+  "exits_on_l_full": 0,
+  "exits_on_l_open": 0,
+  "stop_exits": 5
+ },
+ "examples": []
+}

@@ -1,0 +1,174 @@
+{
+ "rows_with_any_flag": 129131,
+ "by_source": {
+  "bhavcopy": {
+   "l_full": 18331,
+   "u_full": 20676,
+   "l_open": 40782,
+   "u_open": 72448
+  },
+  "pr_zip": {
+   "l_full": 1960,
+   "u_full": 2140,
+   "l_open": 6437,
+   "u_open": 9464
+  }
+ },
+ "validation_vs_nse_band_hitters": {
+  "window": [
+   "2019-01-01",
+   "2026-12-01"
+  ],
+  "l_full_by_series": {
+   "EQ": {
+    "flags": 3295,
+    "share_on_list": 0.9666
+   },
+   "BE": {
+    "flags": 13981,
+    "share_on_list": 0.4241
+   },
+   "BZ": {
+    "flags": 1043,
+    "share_on_list": 0.7287
+   }
+  },
+  "l_full_by_year_EQ": {
+   "2019": 0.9042,
+   "2020": 0.9824,
+   "2021": 0.9863,
+   "2022": 0.9928,
+   "2023": 0.9696,
+   "2024": 0.9948,
+   "2025": 0.9677,
+   "2026": 0.9369
+  },
+  "l_full": {
+   "flags": 18319,
+   "on_nse_list_same_side": 9875,
+   "share_on_list": 0.5391,
+   "with_nse_band": 16261,
+   "band_agrees": 15879,
+   "share_band_agrees": 0.9765
+  },
+  "u_full_by_series": {
+   "EQ": {
+    "flags": 6664,
+    "share_on_list": 0.9854
+   },
+   "BE": {
+    "flags": 12707,
+    "share_on_list": 0.5506
+   },
+   "BZ": {
+    "flags": 1285,
+    "share_on_list": 0.765
+   }
+  },
+  "u_full_by_year_EQ": {
+   "2019": 0.9167,
+   "2020": 0.9933,
+   "2021": 0.9921,
+   "2022": 1.0,
+   "2023": 0.9811,
+   "2024": 0.9936,
+   "2025": 1.0,
+   "2026": 0.9511
+  },
+  "u_full": {
+   "flags": 20656,
+   "on_nse_list_same_side": 14546,
+   "share_on_list": 0.7042,
+   "with_nse_band": 19322,
+   "band_agrees": 18477,
+   "share_band_agrees": 0.9563
+  },
+  "l_open_by_series": {
+   "EQ": {
+    "flags": 14814,
+    "share_on_list": 0.4649
+   },
+   "BE": {
+    "flags": 23829,
+    "share_on_list": 0.4927
+   },
+   "BZ": {
+    "flags": 2102,
+    "share_on_list": 0.7607
+   }
+  },
+  "l_open_by_year_EQ": {
+   "2019": 0.4867,
+   "2020": 0.7132,
+   "2021": 0.5298,
+   "2022": 0.4568,
+   "2023": 0.4146,
+   "2024": 0.3827,
+   "2025": 0.2803,
+   "2026": 0.2674
+  },
+  "l_open": {
+   "flags": 40745,
+   "on_nse_list_same_side": 20226,
+   "share_on_list": 0.4964,
+   "with_nse_band": 35032,
+   "band_agrees": 26737,
+   "share_band_agrees": 0.7632
+  },
+  "u_open_by_series": {
+   "EQ": {
+    "flags": 42387,
+    "share_on_list": 0.3732
+   },
+   "BE": {
+    "flags": 26739,
+    "share_on_list": 0.5626
+   },
+   "BZ": {
+    "flags": 3203,
+    "share_on_list": 0.7349
+   }
+  },
+  "u_open_by_year_EQ": {
+   "2019": 0.3643,
+   "2020": 0.6423,
+   "2021": 0.4929,
+   "2022": 0.3704,
+   "2023": 0.2689,
+   "2024": 0.3316,
+   "2025": 0.2168,
+   "2026": 0.156
+  },
+  "u_open": {
+   "flags": 72329,
+   "on_nse_list_same_side": 33215,
+   "share_on_list": 0.4592,
+   "with_nse_band": 65810,
+   "band_agrees": 37320,
+   "share_band_agrees": 0.5671
+  }
+ },
+ "pr_vs_bhavcopy_2019H1": {
+  "matched_rows": 202149,
+  "l_full": {
+   "bhavcopy": 444,
+   "pr_zip": 444,
+   "both": 444
+  },
+  "u_full": {
+   "bhavcopy": 324,
+   "pr_zip": 324,
+   "both": 324
+  },
+  "l_open": {
+   "bhavcopy": 1676,
+   "pr_zip": 1676,
+   "both": 1676
+  },
+  "u_open": {
+   "bhavcopy": 2125,
+   "pr_zip": 2125,
+   "both": 2125
+  }
+ }
+}
