@@ -476,7 +476,7 @@ def run_ca_confirm_shadow(sd: Path, ohlcv: dict, portfolio: dict, generated_at: 
             ven = CC.vendor_sources(names)
             src = {n: ex.get(n, []) + reg.get(n, []) + ven.get(n, []) for n in names}
             rows = CC.shadow_positions(ohlcv, positions, src, as_of)
-        rec = {"as_of": str(as_of.date()), "mode": "shadow", "rule": "confirm-or-exit (owner 2026-12-04)",
+        rec = {"as_of": str(as_of.date()), "mode": "shadow", "rule": "confirm-or-exit v2 (owner 2026-12-06)",
                "held": len(positions), "gaps": sum(1 for r in rows if r.get("triggered")),
                "exchange_days_missing": missing, "decisions": rows}
         path.write_text(json.dumps(rec, indent=1, default=str), encoding="utf-8")

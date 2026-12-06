@@ -1,4 +1,44 @@
-# A. Confirm-or-exit corporate-action rule: FAILS its pass mark on announcement-only confirmations (2026-12-04)
+# A v2. Confirm-or-exit with ex-date-and-ratio confirmation: PASSES its pass mark, by construction (2026-12-06)
+
+**Post-first-look revision.** The owner revised the rule after v1 failed. The reason: An carries announcement dates,
+not ex-dates. The method ([`METHOD_v2.md`](METHOD_v2.md), commit 461f9f4) was committed before any v2 result. v1 is
+kept below. **Measurement and shadow only:** no trial counter moves (screens 25 · sealed opens 4 · n_trials 3), there
+is no sealed read, and nothing live changes.
+
+**Result** [measured, `summary.json`, `crashes_held_v2.csv`; the same 5,544 holds and truth set; 7.48 years]
+
+| rule | crashes held past one weekly close (all / Nifty 500 / own book) | unnecessary exits per year (universe / own book) | restated correctly |
+|---|---|---|---|
+| **confirm-or-exit v2** | **0 / 0 / 0** | 189.4 / 2.41 | 481 |
+| confirm-or-exit v1 | 39 / 11 / 0 | 159.6 / 2.01 | 821 |
+| www (#227, live) | 1,004 / 47 / 2 | 119.2 / 1.87 | 1,130 |
+| #274 original | 1,703 / 215 / 40 | 2.3 / 0.0 | 2,004 |
+| #274 revised | 176 / 50 / 9 | 164.0 / 1.74 | 795 |
+
+- **v2 actions:** restate 481, exit pending CA 3,721, normal 1,342. **AMBER "CA expected": 644.**
+- **Confirmations by source:** bc 614, vendor 437, register 18.
+- **Restatements needed later:** 0 on exits that are truth events.
+- **Own book** means the 53 names in `results/issued_calls.json` and `results/paper_trades_10l.jsonl`, with 86 holds.
+  The own-book count is 18 unnecessary exits over 7.48 years.
+- **The cost of v2:** 124 source-backed corporate actions fall to normal stops. Of these, 42 have a date but no ratio,
+  for example a demerger, and 114 have a date and a ratio that does not match (some have both). v2 also adds 30 unnecessary exits per year over v1
+  across the universe, and 0.4 per year on the own book.
+- **Truth+** (truth plus the four extra events) gives the same reading: 0 crashes held and 189.6 unnecessary exits
+  per year.
+- **Anchors:** v1's 39 crashes held and #274's released counts (www 3,410 / original 1,837 / revised 4,573) reproduce.
+
+**Read with the replica's findings** ([`replica_v2.md`](replica_v2.md)). Every number agrees within 4%. But the pass
+mark cannot fail under this truth set: every source that can confirm under v2 is itself a truth source. The 0 shows
+that v2 closed the An-only route that held v1's 39 crashes; it is not independent evidence. Separately, the ATR
+tolerance is wide (median 10.4%), and 442 of the replica's 486 restates rely on it.
+
+**Disposition.** v2 meets the owner's stated pass mark (0 real crashes held), so #279 merges as **SHADOW**: the cron
+writes what v2 would do beside each live hold. The live CA hold stays www (#227). A live switch needs the owner's
+go-ahead naming it.
+
+---
+
+# A v1. Confirm-or-exit corporate-action rule: FAILS its pass mark on announcement-only confirmations (2026-12-04)
 
 **Goal line.** This is Build track item 2 (EOD risk scan / CA hold). It scores the owner's confirm-or-exit rule on the
 owner's measure: a crash held as a corporate action costs money. **Measurement and shadow only.** No trial counter

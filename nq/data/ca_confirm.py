@@ -161,7 +161,7 @@ def parse_an(raw: bytes) -> pd.DataFrame:
 
 
 # ------------------------------------------------------------------------------------------------------------------
-# SHADOW wiring (weekly scan): what the rule WOULD do beside each live hold. Writes results/ca_confirm_shadow.json for
+# SHADOW wiring (weekly scan): what the rule (v2, owner 2026-12-06) WOULD do beside each live hold. Writes results/ca_confirm_shadow.json for
 # the owner's scan-health page; nothing in the book reads it.
 
 def register_sources(data_dir) -> dict:
@@ -170,10 +170,10 @@ def register_sources(data_dir) -> dict:
     from pathlib import Path
     d = Path(data_dir)
     out: dict[str, list] = {}
-    specs = [("corporate_actions_demerger_register.csv", "ticker", "subject", None),
-             ("corporate_actions_post_harvest.csv", "symbol", "subject", None),
-             ("corporate_actions_factor_corrections.csv", "symbol", "true_kind", "true_kind")]
-    for fn, sc, dc, kc in specs:
+    specs = [("corporate_actions_demerger_register.csv", "ticker", "subject", None, "implied_factor", True),
+             ("corporate_actions_post_harvest.csv", "symbol", "subject", None, "implied_factor", False),
+             ("corporate_actions_factor_corrections.csv", "symbol", "true_kind", "true_kind", "factor", False)]
+    for fn, sc, dc, kc, fc, invert in specs:
         p = d / fn
         if not p.exists():
             continue
@@ -183,9 +183,13 @@ def register_sources(data_dir) -> dict:
         for r in df.itertuples(index=False):
             ex = getattr(r, "ex_date")
             if pd.notna(ex):
+                fv = getattr(r, fc, None)
+                fv = float(fv) if fv is not None and pd.notna(fv) and float(fv) > 0 and abs(float(fv) - 1) > 1e-9 else None
+                if fv is not None and invert:          # the demerger register stores the vendor's back-adjustment ratio
+                    fv = 1.0 / fv
                 out.setdefault(str(getattr(r, sc)).strip(), []).append(
                     {"source": "register", "ca_date": pd.Timestamp(ex), "published": pd.Timestamp(ex),
-                     "detail": f"{fn.split('_', 2)[-1][:-4]}: {getattr(r, dc)}"})
+                     "detail": f"{fn.split('_', 2)[-1][:-4]}: {getattr(r, dc)}", "factor": fv})
     return out
 
 
@@ -237,7 +241,8 @@ def vendor_sources(symbols) -> dict:
             for d, x in yf.Ticker(s + ".NS").splits.items():
                 d = pd.Timestamp(d).tz_localize(None) if pd.Timestamp(d).tzinfo else pd.Timestamp(d)
                 out.setdefault(s, []).append({"source": "vendor", "ca_date": d.normalize(),
-                                              "published": d.normalize(), "detail": f"split ratio {x}"})
+                                              "published": d.normalize(), "detail": f"split ratio {x}",
+                                              "factor": (1.0 / float(x)) if x and float(x) > 0 else None})
         except Exception:  # noqa: BLE001
             continue
     return out
@@ -264,13 +269,111 @@ def shadow_positions(ohlcv: dict, positions: dict, sources: dict, as_of, lookbac
         for d in recent:
             i = sess.get_loc(d)
             prev = float(df["Close"].iloc[i - 1]) if i else None
-            r = evaluate(t, d, prev, float(df["Close"].iloc[i]), float(df["Open"].iloc[i]), cal,
-                         sources.get(t, []), volume_ratio(df["Volume"], d) if "Volume" in df else None)
+            hl = df.rename(columns={"High": "high", "Low": "low", "Close": "close"})
+            atr = atr_pct(hl[["high", "low", "close"]], d) if {"high", "low"} <= set(hl.columns) else None
+            r = evaluate_v2(t, d, prev, float(df["Close"].iloc[i]), float(df["Open"].iloc[i]), cal,
+                            sources.get(t, []), volume_ratio(df["Volume"], d) if "Volume" in df else None, atr)
             if r["triggered"]:
                 found = True
                 r["confirmed_by"] = "|".join(r["confirmed_by"])
                 r["later_confirmed_by"] = "|".join(r["later_confirmed_by"])
+                r["dated_no_match"] = "|".join(r["dated_no_match"])
                 rows.append(r)
         if not found:
             rows.append({"symbol": t, "action": "no_gap", "reason": f"no {HOLD_DROP:.0%} gap in the last {lookback} sessions"})
     return rows
+
+
+# ------------------------------------------------------------------------------------------------------------------
+# v2 (owner 2026-12-06, post-first-look revision; METHOD_v2.md): An carries announcement dates, not ex-dates, so it
+# never confirms. CONFIRMED only if an EX-DATE source (bc, vendor, register) dates a CA within +-V2_WINDOW sessions AND
+# its price factor matches the observed gap within max(GAP_TOL, ATR20%). A recent An approval raises AMBER only.
+V2_WINDOW = 1
+ATR_N, ATR_MIN = 20, 10
+EXDATE_SOURCES = ("bc", "vendor", "register")
+
+
+def atr_pct(px: pd.DataFrame, day) -> float | None:
+    """Mean true range over the ATR_N sessions before day / the previous session's close. px: high, low, close indexed
+    by session (one symbol). None with fewer than ATR_MIN sessions."""
+    p = px[px.index < pd.Timestamp(day)].tail(ATR_N + 1)
+    if len(p) < ATR_MIN + 1:
+        return None
+    pc = p["close"].shift(1)
+    tr = pd.concat([p["high"] - p["low"], (p["high"] - pc).abs(), (p["low"] - pc).abs()], axis=1).max(axis=1).iloc[1:]
+    last = float(p["close"].iloc[-1])
+    return float(tr.mean() / last) if last > 0 else None
+
+
+def source_factor(src: dict) -> float | None:
+    """The price factor a source implies (METHOD_v2.md): bc via parse_announcement; vendor 1/x; register as stored."""
+    if src.get("factor") is not None:
+        return src["factor"]
+    if src["source"] == "bc":
+        from nq.data.ca_engine import parse_announcement
+        return parse_announcement(str(src.get("detail", ""))).get("factor")
+    return None
+
+
+def evaluate_v2(symbol: str, day, prev_close: float | None, close: float | None, open_: float | None,
+                sessions: pd.DatetimeIndex, sources: list[dict], vol: float | None, atr: float | None) -> dict:
+    day = pd.Timestamp(day)
+    sess = pd.DatetimeIndex(sessions)
+    rc = close / prev_close if (close and prev_close) else None
+    ro = open_ / prev_close if (open_ and prev_close) else None
+    triggered = any(r is not None and r <= 1 - HOLD_DROP for r in (rc, ro))
+    shape = ratio_shape(rc) or ratio_shape(ro)
+    k = multiplier(rc, shape)
+    vc = volume_consistent(vol, k)
+    d = decision_session(day, sess)
+    tol = max(GAP_TOL, atr or 0.0)
+    rec = {"symbol": symbol, "date": str(day.date()), "close_ratio": None if rc is None else round(rc, 6),
+           "open_ratio": None if ro is None else round(ro, 6), "triggered": triggered,
+           "ratio_shape": None if shape is None else shape[0], "k": None if k is None else round(k, 4),
+           "vol_ratio": None if vol is None else round(vol, 4), "volume_consistent": vc,
+           "atr_pct": None if atr is None else round(atr, 5), "tolerance": round(tol, 5),
+           "decision_session": None if d is None else str(d.date()), "confirmed_by": [], "later_confirmed_by": [],
+           "dated_no_match": [], "amber_ca_expected": False, "action": "normal", "red": False,
+           "exit_session": None, "label": ""}
+    if not triggered:
+        rec["reason"] = f"no gap of {HOLD_DROP:.0%} or more: normal stop rules"
+        return rec
+    if d is None:
+        rec.update(action="exit_pending_ca", red=True, label=PENDING_LABEL,
+                   reason="no weekly close inside the calendar: exit (fail-safe)")
+        return rec
+    i = sess.searchsorted(day)
+    lo, hi = sess[max(0, i - V2_WINDOW)], sess[min(len(sess) - 1, i + V2_WINDOW)]
+    an_lo = sess[max(0, i - AN_REACH)]
+    for s in sources:
+        if s["source"] == "an":
+            if an_lo <= pd.Timestamp(s["published"]) <= d:
+                rec["amber_ca_expected"] = True
+            continue
+        if s["source"] not in EXDATE_SOURCES or s.get("ca_date") is None or pd.isna(s.get("ca_date")):
+            continue
+        if not (lo <= pd.Timestamp(s["ca_date"]) <= hi):
+            continue
+        f = source_factor(s)
+        tag = f"{s['source']}: {str(s.get('detail', ''))[:60]}"
+        ok = f is not None and f > 0 and any(g is not None and abs(g / f - 1) <= tol for g in (rc, ro))
+        if not ok:
+            rec["dated_no_match"].append(tag + ("" if f is not None else " (no ratio)"))
+            continue
+        (rec["confirmed_by"] if pd.Timestamp(s["published"]) <= d else rec["later_confirmed_by"]).append(tag)
+    if rec["confirmed_by"]:
+        rec.update(action="restate", reason="CA confirmed (ex-date within 1 session, ratio matches the gap) by "
+                   + "; ".join(rec["confirmed_by"]) + ": restate through the CA engine, keep the position")
+    elif shape is not None or vc:
+        why = ([f"ratio-shaped ({shape[0]})"] if shape is not None else []) + \
+              ([f"volume x{vol:.2f} consistent with k={k:.2f}"] if vc else [])
+        rec.update(action="exit_pending_ca", red=True, exit_session=str(d.date()), label=PENDING_LABEL,
+                   reason="no ex-date source confirms; " + " and ".join(why) + f": exit at the weekly close "
+                   f"{d.date()} ({PENDING_LABEL}), RED"
+                   + ("; a later source confirms: restate (bonus shares credited, no loss booked)"
+                      if rec["later_confirmed_by"] else ""))
+    else:
+        rec["reason"] = "no confirmed CA, not ratio-shaped, volume not consistent: normal stop rules, no hold"
+    if rec["amber_ca_expected"]:
+        rec["reason"] += "; AMBER: CA expected (recent announcement)"
+    return rec

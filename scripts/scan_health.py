@@ -410,7 +410,7 @@ def check_ca_confirm_shadow(path: Path | None = None) -> CheckResult:
     if rec.get("error"):
         fs.append(Finding(f"{name}:error", AMBER, f"confirm-or-exit shadow: {rec['error']}"))
     for d in rec.get("decisions") or []:
-        if d.get("triggered"):
+        if d.get("triggered") or d.get("amber_ca_expected"):
             fs.append(Finding(f"{name}:{d.get('action')}:{d.get('symbol')}|{d.get('date')}", AMBER,
                               f"{d.get('symbol')} {d.get('date')}: shadow would {d.get('action')} - {d.get('reason')}"))
     note = (f"ca confirm-or-exit (shadow): {rec.get('held', 0)} held, {rec.get('gaps', 0)} gap(s)"

@@ -51,20 +51,40 @@ def sources_by_symbol(bc_path, an_path, vendor_path) -> dict:
     for sym, v in json.loads(Path(vendor_path).read_text()).items():
         for d, x in (v.get("splits") or {}).items():
             add(sym, {"source": "vendor", "ca_date": pd.Timestamp(d), "published": pd.Timestamp(d),
-                      "detail": f"split ratio {x}"})
+                      "detail": f"split ratio {x}", "factor": (1.0 / x) if x and x > 0 else None})
     dem = pd.read_csv(REG / "corporate_actions_demerger_register.csv", comment="#")
     for r in dem.itertuples(index=False):
+        imp = float(r.implied_factor) if pd.notna(r.implied_factor) else None
         add(r.ticker, {"source": "register", "ca_date": pd.Timestamp(r.ex_date), "published": pd.Timestamp(r.ex_date),
-                       "detail": f"demerger register: {r.subject}"})
+                       "detail": f"demerger register: {r.subject}",
+                       "factor": (1.0 / imp) if imp and imp > 0 and abs(imp - 1) > 1e-9 else None})
     ph = pd.read_csv(REG / "corporate_actions_post_harvest.csv", comment="#")
     for r in ph.itertuples(index=False):
         add(r.symbol, {"source": "register", "ca_date": pd.Timestamp(r.ex_date), "published": pd.Timestamp(r.ex_date),
-                       "detail": f"post-harvest: {r.subject}"})
+                       "detail": f"post-harvest: {r.subject}",
+                       "factor": float(r.implied_factor) if pd.notna(r.implied_factor) else None})
     fc = pd.read_csv(REG / "corporate_actions_factor_corrections.csv", comment="#")
     for r in fc[fc["true_kind"].astype(str).str.upper() != "NONE"].itertuples(index=False):
         add(r.symbol, {"source": "register", "ca_date": pd.Timestamp(r.ex_date), "published": pd.Timestamp(r.ex_date),
-                       "detail": f"factor correction: {r.true_kind}"})
+                       "detail": f"factor correction: {r.true_kind}",
+                       "factor": float(r.factor) if pd.notna(r.factor) and float(r.factor) != 1.0 else None})
     return src, bc
+
+
+def own_book_names() -> set:
+    """Symbols the live book or the call record actually held or called (METHOD_v2.md): the tickers in
+    results/issued_calls.json plus those in results/paper_trades_10l.jsonl."""
+    out = set()
+    ic = ROOT / "results" / "issued_calls.json"
+    if ic.exists():
+        out |= {r.get("ticker") for r in json.loads(ic.read_text(encoding="utf-8")).get("rows", [])}
+    pt = ROOT / "results" / "paper_trades_10l.jsonl"
+    if pt.exists():
+        for ln in pt.read_text(encoding="utf-8").splitlines():
+            if ln.strip():
+                x = json.loads(ln)
+                out.add(x.get("ticker") or x.get("symbol"))
+    return {t for t in out if t}
 
 
 def main(bc_path, an_path, vendor_path, anchor_dir, out_dir) -> dict:
@@ -91,6 +111,8 @@ def main(bc_path, an_path, vendor_path, anchor_dir, out_dir) -> dict:
     b["prev_session_close"] = b.groupby("symbol")["close"].shift(1)
     px = b.set_index(["symbol", "date"])[["open", "close", "prev_session_close"]]
     qty = {s: g.set_index("date")["volume"] for s, g in b.groupby("symbol")}
+    hlc = {s: g.set_index("date")[["high", "low", "close"]] for s, g in b.groupby("symbol")}
+    own = own_book_names()
 
     src, bc = sources_by_symbol(bc_path, an_path, vendor_path)
     ch = E.load_symbol_changes()
@@ -125,6 +147,12 @@ def main(bc_path, an_path, vendor_path, anchor_dir, out_dir) -> dict:
         if not tsrc:
             dv = pd.concat([div_by[n] for n in names if n in div_by]) if any(n in div_by for n in names) else None
             div_only = dv is not None and bool((dv["ex"].between(lo, hi) | dv["rec"].between(lo, hi)).any())
+        atr = C.atr_pct(hlc[sym], day) if sym in hlc else None
+        r2 = C.evaluate_v2(sym, day, prev, None if p is None else float(p["close"]),
+                           None if p is None else float(p["open"]), cal, ss, vol, atr)
+        r.update(v2_action=r2["action"], v2_confirmed_by="|".join(r2["confirmed_by"]),
+                 v2_later_confirmed_by="|".join(r2["later_confirmed_by"]), v2_amber_ca_expected=r2["amber_ca_expected"],
+                 v2_dated_no_match="|".join(r2["dated_no_match"]), atr_pct=r2["atr_pct"], own_book=sym in own or bool(names & own))
         r.update(truth=bool(tsrc), truth_sources="|".join(tsrc), truth_plus=bool(tsrc) or pd.notna(h.real_ca),
                  dividend_only_bc=div_only, in_nifty500=bool(h.in_nifty500), set=h.set,
                  www_released=bool(h.www_227_released), original_released=bool(h.released),
@@ -137,9 +165,25 @@ def main(bc_path, an_path, vendor_path, anchor_dir, out_dir) -> dict:
     def table(D, tcol):
         T = D[tcol]
         res = {}
+        own = D["own_book"]
+        for name, col, later in (("confirm_or_exit_v2", "v2_action", "v2_later_confirmed_by"),):
+            keep, ex = D[col] == "restate", D[col] == "exit_pending_ca"
+            res[name] = {"restated_correctly": int((keep & T).sum()), "unnecessary_exits": int((ex & T).sum()),
+                         "unnecessary_exits_per_year": round(float((ex & T).sum()) / YEARS, 1),
+                         "unnecessary_exits_own_book": int((ex & T & own).sum()),
+                         "unnecessary_exits_own_book_per_year": round(float((ex & T & own).sum()) / YEARS, 2),
+                         "real_CA_to_normal_stops": int(((D[col] == "normal") & T).sum()),
+                         "crashes_correctly_exited": int((~keep & ~T).sum()),
+                         "crashes_held_past_weekly_close": int((keep & ~T).sum()),
+                         "crashes_held_nifty500": int((keep & ~T & D["in_nifty500"]).sum()),
+                         "crashes_held_own_book": int((keep & ~T & own).sum()),
+                         "restatements_needed": int((keep & T).sum() + (ex & T & (D[later] != "")).sum()),
+                         "action_counts": D[col].value_counts().to_dict()}
         coe_keep = D["action"] == "restate"
         coe_exit = D["action"] == "exit_pending_ca"
         res["confirm_or_exit"] = {
+            "unnecessary_exits_own_book_per_year": round(float((coe_exit & T & own).sum()) / YEARS, 2),
+            "crashes_held_own_book": int((coe_keep & ~T & own).sum()),
             "restated_correctly": int((coe_keep & T).sum()),
             "unnecessary_exits": int((coe_exit & T).sum()),
             "unnecessary_exits_per_year": round(float((coe_exit & T).sum()) / YEARS, 1),
@@ -157,6 +201,8 @@ def main(bc_path, an_path, vendor_path, anchor_dir, out_dir) -> dict:
                 "restated_correctly": int((~rel & T).sum()),
                 "unnecessary_exits": int((rel & T).sum()),
                 "unnecessary_exits_per_year": round(float((rel & T).sum()) / YEARS, 1),
+                "unnecessary_exits_own_book_per_year": round(float((rel & T & own).sum()) / YEARS, 2),
+                "crashes_held_own_book": int((~rel & ~T & own).sum()),
                 "crashes_correctly_exited": int((rel & ~T).sum()),
                 "crashes_held_past_weekly_close": int((~rel & ~T).sum()),
                 "crashes_held_nifty500": int((~rel & ~T & D["in_nifty500"]).sum()),
@@ -173,14 +219,25 @@ def main(bc_path, an_path, vendor_path, anchor_dir, out_dir) -> dict:
             "confirmations_by_source": D.loc[D["action"] == "restate", "confirmed_by"].str.split("|").explode()
                                         .str.split(":").str[0].value_counts().to_dict(),
             "truth": table(D, "truth"), "truth_plus": table(D, "truth_plus")}
+    if summ["truth"]["confirm_or_exit"]["crashes_held_past_weekly_close"] != 39:
+        raise SystemExit("ANCHOR MISMATCH: v1 no longer reproduces 39 crashes held")
     held = D[(D["action"] == "restate") & ~D["truth"]]
+    held2 = D[(D["v2_action"] == "restate") & ~D["truth"]]
+    summ["own_book_names"] = len(own)
+    summ["own_book_holds"] = int(D["own_book"].sum())
+    summ["v2_amber_ca_expected"] = int(D["v2_amber_ca_expected"].sum())
+    summ["v2_confirmations_by_source"] = D.loc[D["v2_action"] == "restate", "v2_confirmed_by"].str.split("|") \
+        .explode().str.split(":").str[0].value_counts().to_dict()
     summ["crashes_held_by_confirming_source"] = held["confirmed_by"].str.split("|").explode() \
         .str.split(":").str[0].value_counts().to_dict()
     keep = ["symbol", "date", "set", "close_ratio", "open_ratio", "ratio_shape", "k", "vol_ratio", "volume_consistent",
             "decision_session", "action", "red", "exit_session", "confirmed_by", "later_confirmed_by", "truth",
-            "truth_sources", "truth_plus", "in_nifty500", "www_released", "original_released", "revised_released"]
+            "truth_sources", "truth_plus", "in_nifty500", "www_released", "original_released", "revised_released",
+            "v2_action", "v2_confirmed_by", "v2_later_confirmed_by", "v2_amber_ca_expected", "v2_dated_no_match",
+            "atr_pct", "own_book"]
     D[keep].to_csv(out / "decisions_confirm_or_exit.csv.gz", index=False)
     held[keep].to_csv(out / "crashes_held.csv", index=False)
+    held2[keep].to_csv(out / "crashes_held_v2.csv", index=False)
     (out / "summary.json").write_text(json.dumps(summ, indent=1, default=str), encoding="utf-8")
     print(json.dumps(summ, indent=1, default=str))
     return summ

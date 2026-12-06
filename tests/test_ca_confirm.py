@@ -150,3 +150,54 @@ def test_scan_health_line_is_amber_and_never_red(tmp_path):
     r = SH.check_ca_confirm_shadow(p)
     assert r.status == SH.AMBER and len(r.findings) == 1 and "1 gap" in r.note
     assert SH.check_ca_confirm_shadow(tmp_path / "none.json").status == SH.AMBER
+
+
+# ---- v2 (owner 2026-12-06): ex-date within 1 session AND ratio match; An never confirms
+def _v2(ratio, sources=(), vol=None, atr=None):
+    return C.evaluate_v2("ABC", GAP, 100.0, 100 * ratio, None, CAL, list(sources), vol, atr)
+
+
+def test_v2_bonus_with_matching_bc_ex_date_is_restated():
+    assert _v2(0.5, [_src("bc", GAP, "2024-02-05", "BONUS 1:1")])["action"] == "restate"
+
+
+def test_v2_announcement_never_confirms_but_raises_amber():
+    r = _v2(0.5, [_src("an", None, "2024-01-10", "Board approves bonus 1:1")])
+    assert r["action"] == "exit_pending_ca" and r["amber_ca_expected"] and not r["confirmed_by"]
+
+
+def test_v2_ex_date_two_sessions_away_does_not_confirm():
+    r = _v2(0.5, [_src("bc", "2024-02-15", "2024-02-05", "BONUS 1:1")])
+    assert r["action"] == "exit_pending_ca"
+
+
+def test_v2_ratio_must_match_the_gap():
+    r = _v2(0.80, [_src("bc", GAP, "2024-02-05", "BONUS 1:1")])      # bonus 1:1 = 0.5, a 20% gap is not it
+    assert r["action"] != "restate" and r["dated_no_match"]
+
+
+def test_v2_atr_widens_the_tolerance():
+    src = [_src("bc", GAP, "2024-02-05", "BONUS 1:1")]
+    assert _v2(0.53, src)["action"] != "restate"                    # 6% off with the 2% floor
+    assert _v2(0.53, src, atr=0.07)["action"] == "restate"          # inside 1 x ATR20 = 7%
+
+
+def test_v2_vendor_multiplier_is_inverted():
+    s = {"source": "vendor", "symbol": "ABC", "ca_date": GAP, "published": GAP, "detail": "split", "factor": 0.2}
+    assert _v2(0.2, [s])["action"] == "restate"
+
+
+def test_v2_demerger_without_ratio_cannot_confirm():
+    r = _v2(0.70, [_src("bc", GAP, "2024-02-05", "DEMERGER")], vol=4.0)
+    assert r["action"] == "normal" and "no ratio" in r["dated_no_match"][0]
+
+
+def test_v2_minus_17_crash_exits_and_8_pct_gap_is_normal():
+    assert _v2(0.83)["action"] == "exit_pending_ca"
+    assert _v2(0.92)["action"] == "normal"
+
+
+def test_atr_pct():
+    px = pd.DataFrame({"high": 102.0, "low": 98.0, "close": 100.0}, index=CAL)
+    assert abs(C.atr_pct(px, GAP) - 0.04) < 1e-9
+    assert C.atr_pct(px.head(5), GAP) is None
