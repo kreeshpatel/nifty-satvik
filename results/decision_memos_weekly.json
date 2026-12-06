@@ -1,8 +1,8 @@
 [
   {
-    "id": "J&KBANK__2026-11-27",
-    "ticker": "J&KBANK",
-    "date": "2026-11-27",
+    "id": "APARINDS__2026-12-04",
+    "ticker": "APARINDS",
+    "date": "2026-12-04",
     "setup": {
       "direction": "LONG",
       "pattern": "44-week SMA pullback",
@@ -12,7 +12,7 @@
     "strength": {
       "confidence": "****.",
       "grade": "A",
-      "crs_rank": 0.092
+      "crs_rank": 0.0109
     },
     "risk": {
       "rating": "MODERATE-HIGH",
@@ -22,43 +22,47 @@
     },
     "plan": {
       "entry_band": [
-        145.25,
-        168.0
+        15567.0,
+        15874.0
       ],
-      "entry_ref": 166.39,
-      "stop": 149.75,
-      "target": 199.67,
+      "signal_week_range": [
+        13935.0,
+        15874.0
+      ],
+      "entry_ref": 15567.0,
+      "stop": 14010.3,
+      "target": 18680.4,
       "exit_plan": {
         "entry_pattern": "44-week SMA pullback",
         "tranches": [
           {
             "pct": 40,
             "type": "target",
-            "level": 199.67,
-            "do": "Sell 40% at Rs 199.67 (the +2R target) \u2014 a resting limit order."
+            "level": 18680.4,
+            "do": "Sell 40% at Rs 18,680.40 (the +2R target) \u2014 a resting limit order."
           },
           {
             "pct": 40,
             "type": "pattern",
-            "arm": 207.99,
-            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 207.99 (+2.5R). The Saturday scan flags it."
+            "arm": 19458.75,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 19,458.75 (+2.5R). The Saturday scan flags it."
           },
           {
             "pct": 20,
             "type": "runner",
-            "level": 138.64,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 138.64)."
+            "level": 13923.73,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 13,923.73)."
           }
         ]
       }
     },
     "status": "APPROVED",
-    "do": "Execute \u2014 buy in the band [145.25, 168.0]; fund strongest CRS rank first."
+    "do": "Execute \u2014 buy in the band [15567.0, 15874.0]; fund strongest CRS rank first."
   },
   {
-    "id": "SOLARINDS__2026-11-27",
-    "ticker": "SOLARINDS",
-    "date": "2026-11-27",
+    "id": "ABB__2026-12-04",
+    "ticker": "ABB",
+    "date": "2026-12-04",
     "setup": {
       "direction": "LONG",
       "pattern": "44-week SMA pullback",
@@ -68,160 +72,52 @@
     "strength": {
       "confidence": "****.",
       "grade": "A",
-      "crs_rank": 0.025
+      "crs_rank": 0.0012
     },
     "risk": {
       "rating": "MODERATE",
-      "stop_width_pct": 7.8,
+      "stop_width_pct": 5.5,
       "rr_ratio": 2.0,
       "max_loss_within_plan": true
     },
     "plan": {
       "entry_band": [
-        18050.0,
-        19520.0
+        7443.0,
+        7530.0
       ],
-      "entry_ref": 19450.0,
-      "stop": 18050.0,
-      "target": 22250.0,
+      "signal_week_range": [
+        7052.0,
+        7530.0
+      ],
+      "entry_ref": 7443.0,
+      "stop": 7052.0,
+      "target": 8225.0,
       "exit_plan": {
         "entry_pattern": "44-week SMA pullback",
         "tranches": [
           {
             "pct": 40,
             "type": "target",
-            "level": 22250.0,
-            "do": "Sell 40% at Rs 22,250.00 (the +2R target) \u2014 a resting limit order."
+            "level": 8225.0,
+            "do": "Sell 40% at Rs 8,225.00 (the +2R target) \u2014 a resting limit order."
           },
           {
             "pct": 40,
             "type": "pattern",
-            "arm": 22950.0,
-            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 22,950.00 (+2.5R). The Saturday scan flags it."
+            "arm": 8420.5,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 8,420.50 (+2.5R). The Saturday scan flags it."
           },
           {
             "pct": 20,
             "type": "runner",
-            "level": 17277.31,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 17,277.31)."
+            "level": 6811.87,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 6,811.87)."
           }
         ]
       }
     },
     "status": "APPROVED",
-    "do": "Execute \u2014 buy in the band [18050.0, 19520.0]; fund strongest CRS rank first."
-  },
-  {
-    "id": "TORNTPHARM__2026-11-27",
-    "ticker": "TORNTPHARM",
-    "date": "2026-11-27",
-    "setup": {
-      "direction": "LONG",
-      "pattern": "44-week SMA pullback",
-      "trend_alignment": "CHOPPY",
-      "timeframe": "weekly (44w SMA)"
-    },
-    "strength": {
-      "confidence": "****.",
-      "grade": "A",
-      "crs_rank": 0.0208
-    },
-    "risk": {
-      "rating": "MODERATE",
-      "stop_width_pct": 7.1,
-      "rr_ratio": 2.0,
-      "max_loss_within_plan": true
-    },
-    "plan": {
-      "entry_band": [
-        4698.8,
-        5055.0
-      ],
-      "entry_ref": 5034.0,
-      "stop": 4698.8,
-      "target": 5704.4,
-      "exit_plan": {
-        "entry_pattern": "44-week SMA pullback",
-        "tranches": [
-          {
-            "pct": 40,
-            "type": "target",
-            "level": 5704.4,
-            "do": "Sell 40% at Rs 5,704.40 (the +2R target) \u2014 a resting limit order."
-          },
-          {
-            "pct": 40,
-            "type": "pattern",
-            "arm": 5872.0,
-            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 5,872.00 (+2.5R). The Saturday scan flags it."
-          },
-          {
-            "pct": 20,
-            "type": "runner",
-            "level": 4544.42,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 4,544.42)."
-          }
-        ]
-      }
-    },
-    "status": "APPROVED",
-    "do": "Execute \u2014 buy in the band [4698.8, 5055.0]; fund strongest CRS rank first."
-  },
-  {
-    "id": "ZENTEC__2026-11-27",
-    "ticker": "ZENTEC",
-    "date": "2026-11-27",
-    "setup": {
-      "direction": "LONG",
-      "pattern": "44-week SMA pullback",
-      "trend_alignment": "CHOPPY",
-      "timeframe": "weekly (44w SMA)"
-    },
-    "strength": {
-      "confidence": "****.",
-      "grade": "A",
-      "crs_rank": 0.008
-    },
-    "risk": {
-      "rating": "MODERATE",
-      "stop_width_pct": 7.4,
-      "rr_ratio": 2.0,
-      "max_loss_within_plan": true
-    },
-    "plan": {
-      "entry_band": [
-        1670.0,
-        1812.0
-      ],
-      "entry_ref": 1793.2,
-      "stop": 1670.0,
-      "target": 2039.6,
-      "exit_plan": {
-        "entry_pattern": "44-week SMA pullback",
-        "tranches": [
-          {
-            "pct": 40,
-            "type": "target",
-            "level": 2039.6,
-            "do": "Sell 40% at Rs 2,039.60 (the +2R target) \u2014 a resting limit order."
-          },
-          {
-            "pct": 40,
-            "type": "pattern",
-            "arm": 2101.2,
-            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 2,101.20 (+2.5R). The Saturday scan flags it."
-          },
-          {
-            "pct": 20,
-            "type": "runner",
-            "level": 1630.7,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,630.70)."
-          }
-        ]
-      }
-    },
-    "status": "APPROVED",
-    "do": "Execute \u2014 buy in the band [1670.0, 1812.0]; fund strongest CRS rank first."
+    "do": "Execute \u2014 buy in the band [7443.0, 7530.0]; fund strongest CRS rank first."
   },
   {
     "id": "CUB__2026-07-06",
@@ -246,6 +142,10 @@
     },
     "plan": {
       "entry_band": [
+        210.03,
+        null
+      ],
+      "signal_week_range": [
         null,
         null
       ],
@@ -270,14 +170,14 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 209.6,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 209.60)."
+            "level": 209.33,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 209.33)."
           }
         ]
       }
     },
     "status": "APPROVED",
-    "do": "Execute \u2014 buy in the band [None, None]; fund strongest CRS rank first."
+    "do": "Execute \u2014 buy in the band [210.03, None]; fund strongest CRS rank first."
   },
   {
     "id": "TVSMOTOR__2026-07-27",
@@ -302,6 +202,10 @@
     },
     "plan": {
       "entry_band": [
+        3905.0,
+        null
+      ],
+      "signal_week_range": [
         null,
         null
       ],
@@ -326,14 +230,14 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 3859.6,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 3,859.60)."
+            "level": 3875.74,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 3,875.74)."
           }
         ]
       }
     },
     "status": "APPROVED",
-    "do": "Execute \u2014 buy in the band [None, None]; fund strongest CRS rank first."
+    "do": "Execute \u2014 buy in the band [3905.0, None]; fund strongest CRS rank first."
   },
   {
     "id": "GRAPHITE__2026-07-27",
@@ -358,6 +262,10 @@
     },
     "plan": {
       "entry_band": [
+        675.8,
+        null
+      ],
+      "signal_week_range": [
         null,
         null
       ],
@@ -382,14 +290,14 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 698.76,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 698.76)."
+            "level": 703.67,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 703.67)."
           }
         ]
       }
     },
     "status": "APPROVED",
-    "do": "Execute \u2014 buy in the band [None, None]; fund strongest CRS rank first."
+    "do": "Execute \u2014 buy in the band [675.8, None]; fund strongest CRS rank first."
   },
   {
     "id": "ENGINERSIN__2026-08-10",
@@ -414,38 +322,42 @@
     },
     "plan": {
       "entry_band": [
+        237.45,
+        null
+      ],
+      "signal_week_range": [
         null,
         null
       ],
-      "entry_ref": 238.64,
-      "stop": 220.56,
-      "target": 274.78,
+      "entry_ref": 237.45,
+      "stop": 219.46,
+      "target": 273.41,
       "exit_plan": {
         "entry_pattern": "44-week SMA pullback",
         "tranches": [
           {
             "pct": 40,
             "type": "target",
-            "level": 274.78,
-            "do": "Sell 40% at Rs 274.78 (the +2R target) \u2014 a resting limit order."
+            "level": 273.41,
+            "do": "Sell 40% at Rs 273.41 (the +2R target) \u2014 a resting limit order."
           },
           {
             "pct": 40,
             "type": "pattern",
-            "arm": 283.81,
-            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 283.81 (+2.5R). The Saturday scan flags it."
+            "arm": 282.4,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 282.40 (+2.5R). The Saturday scan flags it."
           },
           {
             "pct": 20,
             "type": "runner",
-            "level": 240.98,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 240.98)."
+            "level": 242.92,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 242.92)."
           }
         ]
       }
     },
     "status": "APPROVED",
-    "do": "Execute \u2014 buy in the band [None, None]; fund strongest CRS rank first."
+    "do": "Execute \u2014 buy in the band [237.45, None]; fund strongest CRS rank first."
   },
   {
     "id": "PTCIL__2026-08-10",
@@ -470,6 +382,10 @@
     },
     "plan": {
       "entry_band": [
+        19299.0,
+        null
+      ],
+      "signal_week_range": [
         null,
         null
       ],
@@ -494,14 +410,14 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 19377.52,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 19,377.52)."
+            "level": 19594.95,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 19,594.95)."
           }
         ]
       }
     },
     "status": "APPROVED",
-    "do": "Execute \u2014 buy in the band [None, None]; fund strongest CRS rank first."
+    "do": "Execute \u2014 buy in the band [19299.0, None]; fund strongest CRS rank first."
   },
   {
     "id": "MCX__2026-08-17",
@@ -526,6 +442,10 @@
     },
     "plan": {
       "entry_band": [
+        2905.98,
+        null
+      ],
+      "signal_week_range": [
         null,
         null
       ],
@@ -550,70 +470,14 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 2931.0,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 2,931.00)."
+            "level": 2967.15,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 2,967.15)."
           }
         ]
       }
     },
     "status": "APPROVED",
-    "do": "Execute \u2014 buy in the band [None, None]; fund strongest CRS rank first."
-  },
-  {
-    "id": "APLAPOLLO__2026-08-17",
-    "ticker": "APLAPOLLO",
-    "date": "2026-08-17",
-    "setup": {
-      "direction": "LONG",
-      "pattern": "44-week SMA pullback",
-      "trend_alignment": "CHOPPY",
-      "timeframe": "weekly (44w SMA)"
-    },
-    "strength": {
-      "confidence": "****.",
-      "grade": "A",
-      "crs_rank": null
-    },
-    "risk": {
-      "rating": "MODERATE",
-      "stop_width_pct": 7.2,
-      "rr_ratio": 2.0,
-      "max_loss_within_plan": true
-    },
-    "plan": {
-      "entry_band": [
-        null,
-        null
-      ],
-      "entry_ref": 2084.97,
-      "stop": 1944.21,
-      "target": 2366.48,
-      "exit_plan": {
-        "entry_pattern": "44-week SMA pullback",
-        "tranches": [
-          {
-            "pct": 40,
-            "type": "target",
-            "level": 2366.48,
-            "do": "Sell 40% at Rs 2,366.48 (the +2R target) \u2014 a resting limit order."
-          },
-          {
-            "pct": 40,
-            "type": "pattern",
-            "arm": 2436.86,
-            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 2,436.86 (+2.5R). The Saturday scan flags it."
-          },
-          {
-            "pct": 20,
-            "type": "runner",
-            "level": 2013.75,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 2,013.75)."
-          }
-        ]
-      }
-    },
-    "status": "APPROVED",
-    "do": "Execute \u2014 buy in the band [None, None]; fund strongest CRS rank first."
+    "do": "Execute \u2014 buy in the band [2905.98, None]; fund strongest CRS rank first."
   },
   {
     "id": "ADANIPORTS__2026-08-17",
@@ -638,6 +502,10 @@
     },
     "plan": {
       "entry_band": [
+        1700.0,
+        null
+      ],
+      "signal_week_range": [
         null,
         null
       ],
@@ -662,14 +530,14 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 1689.86,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,689.86)."
+            "level": 1701.3,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,701.30)."
           }
         ]
       }
     },
     "status": "APPROVED",
-    "do": "Execute \u2014 buy in the band [None, None]; fund strongest CRS rank first."
+    "do": "Execute \u2014 buy in the band [1700.0, None]; fund strongest CRS rank first."
   },
   {
     "id": "GESHIP__2026-09-15",
@@ -694,6 +562,10 @@
     },
     "plan": {
       "entry_band": [
+        1400.94,
+        null
+      ],
+      "signal_week_range": [
         null,
         null
       ],
@@ -718,14 +590,14 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 1406.11,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,406.11)."
+            "level": 1417.99,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,417.99)."
           }
         ]
       }
     },
     "status": "APPROVED",
-    "do": "Execute \u2014 buy in the band [None, None]; fund strongest CRS rank first."
+    "do": "Execute \u2014 buy in the band [1400.94, None]; fund strongest CRS rank first."
   },
   {
     "id": "STARHEALTH__2026-09-28",
@@ -750,6 +622,10 @@
     },
     "plan": {
       "entry_band": [
+        550.8,
+        null
+      ],
+      "signal_week_range": [
         null,
         null
       ],
@@ -774,14 +650,14 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 530.62,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 530.62)."
+            "level": 533.34,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 533.34)."
           }
         ]
       }
     },
     "status": "APPROVED",
-    "do": "Execute \u2014 buy in the band [None, None]; fund strongest CRS rank first."
+    "do": "Execute \u2014 buy in the band [550.8, None]; fund strongest CRS rank first."
   },
   {
     "id": "NUVAMA__2026-10-05",
@@ -806,6 +682,10 @@
     },
     "plan": {
       "entry_band": [
+        1709.4,
+        null
+      ],
+      "signal_week_range": [
         null,
         null
       ],
@@ -830,14 +710,14 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 1582.22,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,582.22)."
+            "level": 1593.36,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,593.36)."
           }
         ]
       }
     },
     "status": "APPROVED",
-    "do": "Execute \u2014 buy in the band [None, None]; fund strongest CRS rank first."
+    "do": "Execute \u2014 buy in the band [1709.4, None]; fund strongest CRS rank first."
   },
   {
     "id": "FEDERALBNK__2026-10-12",
@@ -862,6 +742,10 @@
     },
     "plan": {
       "entry_band": [
+        330.0,
+        null
+      ],
+      "signal_week_range": [
         null,
         null
       ],
@@ -886,14 +770,14 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 316.86,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 316.86)."
+            "level": 318.43,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 318.43)."
           }
         ]
       }
     },
-    "status": "WATCHLIST",
-    "do": "Monitor \u2014 below the A-grade / actionable bar; do not fund yet."
+    "status": "APPROVED",
+    "do": "Execute \u2014 buy in the band [330.0, None]; fund strongest CRS rank first."
   },
   {
     "id": "TECHM__2026-10-19",
@@ -918,38 +802,42 @@
     },
     "plan": {
       "entry_band": [
+        872.78,
+        null
+      ],
+      "signal_week_range": [
         null,
         null
       ],
-      "entry_ref": 1745.57,
-      "stop": 1571.01,
-      "target": 2094.68,
+      "entry_ref": 872.78,
+      "stop": 785.51,
+      "target": 1047.34,
       "exit_plan": {
         "entry_pattern": "44-week SMA pullback",
         "tranches": [
           {
             "pct": 40,
             "type": "target",
-            "level": 2094.68,
-            "do": "Sell 40% at Rs 2,094.68 (the +2R target) \u2014 a resting limit order."
+            "level": 1047.34,
+            "do": "Sell 40% at Rs 1,047.34 (the +2R target) \u2014 a resting limit order."
           },
           {
             "pct": 40,
             "type": "pattern",
-            "arm": 2181.96,
-            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 2,181.96 (+2.5R). The Saturday scan flags it."
+            "arm": 1090.98,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 1,090.98 (+2.5R). The Saturday scan flags it."
           },
           {
             "pct": 20,
             "type": "runner",
-            "level": 1471.94,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,471.94)."
+            "level": 757.82,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 757.82)."
           }
         ]
       }
     },
     "status": "APPROVED",
-    "do": "Execute \u2014 buy in the band [None, None]; fund strongest CRS rank first."
+    "do": "Execute \u2014 buy in the band [872.78, None]; fund strongest CRS rank first."
   },
   {
     "id": "NAVINFLUOR__2026-11-02",
@@ -974,6 +862,10 @@
     },
     "plan": {
       "entry_band": [
+        8592.17,
+        null
+      ],
+      "signal_week_range": [
         null,
         null
       ],
@@ -998,14 +890,14 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 7538.93,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 7,538.93)."
+            "level": 7638.05,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 7,638.05)."
           }
         ]
       }
     },
     "status": "APPROVED",
-    "do": "Execute \u2014 buy in the band [None, None]; fund strongest CRS rank first."
+    "do": "Execute \u2014 buy in the band [8592.17, None]; fund strongest CRS rank first."
   },
   {
     "id": "KARURVYSYA__2026-11-02",
@@ -1030,6 +922,10 @@
     },
     "plan": {
       "entry_band": [
+        353.0,
+        null
+      ],
+      "signal_week_range": [
         null,
         null
       ],
@@ -1054,14 +950,14 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 316.51,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 316.51)."
+            "level": 317.16,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 317.16)."
           }
         ]
       }
     },
     "status": "APPROVED",
-    "do": "Execute \u2014 buy in the band [None, None]; fund strongest CRS rank first."
+    "do": "Execute \u2014 buy in the band [353.0, None]; fund strongest CRS rank first."
   },
   {
     "id": "ZYDUSLIFE__2026-11-05",
@@ -1086,6 +982,10 @@
     },
     "plan": {
       "entry_band": [
+        1200.0,
+        null
+      ],
+      "signal_week_range": [
         null,
         null
       ],
@@ -1110,14 +1010,14 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 1054.58,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,054.58)."
+            "level": 1061.48,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,061.48)."
           }
         ]
       }
     },
     "status": "APPROVED",
-    "do": "Execute \u2014 buy in the band [None, None]; fund strongest CRS rank first."
+    "do": "Execute \u2014 buy in the band [1200.0, None]; fund strongest CRS rank first."
   },
   {
     "id": "PHOENIXLTD__2026-11-09",
@@ -1142,6 +1042,10 @@
     },
     "plan": {
       "entry_band": [
+        2132.2,
+        null
+      ],
+      "signal_week_range": [
         null,
         null
       ],
@@ -1166,14 +1070,14 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 1854.5,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,854.50)."
+            "level": 1867.78,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,867.78)."
           }
         ]
       }
     },
     "status": "APPROVED",
-    "do": "Execute \u2014 buy in the band [None, None]; fund strongest CRS rank first."
+    "do": "Execute \u2014 buy in the band [2132.2, None]; fund strongest CRS rank first."
   },
   {
     "id": "ACE__2026-11-09",
@@ -1198,6 +1102,10 @@
     },
     "plan": {
       "entry_band": [
+        1160.6,
+        null
+      ],
+      "signal_week_range": [
         null,
         null
       ],
@@ -1222,14 +1130,14 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 1004.09,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,004.09)."
+            "level": 1014.84,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,014.84)."
           }
         ]
       }
     },
     "status": "APPROVED",
-    "do": "Execute \u2014 buy in the band [None, None]; fund strongest CRS rank first."
+    "do": "Execute \u2014 buy in the band [1160.6, None]; fund strongest CRS rank first."
   },
   {
     "id": "BALRAMCHIN__2026-11-11",
@@ -1254,6 +1162,10 @@
     },
     "plan": {
       "entry_band": [
+        659.0,
+        null
+      ],
+      "signal_week_range": [
         null,
         null
       ],
@@ -1278,14 +1190,14 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 568.48,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 568.48)."
+            "level": 574.83,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 574.83)."
           }
         ]
       }
     },
     "status": "APPROVED",
-    "do": "Execute \u2014 buy in the band [None, None]; fund strongest CRS rank first."
+    "do": "Execute \u2014 buy in the band [659.0, None]; fund strongest CRS rank first."
   },
   {
     "id": "UNIONBANK__2026-11-16",
@@ -1310,6 +1222,10 @@
     },
     "plan": {
       "entry_band": [
+        203.19,
+        null
+      ],
+      "signal_week_range": [
         null,
         null
       ],
@@ -1334,14 +1250,14 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 176.66,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 176.66)."
+            "level": 177.41,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 177.41)."
           }
         ]
       }
     },
     "status": "APPROVED",
-    "do": "Execute \u2014 buy in the band [None, None]; fund strongest CRS rank first."
+    "do": "Execute \u2014 buy in the band [203.19, None]; fund strongest CRS rank first."
   },
   {
     "id": "RBLBANK__2026-11-16",
@@ -1366,6 +1282,10 @@
     },
     "plan": {
       "entry_band": [
+        386.2,
+        null
+      ],
+      "signal_week_range": [
         null,
         null
       ],
@@ -1390,14 +1310,14 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 355.86,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 355.86)."
+            "level": 358.38,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 358.38)."
           }
         ]
       }
     },
     "status": "APPROVED",
-    "do": "Execute \u2014 buy in the band [None, None]; fund strongest CRS rank first."
+    "do": "Execute \u2014 buy in the band [386.2, None]; fund strongest CRS rank first."
   },
   {
     "id": "APOLLOHOSP__2026-11-23",
@@ -1422,6 +1342,10 @@
     },
     "plan": {
       "entry_band": [
+        9280.0,
+        null
+      ],
+      "signal_week_range": [
         null,
         null
       ],
@@ -1446,70 +1370,14 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 8228.59,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 8,228.59)."
+            "level": 8281.73,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 8,281.73)."
           }
         ]
       }
     },
     "status": "APPROVED",
-    "do": "Execute \u2014 buy in the band [None, None]; fund strongest CRS rank first."
-  },
-  {
-    "id": "ADANIENSOL__2026-11-23",
-    "ticker": "ADANIENSOL",
-    "date": "2026-11-23",
-    "setup": {
-      "direction": "LONG",
-      "pattern": "44-week SMA pullback",
-      "trend_alignment": "CHOPPY",
-      "timeframe": "weekly (44w SMA)"
-    },
-    "strength": {
-      "confidence": "****.",
-      "grade": "A",
-      "crs_rank": null
-    },
-    "risk": {
-      "rating": "MODERATE",
-      "stop_width_pct": 6.7,
-      "rr_ratio": 2.0,
-      "max_loss_within_plan": true
-    },
-    "plan": {
-      "entry_band": [
-        null,
-        null
-      ],
-      "entry_ref": 1512.6,
-      "stop": 1417.0,
-      "target": 1703.8,
-      "exit_plan": {
-        "entry_pattern": "44-week SMA pullback",
-        "tranches": [
-          {
-            "pct": 40,
-            "type": "target",
-            "level": 1703.8,
-            "do": "Sell 40% at Rs 1,703.80 (the +2R target) \u2014 a resting limit order."
-          },
-          {
-            "pct": 40,
-            "type": "pattern",
-            "arm": 1751.6,
-            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 1,751.60 (+2.5R). The Saturday scan flags it."
-          },
-          {
-            "pct": 20,
-            "type": "runner",
-            "level": 1342.38,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,342.38)."
-          }
-        ]
-      }
-    },
-    "status": "WATCHLIST",
-    "do": "Monitor \u2014 below the A-grade / actionable bar; do not fund yet."
+    "do": "Execute \u2014 buy in the band [9280.0, None]; fund strongest CRS rank first."
   },
   {
     "id": "GLAXO__2026-11-23",
@@ -1534,6 +1402,10 @@
     },
     "plan": {
       "entry_band": [
+        2740.0,
+        null
+      ],
+      "signal_week_range": [
         null,
         null
       ],
@@ -1558,13 +1430,253 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 2505.62,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 2,505.62)."
+            "level": 2518.6,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 2,518.60)."
           }
         ]
       }
     },
     "status": "APPROVED",
-    "do": "Execute \u2014 buy in the band [None, None]; fund strongest CRS rank first."
+    "do": "Execute \u2014 buy in the band [2740.0, None]; fund strongest CRS rank first."
+  },
+  {
+    "id": "SOLARINDS__2026-11-30",
+    "ticker": "SOLARINDS",
+    "date": "2026-11-30",
+    "setup": {
+      "direction": "LONG",
+      "pattern": "44-week SMA pullback",
+      "trend_alignment": "CHOPPY",
+      "timeframe": "weekly (44w SMA)"
+    },
+    "strength": {
+      "confidence": "****.",
+      "grade": "A",
+      "crs_rank": null
+    },
+    "risk": {
+      "rating": "MODERATE",
+      "stop_width_pct": 7.9,
+      "rr_ratio": 2.0,
+      "max_loss_within_plan": true
+    },
+    "plan": {
+      "entry_band": [
+        19472.0,
+        null
+      ],
+      "signal_week_range": [
+        null,
+        null
+      ],
+      "entry_ref": 19472.0,
+      "stop": 18050.0,
+      "target": 22316.0,
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 22316.0,
+            "do": "Sell 40% at Rs 22,316.00 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 23027.0,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 23,027.00 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 17426.59,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 17,426.59)."
+          }
+        ]
+      }
+    },
+    "status": "APPROVED",
+    "do": "Execute \u2014 buy in the band [19472.0, None]; fund strongest CRS rank first."
+  },
+  {
+    "id": "TORNTPHARM__2026-11-30",
+    "ticker": "TORNTPHARM",
+    "date": "2026-11-30",
+    "setup": {
+      "direction": "LONG",
+      "pattern": "44-week SMA pullback",
+      "trend_alignment": "CHOPPY",
+      "timeframe": "weekly (44w SMA)"
+    },
+    "strength": {
+      "confidence": "****.",
+      "grade": "A",
+      "crs_rank": null
+    },
+    "risk": {
+      "rating": "MODERATE",
+      "stop_width_pct": 7.0,
+      "rr_ratio": 2.0,
+      "max_loss_within_plan": true
+    },
+    "plan": {
+      "entry_band": [
+        5030.0,
+        null
+      ],
+      "signal_week_range": [
+        null,
+        null
+      ],
+      "entry_ref": 5030.0,
+      "stop": 4698.8,
+      "target": 5692.4,
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 5692.4,
+            "do": "Sell 40% at Rs 5,692.40 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 5858.0,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 5,858.00 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 4568.84,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 4,568.84)."
+          }
+        ]
+      }
+    },
+    "status": "APPROVED",
+    "do": "Execute \u2014 buy in the band [5030.0, None]; fund strongest CRS rank first."
+  },
+  {
+    "id": "ZENTEC__2026-11-30",
+    "ticker": "ZENTEC",
+    "date": "2026-11-30",
+    "setup": {
+      "direction": "LONG",
+      "pattern": "44-week SMA pullback",
+      "trend_alignment": "CHOPPY",
+      "timeframe": "weekly (44w SMA)"
+    },
+    "strength": {
+      "confidence": "****.",
+      "grade": "A",
+      "crs_rank": null
+    },
+    "risk": {
+      "rating": "MODERATE",
+      "stop_width_pct": 8.0,
+      "rr_ratio": 2.0,
+      "max_loss_within_plan": true
+    },
+    "plan": {
+      "entry_band": [
+        1804.4,
+        null
+      ],
+      "signal_week_range": [
+        null,
+        null
+      ],
+      "entry_ref": 1804.4,
+      "stop": 1670.0,
+      "target": 2073.2,
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 2073.2,
+            "do": "Sell 40% at Rs 2,073.20 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 2140.4,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 2,140.40 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 1642.5,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,642.50)."
+          }
+        ]
+      }
+    },
+    "status": "APPROVED",
+    "do": "Execute \u2014 buy in the band [1804.4, None]; fund strongest CRS rank first."
+  },
+  {
+    "id": "J&KBANK__2026-12-01",
+    "ticker": "J&KBANK",
+    "date": "2026-12-01",
+    "setup": {
+      "direction": "LONG",
+      "pattern": "44-week SMA pullback",
+      "trend_alignment": "CHOPPY",
+      "timeframe": "weekly (44w SMA)"
+    },
+    "strength": {
+      "confidence": "****.",
+      "grade": "A",
+      "crs_rank": null
+    },
+    "risk": {
+      "rating": "MODERATE",
+      "stop_width_pct": 7.9,
+      "rr_ratio": 2.0,
+      "max_loss_within_plan": true
+    },
+    "plan": {
+      "entry_band": [
+        156.7,
+        null
+      ],
+      "signal_week_range": [
+        null,
+        null
+      ],
+      "entry_ref": 156.7,
+      "stop": 145.25,
+      "target": 179.6,
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 179.6,
+            "do": "Sell 40% at Rs 179.60 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 185.32,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 185.32 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 139.64,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 139.64)."
+          }
+        ]
+      }
+    },
+    "status": "APPROVED",
+    "do": "Execute \u2014 buy in the band [156.7, None]; fund strongest CRS rank first."
   }
 ]

@@ -1,0 +1,168 @@
+{
+ "mode": "shadow",
+ "scan_as_of": "2026-12-04",
+ "reachability": {
+  "bhavcopy": "ok",
+  "nse_announcements": "ok, 234 rows",
+  "exchange_bc_file": "ok, 17/19 PR zips, 104 EQ rows"
+ },
+ "decisions": [
+  {
+   "symbol": "ASHOKLEY",
+   "date": "2026-11-20",
+   "classification": "DIVIDEND",
+   "rule": "DIVIDEND",
+   "factor": 0.990069214565152,
+   "ratio": null,
+   "cash": 1.0,
+   "sources": {
+    "exchange_gap": 0.990069,
+    "announcement": "Interim Dividend - Re 1 Per Share",
+    "announcement_2": "INTDIV - RE 1 PER SH",
+    "announcement_reachable": true,
+    "vendor_close": 163.35000610351562,
+    "exchange_close": 163.35,
+    "vendor_move": -0.010899,
+    "held": false
+   },
+   "note": "cash dividend: credit per share, no price adjustment",
+   "owner_question": null
+  },
+  {
+   "symbol": "OIL",
+   "date": "2026-11-20",
+   "classification": "DIVIDEND",
+   "rule": "DIVIDEND",
+   "factor": 0.9819593514501028,
+   "ratio": null,
+   "cash": 7.0,
+   "sources": {
+    "exchange_gap": 0.981959,
+    "announcement": "Interim Dividend - Rs 7 Per Share",
+    "announcement_2": "INTDIV - RS 7 PER SH",
+    "announcement_reachable": true,
+    "vendor_close": 432.0,
+    "exchange_close": 432.0,
+    "vendor_move": 0.002553,
+    "held": false
+   },
+   "note": "cash dividend: credit per share, no price adjustment",
+   "owner_question": null
+  },
+  {
+   "symbol": "TECHM",
+   "date": "2026-11-20",
+   "classification": "VENDOR_ERROR",
+   "rule": "VENDOR_ERROR",
+   "factor": 0.9981427742309924,
+   "ratio": null,
+   "cash": null,
+   "sources": {
+    "exchange_gap": 0.998143,
+    "announcement": null,
+    "announcement_2": null,
+    "announcement_reachable": true,
+    "vendor_close": 873.0999755859375,
+    "exchange_close": 1746.2,
+    "vendor_move": 0.013465,
+    "sessions": [
+     "2026-11-20",
+     "2026-11-23",
+     "2026-11-25",
+     "2026-11-26",
+     "2026-11-27"
+    ],
+    "held": true
+   },
+   "note": "vendor close disagrees with the exchange by -50.0% with no bonus or split announced for this date; 5 session(s) 2026-11-20..2026-11-27",
+   "owner_question": null
+  },
+  {
+   "symbol": "APLAPOLLO",
+   "date": "2026-11-23",
+   "classification": "GENUINE_MOVE",
+   "rule": "GENUINE_MOVE",
+   "factor": 0.921474358974359,
+   "ratio": null,
+   "cash": null,
+   "sources": {
+    "exchange_gap": 0.921474,
+    "announcement": null,
+    "announcement_2": null,
+    "announcement_reachable": true,
+    "vendor_close": 1670.0,
+    "exchange_close": 1670.0,
+    "vendor_move": -0.212858,
+    "held": false
+   },
+   "note": "vendor moved -21.3% with the exchange (closes agree within 1%) and no share-count-changing event within 10 sessions: hold released",
+   "owner_question": null
+  },
+  {
+   "symbol": "JWL",
+   "date": "2026-11-25",
+   "classification": "GENUINE_MOVE",
+   "rule": "GENUINE_MOVE",
+   "factor": 1.0392685689627272,
+   "ratio": null,
+   "cash": null,
+   "sources": {
+    "exchange_gap": 1.039269,
+    "announcement": null,
+    "announcement_2": null,
+    "announcement_reachable": true,
+    "vendor_close": 222.4600067138672,
+    "exchange_close": 222.46,
+    "vendor_move": 0.199957,
+    "held": false
+   },
+   "note": "vendor moved +20.0% with the exchange (closes agree within 1%) and no share-count-changing event within 10 sessions: hold released",
+   "owner_question": null
+  },
+  {
+   "symbol": "TECHM",
+   "date": "2026-11-30",
+   "classification": "BONUS",
+   "rule": "AUTO_APPLY",
+   "factor": 0.5,
+   "ratio": "1:1",
+   "cash": null,
+   "sources": {
+    "exchange_gap": 0.502233,
+    "announcement": "Bonus 1:1",
+    "announcement_2": "BONUS 1:1",
+    "announcement_reachable": true,
+    "vendor_close": 950.5,
+    "exchange_close": 950.5,
+    "vendor_move": 0.048018,
+    "held": true
+   },
+   "note": "announced ratio consistent with the exchange gap (implied ex-date move +0.4%)",
+   "owner_question": null
+  },
+  {
+   "symbol": "OLAELEC",
+   "date": "2026-12-04",
+   "classification": "GENUINE_MOVE",
+   "rule": "GENUINE_MOVE",
+   "factor": 1.0124826629680999,
+   "ratio": null,
+   "cash": null,
+   "sources": {
+    "exchange_gap": 1.012483,
+    "announcement": null,
+    "announcement_2": null,
+    "announcement_reachable": true,
+    "vendor_close": 34.11000061035156,
+    "exchange_close": 34.11,
+    "vendor_move": 0.182732,
+    "held": false
+   },
+   "note": "vendor moved +18.3% with the exchange (closes agree within 1%) and no share-count-changing event within 10 sessions: hold released",
+   "owner_question": null
+  }
+ ],
+ "owner_questions": [],
+ "summary": "corporate actions (shadow): 1 would be auto-applied, 0 would be provisional, 0 held (owner), 1 vendor errors would be quarantined, 2 dividends, 0 announced and pending, 3 genuine moves released",
+ "error": null
+}

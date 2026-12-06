@@ -128,3 +128,17 @@ owner's word.
 | # | item | decision |
 |---|---|---|
 | J | **No fill at or below the card stop** | **Adopted, live** (owner go-ahead 2026-12-03, merged fd9d61d). It applies from the next fill session: the engine and the record refuse an in-band open at or below the card's stop, "Not filled: open at or below stop", and the order stays live for the rest of the window. It only reduces actions. No live fill was ever affected (0 of 39); the live record rebuilds byte-identical. Evidence: `diagnostics/research/2026-12_fill_vs_stop.md`. Lab replays carry it under the config key `fill_guard = "guard_v1"` ([#255](https://github.com/kreeshpatel/nifty-satvik/pull/255)). |
+
+## Owner decisions of 2026-12-04 — DECIDED
+
+1. **Corporate-action hold: keep the live www release rule for now.** On the #274 truth set it made 0 wrong releases
+   in the Nifty 500, and it fails safe (holds) when the listing is unreachable. Neither two-source rule in #274 goes
+   live. The owner's words, recorded as given: "0-wrong-release was the wrong pass mark: a wrongly released real CA
+   costs accounting accuracy and an unnecessary exit, not money; a crash held as a CA costs real money." Any next
+   rule is scored first on crashes held past one weekly close (confirm-or-exit, `feat/ca-confirm-or-exit`, shadow).
+2. **0001 paper record moves to the pre-registered monthly rebalance** as a new record version, `xsec_momentum_0001m`
+   (engine `RebalanceConfig.execution = "once"`). Its targets are set at the 2026-12-31 close and first traded on the
+   first January 2027 session. The as-coded (daily re-trade) record is frozen as labelled history after 2026-12-31.
+   Fault register row 31. Open item for the January review: the 70/30 blend's momentum leg still reads the as-coded
+   NAV; whether it switches to 0001-m is the owner's call.
+3. **Swing engine conformance to `forward/specs/swing_live.md`: deferred** until after the January review (RP-21).

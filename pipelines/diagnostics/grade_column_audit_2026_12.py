@@ -20,6 +20,8 @@ OUT = ROOT / "diagnostics" / "research" / "2026-12_grade_column"
 def main():
     t = pd.read_csv(ROOT / "research/substrate/tv_review/all_trades_uncapped.csv", parse_dates=["entry_date"])
     t["ticker"] = t.tv_symbol.str.replace("NSE:", "", regex=False)
+    if "grade" not in t:                     # renamed first_day_fill (True = "A") on 2026-12-04; this audit keeps its labels
+        t["grade"] = t["first_day_fill"].map({True: "A", False: "B"})
     P = R94.prep_weekly_rank(corrected_universe())
     a_set = R94.grade_a_entries(P)
     rows = []
