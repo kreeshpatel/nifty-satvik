@@ -62,6 +62,7 @@ ISSUED_FIELDS = ("ticker", "issued_date", "buy_window_start", "buy_window_end", 
                  "card_entry", "stop", "target", "crs_rank", "ext_pct_over_sma44", "first_seen_in")
 import call_metrics as CM  # noqa: E402  (risk-aware display fields; scripts/ is on sys.path when run)
 import shadow_sizing as SS  # noqa: E402  (SYS-04 shadow sizing, owner-only fields)
+import pretrade_grade as PGL  # noqa: E402  (IDEA-27 shadow pre-trade grade, owner-only fields)
 
 OUTCOME_FIELDS = ("state", "not_filled_reason", "not_filled_detail", "entry_date", "fill_price", "exit_date", "exit_price",
                   "exit_reason", "last_price", "price_return_pct", "dividends_ps", "total_return_pct",
@@ -71,7 +72,7 @@ OUTCOME_FIELDS = ("state", "not_filled_reason", "not_filled_detail", "entry_date
                   # the card's own BUY band and no-chase level (display; the engine's fill band stays band_low/high)
                   "buy_zone_low", "buy_zone_high", "no_chase_above", "sessions_left",
                   # an engine CA hold that the owner reviewed as NOT a corporate action (data/corporate_action_reviews.csv)
-                  "ca_hold_reviewed") + CM.FIELDS + CM.HYBRID_FIELDS + SS.SHADOW_FIELDS
+                  "ca_hold_reviewed") + CM.FIELDS + CM.HYBRID_FIELDS + SS.SHADOW_FIELDS + PGL.FIELDS
 
 
 # ── inputs ────────────────────────────────────────────────────────────────────────────────────────────
@@ -487,6 +488,17 @@ def build_record(snapshots, ledger, as_of, prior_rows=None, bench_6040=None, tra
             for k in SS.SHADOW_FIELDS:
                 if k in old.get(r["id"], {}):
                     r[k] = old[r["id"]][k]
+    # SHADOW pre-trade grade (IDEA-27, Build track item 5): owner-only shadow_grade* / shadow_p_win fields, never read by
+    # the engine. Computed once per call at its issued_date from data on or before it, then frozen; without price data
+    # the prior record's grade is carried and no new grade is written. A failure costs the grade fields, never the record.
+    try:
+        PGL.apply_shadow_grade(rows, ohlcv, prior_rows, source="live")
+    except Exception as exc:  # noqa: BLE001
+        print(f"::warning::shadow grade skipped ({type(exc).__name__}: {exc})", flush=True)
+        old_g = {r["id"]: r for r in prior_rows or []}
+        for r in rows:
+            for k in PGL.FIELDS:
+                r[k] = old_g.get(r["id"], {}).get(k)
     return {
         "schema_version": SCHEMA_VERSION, "as_of": as_of,
         "book": "signal ledger (uncapped; the book the cards follow)",

@@ -142,3 +142,14 @@ owner's word.
    Fault register row 31. Open item for the January review: the 70/30 blend's momentum leg still reads the as-coded
    NAV; whether it switches to 0001-m is the owner's call.
 3. **Swing engine conformance to `forward/specs/swing_live.md`: deferred** until after the January review (RP-21).
+
+## Owner decisions of 2026-12-06
+
+1. **January recommendation (owner, 2026-12-06): the 70/30 blend's momentum leg moves to 0001-m** (the monthly
+   record `xsec_momentum_0001m`, #276). To be adopted at the January review. Until then the blend reads the as-coded
+   NAV.
+2. **Circuit-lock realism** (#277): new engines run with lock handling ON. Existing engines keep it OFF by default.
+   Recorded in CLAUDE.md.
+3. **Pre-trade grade** (#278): merged as infrastructure. It is computed silently each scan and is not on the owner
+   page. It is labelled "uninformative in backtest (Brier 0.2494 vs base 0.2518)". Factor 4 is sourced from the
+   archives bm feed (#266). Factor 7 is unchanged, because the factors were pre-stated.

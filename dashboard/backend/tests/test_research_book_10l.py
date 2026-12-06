@@ -26,6 +26,9 @@ NAV = pd.DataFrame({"date": ["2026-11-26", "2026-11-27", "2026-12-03"], "total_v
 CAUSES = {"title": "Why each stop happened", "owner_only": True, "tally": {"market": 1},
           "rows": [{"ticker": "X", "exit_date": "2026-10-05", "cause": "market", "r": -1.2}]}
 ISSUED = {"as_of": "2026-11-27", "rows": [{"id": "A:x", "ticker": "A", "state": "FILLED", "book_10l_held": True, "standalone_size_inr": 99000.0, "book_size_fills": [{"binding_cap": "heat"}],
+                                           "shadow_grade": "B", "shadow_p_win": 0.4946, "shadow_grade_score": 9,
+                                           "shadow_grade_factors": {"ext": {"score": 1}}, "shadow_grade_missing": [],
+                                           "shadow_grade_source": "backfilled",
                                            "book_10l": [{"trade_id": "A:1"}], "book_10l_exit_unrecorded": False}]}
 
 
@@ -107,6 +110,16 @@ def test_issued_calls_shadow_sizing_is_owner_only(client: TestClient, make_user:
     assert not any(k.startswith(("standalone_size_", "book_size_")) for r in m["rows"] for k in r)
     a = client.get("/api/signals/issued-calls", cookies=auth_cookies(admin)).json()
     assert a["rows"][0]["standalone_size_inr"] == 99000.0 and a["rows"][0]["book_size_fills"][0]["binding_cap"] == "heat"
+
+
+def test_issued_calls_shadow_grade_is_shown_to_nobody(client: TestClient, make_user: Any, auth_cookies: Any) -> None:
+    """IDEA-27 shadow pre-trade grade: computed silently, shown to nobody, the owner included (owner 2026-12-06)."""
+    member, admin = make_user(name="M4", is_admin=False), make_user(name="O4", is_admin=True)
+    m = client.get("/api/signals/issued-calls", cookies=auth_cookies(member)).json()
+    assert m["rows"] and not any(k.startswith(("shadow_grade", "shadow_p_win")) for r in m["rows"] for k in r)
+    assert m["rows"][0]["ticker"] == "A"                                     # the rest of the row is untouched
+    a = client.get("/api/signals/issued-calls", cookies=auth_cookies(admin)).json()
+    assert a["rows"] and not any(k.startswith(("shadow_grade", "shadow_p_win")) for r in a["rows"] for k in r)
 
 
 def test_realised_tax_splits_short_and_long_term_and_sets_off_in_order() -> None:

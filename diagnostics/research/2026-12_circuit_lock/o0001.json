@@ -1,0 +1,82 @@
+{
+ "window": [
+  "2017-01-01",
+  "2026-06-30"
+ ],
+ "anchor": {
+  "cagr_pct": 21.73,
+  "sharpe": 1.13,
+  "expected": [
+   21.73,
+   1.13
+  ],
+  "ok": true
+ },
+ "base": {
+  "cagr_pct": 21.73,
+  "sharpe": 1.13,
+  "maxdd_pct": -37.17,
+  "n_trades": 2951
+ },
+ "counts": {
+  "sell_rows": 2951,
+  "sell_rows_on_l_full": 2,
+  "sell_rows_on_l_open": 4,
+  "sell_rows_on_l_full_2017_18": 1,
+  "planned_buys_on_u_full": 2,
+  "planned_sells_on_l_full": 2,
+  "planned_buys_on_u_open": 5,
+  "planned_sells_on_l_open": 4,
+  "planned_buys_on_u_full_distinct_names": 2
+ },
+ "inert_ok": true,
+ "cf_sell": {
+  "cagr_pct": 21.49,
+  "sharpe": 1.119,
+  "maxdd_pct": -37.16,
+  "n_trades": 2926,
+  "n_blocked_trade_sessions": 9,
+  "delta_vs_base": {
+   "cagr_pp": -0.24,
+   "sharpe": -0.011,
+   "maxdd_pp": 0.01
+  }
+ },
+ "cf_buy": {
+  "cagr_pct": 21.61,
+  "sharpe": 1.124,
+  "maxdd_pct": -37.17,
+  "n_trades": 2943,
+  "n_blocked_trade_sessions": 2,
+  "delta_vs_base": {
+   "cagr_pp": -0.12,
+   "sharpe": -0.006,
+   "maxdd_pp": 0.0
+  }
+ },
+ "cf_both": {
+  "cagr_pct": 21.49,
+  "sharpe": 1.119,
+  "maxdd_pct": -37.16,
+  "n_trades": 2944,
+  "n_blocked_trade_sessions": 11,
+  "delta_vs_base": {
+   "cagr_pp": -0.24,
+   "sharpe": -0.011,
+   "maxdd_pp": 0.01
+  }
+ },
+ "cf_both_open": {
+  "cagr_pct": 21.56,
+  "sharpe": 1.122,
+  "maxdd_pct": -37.15,
+  "n_trades": 2942,
+  "n_blocked_trade_sessions": 19,
+  "delta_vs_base": {
+   "cagr_pp": -0.17,
+   "sharpe": -0.008,
+   "maxdd_pp": 0.02
+  }
+ },
+ "seconds": 177
+}
