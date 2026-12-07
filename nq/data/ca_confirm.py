@@ -250,7 +250,8 @@ def vendor_sources(symbols) -> dict:
 
 def shadow_positions(ohlcv: dict, positions: dict, sources: dict, as_of, lookback: int = 10) -> list[dict]:
     """For each held name: every session in the last `lookback` sessions (and since entry) that opened or closed
-    >= HOLD_DROP below the previous close, with the rule's decision. Prices are the vendor series the hold fires on.
+    >= HOLD_DROP below the previous close, with the v2 decision and, beside it, the v2-final decision (v2final_*
+    fields). Prices are the vendor series the hold fires on.
     A held name with no such gap gets one record with action 'no_gap'."""
     rows = []
     as_of = pd.Timestamp(as_of)
@@ -275,6 +276,10 @@ def shadow_positions(ohlcv: dict, positions: dict, sources: dict, as_of, lookbac
                             sources.get(t, []), volume_ratio(df["Volume"], d) if "Volume" in df else None, atr)
             if r["triggered"]:
                 found = True
+                f = evaluate_v2_final(t, d, prev, float(df["Close"].iloc[i]), float(df["Open"].iloc[i]), cal,
+                                      sources.get(t, []), volume_ratio(df["Volume"], d) if "Volume" in df else None)
+                r.update(v2final_action=f["action"], v2final_red=f["red"], v2final_exit_session=f["exit_session"],
+                         v2final_label=f["label"], v2final_reason=f["reason"])   # SHADOW beside v2 (owner decision 4)
                 r["confirmed_by"] = "|".join(r["confirmed_by"])
                 r["later_confirmed_by"] = "|".join(r["later_confirmed_by"])
                 r["dated_no_match"] = "|".join(r["dated_no_match"])
@@ -374,6 +379,91 @@ def evaluate_v2(symbol: str, day, prev_close: float | None, close: float | None,
                       if rec["later_confirmed_by"] else ""))
     else:
         rec["reason"] = "no confirmed CA, not ratio-shaped, volume not consistent: normal stop rules, no hold"
+    if rec["amber_ca_expected"]:
+        rec["reason"] += "; AMBER: CA expected (recent announcement)"
+    return rec
+
+
+# ------------------------------------------------------------------------------------------------------------------
+# v2-final (owner 2026-12-06, decision 4; post-first-look revision; METHOD_v2final.md, committed before any result).
+# = evaluate_v2 with: tolerance fixed at GAP_TOL (no ATR term); an ex-date source dated within +-V2_WINDOW sessions
+# whose ratio does not match the gap, or that carries no ratio, -> exit at the next weekly close, RED, pending CA
+# confirmation (a later matching source restates: bonus shares credited, no loss booked). SHADOW ONLY: the live hold
+# release stays the www rule until the owner's go-ahead naming the switch.
+V2FINAL_TOL = GAP_TOL
+
+
+def evaluate_v2_final(symbol: str, day, prev_close: float | None, close: float | None, open_: float | None,
+                      sessions: pd.DatetimeIndex, sources: list[dict], vol: float | None) -> dict:
+    """One gap -> the v2-final decision. Record fields as evaluate_v2 (atr_pct None, tolerance 0.02) plus 'rule' and
+    'dated_mismatch_exit'. Point in time: only sources published by the decision session D decide; a matching source
+    published after D is a later confirmation (restatement), a non-matching one published after D is ignored."""
+    day = pd.Timestamp(day)
+    sess = pd.DatetimeIndex(sessions)
+    rc = close / prev_close if (close and prev_close) else None
+    ro = open_ / prev_close if (open_ and prev_close) else None
+    triggered = any(r is not None and r <= 1 - HOLD_DROP for r in (rc, ro))
+    shape = ratio_shape(rc) or ratio_shape(ro)
+    k = multiplier(rc, shape)
+    vc = volume_consistent(vol, k)
+    d = decision_session(day, sess)
+    tol = V2FINAL_TOL
+    rec = {"symbol": symbol, "date": str(day.date()), "rule": "v2-final",
+           "close_ratio": None if rc is None else round(rc, 6),
+           "open_ratio": None if ro is None else round(ro, 6), "triggered": triggered,
+           "ratio_shape": None if shape is None else shape[0], "k": None if k is None else round(k, 4),
+           "vol_ratio": None if vol is None else round(vol, 4), "volume_consistent": vc,
+           "atr_pct": None, "tolerance": round(tol, 5),
+           "decision_session": None if d is None else str(d.date()), "confirmed_by": [], "later_confirmed_by": [],
+           "dated_no_match": [], "dated_mismatch_exit": False, "amber_ca_expected": False, "action": "normal",
+           "red": False, "exit_session": None, "label": ""}
+    if not triggered:
+        rec["reason"] = f"no gap of {HOLD_DROP:.0%} or more: normal stop rules"
+        return rec
+    if d is None:
+        rec.update(action="exit_pending_ca", red=True, label=PENDING_LABEL,
+                   reason="no weekly close inside the calendar: exit (fail-safe)")
+        return rec
+    i = sess.searchsorted(day)
+    lo, hi = sess[max(0, i - V2_WINDOW)], sess[min(len(sess) - 1, i + V2_WINDOW)]
+    an_lo = sess[max(0, i - AN_REACH)]
+    for s in sources:
+        if s["source"] == "an":
+            if an_lo <= pd.Timestamp(s["published"]) <= d:
+                rec["amber_ca_expected"] = True
+            continue
+        if s["source"] not in EXDATE_SOURCES or s.get("ca_date") is None or pd.isna(s.get("ca_date")):
+            continue
+        if not (lo <= pd.Timestamp(s["ca_date"]) <= hi):
+            continue
+        f = source_factor(s)
+        tag = f"{s['source']}: {str(s.get('detail', ''))[:60]}"
+        known = pd.Timestamp(s["published"]) <= d
+        ok = f is not None and f > 0 and any(g is not None and abs(g / f - 1) <= tol for g in (rc, ro))
+        if ok:
+            (rec["confirmed_by"] if known else rec["later_confirmed_by"]).append(tag)
+        elif known:
+            rec["dated_no_match"].append(tag + ("" if f is not None else " (no ratio)"))
+    later = ("; a later source confirms: restate (bonus shares credited, no loss booked)"
+             if rec["later_confirmed_by"] else "")
+    if rec["confirmed_by"]:
+        rec.update(action="restate", reason="CA confirmed (ex-date within 1 session, ratio within 2% of the gap) by "
+                   + "; ".join(rec["confirmed_by"]) + ": restate through the CA engine, keep the position")
+    elif rec["dated_no_match"]:
+        rec.update(action="exit_pending_ca", red=True, exit_session=str(d.date()), label=PENDING_LABEL,
+                   dated_mismatch_exit=True,
+                   reason="an ex-date source dates a CA within 1 session but its ratio does not match the gap or is "
+                   "missing (" + "; ".join(rec["dated_no_match"]) + f"): exit at the weekly close {d.date()} "
+                   f"({PENDING_LABEL}), RED" + (later or "; restate if later confirmed (bonus shares credited, "
+                                                       "no loss booked)"))
+    elif shape is not None or vc:
+        why = ([f"ratio-shaped ({shape[0]})"] if shape is not None else []) + \
+              ([f"volume x{vol:.2f} consistent with k={k:.2f}"] if vc else [])
+        rec.update(action="exit_pending_ca", red=True, exit_session=str(d.date()), label=PENDING_LABEL,
+                   reason="no ex-date source confirms; " + " and ".join(why) + f": exit at the weekly close "
+                   f"{d.date()} ({PENDING_LABEL}), RED" + later)
+    else:
+        rec["reason"] = "no confirmed CA, no dated CA, not ratio-shaped, volume not consistent: normal stop rules, no hold"
     if rec["amber_ca_expected"]:
         rec["reason"] += "; AMBER: CA expected (recent announcement)"
     return rec
