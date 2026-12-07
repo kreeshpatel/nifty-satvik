@@ -778,5 +778,20 @@
     "net_pct": 5.84,
     "net_pnl": 53.91,
     "hold_days": 60
+  },
+  {
+    "ticker": "CHENNPETRO",
+    "entry_date": "2026-10-09",
+    "exit_date": "2026-12-07",
+    "entry": 1531.77,
+    "exit": 1240.18,
+    "qty": 30,
+    "days_held": 38,
+    "reason": "stop",
+    "return_pct": -19.04,
+    "pnl": -8855.68,
+    "net_pct": -19.04,
+    "net_pnl": -8855.68,
+    "hold_days": 38
   }
 ]
