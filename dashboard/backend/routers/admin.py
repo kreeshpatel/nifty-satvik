@@ -464,3 +464,17 @@ def get_core_book(admin: User = Depends(require_admin)):
                                for k, v in (doc.get("comparators") or {}).items()}
     out["available"] = True
     return out
+
+
+@router.get("/weekly-brief")
+def get_weekly_brief(admin: User = Depends(require_admin)):
+    """The weekly owner brief (scripts/weekly_owner_brief.py, Build track item 7), owner-only and report-only. Carries
+    the owner-only shadow sizes that the public GitHub issue leaves out."""
+    from github_data import fetch_github_json
+    doc = fetch_github_json("results/weekly_owner_brief.json")
+    if not doc or not doc.get("sections"):
+        return {"available": False}
+    return {"available": True, "as_of": doc.get("as_of"), "title": doc.get("title"),
+            "sections": [{"key": s.get("key"), "title": s.get("title"), "ok": bool(s.get("ok")),
+                          "lines": list(s.get("lines") or []) + list(s.get("owner_lines") or [])}
+                         for s in doc["sections"]]}

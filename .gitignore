@@ -96,6 +96,8 @@ results/*
 # Daily end-of-day risk scan (scripts/eod_risk_scan.py, Build track item 2), same `results/*` trap, whitelisted up front.
 !results/daily_risk_scan.json
 !results/core_paper_book.json
+# Weekly owner brief (scripts/weekly_owner_brief.py, Build track item 7), same `results/*` trap.
+!results/weekly_owner_brief.json
 # Weekly strategy-lifecycle status (pipelines/lifecycle/weekly_status.py, ADR-0020), same `results/*` trap.
 !results/lifecycle_status.json
 # Market sentiment, forward-only and append-only (ADR-0020 backlog, owner-approved 2026-11-17).

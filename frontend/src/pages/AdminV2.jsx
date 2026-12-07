@@ -28,7 +28,7 @@ import {
   useAdminUsers, useAdminAuditLogs, useAdminKiteStatus, useAdminSystemHealth,
   useAdminAccessRequests, useAdminUserMutation, useAdminCreateUserMutation,
   useAdminRefreshKiteMutation, useAdminRunScanMutation, useAdminAccessRequestMutations, useAdminRiskScan,
-  useAdminCoreBook,
+  useAdminCoreBook, useAdminWeeklyBrief,
 } from '@/hooks/queries/useAdmin';
 import { useSignals } from '@/hooks/queries/useSignals';
 import { AuthContext } from '@/context/AuthContext';
@@ -41,6 +41,7 @@ const TABS = [
   { value: 'operations', label: 'Operations',     icon: PlayCircle },
   { value: 'risk',      label: 'Risk scan',       icon: AlertTriangle },
   { value: 'core',      label: 'Core book',       icon: PieChart },
+  { value: 'brief',     label: 'Weekly brief',    icon: Clock },
 ];
 
 export default function AdminV2() {
@@ -130,6 +131,7 @@ export default function AdminV2() {
       {tab === 'risk'       && <RiskScanTab />}
 
       {tab === 'core'       && <CoreBookTab />}
+      {tab === 'brief'      && <WeeklyBriefTab />}
     </PageShell>
   );
 }
@@ -1207,6 +1209,37 @@ export function RiskScanTab() {
         Report-only. RED: lower circuit locked, surveillance stage up, corporate-action ex-date within 2 sessions,
         open loss beyond 1.5R, or book heat above 8%. AMBER: results within 5 sessions, price band cut, or data
         missing or stale. A RED scan opens one GitHub issue; the next scan without RED closes it.
+      </p>
+    </div>
+  );
+}
+
+// ── Weekly owner brief (owner-only, report-only) ──────────────────────────
+// scripts/weekly_owner_brief.py (Build track item 7). Every section is fail-open: a missing input reads "data missing".
+export function WeeklyBriefTab() {
+  const q = useAdminWeeklyBrief();
+  const d = q.data;
+  if (q.isLoading) return <TableSkeleton rows={6} cols={2} />;
+  if (!d?.available) {
+    return (
+      <ShellCard>
+        <EmptyState icon={<Clock />} title="No weekly brief yet"
+          body="The weekly owner brief is written after the Saturday scan (results/weekly_owner_brief.json)." />
+      </ShellCard>
+    );
+  }
+  return (
+    <div className="flex flex-col" style={{ gap: 16 }}>
+      <div data-testid="brief-title" className="t-title-3" style={{ color: 'var(--text-1)' }}>{d.title}</div>
+      {(d.sections || []).map((s) => (
+        <DetailCard key={s.key} title={s.title} icon={<Clock />} tone={s.ok ? 'bull' : 'warn'}>
+          <ul data-testid={`brief-${s.key}`} className="t-ui-body" style={{ color: 'var(--text-1)', margin: '8px 0', paddingLeft: 18 }}>
+            {(s.lines || []).map((line, i) => <li key={i}>{line}</li>)}
+          </ul>
+        </DetailCard>
+      ))}
+      <p className="t-ui-footnote" style={{ color: 'var(--text-3)', margin: 0 }}>
+        Report-only. Shadow sizes appear here only; the public GitHub issue leaves them out.
       </p>
     </div>
   );
