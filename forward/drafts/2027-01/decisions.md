@@ -153,3 +153,51 @@ owner's word.
 3. **Pre-trade grade** (#278): merged as infrastructure. It is computed silently each scan and is not on the owner
    page. It is labelled "uninformative in backtest (Brier 0.2494 vs base 0.2518)". Factor 4 is sourced from the
    archives bm feed (#266). Factor 7 is unchanged, because the factors were pre-stated.
+
+## January item: the swing scorecard reads "KILL (pre-committed)" (added 2026-12-06, owner) — NO automatic change to calls
+
+**The rule, verbatim** (`forward/prereg.md` §10, amendment v1.5 of 2026-07-03, item 2; the scorecard cites it as
+"§10.2"):
+
+> **Pre-committed promote/kill (fixed now, per reviewer):** evaluated at ≥40 closed trades OR 4 quarters,
+> whichever first — **promote** if net expectancy > +0.10R AND MaxDD shallower than −25%; **kill** if net
+> Sharpe < 0. If activated at review it enters `n_trials` as a real trial and requires retiring a shadow
+> book or an explicit cap amendment.
+
+The rule was written for the Path-B practitioner sleeve proposal. `forward/prereg_swing.md` §11.1 and §11.5
+(2026-09-27) ratified how the live weekly-swing scorecard reads it: readiness counts closed trades on the uncapped
+tracker, and the kill leg reads the raw-return Sharpe (rf = 0) of the capped ₹10L book's daily NAV. Decisions are
+taken only on the first trading day of Jan/Apr/Jul/Oct (`forward/prereg.md` §8).
+
+**Inputs, recomputed 2026-12-06** [measured: `results/signals_history_weekly.json`,
+`results/portfolio_history_weekly.csv`, `results/issued_calls.json` as of the 2026-12-05 scan]:
+
+| quantity | value | basis |
+|---|---|---|
+| readiness | 41 closed ≥ 40 → evaluable | uncapped tracker, closed only |
+| **kill leg: net Sharpe** | **−1.304** (105 daily NAV rows, 2026-07-06..2026-12-04; NAV 919,583) | capped ₹10L, rf = 0 |
+| MaxDD | −14.5% | capped ₹10L, daily |
+| expectancy / win rate (published) | −1.28R / 4.9% (2 of 41) | **closed trades only**, uncapped tracker |
+| all 67 tracker signals, open marked at the last close | −0.22R / 35.8% wins | designed R (price only) |
+| all 43 filled issued calls, open marked at the last close | designed R −0.295 · hybrid R −0.172 · 39.5% wins | net of charges, incl. dividends |
+| the same 43, closed (24) / open (19) | hybrid −1.17 / +1.09 | |
+
+- **No computation bug was found.** The −1.28R and 4.9% reproduce exactly. They are closed-only by definition, and
+  §11.4 already records that closed-only expectancy and win rate are biased low by construction on a trend book:
+  losers stop out fast, while 26 of the 67 tracker trades are still open, most of them in profit.
+- **The kill leg does not read them.** It reads the capped book's NAV Sharpe, −1.304, and that reproduces exactly.
+- The one correction found in this check is elsewhere: the call record's daily curve and TECHM's dividend
+  (fault row 34). It does not touch the scorecard's inputs.
+
+**Conflict to resolve in January.** The scorecard reached readiness at 41 closed trades, 22 weeks after the
+2026-07-04 inception. CLAUDE.md and `skills/strategy-lifecycle` set **no forward verdict before 26 weeks**. The two
+pre-commitments disagree on whether a verdict may be read now. Until the owner decides at the January review, calls
+continue unchanged; the scorecard status is surfaced, not acted on.
+
+**Options for the owner:**
+- **(a) Apply §10.2 as written** at the January review. The kill leg is tripped today. Week 26 from inception falls
+  on 2027-01-02, one day after the first trading day of January, so the review sits on the 26-week line.
+- **(b) Treat the 26-week rule as the binding floor** and read §10.2 at the first review after 2027-01-02 (April),
+  unless the owner rules that the January review counts.
+- **(c) Amend the kill leg to read a mark-to-market measure.** This would be a relaxation under §10 and would void
+  that criterion, restarting its clock.

@@ -58,11 +58,13 @@ REASONS = ("outside_band", "no_chase_breached", "seats_full", "guard_refused", "
            "pretrade_refused", "unknown")
 EXT_CAP = 0.20     # LIVE_DISCIPLINE["ext_cap"] — the fill-time extension refusal ("no chase")
 
+CA_ISSUED_PRICE_FIELDS = ("band_low", "band_high", "card_entry", "stop", "target")
 ISSUED_FIELDS = ("ticker", "issued_date", "buy_window_start", "buy_window_end", "band_low", "band_high",
                  "card_entry", "stop", "target", "crs_rank", "ext_pct_over_sma44", "first_seen_in")
 import call_metrics as CM  # noqa: E402  (risk-aware display fields; scripts/ is on sys.path when run)
 import shadow_sizing as SS  # noqa: E402  (SYS-04 shadow sizing, owner-only fields)
 import pretrade_grade as PGL  # noqa: E402  (IDEA-27 shadow pre-trade grade, owner-only fields)
+import ca_restate as CR  # noqa: E402  (one CA basis for a card's prices, its fill and its dividends; fault row 33)
 
 OUTCOME_FIELDS = ("state", "not_filled_reason", "not_filled_detail", "entry_date", "fill_price", "exit_date", "exit_price",
                   "exit_reason", "last_price", "price_return_pct", "dividends_ps", "total_return_pct",
@@ -72,7 +74,12 @@ OUTCOME_FIELDS = ("state", "not_filled_reason", "not_filled_detail", "entry_date
                   # the card's own BUY band and no-chase level (display; the engine's fill band stays band_low/high)
                   "buy_zone_low", "buy_zone_high", "no_chase_above", "sessions_left",
                   # an engine CA hold that the owner reviewed as NOT a corporate action (data/corporate_action_reviews.csv)
-                  "ca_hold_reviewed") + CM.FIELDS + CM.HYBRID_FIELDS + SS.SHADOW_FIELDS + PGL.FIELDS
+                  "ca_hold_reviewed",
+                  # prices restated onto the vendor's post-bonus/split basis at the exchange ex-date (owner 2026-12-06,
+                  # fault row 33); ca_issued_prices keeps the card's printed values
+                  "ca_restated", "ca_issued_prices",
+                  # an exit booked on the card's date and the exchange open, not the rebuilt ledger's (owner 2026-12-06)
+                  "card_exit") + CM.FIELDS + CM.HYBRID_FIELDS + SS.SHADOW_FIELDS + PGL.FIELDS
 
 
 # ── inputs ────────────────────────────────────────────────────────────────────────────────────────────
@@ -258,7 +265,9 @@ def build_rows(snapshots: list[tuple[str, dict]], ledger: list[dict], as_of: str
                quarantined: set[str] | None = None,
                tri: list[tuple[str, float]] | None = None,
                reviewed: set[tuple[str, str]] | None = None,
-               refusals: list[dict] | None = None) -> list[dict]:
+               refusals: list[dict] | None = None,
+               ca_events: dict[str, list[dict]] | None = None,
+               exit_overrides: dict[str, dict] | None = None) -> list[dict]:
     """One row per issued card. Pure: every input is passed in.
 
     snapshots  [(label, envelope)] in chronological order (archives, then the scan's own envelope)
@@ -274,6 +283,9 @@ def build_rows(snapshots: list[tuple[str, dict]], ledger: list[dict], as_of: str
     tri        [(YYYY-MM-DD, level)] Nifty Midcap 150 TRI for the benchmark/excess columns (call_metrics.py)
     refusals   [{ticker, date, reason}] the engine's live pre-trade refusals (results/pretrade_refusals.json); a card
                that never filled and was refused inside its window reads `pretrade_refused` with that reason
+    ca_events  {ticker: [{ex_date, factor, subject}]} vendor-restated share-count events (scripts/ca_restate.py): a card
+               issued before an ex-date has every price field multiplied by the event's factor, so the card, the
+               fill and the stop sit on one basis. Pass the dividends restated the same way.
     """
     opens, dividends, ca_pending = opens or {}, dividends or {}, ca_pending or {}
     quarantined = quarantined or set()
@@ -284,7 +296,9 @@ def build_rows(snapshots: list[tuple[str, dict]], ledger: list[dict], as_of: str
     # the card's buy zone and no-chase level from any published copy (the prior-record pseudo-card carries none)
     zones = {f"{c.get('ticker')}:{c.get('signal_date')}": c for _, env in snapshots
              for c in (env or {}).get("signals") or [] if isinstance(c, dict) and c.get("buy_zone_low") is not None}
-    for key, (card, first) in issued_cards(snapshots).items():
+    for key, (card0, first) in issued_cards(snapshots).items():
+        ev = (ca_events or {}).get(card0["ticker"])
+        card = CR.restate_card(card0, ev)
         w0, w1 = _window(card)
         row = {
             "id": key, "ticker": card["ticker"], "issued_date": card["signal_date"],
@@ -296,11 +310,21 @@ def build_rows(snapshots: list[tuple[str, dict]], ledger: list[dict], as_of: str
         }
         row.update({k: None for k in OUTCOME_FIELDS})
         row["corporate_action_pending"] = False
-        z = zones.get(key) or {}
+        z0 = zones.get(key) or {}
+        z = CR.restate_card(z0, ev) if z0 else z0
         row["buy_zone_low"], row["buy_zone_high"] = z.get("buy_zone_low"), z.get("buy_zone_high")
         row["no_chase_above"] = z.get("no_chase_above")
         row["no_chase_price"] = no_chase_price(card)
         row["vendor_data_quarantined"] = card["ticker"] in quarantined
+        note = CR.restatement_note(ev, card0["signal_date"])
+        if note is not None:
+            row["ca_restated"] = note
+            row["ca_issued_prices"] = {"band_low": card0.get("entry_low"), "band_high": card0.get("entry_high"),
+                                       "card_entry": card0.get("entry"), "stop": card0.get("stop"),
+                                       "target": card0.get("target"), "buy_zone_low": z0.get("buy_zone_low"),
+                                       "buy_zone_high": z0.get("buy_zone_high"),
+                                       "no_chase_above": z0.get("no_chase_above"),
+                                       "no_chase_price": no_chase_price(card0)}
         fill = _match_fill(card, ledger, w0, w1)
         if fill is None:
             if as_of < w1:
@@ -327,7 +351,19 @@ def build_rows(snapshots: list[tuple[str, dict]], ledger: list[dict], as_of: str
                 row["exit_price"] = fill.get("close_price")
                 row["exit_reason"] = fill.get("exit_reason")
                 row["r_multiple"] = fill.get("r_multiple")
-                px, end = fill.get("close_price"), row["exit_date"] or as_of
+                ov = (exit_overrides or {}).get(key)
+                # the override carries a measured exchange open, so it may be booked ahead of the record's as-of
+                if ov and ov["ledger_exit_date"] == row["exit_date"]:
+                    # the record follows the card (owner 2026-12-06): the card's exit replaces the rebuilt ledger's
+                    lp = float(row["exit_price"])
+                    d_ps = ov["exit_price"] - lp
+                    row["card_exit"] = {"ledger_exit_date": row["exit_date"], "ledger_exit_price": lp,
+                                        "exit_date": ov["exit_date"], "exit_price": ov["exit_price"],
+                                        "hold_week_ps": round(d_ps, 2), "hold_week_pct_of_fill": round(d_ps / fp * 100, 2),
+                                        "price_source": ov["price_source"], "reason": ov["reason"],
+                                        "booked_after_record_as_of": ov["exit_date"] > as_of}
+                    row["exit_date"], row["exit_price"] = ov["exit_date"], ov["exit_price"]
+                px, end = row["exit_price"], row["exit_date"] or as_of
             else:
                 px, end = fill.get("current_price", fill.get("close_price")), as_of
                 row["last_price"] = px
@@ -359,6 +395,48 @@ def build_rows(snapshots: list[tuple[str, dict]], ledger: list[dict], as_of: str
 
 
 REVIEWS_FILE = ROOT / "data" / "corporate_action_reviews.csv"
+EXIT_OVERRIDES_FILE = ROOT / "data" / "record_exit_overrides.csv"
+
+
+def load_exit_overrides(path: Path = EXIT_OVERRIDES_FILE) -> dict[str, dict]:
+    """{call id: {ledger_exit_date, exit_date, exit_price, price_source, reason}} (owner 2026-12-06: the record
+    follows the card). Missing file => none."""
+    import csv, io as _io
+    if not Path(path).exists():
+        return {}
+    text = "".join(ln for ln in Path(path).read_text(encoding="utf-8").splitlines(True) if not ln.lstrip().startswith("#"))
+    return {r["id"].strip(): {**r, "exit_price": float(r["exit_price"])} for r in csv.DictReader(_io.StringIO(text))}
+
+
+def card_exit_tranches(tranches: dict | None, rows: list[dict]) -> dict | None:
+    """The tranche record with each card-exit override applied to its final tranche: same shares, the card's exit
+    date and price, gross and engine cost recomputed. Marked `card_exit_override` (the ledger reconciliation does
+    not apply to it). The input is not modified."""
+    if not tranches:
+        return tranches
+    ov = {f"{r['ticker']}:{r['entry_date']}": r["card_exit"] for r in rows if r.get("card_exit")}
+    if not ov:
+        return tranches
+    out = dict(tranches)
+    trades = []
+    for t in tranches.get("trades") or []:
+        c = ov.get(t.get("trade_id"))
+        trs = t.get("tranches") or []
+        if c and trs and trs[-1]["date"] == c["ledger_exit_date"]:
+            t = json.loads(json.dumps(t))
+            last = t["tranches"][-1]
+            px, en = float(c["exit_price"]), float(t["entry"])
+            cost_frac = last["engine_cost"] / (last["shares"] * last["price"]) if last["shares"] * last["price"] else 0.0
+            last.update(date=c["exit_date"], price=px, gross=round(last["shares"] * (px - en), 2),
+                        engine_cost=round(last["shares"] * px * cost_frac, 2), reason=f"{last.get('reason')} (card exit)")
+            gr = sum(x["gross"] for x in t["tranches"])
+            cost = float(t["engine_cost_entry"]) + sum(x["engine_cost"] for x in t["tranches"])
+            t.update(gross_realised=round(gr, 2), engine_net_realised=round(gr - cost, 2), gross_pnl=round(gr, 2),
+                     engine_net_pnl=round(gr - cost, 2), exit_date=c["exit_date"], card_exit_override=True,
+                     engine_r=round(gr / float(t["risk0_inr"]), 3) if t.get("risk0_inr") else t.get("engine_r"))
+        trades.append(t)
+    out["trades"] = trades
+    return out
 
 
 def load_reviewed(path: Path = REVIEWS_FILE) -> set[tuple[str, str]]:
@@ -418,6 +496,13 @@ def merge_append_only(prior: list[dict], new: list[dict], as_of: str) -> list[di
         merged = {k: old.get(k) for k in ISSUED_FIELDS}
         merged["id"] = r["id"]
         merged.update({k: r.get(k) for k in OUTCOME_FIELDS})
+        if r.get("ca_restated"):
+            # a CA restatement replaces the frozen card prices with the same prices on the post-event basis
+            for k in CA_ISSUED_PRICE_FIELDS:
+                merged[k] = r.get(k)
+        elif old.get("ca_restated") and old.get("ca_issued_prices"):
+            for k in CA_ISSUED_PRICE_FIELDS:
+                merged[k] = old["ca_issued_prices"].get(k, old.get(k))
         if (r["state"] == "NOT_FILLED" and old.get("state") == "NOT_FILLED" and r.get("not_filled_reason") == "unknown"
                 and old.get("not_filled_reason") not in (None, "unknown")):
             # a run that cannot see the window's opens must not erase a reason an earlier run measured
@@ -425,6 +510,9 @@ def merge_append_only(prior: list[dict], new: list[dict], as_of: str) -> list[di
         hist = list(old.get("state_history") or [{"state": old.get("state"), "as_of": None}])
         if hist[-1].get("state") != r["state"]:
             hist.append({"state": r["state"], "as_of": as_of})
+        if r.get("ca_restated") and not old.get("ca_restated"):
+            hist.append({"state": r["state"], "as_of": as_of,
+                         "restated": {"factor": r["ca_restated"]["factor"], "ex_dates": r["ca_restated"]["ex_dates"]}})
         merged["state_history"] = hist
         by_id[r["id"]] = merged
     return sorted(by_id.values(), key=lambda r: (r["issued_date"], r["ticker"]))
@@ -458,10 +546,13 @@ def summarize(rows: list[dict]) -> dict:
 
 def _cards_from_rows(rows: list[dict]) -> dict:
     """A pseudo-envelope re-issuing prior rows from their frozen ISSUED fields, so a row whose archive is
-    gone still has its outcome refreshed (and is never dropped)."""
+    gone still has its outcome refreshed (and is never dropped). A CA-restated row re-issues its PRINTED prices
+    (ca_issued_prices), so the restatement is applied once, never compounded week on week."""
+    def _p(r, k):
+        return (r.get("ca_issued_prices") or {}).get(k, r.get(k))
     return {"signals": [{"ticker": r["ticker"], "signal_date": r["issued_date"], "buy_window_until": r["buy_window_end"],
-                         "entry_low": r["band_low"], "entry_high": r["band_high"], "entry": r["card_entry"],
-                         "stop": r["stop"], "target": r["target"], "crs_rank": r.get("crs_rank"),
+                         "entry_low": _p(r, "band_low"), "entry_high": _p(r, "band_high"), "entry": _p(r, "card_entry"),
+                         "stop": _p(r, "stop"), "target": _p(r, "target"), "crs_rank": r.get("crs_rank"),
                          "ext_pct_over_sma44": r.get("ext_pct_over_sma44"), "grade": r.get("grade"),
                          "status": "FRESH", "tier": "signal"}
                         for r in rows or [] if r.get("issued_date")]}
@@ -474,6 +565,7 @@ def build_record(snapshots, ledger, as_of, prior_rows=None, bench_6040=None, tra
     rows = merge_append_only(prior_rows or [], build_rows(snaps, ledger, as_of, **kw), as_of)
     tri = kw.get("tri") or []
     # the trade-accounting standard (owner 2026-11-29): tranches when the cron wrote them, else the ledger
+    tranches = card_exit_tranches(tranches, rows)
     tr_by_id = {t["trade_id"]: t for t in (tranches or {}).get("trades") or []}
     acct = CM.apply_accounting(rows, tr_by_id, CM.load_statutory(), kw.get("dividends") or {}, tri, as_of)
     CM.apply_hybrid(rows, _atr13_by_id(rows, panel, prior_rows))
@@ -590,7 +682,9 @@ def write_from_scan(sd: Path, envelope: dict, sig_hist: list, generated_at: str,
     if plog is not None:
         book = book_10l_entries(pd.DataFrame(plog, columns=["date", "tkr", "entry"]))
     prior = read_prior(Path(sd) / OUT_FILE)
-    rec = build_record(snaps, sig_hist, generated_at, prior, opens=opens, panel=P, dividends=load_dividends(),
+    ca_ev = CR.load_events(str(generated_at)[:10])
+    rec = build_record(snaps, sig_hist, generated_at, prior, opens=opens, panel=P,
+                       dividends=CR.restate_dividends(load_dividends(), ca_ev), ca_events=ca_ev, exit_overrides=load_exit_overrides(),
                        ca_pending=_ca_pending(envelope), book_10l=book, paper_trades=_paper_trades(sd),
                        quarantined=quarantined_names(sd, envelope), tri=CM.load_tri(), bench_6040=_bench_6040(),
                        tranches=_tranches(sd), reviewed=load_reviewed(), refusals=_refusals(sd),
@@ -686,11 +780,14 @@ def main(argv=None) -> int:
         hi = max(r["buy_window_end"] for r in pre if r["state"] == "NOT_FILLED")
         import pandas as pd
         opens = _yf_opens(need, lo, str((pd.Timestamp(hi) + pd.Timedelta(days=1)).date()))
-    rec = build_record(snaps, ledger, as_of, read_prior(sd / OUT_FILE), opens=opens, dividends=load_dividends(),
+    ca_ev = CR.load_events(as_of)
+    rec = build_record(snaps, ledger, as_of, read_prior(sd / OUT_FILE), opens=opens,
+                       dividends=CR.restate_dividends(load_dividends(), ca_ev), ca_events=ca_ev, exit_overrides=load_exit_overrides(),
                        ca_pending=_ca_pending(current),
                        book_10l=_book_10l_from_position_log(sd / "brain" / "position_log.csv.gz"),
                        paper_trades=_paper_trades(sd), quarantined=quarantined_names(sd, current),
-                       tri=CM.load_tri(), bench_6040=_bench_6040(), tranches=_tranches(sd), reviewed=load_reviewed())
+                       tri=CM.load_tri(), bench_6040=_bench_6040(), tranches=_tranches(sd), reviewed=load_reviewed(),
+                       refusals=_refusals(sd))
     write_record(sd / OUT_FILE, rec)
     s = rec["summary"]
     print(f"issued calls -> {sd / OUT_FILE}: issued {s['issued']} | filled {s['filled']} "
