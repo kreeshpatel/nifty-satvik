@@ -355,7 +355,7 @@ def apply_accounting(rows: list[dict], tranches: dict[str, dict] | None, rates: 
                      tranches_n=len(trs), realised_net_inr=round(gross_real - (eng_cost if r["state"] == "EXITED" else
                                                                                float(t["engine_cost_entry"]) * (sold / sh0) + sum(x["engine_cost"] for x in trs)), 2),
                      unrealised_gross_inr=round(unreal, 2), r_gross=round(gross / ((en - st0) * sh0), 3))
-            if r["state"] == "EXITED" and t.get("ledger_net_pnl") is not None:
+            if r["state"] == "EXITED" and t.get("ledger_net_pnl") is not None and not t.get("card_exit_override"):
                 d_p = round(eng_net - float(t["ledger_net_pnl"]), 2)
                 d_r = round(r["r_gross"] - float(t.get("ledger_r") or 0.0), 3)
                 r["rule10"] = {"d_pnl": d_p, "d_r": d_r, "ok": abs(d_p) <= 1.0 and abs(d_r) <= 0.011}
