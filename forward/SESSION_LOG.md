@@ -299,3 +299,27 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
   wide (median 10.4%). Merged as SHADOW; the live hold stays www.
 - 2026-12-06 · PR · B: the 0153 L1 harness, LOCKED, #282, not merged. 17 gaps in 0153's L1 text; synthetic signal
   found, null rejected; readiness counts only.
+
+## 2026-12-07
+
+- 2026-12-07 · FINDING · main CI was red since 0e099b7 (2026-12-06): `test_no_fill_at_or_below_stop` (TECHM) and
+  `test_buy_band_display` (J&KBANK snapshot). #283 carried both fixes; its own CI then failed once on a stale
+  `docs/PRODUCT_WIRING.md` (main's monitor dropped `r_now` from missed_exits). Fixed on the branch by merging main and
+  regenerating the map (d10b8a6); CI green.
+- 2026-12-07 · MERGE · #283 (TECHM CA restatement; APLAPOLLO card exit booked at the 2026-12-07 open 1,596.40; J&KBANK
+  test; scorecard January item) · owner decision 1 (merge after green CI) · merge commit
+  d96d1f76ddb1427cf72202cd84fceb1b72448e51 · main CI green on it (Tests and Backend tests).
+- 2026-12-07 · CLOSED · issue #263 closed by the 2026-12-07 EOD scan (GREEN, 13:34 UTC).
+- 2026-12-07 · PR · #286 CA hold release v2-final, SHADOW. METHOD_v2final.md committed before the code. Re-measure on
+  the 5,544 holds and the hand-check NOT run: nsearchives.nseindia.com and www.nseindia.com were refused (HTTP 403)
+  from the cloud session, and the local inputs are not in the repo. Live switch NOT made (2 of 3 conditions
+  unmeasured). Left for the local machine.
+- 2026-12-07 · PR · #284 0153-A1 draft (DRAFT, UNSIGNED; base feat/0153-l1-harness). Nothing run on real data.
+- 2026-12-07 · FINDING · NSE 2027 trading-holiday list not published as of 2026-12-07 (web search; source host
+  unreachable from the session). PR #285: data-driven fail-safe (no bhavcopy by 19:00 IST past 2026-12-31 =
+  non-trading day, AMBER), removes actions only; publish-day PR template. Live change: waits for the owner's word.
+- 2026-12-07 · PR · #287 BUILD 7 weekly owner brief. The repository is public, so the weekly issue leaves out the
+  owner-only shadow sizes (owner decision listed in the PR).
+- 2026-12-07 · OPEN · owner items: merge #285 (live change); sign or edit 0153-A1 (#284); run the v2-final re-measure
+  and hand-check locally (#286); sizes in the public brief issue (#287); the §10.2 / 26-week conflict (January).
+
