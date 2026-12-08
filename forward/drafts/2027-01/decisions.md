@@ -201,3 +201,20 @@ continue unchanged; the scorecard status is surfaced, not acted on.
   unless the owner rules that the January review counts.
 - **(c) Amend the kill leg to read a mark-to-market measure.** This would be a relaxation under §10 and would void
   that criterion, restarting its clock.
+
+## Owner decision of 2026-12-08: the scorecard KILL and the 26-week rule are both honoured — January item
+
+**Owner, verbatim:** "Scorecard §10.2 KILL and the 26-week rule are both honoured: swing gets no capital (KILL); calls
+continue as a paper record until week 26 (late January 2027), then the record closes per RP-21."
+
+**Week 26, fixed from the record** [measured, `results/issued_calls.json`]: the swing record's first call was issued on
+**2026-07-24** (first fill 2026-07-27). Week 26 therefore ends on **2027-01-22**, and the record closes after the
+weekly scan of that date. (The paper-book inception, 2026-07-04, would put week 26 at 2027-01-02. The owner's wording
+"late January 2027" matches the first-call date, which is used here.)
+
+- No capital goes to the swing system: the §10.2 kill leg is honoured.
+- Calls continue unchanged as a paper record through 2027-01-22, so the 26-week forward record is complete.
+- After that the record closes per RP-21: the swing system is dropped as a capital strategy, and its code and record
+  are kept.
+- Nothing in the live scan changes before 2027-01-22. Closing the record is a live change, made in an owner-approved
+  PR at that date.
