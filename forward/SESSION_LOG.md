@@ -323,3 +323,44 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
 - 2026-12-07 · OPEN · owner items: merge #285 (live change); sign or edit 0153-A1 (#284); run the v2-final re-measure
   and hand-check locally (#286); sizes in the public brief issue (#287); the §10.2 / 26-week conflict (January).
 
+
+## 2026-12-08
+
+- 2026-12-08 · OPEN · local session resumes the cloud session's work. main = d96d1f7 at start; 24 merged, clean,
+  junction-free worktrees removed (non-force); two agent worktrees with untracked files kept.
+- 2026-12-08 · MERGE · #285 holiday fail-safe (live change, removes actions only) · owner go-ahead 2026-12-08: "weekday
+  with no bhavcopy by 19:00 IST after 2026-12-31 = non-trading day, AMBER" · merge commit aa30bc6 · main CI green.
+- 2026-12-08 · MERGE · #288 ROADMAP / SESSION_LOG for the 2026-12-06 batch · owner decision 1 · merge commit 7b09166.
+- 2026-12-08 · MERGE · #287 BUILD 7 weekly owner brief · owner go-ahead (owner-facing output, no trading change); shadow
+  sizes stay off the public issue (admin page only) · `.gitignore` conflict with #285 resolved by keeping both
+  whitelists (60fac62) · merge commit cc5e48f · CI green.
+- 2026-12-08 · MEASURE · #286 CA hold release v2-final, run locally per METHOD_v2final.md (no method change): 0 crashes
+  held (all / Nifty 500 / own book), 1,644 unnecessary exits = 219.9/yr (own book 18 = 2.41/yr), 367 restated, 10 real
+  CAs to normal stops, 351 dated-mismatch exits (all on truth events). Beside: v2 0/0/0, 189.4/yr, 481 restated;
+  v1 39/11/0; www 1,004/47/2. Partial re-derivation from the v2 blind replica's rows (not fully blind): 372 restated,
+  214.7/yr, own book 18, 0 held. A fully blind v2-final replica is still owed.
+- 2026-12-08 · MEASURE · v2-final hand-check against exchange text, seed 20261207: 47/50 = 94.0% (random 37/40,
+  own-book events since 2025-01 10/10). Disagreements: HDFCNIF100 2023-10-20 (bc purpose truncated "FV SPLT FRM RS
+  177.27 TO"), GFLLIMITED 2019-08-06 and KPIT 2019-01-24 (demerger / scheme with no ratio in the exchange text; the
+  rule used the register factor). Ex-dates agree in all 50.
+- 2026-12-08 · DECISION (rule applied) · v2-final NOT switched live: of the owner's three conditions, 0 own-book
+  crashes held PASSES, hand-check 100% FAILS (94.0%), suite + CI green PASSES. #286 stays SHADOW, not merged. bc-parser
+  miss on "FV SPLT FRM RS 10 TO 2" logged as FAULT_REGISTER row 36 (on #286's branch).
+- 2026-12-08 · PR · #289 decisions.md January item: scorecard §10.2 KILL and the 26-week rule both honoured; first
+  call issued 2026-07-24 (first fill 2026-07-27), so week 26 ends 2027-01-22.
+- 2026-12-08 · DECISION (owner) · 0153-A1: the candidate must beat BOTH baselines (seasonal random walk without drift,
+  and 0153 §b's with drift), each at R <= 0.95 with the bootstrap interval below 1.00; secondary target pbeit +
+  finance_costs. Harness changes C1-C11 implemented with tests on #284's branch (88e40f2); synthetic signal PASS (R
+  0.895 / 0.945), null FAIL (1.033 vs no-drift; it would pass against the drift baseline alone, 0.937). Still
+  UNSIGNED; no real-data outcome computed. #282/#284 branches merged up to main (their old CI failures were
+  pre-#283 main failures).
+- 2026-12-08 · FINDING · the 2026-12-05 Saturday scan ran every step and committed, then failed its RED scan-health
+  gate (TECHM ca-engine VENDOR_ERROR, fixed by #283). The Actions run log therefore shows the scanner's last
+  successful scheduled run as 2026-11-28; the new ops-health line reports it OVERDUE until the 12-12 scan succeeds.
+- 2026-12-08 · PR · #290 BUILD 8 laptop independence (not merged; owner approves). Inventory: every scheduled job
+  already on Actions except the Monday research scout (laptop Claude task); no Windows scheduled task belongs to the
+  project. Scout moved to `cron-research-scout`; ops-health section in the weekly brief (RED on a missed schedule);
+  dividend top-up (www.nseindia.com) now AMBER on failure.
+- 2026-12-08 · OPEN · owner items: v2-final live switch is blocked by the 94% hand-check (options in #286); fault row
+  36 parser fix (live change); sign or edit 0153-A1 and review its 6 [proposed] rows (#284); approve #290, then turn
+  off the laptop task `weekly-research-scout`; the Actions "create pull requests" setting; the blind v2-final replica.
