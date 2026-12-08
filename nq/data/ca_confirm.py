@@ -320,6 +320,32 @@ def source_factor(src: dict) -> float | None:
     return None
 
 
+# Shadow-only parser fix (owner 2026-12-08, B1; FAULT_REGISTER row 36). The CA engine's bc parser
+# (nq.data.ca_engine.parse_announcement, live) needs "RS"/"RE" before both face values, so "FV SPLT FRM RS 10 TO 2"
+# gives no factor. v2-final reads the bc text through this lenient pattern as a FALLBACK only; the live parser and
+# v2 are untouched. A text truncated before the new face value ("FV SPLT FRM RS 177.27 TO") still gives no factor.
+_SPLIT_LENIENT = re.compile(r"(?:split|splt|sub[\s-]*division).*?(?:from|frm)\s*(?:r[se]\.?\s*)?([\d.]+)"
+                            r".*?\bto\s*(?:r[se]\.?\s*)?([\d.]+)", re.I)
+
+
+def source_factor_v2final(src: dict) -> float | None:
+    """source_factor, plus the lenient split fallback for bc text (v2-final SHADOW only)."""
+    f = source_factor(src)
+    if f is not None or src.get("source") != "bc":
+        return f
+    m = _SPLIT_LENIENT.search(" ".join(str(src.get("detail", "")).split()))
+    if not m:
+        return None
+    try:
+        x, y = float(m.group(1)), float(m.group(2))
+    except ValueError:
+        return None
+    if not (0 < y < x):
+        return None
+    from nq.data.ca_engine import split_factor
+    return split_factor(x, y)
+
+
 def evaluate_v2(symbol: str, day, prev_close: float | None, close: float | None, open_: float | None,
                 sessions: pd.DatetimeIndex, sources: list[dict], vol: float | None, atr: float | None) -> dict:
     day = pd.Timestamp(day)
@@ -436,7 +462,7 @@ def evaluate_v2_final(symbol: str, day, prev_close: float | None, close: float |
             continue
         if not (lo <= pd.Timestamp(s["ca_date"]) <= hi):
             continue
-        f = source_factor(s)
+        f = source_factor_v2final(s)
         tag = f"{s['source']}: {str(s.get('detail', ''))[:60]}"
         known = pd.Timestamp(s["published"]) <= d
         ok = f is not None and f > 0 and any(g is not None and abs(g / f - 1) <= tol for g in (rc, ro))
