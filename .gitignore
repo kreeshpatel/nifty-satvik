@@ -98,6 +98,10 @@ results/*
 !results/core_paper_book.json
 # Weekly owner brief (scripts/weekly_owner_brief.py, Build track item 7), same `results/*` trap.
 !results/weekly_owner_brief.json
+# Holiday-calendar fail-safe (scripts/calendar_failsafe.py, owner decision 6): the scan-health record and the
+# derived list of weekdays with no bhavcopy by 19:00 IST (dates only, no exchange data).
+!results/calendar_failsafe.json
+!data/nse_no_bhavcopy_days.csv
 # Weekly strategy-lifecycle status (pipelines/lifecycle/weekly_status.py, ADR-0020), same `results/*` trap.
 !results/lifecycle_status.json
 # Market sentiment, forward-only and append-only (ADR-0020 backlog, owner-approved 2026-11-17).
