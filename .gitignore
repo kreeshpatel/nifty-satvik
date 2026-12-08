@@ -96,6 +96,8 @@ results/*
 # Daily end-of-day risk scan (scripts/eod_risk_scan.py, Build track item 2), same `results/*` trap, whitelisted up front.
 !results/daily_risk_scan.json
 !results/core_paper_book.json
+# Weekly owner brief (scripts/weekly_owner_brief.py, Build track item 7), same `results/*` trap.
+!results/weekly_owner_brief.json
 # Holiday-calendar fail-safe (scripts/calendar_failsafe.py, owner decision 6): the scan-health record and the
 # derived list of weekdays with no bhavcopy by 19:00 IST (dates only, no exchange data).
 !results/calendar_failsafe.json
