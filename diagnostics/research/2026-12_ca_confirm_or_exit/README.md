@@ -1,3 +1,54 @@
+# A v2-final. Fixed 2% tolerance, dated mismatches exit: 0 crashes held, hand-check 94%, NOT switched live (2026-12-08)
+
+**Post-first-look revision** (owner decision 4, 2026-12-06). The method, [`METHOD_v2final.md`](METHOD_v2final.md)
+(commit 39c830d), was committed before any v2-final result; v1 and v2 stay below. This is measurement and shadow only:
+no trial counter moves (screens 25 · sealed opens 4 · n_trials 3) and there is no sealed read. It ran locally on
+2026-12-08 on the same 5,544 holds and truth set. The anchors reproduce: #274 www 3,410 / original 1,837 / revised
+4,573, and v1 39 crashes held.
+
+**Result** [measured, `summary.json`, `crashes_held_v2final.csv`; 7.48 years]
+
+| rule | crashes held (all / N500 / own book) | unnecessary exits/yr (universe / own book) | restated | real CAs to normal stops |
+|---|---|---|---|---|
+| **v2-final** | **0 / 0 / 0** | 219.9 / 2.41 | 367 | 10 |
+| v2 | 0 / 0 / 0 | 189.4 / 2.41 | 481 | 124 |
+| v1 | 39 / 11 / 0 | 159.6 / 2.01 | 821 | 7 |
+| www (#227, live) | 1,004 / 47 / 2 | 119.2 / 1.87 | 1,130 | — |
+| #274 original / revised | 1,703 / 215 / 40 · 176 / 50 / 9 | 2.3 / 0.0 · 164.0 / 1.74 | 2,004 · 795 | — |
+
+- **v2-final actions:** restate 367, exit pending CA 3,949, normal 1,228.
+- **Confirmations by source:** bc 475, vendor 333, register 15.
+- **Dated-mismatch exits:** 351, every one of them on a truth event. These are the cost of the new rule 3.
+- **Truth+** gives the same reading: 0 crashes held and 220.1 unnecessary exits per year.
+- **The cost against v2:** 30 more unnecessary exits per year across the universe and none more on own-book names
+  (18 over 7.48 years). In return, real corporate actions sent to normal stops fall from 124 to 10.
+
+**Re-derivation (partial, rule 3).** The v2 blind replica (scratchpad `cx/replica_v2/blind_v2.py`, written from the
+specification alone) has a fixed-2% mode. Its rows were post-processed for rule 3 (a dated bc row with no match exits).
+That post-processing step was done by this session, not blind:
+
+| | engine | replica | rel. diff |
+|---|---|---|---|
+| restated | 367 | 372 | 1.4% |
+| unnecessary exits | 1,644 | 1,606 | 2.3% |
+| own-book unnecessary exits | 18 | 18 | 0 |
+| crashes held | 0 | 0 | 0 |
+
+Real corporate actions sent to normal stops differ: 10 against 5, which is 5 events. The replica flags bc dated
+mismatches only, and its truth set is 1,983 events against 2,021. A fully blind v2-final replica is still owed;
+subagents were unavailable on 2026-12-08.
+
+**Live-switch conditions** (owner 2026-12-06; all three needed):
+1. 0 crashes held on own-book names: **PASS** (0) [measured].
+2. Hand-check agreement 100%: **FAIL**, 47/50 = 94.0% ([`handcheck_v2final.md`](handcheck_v2final.md)). The three
+   misses are restates whose ratio the exchange PURPOSE text does not state: a truncated split text and two
+   demerger/scheme rows confirmed by the register's measured factor.
+3. Full suite and CI green: see the PR.
+
+**Disposition:** v2-final stays **SHADOW**. The live hold release stays www (#227). No switch was made.
+
+---
+
 # A v2. Confirm-or-exit with ex-date-and-ratio confirmation: PASSES its pass mark, by construction (2026-12-06)
 
 **Post-first-look revision.** The owner revised the rule after v1 failed. The reason: An carries announcement dates,
