@@ -194,7 +194,10 @@ def scheduler_health(results_dir: Path, now_utc: datetime | None = None, *,
         last = run_last or art_last
         source = "run-log" if run_last else ("artifact" if art_last else "none")
 
-        if last is None:
+        if last is None and spec["kind"] == "none" and not token:
+            # run-log-only job and no token: no evidence either way, so it is not judged (BUILD 8)
+            status, age_days = "UNKNOWN", None
+        elif last is None:
             status, age_days = "MISSING", None
         else:
             age_days = round((now - last).total_seconds() / 86400.0, 2)

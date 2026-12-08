@@ -136,6 +136,15 @@
         "results/core_paper_book.json"
       ],
       "note": "Core allocator paper book, PROVISIONAL (Build track item 3, owner 2026-12-03), second job of cron-eod-risk-scan. must_update stays empty until the first book has landed; promote it then."
+    },
+    {
+      "job": "research-scout",
+      "workflow": "cron-research-scout",
+      "commit_prefix": "research(scout):",
+      "cadence_days": 400,
+      "must_update": [],
+      "must_update_if_produced": [],
+      "note": "Weekly research scout (owner 2026-12-02, moved off the laptop; BUILD 8). Commits only to a PR branch research/scout-<date>, never to main; no cadence breach is possible by design. Its firing is watched by scheduler_health (run log)."
     }
   ]
 }

@@ -34,6 +34,9 @@ def _write(sd: Path):
     (sd / "intraday_scan" / "scan.json").write_text("{}", encoding="utf-8")
     # the forward-wall job's liveness proof: the paper book state, stat-only. NOT the wall log.
     (sd / "paper_portfolio.json").write_text("{}", encoding="utf-8")
+    # BUILD 8 jobs with a committed proof (mtime only)
+    for name in ("daily_risk_scan.json", "core_paper_book.json", "surveillance_record.json"):
+        (sd / name).write_text("{}", encoding="utf-8")
 
 
 def test_fresh_artifacts_read_ok(tmp_path):
