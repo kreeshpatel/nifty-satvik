@@ -102,3 +102,13 @@ def test_refresh_dividends_writes_status_even_when_the_feed_raises(tmp_path, mon
     doc = json.loads((tmp_path / "dividends_feed_status.json").read_text(encoding="utf-8"))
     assert doc["ok"] is False and "refused" in doc["reason"]
     assert H.check_dividends_feed(tmp_path / "dividends_feed_status.json").status == H.AMBER
+
+
+def test_the_scout_runs_on_the_claude_oauth_token_not_the_api_key():
+    """Owner 2026-12-08 (B4): the scout authenticates with the CLAUDE_CODE_OAUTH_TOKEN secret, and a missing secret
+    fails the job loudly instead of running unauthenticated."""
+    wf = (Path(__file__).resolve().parents[1] / ".github" / "workflows" / "cron-research-scout.yml").read_text(
+        encoding="utf-8")
+    assert "claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" in wf
+    assert "anthropic_api_key" not in wf
+    assert "CLAUDE_CODE_OAUTH_TOKEN is not set" in wf
