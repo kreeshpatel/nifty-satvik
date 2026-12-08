@@ -1,36 +1,18 @@
 {
-  "generated_at": "2026-12-07",
-  "signals": [
-    {
-      "ticker": "LAURUSLABS",
-      "entry": 2753.38,
-      "stop": 2478.01,
-      "target": 3373.44,
-      "target_pct": 22.52,
-      "current_price": 2752.0,
-      "close": 2752.0,
-      "signal_date": "2026-12-07",
-      "hold_days": 63,
-      "grade": "B",
-      "tier": "signal",
-      "status": "FRESH",
-      "buy_window": "T+1..T+3 at open",
-      "indicative_close": 2752.0,
-      "indicative_entry": 2753.38
-    }
-  ],
+  "generated_at": "2026-12-08",
+  "signals": [],
   "regime": {
     "status": "UNKNOWN",
     "strength": 0,
     "vix": 0,
     "breadth": 0
   },
-  "n_positions": 14,
-  "cash": 87100.79,
+  "n_positions": 15,
+  "cash": 2163.12,
   "kill_state": {
     "wr_last20": 55.0,
     "wr_breach": false,
-    "sharpe_30d": 2.333,
+    "sharpe_30d": 3.843,
     "sharpe_30d_breach": false,
     "mode": "observe"
   }
