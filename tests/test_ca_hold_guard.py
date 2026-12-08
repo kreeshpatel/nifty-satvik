@@ -162,7 +162,7 @@ def test_the_committed_reviews_file_loads():
 
 
 def test_every_book_in_main_runs_with_the_hold():
-    assert C.LIVE_CA_HOLD == {"ca_hold_drop": 0.15}
+    assert C.LIVE_CA_HOLD == {"ca_hold_drop": 0.15, "ca_hold_weekly_exit": True}  # + interim cap, owner 2026-12-08
     tree = ast.parse(inspect.getsource(C.main))
     calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)
              and n.func.attr == "backtest" and getattr(n.func.value, "id", None) == "R94"]
