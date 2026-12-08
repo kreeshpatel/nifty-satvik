@@ -8,11 +8,6 @@ on:
   schedule:
     - cron: "30 3 * * 1"         # 03:30 UTC Monday = 09:00 IST
   workflow_dispatch:
-  # BUILD 8 proof run ONLY: workflow_dispatch cannot start a workflow that is not yet on main, so this one push trigger
-  # runs it once from the branch. Removed in the next commit, before review.
-  push:
-    branches: [chore/laptop-free-ops]
-    paths: [.github/workflows/cron-research-scout.yml]
 
 concurrency:
   group: cron-research-scout
