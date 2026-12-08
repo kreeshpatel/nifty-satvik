@@ -256,6 +256,32 @@ def health_section(results: Path):
     return lines, []
 
 
+def ops_section(results: Path, now_utc=None, token: str | None = None, fetch=None):
+    """BUILD 8 (owner 2026-12-08): one ops-health line per scheduled job, from scripts/scheduler_health.py (the
+    Actions run log is the firing truth; committed artifacts are the fallback). RED if any job missed its schedule
+    (OVERDUE) or has no evidence of a run (MISSING)."""
+    import os
+    import sys
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from scheduler_health import scheduler_health
+
+    if token is None:
+        token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
+    if not token:
+        # without the run log there is no firing truth: artifact times on a fresh checkout are the checkout's own
+        raise RuntimeError("no Actions token, so no run-log truth; ops health not judged")
+    sh = scheduler_health(results, now_utc, token=token, fetch=fetch)
+    bad = [j for j in sh["jobs"] if j["status"] != "OK"]
+    head = ("RED ops health: " + ", ".join(f"{j['job']} {j['status']}" for j in bad)) if bad         else f"GREEN ops health: all {len(sh['jobs'])} scheduled jobs inside their cadence"
+    lines = [f"{head} (source: {sh['source_of_truth']})"]
+    for j in sh["jobs"]:
+        last = (j["last_fired_utc"] or "never")[:16].replace("T", " ")
+        age = f", {j['age_days']:.1f} d ago" if j["age_days"] is not None else ""
+        lines.append(f"{j['status']} {j['job']} ({j['cadence']}): last success {last} UTC{age}")
+    return lines, []
+
+
 # ---------------------------------------------------------------------------------------------------- assemble
 def build(results: Path = RESULTS, as_of: str | None = None) -> dict:
     if as_of is None:
@@ -271,6 +297,7 @@ def build(results: Path = RESULTS, as_of: str | None = None) -> dict:
         _section("risk", "End-of-day risk scan", risk_section, results),
         _section("scorecard", "Scorecard and core vs benchmark", scorecard_section, results),
         _section("health", "Data health", health_section, results),
+        _section("ops", "Ops health (scheduled jobs)", ops_section, results),
     ]
     brief = {"schema_version": 1, "as_of": as_of, "title": f"{ISSUE_PREFIX} {as_of}", "mode": "report-only",
              "sections": sections}
