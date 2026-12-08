@@ -202,10 +202,18 @@ NSE_HOLIDAYS = {
 # break every backtest to fix nothing the zero-volume filter does not already cover.
 #
 # Above THROUGH: ENFORCED. NSE publishes one year at a time (2027 was still unpublished as of
-# 2026-08-06), so forward trading-day arithmetic past this bound is a guess. Callers that
+# 2026-12-07), so forward trading-day arithmetic past this bound is a guess. Callers that
 # schedule real events must go through :func:`assert_calendar_covers`.
 NSE_HOLIDAYS_COVERED_FROM = '2025-01-01'
 NSE_HOLIDAYS_COVERED_THROUGH = '2026-12-31'
+
+# Data-driven fail-safe past THROUGH (owner decision 6, 2026-12-06; 2027 list still unpublished on 2026-12-07).
+# Past the published calendar, a weekday for which the exchange published no bhavcopy by NSE_BHAVCOPY_DEADLINE_IST
+# is treated as a NON-trading day: no fills, no stop actions, AMBER flag. `scripts/calendar_failsafe.py` records such
+# days in NSE_FAILSAFE_RECORD; `nq.data.trading_calendar` reads it. It can only REMOVE sessions, never add one, and
+# it is ignored inside the covered window, where the published list is authoritative.
+NSE_FAILSAFE_RECORD = 'data/nse_no_bhavcopy_days.csv'
+NSE_BHAVCOPY_DEADLINE_IST = '19:00'
 
 
 class CalendarCoverageError(RuntimeError):

@@ -463,6 +463,34 @@ def check_surveillance(path: Path | None = None, refusals: Path | None = None, t
     return CheckResult(name, desc, _worst(fs), True, 1 if fs else 0, fs, note=note)
 
 
+def check_calendar_failsafe(path: Path | None = None, today: str | None = None) -> CheckResult:
+    """Holiday-calendar fail-safe past the published NSE list (owner decision 6, 2026-12-06;
+    scripts/calendar_failsafe.py, results/calendar_failsafe.json). A weekday with no bhavcopy by 19:00 IST is a
+    non-trading day: AMBER, never RED (it can only remove actions). Before the calendar runs out a missing record is
+    fine; after it, a missing record is AMBER."""
+    from config import NSE_HOLIDAYS_COVERED_THROUGH
+    name = "calendar-failsafe"
+    desc = "holiday fail-safe: weekdays with no bhavcopy by 19:00 IST past the published list"
+    p = path or ROOT / "results" / "calendar_failsafe.json"
+    today = today or str(__import__("datetime").date.today())
+    if not p.exists():
+        if today <= NSE_HOLIDAYS_COVERED_THROUGH:
+            note = "calendar fail-safe: not run yet (inside the published calendar)"
+            print(note)
+            return CheckResult(name, desc, GREEN, True, 0, [], note=note)
+        f = Finding(f"{name}:not-run", AMBER, "no results/calendar_failsafe.json past the published calendar")
+        return CheckResult(name, desc, AMBER, True, 1, [f], note="calendar fail-safe: NOT RUN")
+    try:
+        rec = json.loads(p.read_text(encoding="utf-8"))
+    except Exception as exc:                          # noqa: BLE001
+        f = Finding(f"check-crashed:{name}", AMBER, f"could not read {p.name}: {exc}")
+        return CheckResult(name, desc, AMBER, False, None, [f], note="calendar fail-safe: unreadable")
+    fs = [Finding(f"{name}:{x.get('date')}", AMBER, f"{x.get('date')}: {x.get('what')}") for x in rec.get("flags") or []]
+    note = f"calendar fail-safe {rec.get('as_of')}: {rec.get('decided')}"
+    print(note)
+    return CheckResult(name, desc, _worst(fs), True, 1 if fs else 0, fs, note=note)
+
+
 CHECKS: list[tuple[str, Callable[[], CheckResult]]] = [
     ("signal-quality-axes", check_signal_quality),
     ("watched-book-loggers", check_loggers),
@@ -473,6 +501,7 @@ CHECKS: list[tuple[str, Callable[[], CheckResult]]] = [
     ("ca-confirm-shadow", check_ca_confirm_shadow),
     ("stop-record", check_stop_record),
     ("calendar-coverage", check_calendar),
+    ("calendar-failsafe", check_calendar_failsafe),
     ("benchmark-tri", check_benchmark_tri),
     ("call-tranches", check_call_tranches),
     ("surveillance-feed", check_surveillance),
