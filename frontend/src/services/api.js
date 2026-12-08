@@ -604,6 +604,9 @@ export const adminRiskScan = () =>
 export const adminCoreBook = () =>
   authJson(`${API}/api/admin/core-book`);
 
+export const adminWeeklyBrief = () =>
+  authJson(`${API}/api/admin/weekly-brief`);
+
 export const adminListAccessRequests = (status) => {
   const qs = status ? `?status=${encodeURIComponent(status)}&per_page=100` : '?per_page=100';
   return authJson(`${API}/api/admin/access-requests${qs}`);

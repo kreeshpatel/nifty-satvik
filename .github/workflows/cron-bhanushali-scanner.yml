@@ -180,6 +180,15 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/scan_health.py
+      # BUILD 7 (owner 2026-12-06): the weekly owner brief. Report-only and fail-open: every section that cannot read
+      # its input says "data missing". Writes results/weekly_owner_brief.json (owner page, admin-gated) and one issue
+      # "Weekly brief <date>" (owner-only sizes left out, the repository is public), closing the previous one.
+      - name: Weekly owner brief (report-only)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/weekly_owner_brief.py
       - name: Commit weekly paper state
         run: |
           # Author with the owner's GitHub-matched email so Vercel (auto-deploys main) doesn't
@@ -222,6 +231,7 @@ jobs:
           # scripts/run_zoo_shadow_book.py is still committable; opt() never fails.
           opt results/zoo_shadow_book.json
           opt results/scan_health.json   # weekly health report (scripts/scan_health.py); reporting only
+          opt results/weekly_owner_brief.json   # weekly owner brief (scripts/weekly_owner_brief.py); report-only
           opt forward/records                 # ADR-0020 weekly forward records (append-only)
           opt forward/lifecycle               # stage log and weekly status log (append-only)
           opt results/lifecycle_notes.jsonl   # append-only lifecycle notes (owner 2026-11-29)
