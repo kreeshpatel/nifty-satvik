@@ -8,6 +8,10 @@ on:
   schedule:
     - cron: "30 3 * * 1"         # 03:30 UTC Monday = 09:00 IST
   workflow_dispatch:
+  # BUILD 8 proof run ONLY: workflow_dispatch cannot start a workflow that is not yet on main, and the scout action
+  # refuses push events, so this pull_request trigger runs it once from the BUILD 8 PR. Removed before review.
+  pull_request:
+    paths: [.github/workflows/cron-research-scout.yml]
 
 concurrency:
   group: cron-research-scout
@@ -16,6 +20,7 @@ concurrency:
 permissions:
   contents: write
   pull-requests: write
+  issues: write                  # fallback when Actions may not open a PR (repository setting, SESSION_LOG 2026-11-30)
 
 jobs:
   scout:
@@ -40,6 +45,7 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
           claude_args: "--model claude-sonnet-5-5 --max-turns 80 --allowedTools WebSearch,WebFetch,Read,Grep,Glob,Write"
           prompt: |
             You are the research scout for this repository (an NSE weekly-swing equity research program). Owner goal:
@@ -65,10 +71,15 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           d=$(date -u +%F); f="research/scout/$d.md"
-          [ -f "$f" ] || { echo "::warning::no digest written"; exit 0; }
+          # BUILD 8: a run that writes no digest fails (never silent), so ops health shows the scout as missed
+          [ -f "$f" ] || { echo "::error::no digest written to $f"; exit 1; }
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "research/scout-$d"; git add "$f"
           git commit -m "research(scout): weekly research scout digest $d"
           git push -u origin "research/scout-$d"
-          gh pr create --base main --head "research/scout-$d" --title "research(scout): digest $d" \
-            --body "Weekly research scout (cron-research-scout). Read-only ideas for the January review; no trial, no screen. Not merged by the workflow."
+          body="Weekly research scout (cron-research-scout). Read-only ideas for the January review; no trial, no screen. Not merged by the workflow."
+          # "Allow GitHub Actions to create and approve pull requests" is OFF on this repository (SESSION_LOG
+          # 2026-11-30): if the PR is refused, the branch is already pushed and an issue points to it.
+          gh pr create --base main --head "research/scout-$d" --title "research(scout): digest $d" --body "$body" \
+            || gh issue create --title "research(scout): digest $d" \
+                 --body "$body Branch: research/scout-$d (Actions may not open PRs here; open one from the branch to review)."
