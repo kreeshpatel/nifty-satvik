@@ -22,11 +22,11 @@
  },
  "capital_inr": 1000000.0,
  "start_after": "2026-12-04",
- "run_date": "2026-12-07",
+ "run_date": "2026-12-08",
  "nav_last_date": {
-  "MOM50": "2026-12-04",
-  "MID150": "2026-12-04",
-  "ARB": "2026-12-04"
+  "MOM50": "2026-12-07",
+  "MID150": "2026-12-07",
+  "ARB": "2026-12-07"
  },
  "data_missing": [],
  "status": "GREEN",
@@ -36,13 +36,153 @@
   "tolerance": 0.0001,
   "amfi_reachable": true,
   "window_start": "2026-11-24",
-  "compared": 24,
+  "compared": 27,
   "mismatches": []
  },
- "state": "PENDING_START",
- "start": null,
+ "state": "RUNNING",
+ "start": "2026-12-07",
+ "as_of": "2026-12-07",
+ "holdings": {
+  "MOM50": {
+   "units": 10578.6269,
+   "nav": 18.9051,
+   "value": 199990.0,
+   "weight": 0.2
+  },
+  "MID150": {
+   "units": 4824.7794,
+   "nav": 41.4506,
+   "value": 199990.0,
+   "weight": 0.2
+  },
+  "ARB": {
+   "units": 13661.9189,
+   "nav": 43.9155,
+   "value": 599970.0,
+   "weight": 0.6
+  }
+ },
+ "cash": 0.0,
+ "lots": [
+  {
+   "fund": "MOM50",
+   "buy_date": "2026-12-07",
+   "units": 10578.6269,
+   "cost_per_unit": 18.906,
+   "nav": 18.9051,
+   "value": 199990.0,
+   "unrealised_gain": -12.0,
+   "term_if_sold_today": "short"
+  },
+  {
+   "fund": "MID150",
+   "buy_date": "2026-12-07",
+   "units": 4824.7794,
+   "cost_per_unit": 41.4527,
+   "nav": 41.4506,
+   "value": 199990.0,
+   "unrealised_gain": -12.0,
+   "term_if_sold_today": "short"
+  },
+  {
+   "fund": "ARB",
+   "buy_date": "2026-12-07",
+   "units": 13661.9189,
+   "cost_per_unit": 43.9177,
+   "nav": 43.9155,
+   "value": 599970.0,
+   "unrealised_gain": -36.0,
+   "term_if_sold_today": "short"
+  }
+ ],
+ "trades": [
+  {
+   "date": "2026-12-07",
+   "fund": "MOM50",
+   "side": "BUY",
+   "units": 10578.6269,
+   "nav": 18.9051,
+   "value": 200000.0,
+   "why": "initial purchase"
+  },
+  {
+   "date": "2026-12-07",
+   "fund": "MID150",
+   "side": "BUY",
+   "units": 4824.7794,
+   "nav": 41.4506,
+   "value": 200000.0,
+   "why": "initial purchase"
+  },
+  {
+   "date": "2026-12-07",
+   "fund": "ARB",
+   "side": "BUY",
+   "units": 13661.9189,
+   "nav": 43.9155,
+   "value": 600000.0,
+   "why": "initial purchase"
+  }
+ ],
+ "rebalances": [],
+ "tax_paid": [],
+ "realised_by_fy": {},
+ "mark": {
+  "date": "2026-12-07",
+  "value": 999950.0,
+  "equity_share": 0.4,
+  "unrealised_gain": -60.0,
+  "realised_gain_this_fy": 0.0,
+  "tax_if_sold_today": 0.0,
+  "tax_if_sold_today_debt_branch": 0.0,
+  "after_tax_value": 999950.0,
+  "after_tax_value_debt_branch": 999950.0
+ },
+ "curve": [
+  {
+   "date": "2026-12-07",
+   "value": 999950.0,
+   "equity_share": 0.4,
+   "unrealised_gain": -60.0,
+   "realised_gain_this_fy": 0.0,
+   "tax_if_sold_today": 0.0,
+   "tax_if_sold_today_debt_branch": 0.0,
+   "after_tax_value": 999950.0,
+   "after_tax_value_debt_branch": 999950.0
+  }
+ ],
  "instructions": {
   "action": "none",
-  "text": "Book not started: waiting for the first NAV date after 2026-12-04 on which all three funds have a NAV."
+  "text": "No action. Equity share 40.0% (band 35-45%); next rebalance at the anniversary.",
+  "equity_share": 0.4
+ },
+ "comparators": {
+  "after_tax_60_40_st01": {
+   "available": true,
+   "rows": [
+    {
+     "date": "2026-12-07",
+     "index": 100.0
+    }
+   ]
+  },
+  "midcap150_momentum50_tri": {
+   "available": true,
+   "rows": [
+    {
+     "date": "2026-12-07",
+     "index": 100.0
+    }
+   ]
+  },
+  "book_after_tax": {
+   "available": true,
+   "rows": [
+    {
+     "date": "2026-12-07",
+     "index": 100.0
+    }
+   ]
+  }
  }
 }
