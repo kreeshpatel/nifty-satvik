@@ -46,6 +46,7 @@ jobs:
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
+          show_full_output: true         # BUILD 8 proof: show the error text of a failed run (removed before review)
           claude_args: "--model claude-sonnet-5-5 --max-turns 80 --allowedTools WebSearch,WebFetch,Read,Grep,Glob,Write"
           prompt: |
             You are the research scout for this repository (an NSE weekly-swing equity research program). Owner goal:
