@@ -138,7 +138,9 @@ CORPORATE_ACTIONS_ADDENDUM = ROOT / "data" / "corporate_actions_post_harvest.csv
 # opens or closes >= 15% below the prior close with nothing registered is frozen and its card asks for a
 # review. Released by registering the event, or by a GENUINE_MOVE row in the reviews file.
 CORPORATE_ACTION_REVIEWS = ROOT / "data" / "corporate_action_reviews.csv"
-LIVE_CA_HOLD = dict(ca_hold_drop=R94.CA_HOLD_DROP)
+# INTERIM HOLD CAP (owner 2026-12-08, Part A1; dated block `live_ca_hold_weekly_cap` in config.json): a hold still
+# unresolved at the next weekly close exits there as 'ca_pending_confirmation'; the EOD scan raises RED.
+LIVE_CA_HOLD = dict(ca_hold_drop=R94.CA_HOLD_DROP, ca_hold_weekly_exit=True)
 _CA_REVIEW_VERDICTS = {"GENUINE_MOVE"}
 
 

@@ -52,7 +52,7 @@ def test_replay_helper_flags_default_config_as_live():
     from nq.lab import runs as L
     # A replay cannot honour the corporate-action freeze (it waits for an owner review), so the label
     # names that exception instead of claiming the full live book (2026-10-20).
-    assert L._manifest(L.normalize_config(None), "2024-06-28")["label"] ==         "LIVE BOOK (replay exceptions: ca_hold_drop)"
+    assert L._manifest(L.normalize_config(None), "2024-06-28")["label"] ==         "LIVE BOOK (replay exceptions: ca_hold_drop, ca_hold_weekly_exit)"
     assert L._manifest(L.normalize_config({"pit_membership": False}), None)["label"] == "NOT LIVE BOOK: membership"
     assert L._manifest(L.normalize_config({"grade_gate": False}), None)["label"] == "NOT LIVE BOOK: grade_gate"
 
