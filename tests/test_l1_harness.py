@@ -1,6 +1,9 @@
 """0153 L1 harness: lock, point-in-time, holdout guard, MASE known answer, synthetic signal/null."""
 from __future__ import annotations
 
+import dataclasses
+import json
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -34,10 +37,37 @@ def _real_like(panel: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def _signed(tmp_path, text=PREREG_TEXT):
-    p = tmp_path / "0153.md"
+def _signed(tmp_path, text=PREREG_TEXT, name="0153.md"):
+    p = tmp_path / name
     p.write_text(text + h.signature_line(text) + "\n", encoding="utf-8")
     return p
+
+
+def _signed_a1(tmp_path):
+    return _signed(tmp_path, "# 0153-A1 test copy\n\nBoth baselines.\n", name="0153-A1.md")
+
+
+def _all_members(panel):
+    return pd.DataFrame({"ticker": sorted(panel["symbol"].unique()), "from_date": pd.Timestamp("2000-01-01"),
+                         "to_date": pd.Timestamp("2030-12-31")})
+
+
+A1_SIGNAL = (0.0, 0.10, 0.02, 0.7)    # partly persistent company drift: damping it is right
+A1_NULL = (0.0, 0.0, 0.08)            # growth is pure noise: the no-drift walk is optimal
+
+
+@pytest.fixture(scope="module")
+def a1_signal_panel():
+    return h.synthetic_a1_panel(phi=0, seed=3, n_companies=120, growth=A1_SIGNAL)
+
+
+@pytest.fixture(scope="module")
+def a1_null_panel():
+    return h.synthetic_a1_panel(phi=0, seed=3, n_companies=120, growth=A1_NULL)
+
+
+def _syn_a1(tg, hz):
+    return h.synthetic_a1_spec(tg, hz, n_boot=1000)
 
 
 # --------------------------------------------------------------------------------------------------- lock
@@ -59,10 +89,11 @@ def test_default_prereg_refuses_real_panel(signal_panel, origins):
         h.run_l1(_real_like(signal_panel), h.synthetic_spec(origins[:2]), membership=None)
 
 
-def test_signed_temp_prereg_allows_real_panel(tmp_path, signal_panel, origins):
-    p = _signed(tmp_path)
-    assert h.signature_status(p) == "signed"
-    res = h.run_l1(_real_like(signal_panel), h.synthetic_spec(origins[-4:]), membership=None, prereg_path=p)
+def test_signed_temp_prereg_allows_real_panel(tmp_path, a1_signal_panel):
+    p, a1 = _signed(tmp_path), _signed_a1(tmp_path)
+    assert h.signature_status(p) == "signed" and h.signature_status(a1) == "signed"
+    panel = _real_like(a1_signal_panel)
+    res = h.run_l1(panel, h.a1_spec(), membership=_all_members(panel), prereg_path=p, a1_path=a1)
     assert res["primary_from_2018"]["n_points"] > 0
 
 
@@ -133,10 +164,8 @@ def test_forecast_uses_latest_version_known_at_origin():
     rev = df.iloc[[4]].copy()
     rev["version"], rev["x"], rev["broadcast_ts"] = 1, 100.0, pd.Timestamp("2022-01-01")
     df = pd.concat([df, rev], ignore_index=True)
-    spec = h.L1Spec(target="x", horizon=1, candidate="foster_sar1", drift="expanding_mean",
-                    mase_scale="insample_snaive_m4", aggregation="pooled_mean", improvement_kind="relative",
-                    origins=(pd.Timestamp("2021-06-01"), pd.Timestamp("2022-06-01")), actual_version="first",
-                    min_pairs=1, window_on="origin", universe="all_filers", basis="primary_only")
+    spec = dataclasses.replace(h.synthetic_spec([pd.Timestamp("2021-06-01"), pd.Timestamp("2022-06-01")]),
+                               target="x", min_pairs=1)
     pts = h._forecast_points(df, spec, None).set_index("origin")
     # target qn 8008 -> base quarter 8004: 14 before the revision is known, 100 after; drift moves with it
     assert pts.loc[pd.Timestamp("2021-06-01"), "f_base"] == pytest.approx(14 + 4.0)
@@ -242,3 +271,269 @@ def test_readiness_reads_no_values(signal_panel):
     shuffled["pat"] = vals
     assert h.readiness_counts(shuffled, None) == a
     assert max(a["by_year"]) <= 2024
+
+
+# ======================================================================== 0153-A1 harness changes (C1-C11)
+# ------------------------------------------------------------------------------------------------ C8 lock
+def test_live_a1_is_unsigned_and_locks():
+    assert h.PREREG_A1.exists()
+    assert h.signature_status(h.PREREG_A1) == "unsigned"
+
+
+def test_real_panel_needs_a1_signed_too(tmp_path, a1_signal_panel):
+    p = _signed(tmp_path)                                    # 0153 signed, A1 not
+    a1 = tmp_path / "0153-A1.md"
+    a1.write_text("# A1 unsigned\n", encoding="utf-8")
+    panel = _real_like(a1_signal_panel)
+    with pytest.raises(h.L1Locked, match="0153-A1.md is unsigned"):
+        h.run_l1(panel, h.a1_spec(), membership=_all_members(panel), prereg_path=p, a1_path=a1)
+    with pytest.raises(h.L1Locked):
+        h.run_a1(panel, membership=_all_members(panel), prereg_path=p, a1_path=a1)
+
+
+def test_real_panel_refuses_a_spec_that_is_not_a1(tmp_path, a1_signal_panel):
+    p, a1 = _signed(tmp_path), _signed_a1(tmp_path)
+    panel = _real_like(a1_signal_panel)
+    loose = dataclasses.replace(h.a1_spec(), n_boot=500)
+    for spec in (h.synthetic_spec(h.synthetic_origins()), loose, dataclasses.replace(h.a1_spec(), min_quarters=8),
+                 dataclasses.replace(h.a1_spec(), baselines=("srw_nodrift",))):
+        with pytest.raises(h.L1Locked, match="frozen"):
+            h.run_l1(panel, spec, membership=_all_members(panel), prereg_path=p, a1_path=a1)
+    with pytest.raises(h.L1Locked):
+        h.run_a1(panel, membership=None, prereg_path=p, a1_path=a1, _spec_fn=_syn_a1)
+
+
+def test_a1_spec_frozen_values():
+    s = h.a1_spec()
+    assert (s.target, s.horizon, s.candidate, s.drift) == ("revenue_ops", 1, "srw_damped_growth", h.GROWTH_DRIFT)
+    assert s.baselines == ("srw_nodrift", "srw_drift_growth")          # both must be beaten (owner 2026-12-08)
+    assert (s.aggregation, s.min_points_per_company, s.min_quarters) == ("median_of_company_mase", 4, 12)
+    assert (s.inference, s.n_boot, s.boot_seed) == ("company_block_bootstrap", 10_000, 20261207)
+    assert (s.actual_version, s.window_on, s.universe, s.basis) == ("first", "origin", "pit_nifty500",
+                                                                    "primary_only")
+    assert h.KILL_IMPROVEMENT == 0.05
+    with pytest.raises(ValueError):
+        h.a1_spec("pat", 1)
+    with pytest.raises(ValueError):
+        h.a1_spec("revenue_ops", 2)
+
+
+# ------------------------------------------------------------------------------------- C2/C3 known answers
+def test_growth_rates_and_damped_candidate_known_answer():
+    # quarters 0..7; YoY rates for t=4..7: 11/10, 12/10, 9/10, 15/10 -> +0.1, +0.2, -0.1, +0.5 ; median = 0.15
+    y = np.array([10, 10, 10, 10, 11, 12, 9, 15], dtype=float)
+    assert h.growth_rates(y) == pytest.approx([0.1, 0.2, -0.1, 0.5])
+    assert h.median_growth(y) == pytest.approx(0.15)
+    # h=1: base y(4) = 11 ; candidate 11 * (1 + 0.075) ; B1 11 * 1.15 ; B0 11
+    spec = h.a1_spec()
+    assert h.srw_damped_growth(y, 1, spec) == pytest.approx(11 * 1.075)
+    assert h.baseline_forecast("srw_drift_growth", y, 1, spec) == pytest.approx(11 * 1.15)
+    assert h.baseline_forecast("srw_nodrift", y, 1, spec) == pytest.approx(11.0)
+    # h=4: base y(7) = 15, k = 1 ; h=5: base y(4) = 11, k = 2
+    assert h.srw_damped_growth(y, 4, spec) == pytest.approx(15 * 1.075)
+    assert h.srw_damped_growth(y, 5, spec) == pytest.approx(11 * 1.075 ** 2)
+
+
+def test_growth_base_nonpositive_gives_no_rate_and_short_history_is_lost():
+    y = np.array([10, -5, 0, 10, 11, 12, 9, 15], dtype=float)       # bases y(1) <= 0, y(2) <= 0 give no rate
+    assert h.growth_rates(y) == pytest.approx([0.1, 0.5])
+    assert np.isnan(h.median_growth(y))                              # fewer than 4 rates -> lost
+    assert np.isnan(h.srw_damped_growth(y, 1, h.a1_spec()))
+    # only the last 8 quarters count: 16 quarters, rates exist only at t = 4..7 -> none among t = 8..15
+    y2 = np.array([10, 10, 10, 10, 11, 11, 11, 11] + [np.nan] * 8, dtype=float)
+    assert len(h.growth_rates(y2)) == 0
+
+
+def test_lost_drift_history_counted_for_both_models():
+    rows = []
+    for q in range(16):
+        val = 10.0 + q if q < 8 else np.nan                        # last 8 quarters unknown -> no rate among them
+        rows.append({"company": "A", "symbol": "A", "qn": 8000 + q, "version": 0, "is_primary": True,
+                     "is_financial": False, "revenue_ops": val,
+                     "broadcast_ts": pd.Timestamp("2000-01-01") + pd.Timedelta(days=91 * q)})
+    df = pd.DataFrame(rows)
+    spec = dataclasses.replace(h.synthetic_a1_spec(origins=[pd.Timestamp("2004-06-01")]), min_quarters=0)
+    pts = h._forecast_points(df, spec, None)
+    assert pts["lost"].tolist() == ["lost_drift_history"]
+    assert np.isnan(pts["f_cand"]).all() and np.isnan(pts["f_srw_nodrift"]).all()
+
+
+# ---------------------------------------------------------------------------------------------- C6 history
+def test_min_quarters_twelve():
+    def panel(nq):
+        return pd.DataFrame([{"company": "A", "symbol": "A", "qn": 8000 + q, "version": 0, "is_primary": True,
+                              "is_financial": False, "revenue_ops": 100.0 + q,
+                              "broadcast_ts": pd.Timestamp("2000-01-01") + pd.Timedelta(days=91 * q)}
+                             for q in range(nq)])
+    spec = h.synthetic_a1_spec(origins=[pd.Timestamp("2010-01-01")])
+    assert h._forecast_points(panel(11), spec, None)["lost"].tolist() == ["insufficient_history"]
+    assert h._forecast_points(panel(12), spec, None)["lost"].isna().all()
+
+
+# ------------------------------------------------------------------------------------------------- C7 target
+def test_op_profit_is_pbeit_plus_finance_costs_nan_if_either():
+    df = pd.DataFrame({"company": ["A"] * 3, "pbeit": [10.0, np.nan, 5.0], "finance_costs": [2.0, 1.0, np.nan],
+                       "is_primary": True, "is_financial": False})
+    out = h._prepare(df, h.a1_spec(h.OP_PROFIT, 1))
+    assert out[h.OP_PROFIT].iloc[0] == 12.0 and out[h.OP_PROFIT].iloc[1:].isna().all()
+
+
+def test_run_a1_runs_both_targets_and_horizons_verdict_from_revenue_h1(a1_signal_panel):
+    panel = a1_signal_panel.copy()
+    panel["pbeit"] = panel["revenue_ops"] * 0.2
+    panel["finance_costs"] = 1.0
+    panel.attrs["nq_l1_synthetic"] = a1_signal_panel.attrs["nq_l1_synthetic"]
+    r = h.run_a1(panel, membership=None, _spec_fn=_syn_a1)
+    assert set(r["runs"]) == {"revenue_ops|h1", "revenue_ops|h4", f"{h.OP_PROFIT}|h1", f"{h.OP_PROFIT}|h4"}
+    assert r["verdict"] == r["runs"]["revenue_ops|h1"]["verdict"]
+
+
+# ------------------------------------------------------------------------------- C1/C4/C5 statistics, verdict
+def _pts_multi(n_comp=6, n_per=5, cand=0.5, b0=1.0, b1=1.0):
+    rows = []
+    for c in range(n_comp):
+        for k in range(n_per):
+            rows.append({"company": f"C{c}", "origin": pd.Timestamp("2020-03-16") + pd.Timedelta(days=91 * k),
+                         "target_quarter_end": pd.Timestamp("2020-06-30"), "target_qn": 8081 + k,
+                         "actual_known_at": pd.Timestamp("2020-08-10"), "actual": 10.0, "scale": 1.0,
+                         "f_cand": 10.0 + cand, "f_srw_nodrift": 10.0 + b0, "f_srw_drift_growth": 10.0 + b1,
+                         "f_base": 10.0 + b0})
+    return pd.DataFrame(rows)
+
+
+def test_verdict_needs_every_baseline_beaten():
+    spec = h.synthetic_a1_spec(origins=[pd.Timestamp("2020-03-16")], n_boot=200)
+    both = h._mase_stats(_pts_multi(cand=0.5, b0=1.0, b1=1.0), spec)
+    assert both["passes"] and all(r["passes"] for r in both["by_baseline"].values())
+    one = h._mase_stats(_pts_multi(cand=0.5, b0=1.0, b1=0.51), spec)     # beats B0 by 50%, B1 by only 2%
+    assert one["by_baseline"]["srw_nodrift"]["passes"]
+    assert not one["by_baseline"]["srw_drift_growth"]["passes"] and not one["passes"]
+
+
+def test_median_of_company_mase_and_company_minimum():
+    spec = h.synthetic_a1_spec(origins=[pd.Timestamp("2020-03-16")], n_boot=200)
+    pts = _pts_multi(n_comp=5, n_per=4)
+    # one extra company with 3 points and a huge candidate error: below the 4-point minimum, dropped and counted
+    extra = _pts_multi(n_comp=1, n_per=3, cand=50.0).assign(company="SHORT")
+    r = h._mase_stats(pd.concat([pts, extra], ignore_index=True), spec)
+    assert r["companies_under_min_points"] == 1 and r["n_companies"] == 5
+    assert r["mase_cand"] == pytest.approx(0.5) and r["mase_base"] == pytest.approx(1.0)
+    # median, not mean: one company far worse does not move the median of 5
+    bad = _pts_multi(n_comp=1, n_per=4, cand=40.0).assign(company="BAD")
+    r2 = h._mase_stats(pd.concat([pts, bad], ignore_index=True), spec)
+    assert r2["mase_cand"] == pytest.approx(0.5)
+
+
+def test_bootstrap_interval_must_lie_below_one():
+    spec = h.synthetic_a1_spec(origins=[pd.Timestamp("2020-03-16")], n_boot=2000)
+    # half the companies: candidate far better; half: candidate worse. Point R <= 0.95 can hold with a wide interval.
+    good = _pts_multi(n_comp=3, n_per=4, cand=0.1, b0=1.0, b1=1.0)
+    bad = _pts_multi(n_comp=2, n_per=4, cand=1.5, b0=1.0, b1=1.0).assign(company=lambda d: "W" + d["company"])
+    r = h._mase_stats(pd.concat([good, bad], ignore_index=True), spec)
+    b = r["by_baseline"]["srw_nodrift"]
+    assert b["point_bar"] and b["ratio_ci95"][1] >= 1.0 and not b["passes"] and not r["passes"]
+
+
+def test_bootstrap_is_seeded_and_deterministic():
+    spec = h.synthetic_a1_spec(origins=[pd.Timestamp("2020-03-16")], n_boot=500)
+    pts = _pts_multi(n_comp=8, n_per=4)
+    pts["f_cand"] = pts["f_cand"] + np.random.default_rng(0).normal(0, 0.3, len(pts))
+    a, b = h._mase_stats(pts, spec), h._mase_stats(pts, spec)
+    assert a["by_baseline"]["srw_nodrift"]["ratio_ci95"] == b["by_baseline"]["srw_nodrift"]["ratio_ci95"]
+    c = h._mase_stats(pts, dataclasses.replace(spec, boot_seed=1))
+    assert c["by_baseline"]["srw_nodrift"]["ratio_ci95"] != a["by_baseline"]["srw_nodrift"]["ratio_ci95"]
+
+
+def test_spec_validation_of_new_fields():
+    base = h.a1_spec()
+    for bad in (dict(baselines=()), dict(baselines=("srw_nodrift", "srw_nodrift")), dict(baselines=("x",)),
+                dict(baselines=("srw_drift",)), dict(drift="expanding_mean"), dict(n_boot=0),
+                dict(inference="point_only"), dict(min_points_per_company=0), dict(min_quarters=-1),
+                dict(improvement_kind="absolute")):
+        with pytest.raises(ValueError):
+            dataclasses.replace(base, **bad).validate()
+
+
+# ------------------------------------------------------------------------------------------------ C10 origins
+def test_quarter_origins_end_plus_75():
+    o = h.quarter_origins("2018-01-01", "2018-12-31")
+    assert [d.strftime("%Y-%m-%d") for d in o] == ["2018-03-16", "2018-06-14", "2018-09-13", "2018-12-14"]
+    assert h.quarter_origins(*h.A1_HOLDOUT_ORIGINS)[0] == pd.Timestamp("2024-09-13")
+    assert max(h.quarter_origins(*h.A1_DEV_ORIGINS)) <= h.CUTOFF
+
+
+# ------------------------------------------------------------------------------------------------- C11 counts
+def test_counts_report_lost_reasons_models_and_nonpositive(a1_signal_panel):
+    r = h.run_a1(a1_signal_panel, membership=None, _spec_fn=_syn_a1)["runs"]["revenue_ops|h1"]
+    c = r["counts"]
+    assert c["points_total"] == sum(c["points_lost_by_reason"].values())
+    for k in ("points_candidate_could_forecast", "points_srw_nodrift_could_forecast",
+              "points_srw_drift_growth_could_forecast", "companies_with_nonpositive_target"):
+        assert k in c
+    assert "companies_under_min_points" in r["primary_from_2018"]
+    assert r["primary_from_2018"]["per_year_ratio"]                    # reported, no pass role
+
+
+# ---------------------------------------------------------------------------------------- synthetic A1 check
+def test_a1_synthetic_signal_passes_both_baselines(a1_signal_panel):
+    r = h.run_a1(a1_signal_panel, membership=None, _spec_fn=_syn_a1)
+    v = r["runs"]["revenue_ops|h1"]["primary_from_2018"]
+    assert r["verdict"] == "PASS"
+    for b in ("srw_nodrift", "srw_drift_growth"):
+        assert v["by_baseline"][b]["ratio"] <= 0.95 and v["by_baseline"][b]["ratio_ci95"][1] < 1.0
+
+
+def test_a1_synthetic_null_is_killed(a1_null_panel):
+    r = h.run_a1(a1_null_panel, membership=None, _spec_fn=_syn_a1)
+    assert r["verdict"] == "FAIL"
+    assert not r["runs"]["revenue_ops|h1"]["primary_from_2018"]["by_baseline"]["srw_nodrift"]["passes"]
+
+
+# ----------------------------------------------------------------------------------------- C9 holdout read
+def _holdout_panel():
+    return h.synthetic_a1_panel(phi=0, seed=4, n_companies=60, growth=A1_SIGNAL, end_qn=2026 * 4 + 1)
+
+
+def _holdout_spec():
+    return h.synthetic_a1_spec(*h.A1_VERDICT, origins=h.quarter_origins(*h.A1_HOLDOUT_ORIGINS), n_boot=500)
+
+
+def test_holdout_read_refusals(tmp_path):
+    panel = _holdout_panel()
+    seal, dev = tmp_path / "seal.json", tmp_path / "dev.json"
+    kw = dict(membership=None, dev_record=dev, seal_path=seal, _spec=_holdout_spec())
+    with pytest.raises(h.L1Locked, match="token"):
+        h.holdout_read_a1(panel, token="AMD-2026-12-0153-A1", **kw)
+    with pytest.raises(h.L1Locked, match="no recorded development verdict"):
+        h.holdout_read_a1(panel, token="0153-A1", **kw)
+    dev.write_text(json.dumps({"id": "0153-A1", "verdict": "FAIL", "synthetic": True}), encoding="utf-8")
+    with pytest.raises(h.L1Locked, match="KILL is final"):
+        h.holdout_read_a1(panel, token="0153-A1", **kw)
+    assert not seal.exists()
+
+
+def test_holdout_read_once_then_refused(tmp_path):
+    panel = _holdout_panel()
+    seal, dev = tmp_path / "seal.json", tmp_path / "dev.json"
+    dev.write_text(json.dumps({"id": "0153-A1", "verdict": "PASS", "synthetic": True}), encoding="utf-8")
+    kw = dict(membership=None, dev_record=dev, seal_path=seal, _spec=_holdout_spec())
+    res = h.holdout_read_a1(panel, token="0153-A1", **kw)
+    assert seal.exists() and res["holdout"]["n_points"] > 0
+    assert res["point_accounting"].get("censored_at_cutoff", 0) >= 0
+    with pytest.raises(h.L1Locked, match="already read"):
+        h.holdout_read_a1(panel, token="0153-A1", **kw)
+
+
+def test_holdout_dates_still_refused_without_the_read():
+    """The development path never reads a post-2024-06-30 row, even with holdout origins in the spec."""
+    panel = _holdout_panel()
+    spec = _holdout_spec()
+    with pytest.raises(HoldoutViolation):
+        h._evaluate(panel, spec, None, cutoff=h.A1_HOLDOUT_CUTOFF, windows={"holdout": pd.Timestamp("2024-07-01")})
+
+
+def test_run_a1_writes_development_record(tmp_path, a1_null_panel):
+    rec = tmp_path / "dev.json"
+    r = h.run_a1(a1_null_panel, membership=None, _spec_fn=_syn_a1, record_path=rec)
+    d = json.loads(rec.read_text(encoding="utf-8"))
+    assert d == {"id": "0153-A1", "verdict": r["verdict"], "synthetic": True}
