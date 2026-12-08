@@ -599,10 +599,26 @@ def refresh_dividends(sd: Path, envelope: dict, generated_at: str) -> bool:
         syms |= {s.get("ticker") for s in (envelope or {}).get("signals") or [] if s.get("ticker")}
         res = refresh(syms, "2026-06-25", generated_at, retrieved=generated_at)
         print(f"dividends: {res['appended']} appended" + (f" | {res['unavailable']}" if res["unavailable"] else ""), flush=True)
+        _dividend_status(sd, generated_at, res["unavailable"] is None, res["unavailable"], res["appended"])
         return res["unavailable"] is None
     except Exception as exc:  # noqa: BLE001
         print(f"::warning::dividend refresh FAILED ({type(exc).__name__}: {exc})", flush=True)
+        _dividend_status(sd, generated_at, False, f"{type(exc).__name__}: {exc}", 0)
         return False
+
+
+def _dividend_status(sd: Path, generated_at: str, ok: bool, reason, appended: int) -> None:
+    """BUILD 8 (owner 2026-12-08): the dividend source (www.nseindia.com) may refuse a GitHub Actions runner; the
+    outcome is written to results/dividends_feed_status.json so scan_health reports a failure as AMBER instead of
+    leaving only a log warning. Never raises."""
+    try:
+        import json as _json
+        (Path(sd) / "dividends_feed_status.json").write_text(_json.dumps(
+            {"generated_at": generated_at, "ok": bool(ok), "reason": None if ok else str(reason),
+             "appended": int(appended), "source": "www.nseindia.com corporate-actions API"}, indent=1) + "\n",
+            encoding="utf-8")
+    except Exception as exc:  # noqa: BLE001
+        print(f"::warning::dividend status not written ({type(exc).__name__}: {exc})", flush=True)
 
 
 MIDCAP150_TRI = ROOT / "diagnostics" / "research" / "benchmarks" / "tri" / "nifty_midcap_150_tri.csv"

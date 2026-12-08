@@ -59,7 +59,7 @@ def _sec(brief, key):
 
 def test_renders_every_section_from_a_fixture_state(state):
     b = WB.build(state)
-    assert b["title"] == "Weekly brief 2026-12-05" and all(s["ok"] for s in b["sections"])
+    assert b["title"] == "Weekly brief 2026-12-05" and all(s["ok"] for s in b["sections"] if s["key"] != "ops")
     core = " ".join(_sec(b, "core")["lines"])
     assert "SELL 300.500 units of Midcap150 Momentum 50" in core and "tax cost Rs 1,170" in core
     calls = _sec(b, "calls")
@@ -152,7 +152,7 @@ def test_issue_opens_closes_the_previous_and_reruns_idempotently(state):
 def test_main_writes_the_json_and_skips_the_issue(state):
     assert WB.main(["--results", str(state), "--no-issue"]) == 0
     doc = json.loads((state / WB.OUT_NAME).read_text(encoding="utf-8"))
-    assert doc["as_of"] == "2026-12-05" and len(doc["sections"]) == 7
+    assert doc["as_of"] == "2026-12-05" and len(doc["sections"]) == 8
     first = (state / WB.OUT_NAME).read_text(encoding="utf-8")
     WB.main(["--results", str(state), "--no-issue"])
     assert (state / WB.OUT_NAME).read_text(encoding="utf-8") == first              # idempotent re-run

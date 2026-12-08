@@ -93,6 +93,7 @@ results/*
 !results/signal_axes_capture.jsonl
 # Weekly scan health report (scripts/scan_health.py), same `results/*` trap, whitelisted up front.
 !results/scan_health.json
+!results/dividends_feed_status.json
 # Daily end-of-day risk scan (scripts/eod_risk_scan.py, Build track item 2), same `results/*` trap, whitelisted up front.
 !results/daily_risk_scan.json
 !results/core_paper_book.json

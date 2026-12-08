@@ -21,6 +21,7 @@ concurrency:
 permissions:
   contents: write               # commits the weekly paper state back to the repo
   issues: write                 # scripts/scan_health.py opens/updates/closes one issue per problem key
+  actions: read                 # weekly owner brief: ops-health line reads the Actions run log (BUILD 8)
 
 jobs:
   weekly:
@@ -188,6 +189,7 @@ jobs:
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # ops-health line: Actions run-log truth (BUILD 8)
         run: python scripts/weekly_owner_brief.py
       - name: Commit weekly paper state
         run: |
@@ -231,6 +233,7 @@ jobs:
           # scripts/run_zoo_shadow_book.py is still committable; opt() never fails.
           opt results/zoo_shadow_book.json
           opt results/scan_health.json   # weekly health report (scripts/scan_health.py); reporting only
+          opt results/dividends_feed_status.json   # dividend top-up outcome; scan_health AMBER on failure (BUILD 8)
           opt results/weekly_owner_brief.json   # weekly owner brief (scripts/weekly_owner_brief.py); report-only
           opt forward/records                 # ADR-0020 weekly forward records (append-only)
           opt forward/lifecycle               # stage log and weekly status log (append-only)

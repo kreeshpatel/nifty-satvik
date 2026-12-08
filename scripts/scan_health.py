@@ -349,6 +349,28 @@ def check_benchmark_tri(path: Path | None = None, today: str | None = None) -> C
     return CheckResult(name, desc, _worst(fs), True, 1 if fs else 0, fs, note=note)
 
 
+def check_dividends_feed(path: Path | None = None) -> CheckResult:
+    """BUILD 8 (owner 2026-12-08): the weekly dividend top-up reads www.nseindia.com, which a GitHub Actions runner
+    may be refused. A failed or missing refresh is AMBER (display input only: total return per issued call), never
+    silent and never RED."""
+    name = "dividends-feed"
+    desc = "weekly dividend top-up (www.nseindia.com) reached its source"
+    p = path or ROOT / "results" / "dividends_feed_status.json"
+    try:
+        doc = json.loads(Path(p).read_text(encoding="utf-8"))
+    except Exception as exc:                          # noqa: BLE001 - a missing status is a finding, not a crash
+        f = Finding(f"{name}:no-status", AMBER, f"no dividend refresh status ({type(exc).__name__}); the top-up "
+                    "may not have run")
+        return CheckResult(name, desc, AMBER, True, None, [f], note="dividends: status missing")
+    if doc.get("ok"):
+        note = f"dividends: refreshed {doc.get('generated_at')}, {doc.get('appended', 0)} appended"
+        print(note)
+        return CheckResult(name, desc, GREEN, True, 0, [], note=note)
+    f = Finding(f"{name}:unavailable", AMBER, f"dividend top-up failed ({doc.get('reason')}); issued-call total "
+                "returns miss any dividend since the last good refresh")
+    return CheckResult(name, desc, AMBER, True, 1, [f], note="dividends: source unavailable")
+
+
 def check_ca_engine(path: Path | None = None) -> CheckResult:
     """The corporate-action engine's line (nq/data/ca_engine.py, results/ca_shadow.json).
 
@@ -505,6 +527,7 @@ CHECKS: list[tuple[str, Callable[[], CheckResult]]] = [
     ("benchmark-tri", check_benchmark_tri),
     ("call-tranches", check_call_tranches),
     ("surveillance-feed", check_surveillance),
+    ("dividends-feed", check_dividends_feed),
 ]
 
 
