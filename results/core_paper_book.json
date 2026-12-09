@@ -22,11 +22,11 @@
  },
  "capital_inr": 1000000.0,
  "start_after": "2026-12-04",
- "run_date": "2026-12-08",
+ "run_date": "2026-12-09",
  "nav_last_date": {
-  "MOM50": "2026-12-07",
-  "MID150": "2026-12-07",
-  "ARB": "2026-12-07"
+  "MOM50": "2026-12-08",
+  "MID150": "2026-12-08",
+  "ARB": "2026-12-08"
  },
  "data_missing": [],
  "status": "GREEN",
@@ -36,30 +36,30 @@
   "tolerance": 0.0001,
   "amfi_reachable": true,
   "window_start": "2026-11-24",
-  "compared": 27,
+  "compared": 30,
   "mismatches": []
  },
  "state": "RUNNING",
  "start": "2026-12-07",
- "as_of": "2026-12-07",
+ "as_of": "2026-12-08",
  "holdings": {
   "MOM50": {
    "units": 10578.6269,
-   "nav": 18.9051,
-   "value": 199990.0,
-   "weight": 0.2
+   "nav": 19.0897,
+   "value": 201942.81,
+   "weight": 0.2014
   },
   "MID150": {
    "units": 4824.7794,
-   "nav": 41.4506,
-   "value": 199990.0,
-   "weight": 0.2
+   "nav": 41.7578,
+   "value": 201472.17,
+   "weight": 0.201
   },
   "ARB": {
    "units": 13661.9189,
-   "nav": 43.9155,
-   "value": 599970.0,
-   "weight": 0.6
+   "nav": 43.851,
+   "value": 599088.81,
+   "weight": 0.5976
   }
  },
  "cash": 0.0,
@@ -69,9 +69,9 @@
    "buy_date": "2026-12-07",
    "units": 10578.6269,
    "cost_per_unit": 18.906,
-   "nav": 18.9051,
-   "value": 199990.0,
-   "unrealised_gain": -12.0,
+   "nav": 19.0897,
+   "value": 201942.81,
+   "unrealised_gain": 1940.8,
    "term_if_sold_today": "short"
   },
   {
@@ -79,9 +79,9 @@
    "buy_date": "2026-12-07",
    "units": 4824.7794,
    "cost_per_unit": 41.4527,
-   "nav": 41.4506,
-   "value": 199990.0,
-   "unrealised_gain": -12.0,
+   "nav": 41.7578,
+   "value": 201472.17,
+   "unrealised_gain": 1470.16,
    "term_if_sold_today": "short"
   },
   {
@@ -89,9 +89,9 @@
    "buy_date": "2026-12-07",
    "units": 13661.9189,
    "cost_per_unit": 43.9177,
-   "nav": 43.9155,
-   "value": 599970.0,
-   "unrealised_gain": -36.0,
+   "nav": 43.851,
+   "value": 599088.81,
+   "unrealised_gain": -917.18,
    "term_if_sold_today": "short"
   }
  ],
@@ -128,15 +128,15 @@
  "tax_paid": [],
  "realised_by_fy": {},
  "mark": {
-  "date": "2026-12-07",
-  "value": 999950.0,
-  "equity_share": 0.4,
-  "unrealised_gain": -60.0,
+  "date": "2026-12-08",
+  "value": 1002503.79,
+  "equity_share": 0.4024,
+  "unrealised_gain": 2493.77,
   "realised_gain_this_fy": 0.0,
-  "tax_if_sold_today": 0.0,
-  "tax_if_sold_today_debt_branch": 0.0,
-  "after_tax_value": 999950.0,
-  "after_tax_value_debt_branch": 999950.0
+  "tax_if_sold_today": 518.7,
+  "tax_if_sold_today_debt_branch": 709.48,
+  "after_tax_value": 1001985.09,
+  "after_tax_value_debt_branch": 1001794.31
  },
  "curve": [
   {
@@ -149,12 +149,23 @@
    "tax_if_sold_today_debt_branch": 0.0,
    "after_tax_value": 999950.0,
    "after_tax_value_debt_branch": 999950.0
+  },
+  {
+   "date": "2026-12-08",
+   "value": 1002503.79,
+   "equity_share": 0.4024,
+   "unrealised_gain": 2493.77,
+   "realised_gain_this_fy": 0.0,
+   "tax_if_sold_today": 518.7,
+   "tax_if_sold_today_debt_branch": 709.48,
+   "after_tax_value": 1001985.09,
+   "after_tax_value_debt_branch": 1001794.31
   }
  ],
  "instructions": {
   "action": "none",
-  "text": "No action. Equity share 40.0% (band 35-45%); next rebalance at the anniversary.",
-  "equity_share": 0.4
+  "text": "No action. Equity share 40.2% (band 35-45%); next rebalance at the anniversary.",
+  "equity_share": 0.4024
  },
  "comparators": {
   "after_tax_60_40_st01": {
@@ -162,6 +173,10 @@
    "rows": [
     {
      "date": "2026-12-07",
+     "index": 100.0
+    },
+    {
+     "date": "2026-12-08",
      "index": 100.0
     }
    ]
@@ -172,6 +187,10 @@
     {
      "date": "2026-12-07",
      "index": 100.0
+    },
+    {
+     "date": "2026-12-08",
+     "index": 100.0
     }
    ]
   },
@@ -181,6 +200,10 @@
     {
      "date": "2026-12-07",
      "index": 100.0
+    },
+    {
+     "date": "2026-12-08",
+     "index": 100.204
     }
    ]
   }
