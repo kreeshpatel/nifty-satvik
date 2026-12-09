@@ -1,7 +1,9 @@
 {
-  "cash": 223.05116155945552,
+  "cash": 110935.00655876371,
   "peak": 1026655.7556091606,
-  "pending": [],
+  "pending": [
+    "AEGISLOG"
+  ],
   "positions": {
     "GRANULES": {
       "ticker": "GRANULES",
@@ -13,8 +15,8 @@
       "peak": 850.425,
       "atr_pct": 3.040402578645517,
       "adv": 1306881966.3125,
-      "days_held": 46,
-      "last_mark": 847.0,
+      "days_held": 47,
+      "last_mark": 839.9000244140625,
       "absent_run": 0
     },
     "BHEL": {
@@ -27,8 +29,8 @@
       "peak": 446.5,
       "atr_pct": 3.204999406252899,
       "adv": 5156073568.151816,
-      "days_held": 34,
-      "last_mark": 436.79998779296875,
+      "days_held": 35,
+      "last_mark": 428.75,
       "absent_run": 0
     },
     "APARINDS": {
@@ -41,8 +43,8 @@
       "peak": 16048.019999999999,
       "atr_pct": 4.5328872850792905,
       "adv": 1928474141.1499999,
-      "days_held": 33,
-      "last_mark": 15661.0,
+      "days_held": 34,
+      "last_mark": 15817.0,
       "absent_run": 0
     },
     "JINDALSAW": {
@@ -55,8 +57,8 @@
       "peak": 266.98607388305663,
       "atr_pct": 4.907817861516225,
       "adv": 446021582.74664915,
-      "days_held": 31,
-      "last_mark": 235.61000061035156,
+      "days_held": 32,
+      "last_mark": 240.16000366210938,
       "absent_run": 0
     },
     "KIRLOSENG": {
@@ -69,8 +71,8 @@
       "peak": 1911.300048828125,
       "atr_pct": 5.438070617750554,
       "adv": 1220773940.7654905,
-      "days_held": 30,
-      "last_mark": 1698.9000244140625,
+      "days_held": 31,
+      "last_mark": 1701.800048828125,
       "absent_run": 0
     },
     "WELCORP": {
@@ -83,8 +85,8 @@
       "peak": 2391.39990234375,
       "atr_pct": 5.89070866137926,
       "adv": 2864489604.9311523,
-      "days_held": 19,
-      "last_mark": 2367.60009765625,
+      "days_held": 20,
+      "last_mark": 2374.300048828125,
       "absent_run": 0
     },
     "SYRMA": {
@@ -97,8 +99,8 @@
       "peak": 1667.0,
       "atr_pct": 4.7746779696643635,
       "adv": 2489264674.5,
-      "days_held": 18,
-      "last_mark": 1667.0,
+      "days_held": 19,
+      "last_mark": 1660.5999755859375,
       "absent_run": 0
     },
     "SAILIFE": {
@@ -111,8 +113,8 @@
       "peak": 2007.699951171875,
       "atr_pct": 3.7244317094722876,
       "adv": 3510304443.846588,
-      "days_held": 13,
-      "last_mark": 2007.699951171875,
+      "days_held": 14,
+      "last_mark": 2004.199951171875,
       "absent_run": 0
     },
     "GLAND": {
@@ -125,8 +127,8 @@
       "peak": 3506.800048828125,
       "atr_pct": 2.9849863608570804,
       "adv": 1498433771.2715333,
-      "days_held": 12,
-      "last_mark": 3423.89990234375,
+      "days_held": 13,
+      "last_mark": 3489.89990234375,
       "absent_run": 0
     },
     "WELSPUNLIV": {
@@ -136,25 +138,11 @@
       "qty": 365,
       "stop": 213.0709236436421,
       "target": 308.90477519999996,
-      "peak": 291.04998779296875,
+      "peak": 291.8999938964844,
       "atr_pct": 4.220790469385986,
       "adv": 3210594193.2656236,
-      "days_held": 11,
-      "last_mark": 287.3500061035156,
-      "absent_run": 0
-    },
-    "AEGISLOG": {
-      "ticker": "AEGISLOG",
-      "entry_date": "2026-11-25 00:00:00",
-      "entry": 1160.58,
-      "qty": 78,
-      "stop": 914.4385618350888,
-      "target": 1421.942616,
-      "peak": 1408.5999755859375,
-      "atr_pct": 5.778878815898618,
-      "adv": 1952293577.547217,
-      "days_held": 9,
-      "last_mark": 1404.5999755859375,
+      "days_held": 12,
+      "last_mark": 291.8999938964844,
       "absent_run": 0
     },
     "SONACOMS": {
@@ -164,11 +152,11 @@
       "qty": 33,
       "stop": 793.4317502671921,
       "target": 1084.844151,
-      "peak": 979.0,
+      "peak": 983.7999877929688,
       "atr_pct": 2.8314711540859094,
       "adv": 2122084534.375,
-      "days_held": 8,
-      "last_mark": 977.7000122070312,
+      "days_held": 9,
+      "last_mark": 983.7999877929688,
       "absent_run": 0
     },
     "HFCL": {
@@ -178,11 +166,11 @@
       "qty": 379,
       "stop": 119.85417893694577,
       "target": 196.32615050505981,
-      "peak": 180.74000549316406,
+      "peak": 181.33999633789062,
       "atr_pct": 6.8674038738997,
       "adv": 1495165480.9636116,
-      "days_held": 7,
-      "last_mark": 172.7100067138672,
+      "days_held": 8,
+      "last_mark": 181.33999633789062,
       "absent_run": 0
     },
     "LAURUSLABS": {
@@ -195,8 +183,8 @@
       "peak": 2736.3675,
       "atr_pct": 2.7004298133292344,
       "adv": 7586115487.500001,
-      "days_held": 0,
-      "last_mark": 2736.3675,
+      "days_held": 1,
+      "last_mark": 2715.5,
       "absent_run": 0
     },
     "CHENNPETRO": {
@@ -209,8 +197,8 @@
       "peak": 1241.420448852539,
       "atr_pct": 4.98867295860096,
       "adv": 1054256537.85,
-      "days_held": 0,
-      "last_mark": 1241.420448852539,
+      "days_held": 1,
+      "last_mark": 1235.199951171875,
       "absent_run": 0
     }
   },
@@ -850,6 +838,18 @@
       "reason": "stop",
       "return_pct": -19.04,
       "pnl": -8855.68
+    },
+    {
+      "ticker": "AEGISLOG",
+      "entry_date": "2026-11-25",
+      "exit_date": "2026-12-09",
+      "entry": 1160.58,
+      "exit": 1421.23,
+      "qty": 78,
+      "days_held": 10,
+      "reason": "target",
+      "return_pct": 22.46,
+      "pnl": 20069.03
     }
   ],
   "equity_curve": [
@@ -1518,6 +1518,12 @@
       "equity": 1008943.62,
       "cash": 223.05,
       "n_positions": 15
+    },
+    {
+      "date": "2026-12-09",
+      "equity": 1017644.44,
+      "cash": 110935.01,
+      "n_positions": 14
     }
   ],
   "config": {

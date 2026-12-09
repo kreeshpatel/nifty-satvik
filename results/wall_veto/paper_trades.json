@@ -793,5 +793,20 @@
     "net_pct": -19.04,
     "net_pnl": -8855.68,
     "hold_days": 38
+  },
+  {
+    "ticker": "AEGISLOG",
+    "entry_date": "2026-11-25",
+    "exit_date": "2026-12-09",
+    "entry": 1160.58,
+    "exit": 1421.23,
+    "qty": 78,
+    "days_held": 10,
+    "reason": "target",
+    "return_pct": 22.46,
+    "pnl": 20069.03,
+    "net_pct": 22.46,
+    "net_pnl": 20069.03,
+    "hold_days": 10
   }
 ]
