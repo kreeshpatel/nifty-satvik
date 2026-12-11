@@ -808,5 +808,35 @@
     "net_pct": 22.46,
     "net_pnl": 20069.03,
     "hold_days": 10
+  },
+  {
+    "ticker": "WELCORP",
+    "entry_date": "2026-11-09",
+    "exit_date": "2026-12-11",
+    "entry": 2246.92,
+    "exit": 2201.5,
+    "qty": 31,
+    "days_held": 22,
+    "reason": "trailing",
+    "return_pct": -2.02,
+    "pnl": -1587.42,
+    "net_pct": -2.02,
+    "net_pnl": -1587.42,
+    "hold_days": 22
+  },
+  {
+    "ticker": "GLAND",
+    "entry_date": "2026-11-19",
+    "exit_date": "2026-12-11",
+    "entry": 3232.12,
+    "exit": 3318.84,
+    "qty": 27,
+    "days_held": 15,
+    "reason": "trailing",
+    "return_pct": 2.68,
+    "pnl": 2111.62,
+    "net_pct": 2.68,
+    "net_pnl": 2111.62,
+    "hold_days": 15
   }
 ]

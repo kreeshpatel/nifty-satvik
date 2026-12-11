@@ -1,18 +1,53 @@
 {
-  "generated_at": "2026-12-10",
-  "signals": [],
+  "generated_at": "2026-12-11",
+  "signals": [
+    {
+      "ticker": "WELCORP",
+      "entry": 2203.7,
+      "stop": 1801.5,
+      "target": 2699.97,
+      "target_pct": 22.52,
+      "current_price": 2202.6,
+      "close": 2202.6,
+      "signal_date": "2026-12-11",
+      "hold_days": 63,
+      "grade": "B",
+      "tier": "signal",
+      "status": "FRESH",
+      "buy_window": "T+1..T+3 at open",
+      "indicative_close": 2202.6,
+      "indicative_entry": 2203.7
+    },
+    {
+      "ticker": "GLAND",
+      "entry": 3322.16,
+      "stop": 2969.6,
+      "target": 4070.31,
+      "target_pct": 22.52,
+      "current_price": 3320.5,
+      "close": 3320.5,
+      "signal_date": "2026-12-11",
+      "hold_days": 63,
+      "grade": "B",
+      "tier": "signal",
+      "status": "FRESH",
+      "buy_window": "T+1..T+3 at open",
+      "indicative_close": 3320.5,
+      "indicative_entry": 3322.16
+    }
+  ],
   "regime": {
     "status": "UNKNOWN",
     "strength": 0,
     "vix": 0,
     "breadth": 0
   },
-  "n_positions": 15,
-  "cash": 2163.12,
+  "n_positions": 13,
+  "cash": 157581.27,
   "kill_state": {
     "wr_last20": 55.0,
     "wr_breach": false,
-    "sharpe_30d": 1.442,
+    "sharpe_30d": 0.451,
     "sharpe_30d_breach": false,
     "mode": "observe"
   }
