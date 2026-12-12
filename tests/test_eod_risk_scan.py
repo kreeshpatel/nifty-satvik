@@ -230,7 +230,9 @@ def test_only_the_scan_file_and_the_issue_are_written(tmp_path, monkeypatch):
     monkeypatch.setattr(SV, "load_record", lambda *a, **k: SURV)
     monkeypatch.setattr(S, "book_positions", lambda log, sec: ([], {"as_of": "2026-11-27", "equity": 1e6}))
     monkeypatch.setattr(S, "call_positions", lambda rows, sec: pos)
-    monkeypatch.setattr(S, "fetch_calendars", lambda a, b: ({}, {}, {"results_calendar": "x", "corporate_actions": "x"}))
+    monkeypatch.setattr(S, "fetch_calendars", lambda a, b, **k: ({}, {}, {"results_calendar": "x",
+                                                                            "corporate_actions": "x"}))
+    monkeypatch.setattr(S, "fetch_pr_feeds", lambda d, **k: ([], [], [], "0/0"))
     monkeypatch.setattr(S, "fetch_tri", lambda d: TRI)
     monkeypatch.setattr(S, "fetch_marks", lambda d, t: _marks({"A": _px(90.0)}))
 
