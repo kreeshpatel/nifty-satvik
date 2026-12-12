@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T12:39:50Z",
-  "scan_as_of": "2026-12-04",
+  "generated_at": "2026-12-12T12:45:11Z",
+  "scan_as_of": "2026-12-11",
   "status": "RED",
   "counts": {
-    "red": 1,
+    "red": 3,
     "amber": 1,
-    "checks_green": 9,
-    "checks_total": 11
+    "checks_green": 11,
+    "checks_total": 14
   },
   "checks": [
     {
@@ -16,7 +16,7 @@
       "status": "GREEN",
       "ok": true,
       "exit_code": 0,
-      "duration_s": 1.08,
+      "duration_s": 0.82,
       "note": "",
       "findings": []
     },
@@ -26,7 +26,7 @@
       "status": "GREEN",
       "ok": true,
       "exit_code": 0,
-      "duration_s": 0.31,
+      "duration_s": 0.24,
       "note": "",
       "findings": []
     },
@@ -36,7 +36,7 @@
       "status": "GREEN",
       "ok": true,
       "exit_code": 0,
-      "duration_s": 0.04,
+      "duration_s": 0.03,
       "note": "",
       "findings": []
     },
@@ -57,7 +57,7 @@
       "ok": true,
       "exit_code": 0,
       "duration_s": 0.0,
-      "note": "degenerate-stop guard: ran, 0 refused (threshold 0.5% of entry, 28 candidate(s) checked)",
+      "note": "degenerate-stop guard: ran, 0 refused (threshold 0.5% of entry, 30 candidate(s) checked)",
       "findings": []
     },
     {
@@ -67,24 +67,45 @@
       "ok": true,
       "exit_code": 1,
       "duration_s": 0.0,
-      "note": "corporate actions (shadow): 1 would be auto-applied, 0 would be provisional, 0 held (owner), 1 vendor errors would be quarantined, 2 dividends, 0 announced and pending, 3 genuine moves released | sources: bhavcopy ok, nse_announcements ok, 234 rows, exchange_bc_file ok, 17/19 PR zips, 104 EQ rows",
+      "note": "corporate actions (shadow): 1 would be auto-applied, 0 would be provisional, 0 held (owner), 1 vendor errors would be quarantined, 1 dividends, 1 announced and pending, 2 genuine moves released | sources: bhavcopy ok, nse_announcements ok, 214 rows, exchange_bc_file ok, 18/19 PR zips, 49 EQ rows",
       "findings": [
         {
-          "key": "ca-engine:vendor_error:TECHM|2026-11-20",
+          "key": "ca-engine:vendor_error:TECHM|2026-11-27",
           "severity": "RED",
-          "message": "TECHM 2026-11-20: VENDOR_ERROR (shadow) on a HELD name - vendor close disagrees with the exchange by -50.0% with no bonus or split announced for this date; 5 session(s) 2026-11-20..2026-11-27"
+          "message": "TECHM 2026-11-27: VENDOR_ERROR (shadow) on a HELD name - vendor close disagrees with the exchange by -50.0% with no bonus or split announced for this date; 1 session(s) 2026-11-27..2026-11-27"
         }
       ]
     },
     {
-      "name": "stop-record",
-      "description": "every new forward trade carries the engine's recorded stop",
+      "name": "ca-confirm-shadow",
+      "description": "confirm-or-exit CA rule (shadow): what it would do on each held gap",
       "status": "GREEN",
       "ok": true,
       "exit_code": 0,
-      "duration_s": 0.02,
-      "note": "stop record: 0 forward trade(s) without a recorded engine stop",
+      "duration_s": 0.0,
+      "note": "ca confirm-or-exit (shadow): 6 held, 0 gap(s)",
       "findings": []
+    },
+    {
+      "name": "stop-record",
+      "description": "every new forward trade carries the engine's recorded stop",
+      "status": "RED",
+      "ok": true,
+      "exit_code": 1,
+      "duration_s": 0.01,
+      "note": "stop record: 2 forward trade(s) without a recorded engine stop",
+      "findings": [
+        {
+          "key": "stop-record:ABB:2026-12-04",
+          "severity": "RED",
+          "message": "forward trade ABB:2026-12-04 has no RECORDED engine stop (first seen on/after 2026-12-04): its R would rest on an inferred stop. The scan must write results/stop_record_weekly.json for it."
+        },
+        {
+          "key": "stop-record:APARINDS:2026-12-04",
+          "severity": "RED",
+          "message": "forward trade APARINDS:2026-12-04 has no RECORDED engine stop (first seen on/after 2026-12-04): its R would rest on an inferred stop. The scan must write results/stop_record_weekly.json for it."
+        }
+      ]
     },
     {
       "name": "calendar-coverage",
@@ -92,15 +113,25 @@
       "status": "AMBER",
       "ok": true,
       "exit_code": 1,
-      "duration_s": 0.41,
+      "duration_s": 0.31,
       "note": "",
       "findings": [
         {
           "key": "calendar-coverage:expiring",
           "severity": "AMBER",
-          "message": "NSE holiday calendar ends 2026-12-31 (26 days). Run `python scripts/build_nse_holidays.py --emit` once the next year is published and update config.py; until then holiday-shortened weeks cannot be detected."
+          "message": "NSE holiday calendar ends 2026-12-31 (19 days). Run `python scripts/build_nse_holidays.py --emit` once the next year is published and update config.py; until then holiday-shortened weeks cannot be detected."
         }
       ]
+    },
+    {
+      "name": "calendar-failsafe",
+      "description": "holiday fail-safe: weekdays with no bhavcopy by 19:00 IST past the published list",
+      "status": "GREEN",
+      "ok": true,
+      "exit_code": 0,
+      "duration_s": 0.0,
+      "note": "calendar fail-safe 2026-12-11: inside the published calendar: the list decides",
+      "findings": []
     },
     {
       "name": "benchmark-tri",
@@ -109,7 +140,7 @@
       "ok": true,
       "exit_code": 0,
       "duration_s": 0.0,
-      "note": "benchmark TRI: last row 2026-12-04, 0 session(s) old",
+      "note": "benchmark TRI: last row 2026-12-11, 0 session(s) old",
       "findings": []
     },
     {
@@ -119,7 +150,7 @@
       "ok": true,
       "exit_code": 0,
       "duration_s": 0.0,
-      "note": "call tranches: as of 2026-12-04",
+      "note": "call tranches: as of 2026-12-11",
       "findings": []
     },
     {
@@ -129,7 +160,17 @@
       "ok": true,
       "exit_code": 0,
       "duration_s": 0.0,
-      "note": "surveillance feed: GSM/ASM lists 2026-12-05 (0 session(s) old); band lists 2026-12-04 (0 session(s) old); failed open 0",
+      "note": "surveillance feed: GSM/ASM lists 2026-12-12 (0 session(s) old); band lists 2026-12-11 (0 session(s) old); failed open 0",
+      "findings": []
+    },
+    {
+      "name": "dividends-feed",
+      "description": "weekly dividend top-up (www.nseindia.com) reached its source",
+      "status": "GREEN",
+      "ok": true,
+      "exit_code": 0,
+      "duration_s": 0.0,
+      "note": "dividends: refreshed 2026-12-11, 2 appended",
       "findings": []
     }
   ],
@@ -138,13 +179,30 @@
     "actions": [
       {
         "action": "create",
-        "key": "ca-engine:vendor_error:TECHM|2026-11-20",
+        "key": "ca-engine:vendor_error:TECHM|2026-11-27",
+        "ok": true
+      },
+      {
+        "action": "update",
+        "key": "calendar-coverage:expiring",
+        "ok": true,
+        "number": 281
+      },
+      {
+        "action": "create",
+        "key": "stop-record:ABB:2026-12-04",
         "ok": true
       },
       {
         "action": "create",
-        "key": "calendar-coverage:expiring",
+        "key": "stop-record:APARINDS:2026-12-04",
         "ok": true
+      },
+      {
+        "action": "close",
+        "key": "ca-engine:vendor_error:TECHM|2026-11-20",
+        "ok": true,
+        "number": 280
       }
     ]
   }

@@ -4,12 +4,12 @@
   "status": "WATCHED \u2014 logged, never traded, never surfaced (contains Grade-B names)",
   "authority": "forward/prereg_swing.md \u00a74 (A-only vs base-swing, decided 2027-07-01)",
   "inception": "2026-07-04",
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-11",
   "n_closed": 8,
-  "sharpe": -1.3043,
-  "cagr_pct": -23.062,
+  "sharpe": -1.208,
+  "cagr_pct": -21.416,
   "maxdd_pct": -14.527,
-  "calmar": -1.5875,
+  "calmar": -1.4742,
   "win_rate_pct": 0.0,
   "expectancy_R_gross": -1.4923,
   "exit_reasons": {
@@ -437,6 +437,26 @@
     {
       "date": "2026-12-04",
       "equity": 919582.93
+    },
+    {
+      "date": "2026-12-07",
+      "equity": 932181.2
+    },
+    {
+      "date": "2026-12-08",
+      "equity": 934894.02
+    },
+    {
+      "date": "2026-12-09",
+      "equity": 933324.64
+    },
+    {
+      "date": "2026-12-10",
+      "equity": 924777.5
+    },
+    {
+      "date": "2026-12-11",
+      "equity": 923390.74
     }
   ],
   "_units": "cagr/maxdd/calmar/sharpe are NET of costs, off the NAV curve. expectancy_R is GROSS \u2014 R is computed on raw prices (run_bhanushali_weekly_rank), so it is NOT comparable to the net NAV metrics. \u00a74 decides on MaxDD and Calmar only.",

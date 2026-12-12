@@ -1,11 +1,11 @@
 {
-  "generated_utc": "2026-12-05T12:38:24.628156+00:00",
-  "generated_ist": "2026-12-05 18:08",
+  "generated_utc": "2026-12-12T12:44:07.419641+00:00",
+  "generated_ist": "2026-12-12 18:14",
   "book": "weekly-swing-0094-rank",
   "inception": "2026-07-04",
-  "days_live": 154,
+  "days_live": 161,
   "next_review": "2027-01-01",
-  "days_to_review": 27,
+  "days_to_review": 20,
   "next_review_verified": false,
   "holidays_covered_through": "2026-12-31",
   "review_cadence": "first trading day of Jan/Apr/Jul/Oct (forward/prereg.md \u00a78)",
@@ -13,9 +13,9 @@
     "n_closed": 41,
     "expectancy_R": -1.28,
     "win_rate_pct": 4.9,
-    "sharpe": -1.3042674394458424,
+    "sharpe": -1.2080015102780015,
     "maxdd_pct": -14.5,
-    "nav": 919582.93
+    "nav": 923390.74
   },
   "gates": {
     "readiness": {
@@ -46,7 +46,7 @@
     },
     "kill": {
       "rule": "net Sharpe < 0 (\u00a710.2)",
-      "sharpe": -1.3042674394458424,
+      "sharpe": -1.2080015102780015,
       "triggered": true,
       "convention": {
         "book": "capped Rs.10L A-only paper book (the one that would hold positions)",
@@ -87,29 +87,29 @@
     "base_swing_closed": 8,
     "common_window": {
       "from": "2026-07-06",
-      "to": "2026-12-04"
+      "to": "2026-12-11"
     },
     "a_only": {
-      "cagr_pct": -23.062,
+      "cagr_pct": -21.416,
       "maxdd_pct": -14.527,
-      "calmar": -1.5875,
+      "calmar": -1.4742,
       "from": "2026-07-06",
-      "to": "2026-12-04",
-      "n_points": 105
+      "to": "2026-12-11",
+      "n_points": 110
     },
     "base_swing": {
-      "cagr_pct": -23.062,
+      "cagr_pct": -21.416,
       "maxdd_pct": -14.527,
-      "calmar": -1.5875,
+      "calmar": -1.4742,
       "from": "2026-07-06",
-      "to": "2026-12-04",
-      "n_points": 105
+      "to": "2026-12-11",
+      "n_points": 110
     },
     "verdict": "INSUFFICIENT EVIDENCE -> default base-swing, carry A-only",
     "reason": "8 closed trades in the thinner book, below the \u00a74 floor of 20 per book"
   },
   "status": "KILL (pre-committed)",
-  "headline": "41/40 closed, 1/4 quarters -> evaluable; 27 days to the 2027-01-01 review [UNVERIFIED DATE - calendar coverage ends 2026-12-31]",
+  "headline": "41/40 closed, 1/4 quarters -> evaluable; 20 days to the 2027-01-01 review [UNVERIFIED DATE - calendar coverage ends 2026-12-31]",
   "spec_note": "The \u00a710.2 registered proposal names practitioner Engine B + 4xATR; the live forward book is weekly-swing-0094-rank. The Oct-1 review must reconcile which spec is judged (forward/prereg.md \u00a710.2). Gates are surfaced, never applied between review dates; the only mechanical action is the \u00a74 halt. The `swing_grading` block encodes the OTHER doc \u2014 forward/prereg_swing.md \u00a74 \u2014 so both candidate specs are now computed rather than argued at the review.",
   "authority": "forward/prereg.md (the doc is the authority; this scorecard only reads it)"
 }

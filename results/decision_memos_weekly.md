@@ -1,25 +1,25 @@
-# Weekly Decision Memos — 2026-12-04 | regime CHOPPY | 28 signals
+# Weekly Decision Memos — 2026-12-11 | regime CHOPPY | 30 signals
 
-### DECISION MEMO — APARINDS  (APARINDS__2026-12-04)
+### DECISION MEMO — DATAPATTNS  (DATAPATTNS__2026-12-11)
 1. **Setup** — LONG · 44-week SMA pullback · trend CHOPPY · weekly (44w SMA)
-2. **Signal strength** — ****.  (grade A, CRS rank 0.0109)
+2. **Signal strength** — ****.  (grade A, CRS rank 0.0466)
+3. **Risk** — MODERATE-HIGH · stop width 9.5% · R:R 1:2.0 · max-loss-in-plan YES
+4. **Trade plan** — entry 4693.0 (band [4693.0, 4833.79]) · SL 4284.0 · TP 5511.0
+5. **Status** — [OK] **APPROVED** — Execute — buy in the band [4693.0, 4833.79]; fund strongest CRS rank first.
+
+### DECISION MEMO — CGCL  (CGCL__2026-12-11)
+1. **Setup** — LONG · 44-week SMA pullback · trend CHOPPY · weekly (44w SMA)
+2. **Signal strength** — ****.  (grade A, CRS rank 0.0298)
 3. **Risk** — MODERATE-HIGH · stop width 11.1% · R:R 1:2.0 · max-loss-in-plan YES
-4. **Trade plan** — entry 15567.0 (band [15567.0, 15874.0]) · SL 14010.3 · TP 18680.4
-5. **Status** — [OK] **APPROVED** — Execute — buy in the band [15567.0, 15874.0]; fund strongest CRS rank first.
-
-### DECISION MEMO — ABB  (ABB__2026-12-04)
-1. **Setup** — LONG · 44-week SMA pullback · trend CHOPPY · weekly (44w SMA)
-2. **Signal strength** — ****.  (grade A, CRS rank 0.0012)
-3. **Risk** — MODERATE · stop width 5.5% · R:R 1:2.0 · max-loss-in-plan YES
-4. **Trade plan** — entry 7443.0 (band [7443.0, 7530.0]) · SL 7052.0 · TP 8225.0
-5. **Status** — [OK] **APPROVED** — Execute — buy in the band [7443.0, 7530.0]; fund strongest CRS rank first.
+4. **Trade plan** — entry 247.25 (band [247.25, 248.8]) · SL 222.53 · TP 296.69
+5. **Status** — [OK] **APPROVED** — Execute — buy in the band [247.25, 248.8]; fund strongest CRS rank first.
 
 ### DECISION MEMO — CUB  (CUB__2026-07-06)
 1. **Setup** — LONG · 44-week SMA pullback · trend CHOPPY · weekly (44w SMA)
 2. **Signal strength** — ****.  (grade A, CRS rank None)
 3. **Risk** — MODERATE · stop width 6.4% · R:R 1:2.0 · max-loss-in-plan YES
 4. **Trade plan** — entry 210.03 (band [210.03, None]) · SL 197.35 · TP 235.39
-5. **Status** — [OK] **APPROVED** — Execute — buy in the band [210.03, None]; fund strongest CRS rank first.
+5. **Status** — [WATCH] **WATCHLIST** — Monitor — below the A-grade / actionable bar; do not fund yet.
 
 ### DECISION MEMO — TVSMOTOR  (TVSMOTOR__2026-07-27)
 1. **Setup** — LONG · 44-week SMA pullback · trend CHOPPY · weekly (44w SMA)
@@ -68,7 +68,7 @@
 2. **Signal strength** — ****.  (grade A, CRS rank None)
 3. **Risk** — MODERATE · stop width 4.7% · R:R 1:2.0 · max-loss-in-plan YES
 4. **Trade plan** — entry 1400.94 (band [1400.94, None]) · SL 1338.57 · TP 1525.69
-5. **Status** — [OK] **APPROVED** — Execute — buy in the band [1400.94, None]; fund strongest CRS rank first.
+5. **Status** — [WATCH] **WATCHLIST** — Monitor — below the A-grade / actionable bar; do not fund yet.
 
 ### DECISION MEMO — STARHEALTH  (STARHEALTH__2026-09-28)
 1. **Setup** — LONG · 44-week SMA pullback · trend CHOPPY · weekly (44w SMA)
@@ -110,7 +110,7 @@
 2. **Signal strength** — ****.  (grade A, CRS rank None)
 3. **Risk** — MODERATE-HIGH · stop width 8.2% · R:R 1:2.0 · max-loss-in-plan YES
 4. **Trade plan** — entry 353.0 (band [353.0, None]) · SL 326.1 · TP 406.8
-5. **Status** — [OK] **APPROVED** — Execute — buy in the band [353.0, None]; fund strongest CRS rank first.
+5. **Status** — [WATCH] **WATCHLIST** — Monitor — below the A-grade / actionable bar; do not fund yet.
 
 ### DECISION MEMO — ZYDUSLIFE  (ZYDUSLIFE__2026-11-05)
 1. **Setup** — LONG · 44-week SMA pullback · trend CHOPPY · weekly (44w SMA)
@@ -194,4 +194,18 @@
 2. **Signal strength** — ****.  (grade A, CRS rank None)
 3. **Risk** — MODERATE · stop width 7.9% · R:R 1:2.0 · max-loss-in-plan YES
 4. **Trade plan** — entry 156.7 (band [156.7, None]) · SL 145.25 · TP 179.6
-5. **Status** — [OK] **APPROVED** — Execute — buy in the band [156.7, None]; fund strongest CRS rank first.
+5. **Status** — [WATCH] **WATCHLIST** — Monitor — below the A-grade / actionable bar; do not fund yet.
+
+### DECISION MEMO — APARINDS  (APARINDS__2026-12-07)
+1. **Setup** — LONG · 44-week SMA pullback · trend CHOPPY · weekly (44w SMA)
+2. **Signal strength** — ****.  (grade A, CRS rank None)
+3. **Risk** — MODERATE-HIGH · stop width 11.1% · R:R 1:2.0 · max-loss-in-plan YES
+4. **Trade plan** — entry 15556.0 (band [15556.0, None]) · SL 14000.4 · TP 18667.2
+5. **Status** — [OK] **APPROVED** — Execute — buy in the band [15556.0, None]; fund strongest CRS rank first.
+
+### DECISION MEMO — ABB  (ABB__2026-12-07)
+1. **Setup** — LONG · 44-week SMA pullback · trend CHOPPY · weekly (44w SMA)
+2. **Signal strength** — ****.  (grade A, CRS rank None)
+3. **Risk** — MODERATE · stop width 5.2% · R:R 1:2.0 · max-loss-in-plan YES
+4. **Trade plan** — entry 7417.0 (band [7417.0, None]) · SL 7052.0 · TP 8147.0
+5. **Status** — [OK] **APPROVED** — Execute — buy in the band [7417.0, None]; fund strongest CRS rank first.

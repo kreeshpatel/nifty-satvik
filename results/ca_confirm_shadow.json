@@ -1,0 +1,40 @@
+{
+ "as_of": "2026-12-11",
+ "mode": "shadow",
+ "rule": "confirm-or-exit v2 (owner 2026-12-06)",
+ "held": 6,
+ "gaps": 0,
+ "exchange_days_missing": [],
+ "decisions": [
+  {
+   "symbol": "APOLLOHOSP",
+   "action": "no_gap",
+   "reason": "no 15% gap in the last 10 sessions"
+  },
+  {
+   "symbol": "CUB",
+   "action": "no_gap",
+   "reason": "no 15% gap in the last 10 sessions"
+  },
+  {
+   "symbol": "FEDERALBNK",
+   "action": "no_gap",
+   "reason": "no 15% gap in the last 10 sessions"
+  },
+  {
+   "symbol": "MCX",
+   "action": "no_gap",
+   "reason": "no 15% gap in the last 10 sessions"
+  },
+  {
+   "symbol": "SOLARINDS",
+   "action": "no_gap",
+   "reason": "no 15% gap in the last 10 sessions"
+  },
+  {
+   "symbol": "TECHM",
+   "action": "no_gap",
+   "reason": "no 15% gap in the last 10 sessions"
+  }
+ ]
+}
