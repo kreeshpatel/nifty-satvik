@@ -310,7 +310,7 @@ def test_a1_spec_frozen_values():
     assert (s.aggregation, s.min_points_per_company, s.min_quarters) == ("median_of_company_mase", 4, 12)
     assert (s.inference, s.n_boot, s.boot_seed) == ("company_block_bootstrap", 10_000, 20261207)
     assert (s.actual_version, s.window_on, s.universe, s.basis) == ("first", "origin", "pit_nifty500",
-                                                                    "primary_only")
+                                                                    "fixed_first_filing")   # row 14, owner 12-08
     assert h.KILL_IMPROVEMENT == 0.05
     with pytest.raises(ValueError):
         h.a1_spec("pat", 1)
@@ -334,11 +334,21 @@ def test_growth_rates_and_damped_candidate_known_answer():
     assert h.srw_damped_growth(y, 5, spec) == pytest.approx(11 * 1.075 ** 2)
 
 
-def test_growth_base_nonpositive_gives_no_rate_and_short_history_is_lost():
-    y = np.array([10, -5, 0, 10, 11, 12, 9, 15], dtype=float)       # bases y(1) <= 0, y(2) <= 0 give no rate
-    assert h.growth_rates(y) == pytest.approx([0.1, 0.5])
-    assert np.isnan(h.median_growth(y))                              # fewer than 4 rates -> lost
-    assert np.isnan(h.srw_damped_growth(y, 1, h.a1_spec()))
+def test_growth_base_nonpositive_sets_the_drift_to_zero_and_short_history_is_lost():
+    """Owner 2026-12-08 (B3): if any of the last 4 same-quarter bases is <= 0, drift = 0 (the seasonal random walk),
+    flagged for counting; fewer than 4 known pairs among the last 8 quarters -> lost_drift_history."""
+    y = np.array([10, -5, 0, 10, 11, 12, 9, 15], dtype=float)       # 4 pairs; bases y(1) = -5, y(2) = 0
+    assert h.growth_rates(y) == pytest.approx([0.1, 0.5])            # reporting: positive-base rates only
+    assert h.growth_drift(y) == (0.0, True)
+    assert h.median_growth(y) == 0.0
+    spec = h.a1_spec()
+    assert h.srw_damped_growth(y, 1, spec) == pytest.approx(11.0)    # y(T+1-4) = y(4) = 11, no drift
+    assert h.baseline_forecast("srw_drift_growth", y, 1, spec) == pytest.approx(11.0)
+    pos = np.array([10, 10, 10, 10, 11, 12, 13, 15], dtype=float)
+    g, flag = h.growth_drift(pos)
+    assert not flag and g == pytest.approx(np.median([0.1, 0.2, 0.3, 0.5]))
+    short = np.array([np.nan] * 5 + [10, 11, 12], dtype=float)
+    assert np.isnan(h.growth_drift(short)[0]) and np.isnan(h.srw_damped_growth(short, 1, spec))
     # only the last 8 quarters count: 16 quarters, rates exist only at t = 4..7 -> none among t = 8..15
     y2 = np.array([10, 10, 10, 10, 11, 11, 11, 11] + [np.nan] * 8, dtype=float)
     assert len(h.growth_rates(y2)) == 0
@@ -537,3 +547,22 @@ def test_run_a1_writes_development_record(tmp_path, a1_null_panel):
     r = h.run_a1(a1_null_panel, membership=None, _spec_fn=_syn_a1, record_path=rec)
     d = json.loads(rec.read_text(encoding="utf-8"))
     assert d == {"id": "0153-A1", "verdict": r["verdict"], "synthetic": True}
+
+
+def test_fixed_basis_is_set_at_the_first_in_sample_filing_and_changes_are_reported():
+    """Row 14 (owner 2026-12-08, B3): consolidated where the company files consolidated results, else standalone,
+    fixed at its first in-sample filing; a later basis change is counted and the company stays on the fixed basis."""
+    ts = lambda q: pd.Timestamp(year=2018 + q // 4, month=(q % 4) * 3 + 3, day=1) + pd.offsets.MonthEnd(0)         + pd.Timedelta(days=40)
+    rows = []
+    for q in range(8):
+        rows.append({"company": "S2C", "qn": q, "basis": "standalone", "broadcast_ts": ts(q)})   # standalone first
+        if q >= 4:
+            rows.append({"company": "S2C", "qn": q, "basis": "consolidated", "broadcast_ts": ts(q)})
+        rows.append({"company": "CON", "qn": q, "basis": "consolidated", "broadcast_ts": ts(q)})
+        rows.append({"company": "CON", "qn": q, "basis": "standalone", "broadcast_ts": ts(q)})
+        rows.append({"company": "STA", "qn": q, "basis": "standalone", "broadcast_ts": ts(q)})
+    p = pd.DataFrame(rows)
+    fb, rep = h.fixed_basis(p)
+    assert fb.to_dict() == {"CON": "consolidated", "S2C": "standalone", "STA": "standalone"}
+    assert rep["basis_changed"] == 1 and rep["basis_changed_companies"] == ["S2C"]
+    assert rep["fixed_consolidated"] == 1 and rep["fixed_standalone"] == 2

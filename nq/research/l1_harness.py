@@ -112,6 +112,10 @@ def is_synthetic(panel: pd.DataFrame) -> bool:
 
 # ---------------------------------------------------------------------------------------------- the spec
 BASELINES = ("srw_nodrift", "srw_drift", "srw_drift_growth")
+# GAP-14: 'primary_only' (the panel's 80%-coverage primary basis) or 'fixed_first_filing' (owner 2026-12-08, B3:
+# consolidated where the company files consolidated results, otherwise standalone, fixed per company at its first
+# in-sample filing; a company whose basis later changes is reported and kept on the fixed basis).
+BASES = ("primary_only", "fixed_first_filing")
 ADDITIVE_DRIFTS = ("expanding_mean", "last4_mean")
 GROWTH_DRIFT = "median4_yoy_growth_shrunk50"     # 0153-A1 GAP-4 (C3)
 GROWTH_SHRINK = 0.5                              # 0153-A1 GAP-4: median growth shrunk 50% toward zero
@@ -134,7 +138,7 @@ class L1Spec:
     min_pairs: int           # GAP-10 known seasonal pairs needed before a company is forecast
     window_on: str           # GAP-11 'origin' | 'target_quarter_end'
     universe: str            # GAP-13 'pit_nifty500' | 'all_filers'
-    basis: str               # GAP-14 'primary_only'
+    basis: str               # GAP-14 'primary_only' | 'fixed_first_filing'
     baselines: tuple         # A1 C1  baselines the candidate must ALL beat (subset of BASELINES, order kept)
     min_quarters: int        # A1 C6  known, non-NaN target quarters at the origin (0 = no requirement)
     min_points_per_company: int  # A1 C4 evaluated points a company needs to enter a per-company aggregate
@@ -148,7 +152,7 @@ class L1Spec:
             "aggregation": ("pooled_mean", "mean_of_company_mase", "median_of_company_mase"),
             "improvement_kind": ("relative", "absolute"),
             "actual_version": ("first", "latest_by_cutoff"), "window_on": ("origin", "target_quarter_end"),
-            "universe": ("pit_nifty500", "all_filers"), "basis": ("primary_only",),
+            "universe": ("pit_nifty500", "all_filers"), "basis": BASES,
             "inference": ("point_only", "company_block_bootstrap"),
         }
         for f, ok in checks.items():
@@ -197,24 +201,41 @@ def drift_of(y: np.ndarray, how: str, m: int = SEASON) -> float:
     return float(np.mean(d)) if len(d) else np.nan
 
 
-def growth_rates(y: np.ndarray, m: int = SEASON) -> np.ndarray:
-    """0153-A1 GAP-4: YoY growth y(t)/y(t-m) - 1 for the quarters t among the last GROWTH_LOOKBACK (t <= T) where
-    both values are known and y(t-m) > 0 (a base <= 0 gives no rate). Oldest first."""
+def growth_pairs(y: np.ndarray, m: int = SEASON) -> tuple[np.ndarray, np.ndarray]:
+    """(values y(t), bases y(t-m)) for the quarters t among the last GROWTH_LOOKBACK (t <= T) where both are known,
+    whatever their sign. Oldest first."""
     n = len(y)
-    out = []
+    a, b = [], []
     for t in range(max(m, n - GROWTH_LOOKBACK), n):
-        a, b = y[t], y[t - m]
-        if np.isfinite(a) and np.isfinite(b) and b > 0:
-            out.append(a / b - 1.0)
-    return np.asarray(out, dtype=float)
+        if np.isfinite(y[t]) and np.isfinite(y[t - m]):
+            a.append(y[t]); b.append(y[t - m])
+    return np.asarray(a, dtype=float), np.asarray(b, dtype=float)
+
+
+def growth_drift(y: np.ndarray, m: int = SEASON) -> tuple[float, bool]:
+    """(undamped median growth, nonpos_base). 0153-A1 GAP-4 with the owner's drift rule (2026-12-08, B3): the last
+    GROWTH_RATES known same-quarter pairs among the last GROWTH_LOOKBACK quarters; fewer than GROWTH_RATES ->
+    NaN (lost_drift_history); if ANY of those GROWTH_RATES bases y(t-m) is <= 0, the drift is 0 (the forecast falls
+    back to the seasonal random walk) and the case is flagged for counting; otherwise the median of the rates.
+    Applies to the candidate and to 0153 section b's drift baseline (B1) alike."""
+    a, b = growth_pairs(y, m)
+    if len(a) < GROWTH_RATES:
+        return np.nan, False
+    a, b = a[-GROWTH_RATES:], b[-GROWTH_RATES:]
+    if (b <= 0).any():
+        return 0.0, True
+    return float(np.median(a / b - 1.0)), False
+
+
+def growth_rates(y: np.ndarray, m: int = SEASON) -> np.ndarray:
+    """YoY growth y(t)/y(t-m) - 1 for the known pairs with a positive base (reporting only). Oldest first."""
+    a, b = growth_pairs(y, m)
+    return a[b > 0] / b[b > 0] - 1.0
 
 
 def median_growth(y: np.ndarray, m: int = SEASON) -> float:
-    """Undamped median of the last GROWTH_RATES growth rates; NaN (lost_drift_history) if fewer exist."""
-    g = growth_rates(y, m)
-    if len(g) < GROWTH_RATES:
-        return np.nan
-    return float(np.median(g[-GROWTH_RATES:]))
+    """The drift growth_drift gives (0 when a base is <= 0; NaN, lost_drift_history, when history is short)."""
+    return growth_drift(y, m)[0]
 
 
 def _srw_base(y: np.ndarray, h: int, m: int = SEASON) -> tuple[float, int]:
@@ -315,10 +336,44 @@ def _members_at(membership: pd.DataFrame, d: pd.Timestamp) -> set:
 OP_PROFIT = "op_profit_pre_exc"     # 0153-A1 GAP-1 secondary target (owner 2026-12-08): pbeit + finance_costs
 
 
+def fixed_basis(panel: pd.DataFrame, cutoff: pd.Timestamp = CUTOFF) -> tuple[pd.Series, dict]:
+    """GAP-14 'fixed_first_filing' (owner 2026-12-08, B3). Per company, the basis of its FIRST in-sample filing (the
+    earliest fiscal quarter it broadcast on or before ``cutoff``): 'consolidated' if that quarter has a consolidated
+    row, else 'standalone'. Known at that first filing, so point-in-time. Returns ({company: basis}, report), the
+    report counting companies whose filed bases later change (consolidated appears or disappears) - they are kept on
+    the fixed basis. Panels without a ``basis`` column (synthetic) fall back to ``is_primary``."""
+    if "basis" not in panel:
+        comps = panel["company"].drop_duplicates()
+        return pd.Series("primary", index=comps.values), {"companies": int(len(comps)), "basis_changed": 0,
+                                                         "note": "no basis column; is_primary used"}
+    ins = panel[panel["broadcast_ts"] <= cutoff]
+    first_q = ins.groupby("company")["qn"].min()
+    cons_q = ins[ins["basis"] == "consolidated"].groupby("company")["qn"].apply(set)
+    out, changed = {}, []
+    for c, q0 in first_q.items():
+        cq = cons_q.get(c, set())
+        b = "consolidated" if q0 in cq else "standalone"
+        out[c] = b
+        allq = set(ins.loc[ins["company"] == c, "qn"])
+        if (b == "standalone" and cq) or (b == "consolidated" and (allq - cq)):
+            changed.append(c)
+    rep = {"companies": int(len(out)),
+           "fixed_consolidated": int(sum(v == "consolidated" for v in out.values())),
+           "fixed_standalone": int(sum(v == "standalone" for v in out.values())),
+           "basis_changed": int(len(changed)), "basis_changed_companies": sorted(changed)[:200]}
+    return pd.Series(out), rep
+
+
 def _prepare(panel: pd.DataFrame, spec: L1Spec) -> pd.DataFrame:
     p = panel
     if spec.basis == "primary_only" and "is_primary" in p:
         p = p[p["is_primary"]]
+    elif spec.basis == "fixed_first_filing":
+        fb, _ = fixed_basis(p)
+        if "basis" in p:
+            p = p[p["basis"].to_numpy() == p["company"].map(fb).to_numpy()]
+        elif "is_primary" in p:
+            p = p[p["is_primary"]]
     if "is_financial" in p:
         p = p[~p["is_financial"].astype(bool)]           # amendment PR #221: financials excluded from L1
     if spec.target == OP_PROFIT and OP_PROFIT not in p and {"pbeit", "finance_costs"} <= set(p.columns):
@@ -351,7 +406,8 @@ def _forecast_points(panel: pd.DataFrame, spec: L1Spec, membership: pd.DataFrame
             n_known = int(np.isfinite(y).sum())
             rec = {"company": comp, "origin": t, "last_qn": q1, "target_qn": q1 + spec.horizon,
                    "n_pairs": n_pairs, "n_known": n_known, "f_base": np.nan, "f_cand": np.nan, "scale": np.nan,
-                   "nonpos_target": bool((y[np.isfinite(y)] <= 0).any()), "lost": None}
+                   "nonpos_target": bool((y[np.isfinite(y)] <= 0).any()), "lost": None,
+                   "drift_zero_nonpos_base": bool(needs_growth and growth_drift(y)[1])}
             for b in spec.baselines:
                 rec[f"f_{b}"] = np.nan
             if n_pairs < spec.min_pairs or n_known < spec.min_quarters:
@@ -496,7 +552,10 @@ def _counts(pts: pd.DataFrame, spec: L1Spec) -> dict:
     out = {"points_total": int(len(pts)),
            "points_lost_by_reason": {k: int(v) for k, v in pts["lost"].fillna("evaluated").value_counts().items()},
            "points_candidate_could_forecast": int(np.isfinite(pts["f_cand"]).sum()),
-           "companies_with_nonpositive_target": int(pts.loc[pts["nonpos_target"], "company"].nunique())}
+           "companies_with_nonpositive_target": int(pts.loc[pts["nonpos_target"], "company"].nunique()),
+           # owner 2026-12-08 (B3): points whose growth drift was set to 0 because a base was <= 0
+           "points_drift_zero_nonpos_base": int(pts["drift_zero_nonpos_base"].sum())
+           if "drift_zero_nonpos_base" in pts else 0}
     for b in spec.baselines:
         out[f"points_{b}_could_forecast"] = int(np.isfinite(pts[f"f_{b}"]).sum())
     return out
@@ -561,7 +620,7 @@ def a1_spec(target: str = "revenue_ops", horizon: int = 1, origins=None) -> L1Sp
     return L1Spec(target=target, horizon=horizon, candidate="srw_damped_growth", drift=GROWTH_DRIFT,
                   mase_scale="insample_snaive_m4", aggregation="median_of_company_mase", improvement_kind="relative",
                   origins=tuple(pd.Timestamp(o) for o in origins), actual_version="first", min_pairs=1,
-                  window_on="origin", universe="pit_nifty500", basis="primary_only",
+                  window_on="origin", universe="pit_nifty500", basis="fixed_first_filing",
                   baselines=("srw_nodrift", "srw_drift_growth"), min_quarters=12, min_points_per_company=4,
                   inference="company_block_bootstrap", n_boot=10_000, boot_seed=20261207)
 
@@ -805,4 +864,41 @@ def readiness_counts(panel: pd.DataFrame, membership: pd.DataFrame | None,
     # anchor: member-quarters with financials, to compare with 2026-11_phase0_closeout.md section B
     # (2018: 1,964; 2019: 1,993; 2023: 1,998)
     out["anchor_member_quarters_incl_financials"] = {int(k): int(v) for k, v in sorted(all_members.items())}
+    return out
+
+
+# ------------------------------------------------------------------------------------------- power check (B3)
+POWER_N_COMPANIES = 2215        # readiness.json total_primary_from_2018 companies (measured 2026-12-08)
+POWER_GAP_RATE = 0.0774         # readiness.json total_primary_from_2018 span_missing_rate (measured)
+
+
+def power_check(strengths, *, n_sims: int = 20, n_companies: int = POWER_N_COMPANIES,
+                gap_rate: float = POWER_GAP_RATE, rho: float = 0.7, noise_sd: float = 0.02, n_boot: int = 1_000,
+                seed: int = 0) -> dict:
+    """Owner 2026-12-08 (B3): the smallest true MASE improvement 0153-A1 detects with 80% power under the
+    both-baselines rule, on synthetic panels shaped like the real data (company count and missing-quarter rate
+    measured in readiness.json). The planted model is the A1 signal family: company drift N(0, s) by quarter, AR(1)
+    coefficient ``rho``, noise ``noise_sd``; the strength s is swept. For each s: power = share of ``n_sims`` panels
+    whose primary-window verdict is PASS (R <= 0.95 AND bootstrap upper < 1.00, against BOTH baselines); the true
+    improvement = the mean over the panels of min over the baselines of (1 - R) [the pooled point estimate over
+    n_sims x n_companies companies stands in for the population value]. Synthetic only: no real value is read."""
+    out = {"n_companies": n_companies, "gap_rate": gap_rate, "rho": rho, "noise_sd": noise_sd, "n_sims": n_sims,
+           "n_boot": n_boot, "seed": seed, "rows": []}
+    for s in strengths:
+        imps, passes, rb = [], [], {}
+        for k in range(n_sims):
+            p = synthetic_a1_panel(phi=0, seed=seed + 1000 * k + int(round(s * 1e4)), n_companies=n_companies,
+                                   gap_rate=gap_rate, growth=(0.0, float(s), noise_sd, rho))
+            spec = synthetic_a1_spec("revenue_ops", 1, n_boot=n_boot)
+            r = _evaluate(p, spec, None)["primary_from_2018"]
+            by = r["by_baseline"]
+            imps.append(min(1.0 - v["ratio"] for v in by.values()))
+            passes.append(bool(r["passes"]))
+            for b, v in by.items():
+                rb.setdefault(b, []).append(v["ratio"])
+        out["rows"].append({"strength": float(s), "true_improvement": float(np.mean(imps)),
+                            "improvement_sd": float(np.std(imps)), "power": float(np.mean(passes)),
+                            "mean_ratio_by_baseline": {b: float(np.mean(v)) for b, v in rb.items()}})
+    ok = [r for r in out["rows"] if r["power"] >= 0.8]
+    out["min_true_improvement_80pct_power"] = min((r["true_improvement"] for r in ok), default=None)
     return out
