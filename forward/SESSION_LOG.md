@@ -396,3 +396,10 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
   E1 chart viewer; D2-D6; E3 engine; E2 harness; B2 blind v2-final replica; `prod-fix` for the live split parser (row 36)
   if the owner agrees; TECHM 2026-11-27 vendor error still RED in scan health.
 - 2026-12-13 · OPEN (owner) · restate HEG and GRAPHITE as filled in the record (row 41); other C-items need nothing.
+
+## 2026-12-14
+
+- 2026-12-14 · DECISION (owner) · restate HEG 2026-07-24 and GRAPHITE 2026-08-07 as filled (fault row 41). Built on
+  prod/restate-heg-graphite: GRAPHITE replayed from its published fill each scan; HEG filled, outcome not recorded,
+  outside every average. Headline mean hybrid R -0.155 -> -0.114; filled 45 -> 47. Closed-only mean unchanged.
+- 2026-12-14 · MERGE · #300 C3-C6 record fixes · ea623ef (2026-12-13 evening) · main CI green.
