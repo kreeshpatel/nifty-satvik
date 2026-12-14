@@ -158,10 +158,25 @@ def call_positions(rows: list[dict] | None, sector_of) -> list[dict]:
     return out
 
 
+CA_EXIT_REASON = "ca_pending_confirmation"
+CA_EXIT_WINDOW_DAYS = 7
+
+
+def ca_pending_exits(rows: list[dict] | None, today: str) -> list[dict]:
+    """Issued calls the interim hold cap (owner 2026-12-08, Part A1) closed at a weekly close as 'pending CA
+    confirmation' within the last CA_EXIT_WINDOW_DAYS calendar days. Each one is a RED until a source confirms the
+    corporate action (the replay then restates the record and the exit disappears) or the owner reviews it."""
+    lo = str((pd.Timestamp(today) - pd.Timedelta(days=CA_EXIT_WINDOW_DAYS)).date())
+    return [{"id": r.get("id"), "ticker": r.get("ticker"), "exit_date": str(r.get("exit_date"))[:10],
+             "exit_price": r.get("exit_price")}
+            for r in rows or [] if r.get("state") == "EXITED" and r.get("exit_reason") == CA_EXIT_REASON
+            and r.get("exit_date") and lo <= str(r["exit_date"])[:10] <= today]
+
+
 # ----------------------------------------------------------------------------------------------- the scan
 def scan(today: str, positions: list[dict], book_meta: dict, *, prices: dict | None, tri: list | None,
          surveillance: dict | None, results_cal: dict | None, ca_events: dict | None, calendar,
-         marks: dict | None = None, sources: dict | None = None) -> dict:
+         marks: dict | None = None, sources: dict | None = None, ca_exits: list[dict] | None = None) -> dict:
     """Pure: every input is passed in. marks {ticker: {date, close, prev_close, high, low}} from the exchange
     bhavcopy for the scan date, None when unreachable (PRIMARY for the mark); prices {ticker: daily OHLCV} from the
     vendor (history for ATR13 and the corporate-action basis check, and the flagged fallback mark);
@@ -303,7 +318,10 @@ def scan(today: str, positions: list[dict], book_meta: dict, *, prices: dict | N
                 n = sessions_after(today, e["ex_date"], calendar)
                 (red if n <= CA_RED_WINDOW else info).append(f"{e['kind']} ex-date {e['ex_date']} ({n} sessions)")
         if p.get("ca_record"):
-            info.append("corporate action pending on the issued-call record")
+            # Part A1 (owner 2026-12-08): a held name frozen by the corporate-action hold is RED; unless a source
+            # confirms the event first, it exits at the next weekly close as 'pending CA confirmation'.
+            red.append("corporate-action hold on the issued-call record: exits at the next weekly close "
+                       "unless the event is confirmed")
         info.append("pledge: no feed")
         row["flags"] = {"red": red, "amber": amber, "info": info}
         row["data_missing"] = sorted(set(dm))
@@ -331,6 +349,9 @@ def scan(today: str, positions: list[dict], book_meta: dict, *, prices: dict | N
             book["largest_cluster"] = {"cluster": c, "risk_pct": _r(100 * v / eq, 3), "basis": "sector"}
         if book["heat_pct"] > HEAT_RED_PCT:
             book_red.append(f"book heat {book['heat_pct']:.2f}% > {HEAT_RED_PCT:.0f}%")
+    for x in ca_exits or []:
+        book_red.append(f"{x['ticker']} exited {x['exit_date']} at {x['exit_price']} as pending corporate-action "
+                        "confirmation (interim hold cap): confirm the event or review the exit")
     miss: dict[str, int] = {}
     for r in rows:
         for m in r["data_missing"]:
@@ -639,7 +660,8 @@ def main(argv=None) -> int:
     tri = fetch_tri(today)
     feed_src["tri"] = getattr(fetch_tri, "last_source", None)
     entry = scan(today, positions, meta, prices=prices, marks=marks, tri=tri, surveillance=surv,
-                 results_cal=rc, ca_events=ca, calendar=cal, sources={"reachable": reach, "feeds": feed_src})
+                 results_cal=rc, ca_events=ca, calendar=cal, sources={"reachable": reach, "feeds": feed_src},
+                 ca_exits=ca_pending_exits(rows, today))
     print(json.dumps({"date": entry["date"], "level": entry["level"], "counts": entry["counts"],
                       "sources": entry["sources"], "data_missing": entry["book"].get("data_missing"),
                       "red_names": entry["red_names"], "book": {k: entry["book"].get(k) for k in

@@ -127,13 +127,62 @@ def _warn_if_uncovered(d: date) -> None:
             f"next year: `python scripts/build_nse_holidays.py --emit`.", RuntimeWarning, stacklevel=3)
 
 
+# ── fail-safe past the calendar (owner decision 6, 2026-12-06) ──────────────────────────────────────
+# Past NSE_HOLIDAYS_COVERED_THROUGH a weekday the exchange published no bhavcopy for by the deadline (19:00 IST) is
+# NOT a session: no fills, no stop actions. scripts/calendar_failsafe.py writes the record; rows with status
+# 'no_bhavcopy' are closed days, 'published_late' rows are sessions again. Inside the covered window the record is
+# ignored. The record can only REMOVE sessions from the weekday rule, never add one.
+FAILSAFE_CLOSED = "no_bhavcopy"
+_failsafe_cache: dict[str, tuple[float, frozenset[str]]] = {}
+
+
+def _failsafe_path():
+    from pathlib import Path
+    p = Path(getattr(_cfg, "NSE_FAILSAFE_RECORD", "data/nse_no_bhavcopy_days.csv"))
+    return p if p.is_absolute() else Path(_cfg.__file__).resolve().parent / p
+
+
+def failsafe_closed_days(path=None) -> frozenset[str]:
+    """ISO dates past the covered calendar recorded as 'no bhavcopy by the deadline'. A missing or unreadable record
+    gives the empty set (the plain weekday rule, as before the fail-safe). Re-read when the file changes."""
+    import csv
+    import os
+    p = path or _failsafe_path()
+    try:
+        mt = os.path.getmtime(p)
+    except OSError:
+        return frozenset()
+    key = str(p)
+    hit = _failsafe_cache.get(key)
+    if hit and hit[0] == mt:
+        return hit[1]
+    try:
+        with open(p, newline="", encoding="utf-8") as fh:
+            rows = [r for r in csv.DictReader(ln for ln in fh if not ln.startswith("#"))]
+        out = frozenset(r["date"][:10] for r in rows
+                        if (r.get("status") or "").strip() == FAILSAFE_CLOSED and r["date"][:10] > covered_through())
+    except Exception:  # noqa: BLE001 - a broken record must not stop a scan: fall back to the weekday rule
+        out = frozenset()
+    _failsafe_cache[key] = (mt, out)
+    return out
+
+
+def is_failsafe_closed(d) -> bool:
+    """True when ``d`` is past the covered calendar and recorded as a weekday with no bhavcopy by the deadline."""
+    iso = _iso(to_date(d))
+    return iso > covered_through() and iso in failsafe_closed_days()
+
+
 # ── classification ───────────────────────────────────────────────────────────────────────────────
 def is_regular_session(d) -> bool:
-    """Weekday and not a listed holiday. Past the calendar: any weekday (warns once)."""
+    """Weekday and not a listed holiday. Past the calendar: any weekday (warns once) except a fail-safe closed day
+    (no bhavcopy published by the deadline)."""
     d = to_date(d)
     if d.weekday() >= 5:
         return False
     _warn_if_uncovered(d)
+    if is_failsafe_closed(d):
+        return False
     return _iso(d) not in _cfg.NSE_HOLIDAYS
 
 
@@ -142,6 +191,8 @@ def is_special_session(d, observed: Iterable | None = None) -> bool:
     d = to_date(d)
     if is_regular_session(d):
         return False
+    if is_failsafe_closed(d):                    # a vendor bar on a no-bhavcopy day is not evidence of a session
+        return _iso(d) in SPECIAL_SESSIONS
     return _iso(d) in SPECIAL_SESSIONS or _iso(d) in _observed_set(observed)
 
 
@@ -234,7 +285,8 @@ def is_ingestible_bar_date(d) -> bool:
     """May a vendor bar dated ``d`` enter the LIVE cache? False only when the calendar is authoritative for
     ``d`` (>= config.NSE_HOLIDAYS_COVERED_FROM) AND ``d`` is a weekend or listed holiday AND not a declared
     special session. Earlier dates are never judged (no holidays are carried before COVERED_FROM, and the
-    historical research cache is deliberately left alone); past the run-out only weekends can be judged.
+    historical research cache is deliberately left alone); past the run-out only weekends and fail-safe closed days
+    (no bhavcopy by the deadline) can be judged.
     """
     d = to_date(d)
     if _iso(d) < _cfg.NSE_HOLIDAYS_COVERED_FROM:
@@ -242,6 +294,8 @@ def is_ingestible_bar_date(d) -> bool:
     if _iso(d) in SPECIAL_SESSIONS:
         return True
     if d.weekday() >= 5:
+        return False
+    if is_failsafe_closed(d):
         return False
     return _iso(d) not in _cfg.NSE_HOLIDAYS
 

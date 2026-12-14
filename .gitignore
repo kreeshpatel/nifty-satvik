@@ -55,6 +55,7 @@ dashboard/backend/.env
 # Ignored, the cron would read an empty file in CI and every released hold would freeze again.
 # Watcher: tests/test_ca_hold_guard.py::test_the_reviews_file_is_tracked_not_ignored.
 !data/corporate_action_reviews.csv
+!data/record_exit_overrides.csv
 # Raw exchange closes on the guard's probe grid. Small, exchange-sourced, and committed on
 # purpose: nq.data.adjustment_guard must be able to run without the network, or it gets skipped
 # on the day the network is flaky. Producer: scripts/build_raw_close_reference.py
@@ -92,9 +93,16 @@ results/*
 !results/signal_axes_capture.jsonl
 # Weekly scan health report (scripts/scan_health.py), same `results/*` trap, whitelisted up front.
 !results/scan_health.json
+!results/dividends_feed_status.json
 # Daily end-of-day risk scan (scripts/eod_risk_scan.py, Build track item 2), same `results/*` trap, whitelisted up front.
 !results/daily_risk_scan.json
 !results/core_paper_book.json
+# Weekly owner brief (scripts/weekly_owner_brief.py, Build track item 7), same `results/*` trap.
+!results/weekly_owner_brief.json
+# Holiday-calendar fail-safe (scripts/calendar_failsafe.py, owner decision 6): the scan-health record and the
+# derived list of weekdays with no bhavcopy by 19:00 IST (dates only, no exchange data).
+!results/calendar_failsafe.json
+!data/nse_no_bhavcopy_days.csv
 # Weekly strategy-lifecycle status (pipelines/lifecycle/weekly_status.py, ADR-0020), same `results/*` trap.
 !results/lifecycle_status.json
 # Market sentiment, forward-only and append-only (ADR-0020 backlog, owner-approved 2026-11-17).
@@ -115,6 +123,7 @@ results/*
 # GENUINE_MOVE hold releases (live 2026-11-29) and the corporate-action engine audit: append-only.
 !results/ca_events.jsonl
 !results/ca_shadow.json
+!results/ca_confirm_shadow.json
 # Live pre-trade refusals (owner 2026-12-02): the dated surveillance/band record and each scan's refusals.
 !results/surveillance_record.json
 !results/pretrade_refusals.json

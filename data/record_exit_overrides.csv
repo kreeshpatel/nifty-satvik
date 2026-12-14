@@ -1,0 +1,11 @@
+# Call-record exits that follow the published CARD, not the engine ledger (owner 2026-12-06).
+#
+# WHY. The engine rebuilds its ledger from inception every week, so a corporate-action hold that is released later
+# (an owner GENUINE_MOVE review) is re-run as if it had been released on the hold date. The ledger then books the
+# stop exit at an open the live card never acted on. The record follows the card: the exit is the first open after
+# the release went live, at the exchange's own open.
+#
+# One row per call id. `ledger_exit_date` must match the ledger's exit for the override to apply, so a later
+# ledger change surfaces instead of being silently overwritten. Prices are NSE bhavcopy opens (sec_bhavdata_full).
+id,ledger_exit_date,exit_date,exit_price,price_source,reason
+APLAPOLLO:2026-08-14,2026-11-30,2026-12-07,1596.40,NSE bhavcopy sec_bhavdata_full_07122026 OPEN (EQ),"The live card held APLAPOLLO until the GENUINE_MOVE release went live on 2026-11-29 (owner review of the 2026-11-23 hold, data/corporate_action_reviews.csv). Its stop exit is therefore the next weekly open, 2026-12-07, not the 2026-11-30 open the rebuilt ledger books (owner 2026-12-06)."

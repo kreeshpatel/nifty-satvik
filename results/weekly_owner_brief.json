@@ -1,0 +1,101 @@
+{
+ "schema_version": 1,
+ "as_of": "2026-12-11",
+ "title": "Weekly brief 2026-12-11",
+ "mode": "report-only",
+ "sections": [
+  {
+   "key": "core",
+   "title": "Core book",
+   "ok": true,
+   "lines": [
+    "No action. No action. Equity share 40.0% (band 35-45%); next rebalance at the anniversary."
+   ],
+   "owner_lines": []
+  },
+  {
+   "key": "calls",
+   "title": "New calls",
+   "ok": true,
+   "lines": [
+    "CGCL: buy 247.25-248.80 (no chase above 254.67), stop 222.53, buy window until 2026-12-18",
+    "DATAPATTNS: buy 4,693.00-4,833.79 (no chase above 4,833.79), stop 4,284.00, buy window until 2026-12-18"
+   ],
+   "owner_lines": [
+    "CGCL: standalone 404 shares (Rs 99,889, risk Rs 9,987, cap risk_budget); book-aware: no fill in the Rs 10L book yet",
+    "DATAPATTNS: standalone 24 shares (Rs 112,632, risk Rs 9,816, cap risk_budget); book-aware: no fill in the Rs 10L book yet"
+   ]
+  },
+  {
+   "key": "refusals",
+   "title": "Refusals",
+   "ok": true,
+   "lines": [
+    "No refusals this week."
+   ],
+   "owner_lines": []
+  },
+  {
+   "key": "ca",
+   "title": "Corporate actions",
+   "ok": true,
+   "lines": [
+    "TECHM:2026-10-16: restated for Bonus 1:1 (ex 2026-11-30, factor 0.5); card prices now on the post-action basis",
+    "Confirm-or-exit shadow: no pending exit (6 held, 0 gap(s))."
+   ],
+   "owner_lines": []
+  },
+  {
+   "key": "risk",
+   "title": "End-of-day risk scan",
+   "ok": true,
+   "lines": [
+    "2026-12-11: GREEN - RED 0, AMBER 0, GREEN 25; book heat 7.36%"
+   ],
+   "owner_lines": []
+  },
+  {
+   "key": "scorecard",
+   "title": "Scorecard and core vs benchmark",
+   "ok": true,
+   "lines": [
+    "Swing scorecard: KILL (pre-committed) - 41/40 closed, 1/4 quarters -> evaluable; 20 days to the 2027-01-01 review [UNVERIFIED DATE - calendar coverage ends 2026-12-31]",
+    "Swing forward: 41 closed, expectancy -1.28R, win rate 4.9%, max drawdown -14.5%",
+    "Core vs benchmark since 2026-12-07 (=100): after-tax 60/40 100.00, Midcap150 Momentum 50 TRI 100.00; core value Rs 999,279"
+   ],
+   "owner_lines": []
+  },
+  {
+   "key": "health",
+   "title": "Data health",
+   "ok": true,
+   "lines": [
+    "RED ca-engine: TECHM 2026-11-27: VENDOR_ERROR (shadow) on a HELD name - vendor close disagrees with the exchange by -50.0% with no bonus or split announced for this date; 1 session(s) 2026-11-27..2026-11-27",
+    "RED stop-record: forward trade ABB:2026-12-04 has no RECORDED engine stop (first seen on/after 2026-12-04): its R would rest on an inferred stop. The scan must write results/stop_record_weekly.json for it.; forward trade APARINDS:2026-12-04 has no RECORDED engine stop (first seen on/after 2026-12-04): its R would rest on an inferred stop. The scan must write results/stop_record_weekly.json for it.",
+    "AMBER calendar-coverage: NSE holiday calendar ends 2026-12-31 (19 days). Run `python scripts/build_nse_holidays.py --emit` once the next year is published and update config.py; until then holiday-shortened weeks cannot be detected."
+   ],
+   "owner_lines": []
+  },
+  {
+   "key": "ops",
+   "title": "Ops health (scheduled jobs)",
+   "ok": true,
+   "lines": [
+    "RED ops health: weekly-scanner OVERDUE, review-scorecard OVERDUE, d2-archive OVERDUE, research-scout MISSING (source: actions-run-log)",
+    "OVERDUE weekly-scanner (weekly (Sat)): last success 2026-11-28 12:34 UTC, 14.0 d ago",
+    "OK forward-accumulators (weekday): last success 2026-12-11 10:46 UTC, 1.1 d ago",
+    "OVERDUE review-scorecard (weekly (Sat)): last success 2026-11-28 12:34 UTC, 14.0 d ago",
+    "OVERDUE d2-archive (weekly (Sat)): last success 2026-11-28 12:34 UTC, 14.0 d ago",
+    "OK intraday-scan (weekday): last success 2026-12-11 11:12 UTC, 1.1 d ago",
+    "OK forward-wall-log (weekday): last success 2026-12-11 13:03 UTC, 1.0 d ago",
+    "OK eod-risk-scan (weekday): last success 2026-12-11 14:23 UTC, 0.9 d ago",
+    "OK core-book (weekday): last success 2026-12-11 14:23 UTC, 0.9 d ago",
+    "OK surveillance (weekday): last success 2026-12-11 13:36 UTC, 1.0 d ago",
+    "OK kite-refresh (weekday): last success 2026-12-11 01:01 UTC, 1.5 d ago",
+    "OK scan-watchdog (Sun-Fri): last success 2026-12-11 03:42 UTC, 1.4 d ago",
+    "MISSING research-scout (weekly (Mon)): last success never UTC"
+   ],
+   "owner_lines": []
+  }
+ ]
+}

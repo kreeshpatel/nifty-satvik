@@ -37,6 +37,8 @@ LIVE_DEFAULTS: dict[str, Any] = {"uncapped": False, "grade_gate": True,
 # read plain "LIVE BOOK"). The label now names them.
 REPLAY_EXCEPTIONS: dict[str, str] = {
     "ca_hold_drop": "the corporate-action freeze waits for an owner review a reconstruction cannot have",
+    # the interim weekly-close cap on that freeze (owner 2026-12-08, Part A1): meaningless without the freeze
+    "ca_hold_weekly_exit": "the weekly-close cap acts only on a corporate-action freeze, which a replay leaves out",
 }
 
 

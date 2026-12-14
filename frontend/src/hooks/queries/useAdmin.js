@@ -21,6 +21,7 @@ import {
   adminSystemHealth,
   adminRiskScan,
   adminCoreBook,
+  adminWeeklyBrief,
   adminListAccessRequests,
   adminApproveAccessRequest,
   adminRejectAccessRequest,
@@ -35,6 +36,7 @@ export const ADMIN_HEALTH_KEY = ['admin', 'system-health'];
 export const ADMIN_ACCESS_KEY = ['admin', 'access-requests'];
 export const ADMIN_RISK_KEY = ['admin', 'risk-scan'];
 export const ADMIN_CORE_KEY = ['admin', 'core-book'];
+export const ADMIN_BRIEF_KEY = ['admin', 'weekly-brief'];
 
 // ── Queries ──────────────────────────────────────────────
 
@@ -85,6 +87,17 @@ export function useAdminCoreBook(opts = {}) {
   return useQuery({
     queryKey: ADMIN_CORE_KEY,
     queryFn: adminCoreBook,
+    staleTime: 5 * 60 * 1000,
+    gcTime: 10 * 60 * 1000,
+    ...opts,
+  });
+}
+
+// Weekly owner brief (owner-only, report-only; scripts/weekly_owner_brief.py).
+export function useAdminWeeklyBrief(opts = {}) {
+  return useQuery({
+    queryKey: ADMIN_BRIEF_KEY,
+    queryFn: adminWeeklyBrief,
     staleTime: 5 * 60 * 1000,
     gcTime: 10 * 60 * 1000,
     ...opts,

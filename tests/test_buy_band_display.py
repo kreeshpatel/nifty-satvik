@@ -29,4 +29,8 @@ def test_issued_calls_record_carries_the_card_buy_zone_and_no_chase():
     r = [x for x in rec["rows"] if x["id"] == "J&KBANK:2026-11-27"][0]
     assert (r["buy_zone_low"], r["buy_zone_high"], r["no_chase_above"]) == (166.39, 168.0, 171.38)
     assert (r["band_low"], r["band_high"]) == (145.25, 168.0)       # the engine's fill band is unchanged
-    assert r["sessions_left"] == 5
+    # The snapshot follows the committed record. The card was written while its window was open
+    # (sessions_left 5); the 2026-12-05 scan records it FILLED at the 2026-12-01 open, 156.70, and a filled call
+    # has no sessions left. The buy zone and no-chase level are the card's and do not change with the state.
+    assert (r["state"], r["entry_date"], r["fill_price"]) == ("FILLED", "2026-12-01", 156.7)
+    assert r["sessions_left"] is None and r["window_sessions"] is None

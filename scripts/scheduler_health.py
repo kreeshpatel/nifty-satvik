@@ -47,6 +47,20 @@ JOBS = [
     # anyone learning how the wall is doing.
     {"job": "forward-wall-log", "workflow": "cron-forward-wall", "cadence": "weekday",
      "proof": "paper_portfolio.json", "kind": "mtime", "overdue_days": 5},
+    # BUILD 8 (owner 2026-12-08, laptop independence): every remaining scheduled job, so the weekly brief's ops-health
+    # line covers them all. kind "none" = no committed proof; the Actions run log is the only evidence.
+    {"job": "eod-risk-scan", "workflow": "cron-eod-risk-scan", "cadence": "weekday",
+     "proof": "daily_risk_scan.json", "kind": "mtime", "overdue_days": 5},
+    {"job": "core-book", "workflow": "cron-eod-risk-scan", "cadence": "weekday",
+     "proof": "core_paper_book.json", "kind": "mtime", "overdue_days": 5},
+    {"job": "surveillance", "workflow": "cron-surveillance", "cadence": "weekday",
+     "proof": "surveillance_record.json", "kind": "mtime", "overdue_days": 5},
+    {"job": "kite-refresh", "workflow": "cron-kite-refresh", "cadence": "weekday",
+     "proof": "", "kind": "none", "overdue_days": 5},
+    {"job": "scan-watchdog", "workflow": "cron-scan-watchdog", "cadence": "Sun-Fri",
+     "proof": "", "kind": "none", "overdue_days": 4},
+    {"job": "research-scout", "workflow": "cron-research-scout", "cadence": "weekly (Mon)",
+     "proof": "", "kind": "none", "overdue_days": 9},
 ]
 
 # Jobs that SHOULD have a producer but have no scheduled trigger in the repo. Reported as a
@@ -102,8 +116,10 @@ def _api_last_scheduled_success(workflow: str, *, token: str, repo: str,
 
 def _last_fired(results_dir: Path, spec: dict) -> datetime | None:
     """Best available 'last fired' timestamp for one job's proof artifact (UTC), or None if absent."""
-    p = results_dir / spec["proof"]
     kind = spec["kind"]
+    if kind == "none":
+        return None
+    p = results_dir / spec["proof"]
     try:
         if kind == "envelope":
             if not p.exists():
@@ -178,7 +194,10 @@ def scheduler_health(results_dir: Path, now_utc: datetime | None = None, *,
         last = run_last or art_last
         source = "run-log" if run_last else ("artifact" if art_last else "none")
 
-        if last is None:
+        if last is None and spec["kind"] == "none" and not token:
+            # run-log-only job and no token: no evidence either way, so it is not judged (BUILD 8)
+            status, age_days = "UNKNOWN", None
+        elif last is None:
             status, age_days = "MISSING", None
         else:
             age_days = round((now - last).total_seconds() / 86400.0, 2)

@@ -22,6 +22,10 @@ from pathlib import Path
 
 import pandas as pd
 
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ca_restate as CR  # noqa: E402
+
 OUT_FILE = "call_tranches.json"
 SCHEMA_VERSION = 1
 EQ0, RISK, MAX_NOTIONAL = 1_000_000.0, 0.02, 0.20     # the uncapped ledger's fixed sizing base (weekly_rank:1308)
@@ -137,7 +141,7 @@ def bhavcopy_closes(tickers: list[str], start: str, end: str) -> tuple[dict[str,
 
 
 def build(led_all: list[dict], event_log: list[dict], open_positions: dict, P: dict, as_of: str, cost_leg,
-          use_bhavcopy: bool = True) -> dict:
+          use_bhavcopy: bool = True, ca_events: dict | None = None) -> dict:
     by_trade: dict[str, list[dict]] = {}
     for e in event_log or []:
         if e.get("trade_id"):
@@ -152,7 +156,10 @@ def build(led_all: list[dict], event_log: list[dict], open_positions: dict, P: d
         end = as_of if st is not None else _d(rec["exit_date"])
         s = (P or {}).get(tkr)
         panel = _closes(s, ed, end)
-        bc = [c for c in bhav.get(tkr, []) if ed <= c[0] <= end]
+        # raw exchange closes before a vendor-restated bonus/split ex-date go onto the post-event basis the entry,
+        # stop and share count already use (scripts/ca_restate.py; fault row 33: TECHM 1:1 bonus ex 2026-11-30)
+        ev = (ca_events or {}).get(tkr)
+        bc = CR.restate_closes([c for c in bhav.get(tkr, []) if ed <= c[0] <= end], ev)
         # bhavcopy first; the panel (vendor, adjusted) when NSE refused or disagrees by > 5% on the last day
         # (an unadjusted bonus/split in the raw exchange series)
         use_bc = bool(bc) and (not panel or abs(bc[-1][1] / panel[-1][1] - 1.0) <= 0.05)
@@ -161,6 +168,8 @@ def build(led_all: list[dict], event_log: list[dict], open_positions: dict, P: d
         tr = trade_record(rec, by_trade.get(f"{tkr}:{ed}", []), open_state=st, s=s, as_of=as_of,
                           cost_leg=cost_leg, closes=closes)
         tr["close_source"] = sources[f"{tkr}:{ed}"]
+        if use_bc and CR.factor_before(ev, ed)[1]:
+            tr["closes_ca_restated"] = [e["ex_date"] for e in CR.factor_before(ev, ed)[1]]
         trades.append(tr)
     return {"schema_version": SCHEMA_VERSION, "as_of": as_of,
             "book": "uncapped signal ledger (the call record)",
@@ -172,7 +181,8 @@ def build(led_all: list[dict], event_log: list[dict], open_positions: dict, P: d
 
 def write_from_scan(sd: Path, led_all, event_log, open_positions, P, as_of: str) -> dict:
     from run_bhanushali_sixstep import _cost_leg
-    rec = build(led_all, event_log, open_positions, P, as_of, lambda adv, n: _cost_leg(adv, n))
+    rec = build(led_all, event_log, open_positions, P, as_of, lambda adv, n: _cost_leg(adv, n),
+                ca_events=CR.load_events(as_of))
     (Path(sd) / OUT_FILE).write_text(json.dumps(rec, indent=1, default=str) + "\n", encoding="utf-8")
     return rec
 
@@ -182,3 +192,23 @@ def load(path: Path) -> dict | None:
         return json.loads(Path(path).read_text(encoding="utf-8"))
     except Exception:  # noqa: BLE001 - before the first scan writes it
         return None
+
+
+def restate_committed(rec: dict, ca_events: dict) -> int:
+    """Put the bhavcopy closes of an already-written record onto the post-event basis, once (a trade carrying
+    `closes_ca_restated` for the same ex-dates is left alone). Returns the trades changed. Offline repair of a
+    record written before the restatement existed; the cron's build() does the same thing at write time."""
+    n = 0
+    for t in (rec or {}).get("trades") or []:
+        ev = (ca_events or {}).get(t.get("ticker"))
+        hit = CR.factor_before(ev, t.get("entry_date") or "")[1]
+        if not hit or t.get("close_source") != "bhavcopy":
+            continue
+        exs = [e["ex_date"] for e in hit]
+        if t.get("closes_ca_restated") == exs:
+            continue
+        t["closes"] = CR.restate_closes(t.get("closes") or [], ev)
+        t["closes_ca_restated"] = exs
+        n += 1
+    return n
+

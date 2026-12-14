@@ -647,7 +647,8 @@ def backtest(P, mem, *, cost_off: bool = False, ledger: list | None = None,
              scaled_exit: dict | None = None, hard_stop: bool = False,
              max_risk_pct: float | None = None, max_notional_pct: float | None = None,
              stale_absent_days: int = 0, demerger_events: dict | None = None,
-             ca_hold_drop: float = 0.0, ca_reviewed=None, position_log: list | None = None,
+             ca_hold_drop: float = 0.0, ca_reviewed=None, ca_hold_weekly_exit: bool = False,
+             position_log: list | None = None,
              event_log: list | None = None, entry_size_scale_by_week: dict | None = None,
              log_fills: bool = False,
              min_rr_at_fill: float | None = None, whole_shares: bool = False,
@@ -852,6 +853,35 @@ def backtest(P, mem, *, cost_off: bool = False, ledger: list | None = None,
                     _emit(t, p, "halt", date=d, price=p["ca_hold"]["price"],
                           reason=f'ca_hold_open_{p["ca_hold"]["move_pct"]}pct')
             if "ca_hold" in p:
+                # INTERIM HOLD CAP (owner 2026-12-08, Part A1): no hold survives past the next weekly close. A hold
+                # still unresolved at the first weekly close AFTER its trigger session exits at that close as
+                # 'ca_pending_confirmation'. If a source later confirms the corporate action (registered event or
+                # GENUINE_MOVE review), the replay never triggers the hold, so the record is restated: the position
+                # is kept (bonus/demerger re-based by B′), no loss booked. Off (False) => byte-identical.
+                if (ca_hold_weekly_exit and i in s["weekend"]
+                        and str(pd.Timestamp(d).date()) > p["ca_hold"]["date"]):
+                    px = float(s["c"][i])
+                    xp = p["sh"] * px
+                    got = xp * (1 - _cost_leg(p["adv"], xp, cost_off))
+                    cash += got; p["proceeds"] += got; p["stt"] += xp * STT_PCT
+                    r_rest = (px - p["en"]) / p["risk0"]
+                    if scaled_exit:
+                        R = p["realized_r"] + p["frac_left"] * r_rest
+                    else:
+                        R = 0.5 * 2.0 + 0.5 * r_rest if p["half_done"] else r_rest
+                    rs = "ca_pending_confirmation"
+                    T.append(dict(R=R, reason=rs, held=p["weeks"], half=p["half_done"]))
+                    if "rec" in p:
+                        p["rec"].update(exit_date=d, exit_px=round(px, 2), reason=rs, held_weeks=p["weeks"],
+                                        R=round(float(R), 3),
+                                        net_pnl=round(float(p["proceeds"] - p["cash_out"]), 2),
+                                        stt_paid=round(float(p["stt"]), 2), ca_hold=dict(p["ca_hold"]))
+                        log_fills and _emit(t, p, "exit", date=d, price=px, fraction=p.get("frac_left"),
+                                            reason="exit")
+                        ledger.append(p["rec"])
+                    if event_log is not None:
+                        _emit(t, p, "ca_hold_exit", date=d, price=px, reason=rs)
+                    del op[t]
                 continue
             # ADD ON STRENGTH fill (see the scaled-exit weekly block): buy add_frac of the ORIGINAL rupee
             # risk at this open, against the current stop, inside the live per-name notional cap and the

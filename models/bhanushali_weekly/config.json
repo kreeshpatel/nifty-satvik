@@ -91,5 +91,10 @@
     "asm_lt_min_stage": 2,
     "t2t": true,
     "upper_lock": true
+  },
+  "live_ca_hold_weekly_cap": {
+    "_doc": "2026-12-08 (owner decision, sole capital-at-risk; prod-override, Part A1): interim cap on the corporate-action hold (live_corporate_action_hold) while the www GENUINE_MOVE rule is the release path. No hold survives past the next weekly close: a hold still unresolved at the first weekly close after its trigger session exits at that close, reason 'ca_pending_confirmation'. The EOD risk scan raises RED on a held name under a hold and on every such exit in the last 7 days. If a source later confirms the corporate action (a registered event or a GENUINE_MOVE / CORPORATE_ACTION review), the weekly replay never triggers the hold, so the record is restated: the position is kept, bonus shares or the demerger are credited by the B-prime re-basing, and no loss is booked. It can only add exits, never a fill. Code: scripts/run_bhanushali_weekly_rank.backtest(ca_hold_weekly_exit=...); scripts/run_bhanushali_cron.py LIVE_CA_HOLD; scripts/eod_risk_scan.py ca_pending_exits. Tests: tests/test_ca_hold_weekly_cap.py.",
+    "effective": "2026-12-08",
+    "ca_hold_weekly_exit": true
   }
 }

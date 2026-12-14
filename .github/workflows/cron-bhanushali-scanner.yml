@@ -21,6 +21,7 @@ concurrency:
 permissions:
   contents: write               # commits the weekly paper state back to the repo
   issues: write                 # scripts/scan_health.py opens/updates/closes one issue per problem key
+  actions: read                 # weekly owner brief: ops-health line reads the Actions run log (BUILD 8)
 
 jobs:
   weekly:
@@ -180,6 +181,16 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/scan_health.py
+      # BUILD 7 (owner 2026-12-06): the weekly owner brief. Report-only and fail-open: every section that cannot read
+      # its input says "data missing". Writes results/weekly_owner_brief.json (owner page, admin-gated) and one issue
+      # "Weekly brief <date>" (owner-only sizes left out, the repository is public), closing the previous one.
+      - name: Weekly owner brief (report-only)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # ops-health line: Actions run-log truth (BUILD 8)
+        run: python scripts/weekly_owner_brief.py
       - name: Commit weekly paper state
         run: |
           # Author with the owner's GitHub-matched email so Vercel (auto-deploys main) doesn't
@@ -222,6 +233,8 @@ jobs:
           # scripts/run_zoo_shadow_book.py is still committable; opt() never fails.
           opt results/zoo_shadow_book.json
           opt results/scan_health.json   # weekly health report (scripts/scan_health.py); reporting only
+          opt results/dividends_feed_status.json   # dividend top-up outcome; scan_health AMBER on failure (BUILD 8)
+          opt results/weekly_owner_brief.json   # weekly owner brief (scripts/weekly_owner_brief.py); report-only
           opt forward/records                 # ADR-0020 weekly forward records (append-only)
           opt forward/lifecycle               # stage log and weekly status log (append-only)
           opt results/lifecycle_notes.jsonl   # append-only lifecycle notes (owner 2026-11-29)
@@ -232,6 +245,7 @@ jobs:
           opt results/stop_record_weekly.json    # engine stop / exit trigger / fill per trade (PR #216), written every scan
           opt results/ca_events.jsonl           # GENUINE_MOVE hold releases (live) + corporate-action audit (shadow), append-only
           opt results/ca_shadow.json            # corporate-action engine per-scan summary, read by scan health
+          opt results/ca_confirm_shadow.json    # confirm-or-exit CA rule (shadow), read by scan health
           opt results/surveillance_record.json  # GSM/ASM + band lists for the live pre-trade refusals (2026-12-02)
           opt results/pretrade_refusals.json    # this scan's pre-trade refusals and fail-open checks, read by scan health
           opt diagnostics/research/benchmarks/tri/nifty_midcap150_momentum_50_tri.csv   # benchmark TRI top-up

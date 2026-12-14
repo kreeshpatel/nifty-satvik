@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-11",
   "book": "signal ledger (uncapped; the book the cards follow)",
   "source": "results/archive/*/signals_today_weekly.json (FRESH cards) joined to signals_history_weekly.json",
   "definitions": {
@@ -23,17 +23,17 @@
     "r_excess_hybrid": "hybrid R less the Nifty Midcap 150 TRI return over the same days, in hybrid units"
   },
   "summary": {
-    "issued": 53,
-    "filled": 43,
+    "issued": 55,
+    "filled": 45,
     "exited": 24,
-    "open": 19,
+    "open": 21,
     "not_filled": 8,
     "window_open": 2,
     "corporate_action_pending": 0,
-    "fill_rate_pct": 84.3,
-    "avg_price_return_pct": 0.27,
-    "avg_total_return_pct": 0.45,
-    "n_in_averages": 43,
+    "fill_rate_pct": 84.9,
+    "avg_price_return_pct": -0.06,
+    "avg_total_return_pct": 0.09,
+    "n_in_averages": 45,
     "not_filled_reasons": {
       "outside_band": 3,
       "no_chase_breached": 1,
@@ -57,24 +57,24 @@
       "profit_factor": 0.001
     },
     "all": {
-      "n": 43,
-      "expectancy_r": -0.207,
+      "n": 45,
+      "expectancy_r": -0.232,
       "expectancy_ci90": [
-        -0.668,
-        0.27
+        -0.659,
+        0.213
       ],
-      "win_rate_pct": 37.2,
-      "avg_win_r": 1.762,
-      "avg_loss_r": -1.374,
-      "profit_factor": 0.76
+      "win_rate_pct": 40.0,
+      "avg_win_r": 1.563,
+      "avg_loss_r": -1.428,
+      "profit_factor": 0.73
     },
-    "pnl_inr": 24289.0,
-    "deployed_inr": 8600000.0,
-    "return_on_deployed_pct": 0.28,
-    "avg_excess_closed_pct": -4.74,
-    "avg_excess_all_pct": 2.38,
+    "pnl_inr": -8438.0,
+    "deployed_inr": 9000000.0,
+    "return_on_deployed_pct": -0.09,
+    "avg_excess_closed_pct": -4.62,
+    "avg_excess_all_pct": 1.81,
     "n_excess_closed": 24,
-    "n_excess_all": 43,
+    "n_excess_all": 45,
     "n_closed": 24,
     "ready_closed": 40,
     "too_early": true,
@@ -88,7 +88,7 @@
       "stop_gap_cost_r": 0.668,
       "finding": "0105: intraday stops were tested and cut the edge"
     },
-    "open_partials_unrecorded": 14,
+    "open_partials_unrecorded": 15,
     "ca_pending_excluded": 0,
     "bootstrap": {
       "resamples": 10000,
@@ -100,73 +100,73 @@
   },
   "accounting": {
     "basis": "tranches",
-    "trades_with_tranches": 43,
-    "est_engine_cost_frac": 0.003461,
+    "trades_with_tranches": 45,
+    "est_engine_cost_frac": 0.003464,
     "rule10_mismatches": [],
-    "tranches_as_of": "2026-12-04",
+    "tranches_as_of": "2026-12-11",
     "statutory_rates": "models/bhanushali_weekly/statutory_charges.json",
     "engine_cost_model": "scripts/run_bhanushali_sixstep.py:_cost_leg"
   },
   "accounting_summary": {
     "closed": {
       "n": 24,
-      "expectancy_r_hybrid": -1.174,
+      "expectancy_r_hybrid": -1.161,
       "expectancy_hybrid_ci90": [
-        -1.424,
-        -0.96
+        -1.392,
+        -0.959
       ],
-      "expectancy_r_excess_hybrid": -0.637,
+      "expectancy_r_excess_hybrid": -0.618,
       "n_excess_hybrid": 24,
-      "expectancy_r_net": -1.574,
+      "expectancy_r_net": -1.562,
       "expectancy_ci90": [
-        -1.909,
-        -1.273
+        -1.889,
+        -1.269
       ],
-      "expectancy_r_gross": -1.491,
+      "expectancy_r_gross": -1.479,
       "win_rate_pct": 4.2,
       "avg_win_r": 0.14,
-      "avg_loss_r": -1.649,
+      "avg_loss_r": -1.636,
       "profit_factor": 0.003,
-      "gross_inr": -381648.0,
-      "engine_net_inr": -401542.0,
-      "statutory_inr": 1972.0,
+      "gross_inr": -377667.0,
+      "engine_net_inr": -397568.0,
+      "statutory_inr": 1973.0,
       "dividends_inr": 4957.0,
-      "net_inr": -398558.0,
+      "net_inr": -394584.0,
       "capital_inr": 4800001.0,
-      "capital_weighted_return_pct": -8.303,
-      "equal_weighted_return_pct": -8.303,
-      "avg_excess_pct": -4.74,
+      "capital_weighted_return_pct": -8.221,
+      "equal_weighted_return_pct": -8.221,
+      "avg_excess_pct": -4.62,
       "n_excess": 24
     },
     "all": {
-      "n": 43,
-      "expectancy_r_hybrid": -0.17,
+      "n": 45,
+      "expectancy_r_hybrid": -0.155,
       "expectancy_hybrid_ci90": [
-        -0.517,
-        0.186
+        -0.485,
+        0.181
       ],
-      "expectancy_r_excess_hybrid": 0.146,
-      "n_excess_hybrid": 43,
-      "expectancy_r_net": -0.293,
+      "expectancy_r_excess_hybrid": 0.129,
+      "n_excess_hybrid": 45,
+      "expectancy_r_net": -0.283,
       "expectancy_ci90": [
-        -0.737,
-        0.158
+        -0.697,
+        0.147
       ],
-      "expectancy_r_gross": -0.236,
-      "win_rate_pct": 39.5,
-      "avg_win_r": 1.542,
-      "avg_loss_r": -1.492,
-      "profit_factor": 0.861,
-      "gross_inr": -36122.0,
-      "engine_net_inr": -66526.0,
-      "statutory_inr": 3157.0,
-      "dividends_inr": 12200.0,
-      "net_inr": -57483.0,
-      "capital_inr": 8600001.0,
-      "capital_weighted_return_pct": -0.668,
-      "equal_weighted_return_pct": -0.668,
-      "avg_excess_pct": 2.38,
-      "n_excess": 43
+      "expectancy_r_gross": -0.225,
+      "win_rate_pct": 40.0,
+      "avg_win_r": 1.5,
+      "avg_loss_r": -1.471,
+      "profit_factor": 0.875,
+      "gross_inr": -29323.0,
+      "engine_net_inr": -60783.0,
+      "statutory_inr": 3302.0,
+      "dividends_inr": 10481.0,
+      "net_inr": -53603.0,
+      "capital_inr": 9000001.0,
+      "capital_weighted_return_pct": -0.596,
+      "equal_weighted_return_pct": -0.596,
+      "avg_excess_pct": 1.81,
+      "n_excess": 45
     },
     "excluded": {
       "n": 0,
@@ -184,45 +184,52 @@
         "key": "2026-07",
         "n": 5,
         "n_closed": 4,
-        "expectancy_r": -0.49,
-        "expectancy_r_hybrid": -0.259
+        "expectancy_r": -0.43,
+        "expectancy_r_hybrid": -0.223
       },
       {
         "key": "2026-08",
         "n": 13,
         "n_closed": 9,
-        "expectancy_r": 0.035,
-        "expectancy_r_hybrid": -0.01
+        "expectancy_r": -0.055,
+        "expectancy_r_hybrid": -0.005
       },
       {
         "key": "2026-09",
         "n": 11,
         "n_closed": 9,
-        "expectancy_r": -0.913,
-        "expectancy_r_hybrid": -0.76
+        "expectancy_r": -0.985,
+        "expectancy_r_hybrid": -0.753
       },
       {
         "key": "2026-10",
         "n": 3,
         "n_closed": 1,
-        "expectancy_r": -0.287,
-        "expectancy_r_hybrid": -0.145
+        "expectancy_r": -0.077,
+        "expectancy_r_hybrid": -0.097
       },
       {
         "key": "2026-11",
         "n": 11,
         "n_closed": 1,
-        "expectancy_r": 0.364,
-        "expectancy_r_hybrid": 0.265
+        "expectancy_r": 0.386,
+        "expectancy_r_hybrid": 0.315
+      },
+      {
+        "key": "2026-12",
+        "n": 2,
+        "n_closed": 0,
+        "expectancy_r": -0.365,
+        "expectancy_r_hybrid": -0.354
       }
     ],
     "grade": [
       {
         "key": "A",
-        "n": 43,
+        "n": 45,
         "n_closed": 24,
-        "expectancy_r": -0.207,
-        "expectancy_r_hybrid": -0.17
+        "expectancy_r": -0.232,
+        "expectancy_r_hybrid": -0.155
       }
     ],
     "sector": [
@@ -230,22 +237,22 @@
         "key": "Auto",
         "n": 1,
         "n_closed": 0,
-        "expectancy_r": 1.32,
-        "expectancy_r_hybrid": 1.561
+        "expectancy_r": 1.62,
+        "expectancy_r_hybrid": 1.739
       },
       {
         "key": "Banking",
         "n": 6,
         "n_closed": 3,
-        "expectancy_r": -0.473,
-        "expectancy_r_hybrid": -0.595
+        "expectancy_r": -0.477,
+        "expectancy_r_hybrid": -0.589
       },
       {
         "key": "Chemicals",
         "n": 3,
         "n_closed": 1,
-        "expectancy_r": -0.293,
-        "expectancy_r_hybrid": -0.412
+        "expectancy_r": -0.33,
+        "expectancy_r_hybrid": -0.438
       },
       {
         "key": "Diversified",
@@ -258,8 +265,8 @@
         "key": "Energy",
         "n": 2,
         "n_closed": 1,
-        "expectancy_r": 0.69,
-        "expectancy_r_hybrid": 0.433
+        "expectancy_r": 0.47,
+        "expectancy_r_hybrid": 0.377
       },
       {
         "key": "FMCG",
@@ -272,43 +279,43 @@
         "key": "Finance_NBFC",
         "n": 8,
         "n_closed": 5,
-        "expectancy_r": -0.407,
-        "expectancy_r_hybrid": -0.131
+        "expectancy_r": -0.429,
+        "expectancy_r_hybrid": -0.081
       },
       {
         "key": "IT",
         "n": 2,
         "n_closed": 0,
-        "expectancy_r": 0.485,
-        "expectancy_r_hybrid": 0.739
+        "expectancy_r": 1.32,
+        "expectancy_r_hybrid": 1.237
       },
       {
         "key": "Industrials",
-        "n": 3,
+        "n": 5,
         "n_closed": 2,
-        "expectancy_r": 0.353,
-        "expectancy_r_hybrid": 0.239
+        "expectancy_r": 0.13,
+        "expectancy_r_hybrid": 0.051
       },
       {
         "key": "Infrastructure",
         "n": 4,
         "n_closed": 2,
-        "expectancy_r": 0.657,
-        "expectancy_r_hybrid": 0.298
+        "expectancy_r": 0.365,
+        "expectancy_r_hybrid": 0.172
       },
       {
         "key": "Metals",
         "n": 7,
         "n_closed": 6,
-        "expectancy_r": -0.663,
-        "expectancy_r_hybrid": -0.592
+        "expectancy_r": -0.813,
+        "expectancy_r_hybrid": -0.6
       },
       {
         "key": "Pharma",
         "n": 5,
         "n_closed": 2,
-        "expectancy_r": -0.376,
-        "expectancy_r_hybrid": -0.33
+        "expectancy_r": -0.402,
+        "expectancy_r_hybrid": -0.346
       }
     ],
     "sector_note": "sector is a static label (config.py SECTOR_MAP), not point-in-time"
@@ -358,23 +365,27 @@
       },
       {
         "date": "2026-11-30",
-        "r": -28.17
+        "r": -24.412
       },
       {
-        "date": "2026-12-04",
-        "r": -7.308,
+        "date": "2026-12-07",
+        "r": -27.875
+      },
+      {
+        "date": "2026-12-11",
+        "r": -6.994,
         "marked": true
       }
     ],
-    "max_dd_r": -28.17,
-    "max_dd_closed_r": -28.17,
-    "closed_total_r": -28.17,
-    "open_marked_r": 20.862,
+    "max_dd_r": -27.875,
+    "max_dd_closed_r": -27.875,
+    "closed_total_r": -27.875,
+    "open_marked_r": 20.881,
     "excluded_ca_pending": 0,
-    "current_dd_r": -7.308,
-    "final_r": -7.308,
+    "current_dd_r": -6.994,
+    "final_r": -6.994,
     "n_closed": 24,
-    "n_open": 19,
+    "n_open": 21,
     "unit": "hybrid R",
     "method": "cumulative hybrid R (net), equal risk per call: closed at final net R on the exit date, open marked at the latest close on the as-of date; corporate-action-pending calls left out"
   },
@@ -382,73 +393,73 @@
     "closed": {
       "designed_gross": {
         "n": 24,
-        "mean": -1.491
+        "mean": -1.479
       },
       "designed_net": {
         "n": 24,
-        "mean": -1.574
+        "mean": -1.562
       },
       "hybrid_gross": {
         "n": 24,
-        "mean": -1.118
+        "mean": -1.106
       },
       "hybrid_net": {
         "n": 24,
-        "mean": -1.174
+        "mean": -1.161
       }
     },
     "open": {
       "designed_gross": {
-        "n": 19,
-        "mean": 1.349
+        "n": 21,
+        "mean": 1.208
       },
       "designed_net": {
-        "n": 19,
-        "mean": 1.326
+        "n": 21,
+        "mean": 1.179
       },
       "hybrid_gross": {
-        "n": 19,
-        "mean": 1.116
+        "n": 21,
+        "mean": 1.018
       },
       "hybrid_net": {
-        "n": 19,
-        "mean": 1.098
+        "n": 21,
+        "mean": 0.994
       }
     },
     "all": {
       "designed_gross": {
-        "n": 43,
-        "mean": -0.236
+        "n": 45,
+        "mean": -0.225
       },
       "designed_net": {
-        "n": 43,
-        "mean": -0.293
+        "n": 45,
+        "mean": -0.283
       },
       "hybrid_gross": {
-        "n": 43,
-        "mean": -0.131
+        "n": 45,
+        "mean": -0.115
       },
       "hybrid_net": {
-        "n": 43,
-        "mean": -0.17
+        "n": 45,
+        "mean": -0.155
       }
     },
     "headline_population": {
       "designed_gross": {
-        "n": 43,
-        "mean": -0.236
+        "n": 45,
+        "mean": -0.225
       },
       "designed_net": {
-        "n": 43,
-        "mean": -0.293
+        "n": 45,
+        "mean": -0.283
       },
       "hybrid_gross": {
-        "n": 43,
-        "mean": -0.131
+        "n": 45,
+        "mean": -0.115
       },
       "hybrid_net": {
-        "n": 43,
-        "mean": -0.17
+        "n": 45,
+        "mean": -0.155
       }
     },
     "note": "RP-06's -0.35 is hybrid R on a designed-gross basis (the ledger R before statutory charges; open calls marked at the last close without their partial exits; all 39 calls). The Research headline (#257) is hybrid R on the net basis (all charges, incl. dividends), over the calls not excluded from the averages (corporate action pending or partial exits unrecorded are left out)."
@@ -690,131 +701,151 @@
       },
       {
         "date": "2026-10-19",
-        "value": 103.575
+        "value": 83.191
       },
       {
         "date": "2026-10-21",
-        "value": 101.67
+        "value": 80.649
       },
       {
         "date": "2026-10-22",
-        "value": 99.596
+        "value": 78.639
       },
       {
         "date": "2026-10-23",
-        "value": 95.106
+        "value": 74.597
       },
       {
         "date": "2026-10-26",
-        "value": 97.054
+        "value": 76.487
       },
       {
         "date": "2026-10-27",
-        "value": 101.052
+        "value": 80.298
       },
       {
         "date": "2026-10-28",
-        "value": 100.587
+        "value": 80.231
       },
       {
         "date": "2026-10-29",
-        "value": 103.872
+        "value": 83.597
       },
       {
         "date": "2026-10-30",
-        "value": 101.716
+        "value": 81.197
       },
       {
         "date": "2026-11-02",
-        "value": 104.347
+        "value": 83.873
       },
       {
         "date": "2026-11-03",
-        "value": 106.914
+        "value": 86.415
       },
       {
         "date": "2026-11-04",
-        "value": 107.996
+        "value": 87.568
       },
       {
         "date": "2026-11-05",
-        "value": 109.337
+        "value": 88.453
       },
       {
         "date": "2026-11-06",
-        "value": 110.768
+        "value": 89.789
       },
       {
         "date": "2026-11-09",
-        "value": 110.314
+        "value": 89.633
       },
       {
         "date": "2026-11-11",
-        "value": 110.834
+        "value": 90.342
       },
       {
         "date": "2026-11-12",
-        "value": 111.807
+        "value": 91.481
       },
       {
         "date": "2026-11-13",
-        "value": 112.836
+        "value": 92.624
       },
       {
         "date": "2026-11-16",
-        "value": 112.629
+        "value": 92.275
       },
       {
         "date": "2026-11-17",
-        "value": 112.223
+        "value": 92.034
       },
       {
         "date": "2026-11-18",
-        "value": 110.196
+        "value": 90.145
       },
       {
         "date": "2026-11-19",
-        "value": 111.032
+        "value": 91.291
       },
       {
         "date": "2026-11-20",
-        "value": 110.026
+        "value": 90.018
       },
       {
         "date": "2026-11-23",
-        "value": 104.32
+        "value": 83.954
       },
       {
         "date": "2026-11-25",
-        "value": 102.809
+        "value": 82.171
       },
       {
         "date": "2026-11-26",
-        "value": 107.143
+        "value": 85.893
       },
       {
         "date": "2026-11-27",
-        "value": 107.824
+        "value": 87.041
       },
       {
         "date": "2026-11-30",
-        "value": 91.27
+        "value": 91.766
       },
       {
         "date": "2026-12-01",
-        "value": 92.965
+        "value": 93.461
       },
       {
         "date": "2026-12-02",
-        "value": 91.962
+        "value": 92.458
       },
       {
         "date": "2026-12-03",
-        "value": 92.587
+        "value": 93.083
       },
       {
         "date": "2026-12-04",
-        "value": 93.347
+        "value": 93.843
+      },
+      {
+        "date": "2026-12-07",
+        "value": 96.109
+      },
+      {
+        "date": "2026-12-08",
+        "value": 94.487
+      },
+      {
+        "date": "2026-12-09",
+        "value": 97.493
+      },
+      {
+        "date": "2026-12-10",
+        "value": 94.734
+      },
+      {
+        "date": "2026-12-11",
+        "value": 93.922
       }
     ],
     "tri": [
@@ -1181,13 +1212,37 @@
       {
         "date": "2026-12-04",
         "value": 99.24
+      },
+      {
+        "date": "2026-12-07",
+        "value": 99.7
+      },
+      {
+        "date": "2026-12-08",
+        "value": 100.44
+      },
+      {
+        "date": "2026-12-09",
+        "value": 100.37
+      },
+      {
+        "date": "2026-12-10",
+        "value": 99.6
+      },
+      {
+        "date": "2026-12-11",
+        "value": 99.73
       }
     ],
-    "tri_through": "2026-12-04",
+    "tri_through": "2026-12-11",
     "bench_6040": [
       {
         "date": "2026-11-27",
-        "value": 107.82
+        "value": 87.04
+      },
+      {
+        "date": "2026-12-04",
+        "value": 87.56
       }
     ],
     "bench_6040_start": "2026-11-27",
@@ -1240,6 +1295,9 @@
       "no_chase_above": null,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 34710.0,
       "risk_at_entry_pct": 3.02,
       "shares": 5.5882,
@@ -1251,7 +1309,7 @@
       "pnl_basis": "net of costs (ledger)",
       "bench_return_pct": 2.14,
       "excess_return_pct": -3.87,
-      "bench_through": "2026-12-04",
+      "bench_through": "2026-12-11",
       "sector": "Diversified",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -1294,12 +1352,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "EXITED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "B",
       "shadow_p_win": 0.4946,
       "shadow_grade_score": 9,
@@ -1349,7 +1401,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "EXITED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "GESHIP",
@@ -1405,6 +1463,9 @@
       "no_chase_above": null,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 1340.0,
       "risk_at_entry_pct": 4.93,
       "shares": 141.8903,
@@ -1416,7 +1477,7 @@
       "pnl_basis": "net of costs (ledger)",
       "bench_return_pct": 2.33,
       "excess_return_pct": -12.35,
-      "bench_through": "2026-12-04",
+      "bench_through": "2026-12-11",
       "sector": "Infrastructure",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -1477,12 +1538,6 @@
           "band_source": "fallback_20"
         }
       ],
-      "state_history": [
-        {
-          "state": "EXITED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "A",
       "shadow_p_win": 0.5102,
       "shadow_grade_score": 12,
@@ -1532,7 +1587,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "EXITED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "HEG",
@@ -1588,6 +1649,9 @@
       "no_chase_above": null,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": null,
       "risk_at_entry_pct": null,
       "shares": null,
@@ -1638,12 +1702,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "NOT_FILLED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "B",
       "shadow_p_win": 0.4946,
       "shadow_grade_score": 10,
@@ -1692,7 +1750,13 @@
         "liquidity",
         "crash"
       ],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "NOT_FILLED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "M&MFIN",
@@ -1735,6 +1799,9 @@
       "no_chase_above": null,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 324.9,
       "risk_at_entry_pct": 10.0,
       "shares": 554.0166,
@@ -1746,7 +1813,7 @@
       "pnl_basis": "net of costs (ledger)",
       "bench_return_pct": -3.66,
       "excess_return_pct": -4.1,
-      "bench_through": "2026-12-04",
+      "bench_through": "2026-12-11",
       "sector": "Finance_NBFC",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -1789,12 +1856,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "EXITED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "A",
       "shadow_p_win": 0.5102,
       "shadow_grade_score": 11,
@@ -1844,7 +1905,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "EXITED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "TVSMOTOR",
@@ -1868,12 +1935,12 @@
       "exit_date": null,
       "exit_price": null,
       "exit_reason": null,
-      "last_price": 4375.0,
-      "price_return_pct": 12.04,
+      "last_price": 4480.0,
+      "price_return_pct": 14.72,
       "dividends_ps": 0,
-      "total_return_pct": 12.04,
+      "total_return_pct": 14.72,
       "r_multiple": null,
-      "sessions": 91,
+      "sessions": 96,
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
@@ -1887,18 +1954,21 @@
       "no_chase_above": null,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 3550.1,
       "risk_at_entry_pct": 9.09,
       "shares": 51.2164,
       "size_inr": 200000.0,
       "size_pct_book": 20.0,
-      "r_now": 1.32,
+      "r_now": 1.62,
       "r_partials_unrecorded": true,
-      "pnl_inr": 24071.7,
+      "pnl_inr": 29449.42,
       "pnl_basis": "marked at the latest close, before costs",
-      "bench_return_pct": -0.96,
-      "excess_return_pct": 13.0,
-      "bench_through": "2026-12-04",
+      "bench_return_pct": -0.66,
+      "excess_return_pct": 15.38,
+      "bench_through": "2026-12-11",
       "sector": "Auto",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -1906,17 +1976,17 @@
       "sh0": 51.2164,
       "risk0_inr": 18176.7,
       "blended_exit": 4614.7998,
-      "gross_pnl_inr": 28984.4,
+      "gross_pnl_inr": 32211.03,
       "engine_cost_inr": 530.17,
-      "engine_net_inr": 28454.23,
+      "engine_net_inr": 31680.86,
       "statutory_inr": 72.61,
-      "net_inr": 28381.62,
+      "net_inr": 31608.25,
       "dividends_inr": 0,
-      "net_total_inr": 28381.62,
+      "net_total_inr": 31608.25,
       "realised_net_inr": 14227.21,
-      "unrealised_gross_inr": 14443.02,
-      "r_gross": 1.595,
-      "r_net": 1.561,
+      "unrealised_gross_inr": 17669.65,
+      "r_gross": 1.772,
+      "r_net": 1.739,
       "win": true,
       "excluded": null,
       "capital_inr": 200000.04,
@@ -1925,8 +1995,8 @@
       "rule10": null,
       "atr13_signal": 223.923,
       "r_unit_hybrid": 354.9,
-      "r_hybrid": 1.561,
-      "r_excess_hybrid": 1.667,
+      "r_hybrid": 1.739,
+      "r_excess_hybrid": 1.812,
       "designed_r_flag": null,
       "standalone_size_shares": 28,
       "standalone_size_inr": 109340.0,
@@ -1937,12 +2007,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "FILLED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "A",
       "shadow_p_win": 0.5102,
       "shadow_grade_score": 11,
@@ -1992,7 +2056,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "FILLED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "CHOLAFIN",
@@ -2035,6 +2105,9 @@
       "no_chase_above": null,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": null,
       "risk_at_entry_pct": null,
       "shares": null,
@@ -2085,12 +2158,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "NOT_FILLED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "B",
       "shadow_p_win": 0.4946,
       "shadow_grade_score": 9,
@@ -2140,7 +2207,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "NOT_FILLED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "GVT&D",
@@ -2183,6 +2256,9 @@
       "no_chase_above": null,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 3962.2,
       "risk_at_entry_pct": 8.12,
       "shares": 46.3786,
@@ -2194,7 +2270,7 @@
       "pnl_basis": "net of costs (ledger)",
       "bench_return_pct": -8.11,
       "excess_return_pct": 0.13,
-      "bench_through": "2026-12-04",
+      "bench_through": "2026-12-11",
       "sector": "Industrials",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -2237,12 +2313,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "EXITED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "B",
       "shadow_p_win": 0.4946,
       "shadow_grade_score": 9,
@@ -2292,7 +2362,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "EXITED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "ENGINERSIN",
@@ -2316,12 +2392,12 @@
       "exit_date": null,
       "exit_price": null,
       "exit_reason": null,
-      "last_price": 299.05,
-      "price_return_pct": 25.94,
+      "last_price": 307.1,
+      "price_return_pct": 29.33,
       "dividends_ps": 4.0,
-      "total_return_pct": 27.63,
+      "total_return_pct": 31.02,
       "r_multiple": null,
-      "sessions": 81,
+      "sessions": 86,
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
@@ -2335,18 +2411,21 @@
       "no_chase_above": 246.38,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 222.38,
       "risk_at_entry_pct": 6.35,
       "shares": 842.2826,
       "size_inr": 200000.0,
       "size_pct_book": 20.0,
-      "r_now": 3.25,
+      "r_now": 3.57,
       "r_partials_unrecorded": false,
-      "pnl_inr": 51884.61,
+      "pnl_inr": 58664.98,
       "pnl_basis": "marked at the latest close, before costs",
-      "bench_return_pct": -2.2,
-      "excess_return_pct": 28.14,
-      "bench_through": "2026-12-04",
+      "bench_return_pct": -1.92,
+      "excess_return_pct": 31.25,
+      "bench_through": "2026-12-11",
       "sector": "Industrials",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -2354,17 +2433,17 @@
       "sh0": 842.2975,
       "risk0_inr": 15145.44,
       "blended_exit": 273.4081,
-      "gross_pnl_inr": 43249.82,
+      "gross_pnl_inr": 47318.11,
       "engine_cost_inr": 1022.41,
-      "engine_net_inr": 42227.41,
+      "engine_net_inr": 46295.7,
       "statutory_inr": 72.39,
-      "net_inr": 42155.02,
+      "net_inr": 46223.31,
       "dividends_inr": 2021.51,
-      "net_total_inr": 44176.53,
+      "net_total_inr": 48244.82,
       "realised_net_inr": 11513.97,
-      "unrealised_gross_inr": 31133.44,
-      "r_gross": 2.856,
-      "r_net": 2.917,
+      "unrealised_gross_inr": 35201.73,
+      "r_gross": 3.124,
+      "r_net": 3.185,
       "win": true,
       "excluded": null,
       "capital_inr": 200000.0,
@@ -2373,8 +2452,8 @@
       "rule10": null,
       "atr13_signal": 19.8927,
       "r_unit_hybrid": 19.8927,
-      "r_hybrid": 2.637,
-      "r_excess_hybrid": 2.9,
+      "r_hybrid": 2.879,
+      "r_excess_hybrid": 3.108,
       "designed_r_flag": "stop distance < 1 ATR",
       "standalone_size_shares": 502,
       "standalone_size_inr": 119199.9,
@@ -2385,12 +2464,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "FILLED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "B",
       "shadow_p_win": 0.4946,
       "shadow_grade_score": 9,
@@ -2440,7 +2513,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "FILLED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "GRAPHITE",
@@ -2483,6 +2562,9 @@
       "no_chase_above": 748.04,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": null,
       "risk_at_entry_pct": null,
       "shares": null,
@@ -2533,12 +2615,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "NOT_FILLED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "A",
       "shadow_p_win": 0.5102,
       "shadow_grade_score": 12,
@@ -2588,7 +2664,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "NOT_FILLED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "HINDALCO",
@@ -2631,6 +2713,9 @@
       "no_chase_above": 1051.08,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 981.35,
       "risk_at_entry_pct": 6.84,
       "shares": 189.8614,
@@ -2642,7 +2727,7 @@
       "pnl_basis": "net of costs (ledger)",
       "bench_return_pct": -5.86,
       "excess_return_pct": -1.87,
-      "bench_through": "2026-12-04",
+      "bench_through": "2026-12-11",
       "sector": "Metals",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -2685,12 +2770,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "EXITED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "A",
       "shadow_p_win": 0.5102,
       "shadow_grade_score": 12,
@@ -2740,7 +2819,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "EXITED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "NATIONALUM",
@@ -2783,6 +2868,9 @@
       "no_chase_above": 380.35,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": null,
       "risk_at_entry_pct": null,
       "shares": null,
@@ -2833,12 +2921,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "NOT_FILLED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "B",
       "shadow_p_win": 0.4946,
       "shadow_grade_score": 10,
@@ -2888,7 +2970,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "NOT_FILLED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "PTCIL",
@@ -2912,12 +3000,12 @@
       "exit_date": null,
       "exit_price": null,
       "exit_reason": null,
-      "last_price": 27625.0,
-      "price_return_pct": 43.14,
+      "last_price": 24950.0,
+      "price_return_pct": 29.28,
       "dividends_ps": 0,
-      "total_return_pct": 43.14,
+      "total_return_pct": 29.28,
       "r_multiple": null,
-      "sessions": 81,
+      "sessions": 86,
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
@@ -2931,18 +3019,21 @@
       "no_chase_above": 19461.85,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 17776.0,
       "risk_at_entry_pct": 7.89,
       "shares": 10.3632,
       "size_inr": 200000.0,
       "size_pct_book": 20.0,
-      "r_now": 4.08,
+      "r_now": 3.03,
       "r_partials_unrecorded": false,
-      "pnl_inr": 86284.26,
+      "pnl_inr": 58562.62,
       "pnl_basis": "marked at the latest close, before costs",
-      "bench_return_pct": -3.81,
-      "excess_return_pct": 46.95,
-      "bench_through": "2026-12-04",
+      "bench_return_pct": -3.72,
+      "excess_return_pct": 33.0,
+      "bench_through": "2026-12-11",
       "sector": "Metals",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -2950,17 +3041,17 @@
       "sh0": 10.3632,
       "risk0_inr": 15783.15,
       "blended_exit": 23512.5,
-      "gross_pnl_inr": 52189.29,
+      "gross_pnl_inr": 46644.96,
       "engine_cost_inr": 1382.26,
-      "engine_net_inr": 50807.03,
+      "engine_net_inr": 45262.7,
       "statutory_inr": 97.25,
-      "net_inr": 50709.78,
+      "net_inr": 45165.45,
       "dividends_inr": 0,
-      "net_total_inr": 50709.78,
+      "net_total_inr": 45165.45,
       "realised_net_inr": 33690.18,
-      "unrealised_gross_inr": 17256.85,
-      "r_gross": 3.307,
-      "r_net": 3.213,
+      "unrealised_gross_inr": 11712.52,
+      "r_gross": 2.955,
+      "r_net": 2.862,
       "win": true,
       "excluded": null,
       "capital_inr": 199999.4,
@@ -2969,8 +3060,8 @@
       "rule10": null,
       "atr13_signal": 1341.8462,
       "r_unit_hybrid": 1522.9997,
-      "r_hybrid": 3.213,
-      "r_excess_hybrid": 3.696,
+      "r_hybrid": 2.862,
+      "r_excess_hybrid": 3.333,
       "designed_r_flag": null,
       "standalone_size_shares": 6,
       "standalone_size_inr": 115794.0,
@@ -2981,12 +3072,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "FILLED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "B",
       "shadow_p_win": 0.4946,
       "shadow_grade_score": 9,
@@ -3036,7 +3121,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "FILLED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "UNIONBANK",
@@ -3079,6 +3170,9 @@
       "no_chase_above": 183.49,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 171.4,
       "risk_at_entry_pct": 6.69,
       "shares": 1088.7909,
@@ -3090,7 +3184,7 @@
       "pnl_basis": "net of costs (ledger)",
       "bench_return_pct": -7.24,
       "excess_return_pct": -0.76,
-      "bench_through": "2026-12-04",
+      "bench_through": "2026-12-11",
       "sector": "Banking",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -3133,12 +3227,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "EXITED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "A",
       "shadow_p_win": 0.5102,
       "shadow_grade_score": 11,
@@ -3188,7 +3276,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "EXITED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "ADANIPORTS",
@@ -3212,12 +3306,12 @@
       "exit_date": null,
       "exit_price": null,
       "exit_reason": null,
-      "last_price": 1917.0,
-      "price_return_pct": 12.76,
+      "last_price": 1872.6,
+      "price_return_pct": 10.15,
       "dividends_ps": 0,
-      "total_return_pct": 12.76,
+      "total_return_pct": 10.15,
       "r_multiple": null,
-      "sessions": 76,
+      "sessions": 81,
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
@@ -3231,18 +3325,21 @@
       "no_chase_above": 1739.05,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 1640.4,
       "risk_at_entry_pct": 3.51,
       "shares": 117.6471,
       "size_inr": 200000.0,
       "size_pct_book": 20.0,
-      "r_now": 2.98,
+      "r_now": 2.54,
       "r_partials_unrecorded": false,
-      "pnl_inr": 25529.41,
+      "pnl_inr": 20305.88,
       "pnl_basis": "marked at the latest close, before costs",
-      "bench_return_pct": -2.95,
-      "excess_return_pct": 15.71,
-      "bench_through": "2026-12-04",
+      "bench_return_pct": -2.85,
+      "excess_return_pct": 13.0,
+      "bench_through": "2026-12-11",
       "sector": "Energy",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -3250,17 +3347,17 @@
       "sh0": 117.6471,
       "risk0_inr": 7011.77,
       "blended_exit": 1862.2,
-      "gross_pnl_inr": 20371.77,
+      "gross_pnl_inr": 19327.07,
       "engine_cost_inr": 675.48,
-      "engine_net_inr": 19696.29,
+      "engine_net_inr": 18651.59,
       "statutory_inr": 95.42,
-      "net_inr": 19600.87,
+      "net_inr": 18556.17,
       "dividends_inr": 0,
-      "net_total_inr": 19600.87,
+      "net_total_inr": 18556.17,
       "realised_net_inr": 14662.41,
-      "unrealised_gross_inr": 5105.88,
-      "r_gross": 2.905,
-      "r_net": 2.795,
+      "unrealised_gross_inr": 4061.18,
+      "r_gross": 2.756,
+      "r_net": 2.646,
       "win": true,
       "excluded": null,
       "capital_inr": 200000.07,
@@ -3269,8 +3366,8 @@
       "rule10": null,
       "atr13_signal": 78.8918,
       "r_unit_hybrid": 78.8918,
-      "r_hybrid": 2.112,
-      "r_excess_hybrid": 2.748,
+      "r_hybrid": 1.999,
+      "r_excess_hybrid": 2.613,
       "designed_r_flag": "stop distance < 1 ATR",
       "standalone_size_shares": 117,
       "standalone_size_inr": 198900.0,
@@ -3281,12 +3378,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "FILLED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "A",
       "shadow_p_win": 0.5102,
       "shadow_grade_score": 12,
@@ -3336,7 +3427,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "FILLED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "APLAPOLLO",
@@ -3357,15 +3454,15 @@
       "not_filled_detail": null,
       "entry_date": "2026-08-17",
       "fill_price": 2084.97,
-      "exit_date": "2026-11-30",
-      "exit_price": 1554.9,
+      "exit_date": "2026-12-07",
+      "exit_price": 1596.4,
       "exit_reason": "stop",
       "last_price": null,
-      "price_return_pct": -25.42,
+      "price_return_pct": -23.43,
       "dividends_ps": 8.5,
-      "total_return_pct": -25.02,
+      "total_return_pct": -23.03,
       "r_multiple": -3.77,
-      "sessions": 72,
+      "sessions": 77,
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": true,
@@ -3392,6 +3489,19 @@
       "no_chase_above": 2159.6,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": {
+        "ledger_exit_date": "2026-11-30",
+        "ledger_exit_price": 1554.9,
+        "exit_date": "2026-12-07",
+        "exit_price": 1596.4,
+        "hold_week_ps": 41.5,
+        "hold_week_pct_of_fill": 1.99,
+        "price_source": "NSE bhavcopy sec_bhavdata_full_07122026 OPEN (EQ)",
+        "reason": "The live card held APLAPOLLO until the GENUINE_MOVE release went live on 2026-11-29 (owner review of the 2026-11-23 hold, data/corporate_action_reviews.csv). Its stop exit is therefore the next weekly open, 2026-12-07, not the 2026-11-30 open the rebuilt ledger books (owner 2026-12-06).",
+        "booked_after_record_as_of": false
+      },
       "stop0": 1951.7,
       "risk_at_entry_pct": 6.39,
       "shares": 95.9246,
@@ -3401,41 +3511,37 @@
       "r_partials_unrecorded": null,
       "pnl_inr": -51475.13,
       "pnl_basis": "net of costs (ledger)",
-      "bench_return_pct": -1.61,
-      "excess_return_pct": -23.81,
-      "bench_through": "2026-12-04",
+      "bench_return_pct": -2.58,
+      "excess_return_pct": -20.85,
+      "bench_through": "2026-12-11",
       "sector": "Metals",
       "grade": "A",
       "accounting_basis": "tranches",
       "stop0_source": "engine",
       "sh0": 95.9247,
       "risk0_inr": 13502.17,
-      "blended_exit": 1554.9,
-      "gross_pnl_inr": -50846.64,
-      "engine_cost_inr": 628.48,
-      "engine_net_inr": -51475.12,
-      "statutory_inr": 77.67,
-      "net_inr": -51552.79,
+      "blended_exit": 1596.4,
+      "gross_pnl_inr": -46865.77,
+      "engine_cost_inr": 635.65,
+      "engine_net_inr": -47501.42,
+      "statutory_inr": 78.04,
+      "net_inr": -47579.46,
       "dividends_inr": 815.36,
-      "net_total_inr": -50737.43,
-      "realised_net_inr": -51475.12,
+      "net_total_inr": -46764.1,
+      "realised_net_inr": -47501.42,
       "unrealised_gross_inr": 0.0,
-      "r_gross": -3.766,
-      "r_net": -3.758,
+      "r_gross": -3.471,
+      "r_net": -3.463,
       "win": false,
       "excluded": null,
       "capital_inr": 199999.96,
       "tranches_n": 1,
       "ledger_net_pnl": -51475.13,
-      "rule10": {
-        "d_pnl": 0.01,
-        "d_r": 0.0,
-        "ok": true
-      },
+      "rule10": null,
       "atr13_signal": 93.2868,
       "r_unit_hybrid": 140.758,
-      "r_hybrid": -3.758,
-      "r_excess_hybrid": -3.52,
+      "r_hybrid": -3.463,
+      "r_excess_hybrid": -3.081,
       "designed_r_flag": null,
       "standalone_size_shares": 75,
       "standalone_size_inr": 156372.75,
@@ -3462,16 +3568,6 @@
           "circuit_x_budget": 7.134,
           "band_pct": 20.0,
           "band_source": "fallback_20"
-        }
-      ],
-      "state_history": [
-        {
-          "state": "FILLED",
-          "as_of": "2026-11-27"
-        },
-        {
-          "state": "EXITED",
-          "as_of": "2026-12-04"
         }
       ],
       "shadow_grade": "A",
@@ -3523,7 +3619,17 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "FILLED",
+          "as_of": "2026-11-27"
+        },
+        {
+          "state": "EXITED",
+          "as_of": "2026-12-04"
+        }
+      ]
     },
     {
       "ticker": "CCL",
@@ -3566,6 +3672,9 @@
       "no_chase_above": 1169.05,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 1116.2,
       "risk_at_entry_pct": 2.19,
       "shares": 175.251,
@@ -3577,7 +3686,7 @@
       "pnl_basis": "net of costs (ledger)",
       "bench_return_pct": -0.11,
       "excess_return_pct": -5.26,
-      "bench_through": "2026-12-04",
+      "bench_through": "2026-12-11",
       "sector": "FMCG",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -3620,12 +3729,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "EXITED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "A",
       "shadow_p_win": 0.5102,
       "shadow_grade_score": 11,
@@ -3675,7 +3778,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "EXITED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "IKS",
@@ -3718,6 +3827,9 @@
       "no_chase_above": 1890.05,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 1725.0,
       "risk_at_entry_pct": 5.75,
       "shares": 109.2777,
@@ -3729,7 +3841,7 @@
       "pnl_basis": "net of costs (ledger)",
       "bench_return_pct": -7.41,
       "excess_return_pct": 1.2,
-      "bench_through": "2026-12-04",
+      "bench_through": "2026-12-11",
       "sector": "Pharma",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -3772,12 +3884,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "EXITED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "A",
       "shadow_p_win": 0.5102,
       "shadow_grade_score": 12,
@@ -3827,7 +3933,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "EXITED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "MCX",
@@ -3851,12 +3963,12 @@
       "exit_date": null,
       "exit_price": null,
       "exit_reason": null,
-      "last_price": 4112.3,
-      "price_return_pct": 41.51,
+      "last_price": 4106.5,
+      "price_return_pct": 41.31,
       "dividends_ps": 8.0,
-      "total_return_pct": 41.79,
+      "total_return_pct": 41.59,
       "r_multiple": null,
-      "sessions": 76,
+      "sessions": 81,
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": true,
@@ -3870,18 +3982,21 @@
       "no_chase_above": 3049.83,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 2620.35,
       "risk_at_entry_pct": 9.83,
       "shares": 68.8236,
       "size_inr": 200000.0,
       "size_pct_book": 20.0,
-      "r_now": 3.33,
+      "r_now": 3.32,
       "r_partials_unrecorded": false,
-      "pnl_inr": 83023.28,
+      "pnl_inr": 82624.11,
       "pnl_basis": "marked at the latest close, before costs",
-      "bench_return_pct": -5.34,
-      "excess_return_pct": 46.85,
-      "bench_through": "2026-12-04",
+      "bench_return_pct": -5.25,
+      "excess_return_pct": 46.56,
+      "bench_through": "2026-12-11",
       "sector": "Finance_NBFC",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -3889,17 +4004,17 @@
       "sh0": 68.8236,
       "risk0_inr": 20000.0,
       "blended_exit": 3511.0879,
-      "gross_pnl_inr": 49921.25,
+      "gross_pnl_inr": 49841.42,
       "engine_cost_inr": 707.97,
-      "engine_net_inr": 49213.28,
+      "engine_net_inr": 49133.45,
       "statutory_inr": 97.1,
-      "net_inr": 49116.18,
+      "net_inr": 49036.35,
       "dividends_inr": 550.59,
-      "net_total_inr": 49666.77,
+      "net_total_inr": 49586.94,
       "realised_net_inr": 32680.62,
-      "unrealised_gross_inr": 16604.66,
-      "r_gross": 2.496,
-      "r_net": 2.483,
+      "unrealised_gross_inr": 16524.83,
+      "r_gross": 2.492,
+      "r_net": 2.479,
       "win": true,
       "excluded": null,
       "capital_inr": 199999.99,
@@ -3908,8 +4023,8 @@
       "rule10": null,
       "atr13_signal": 221.3959,
       "r_unit_hybrid": 290.598,
-      "r_hybrid": 2.483,
-      "r_excess_hybrid": 3.017,
+      "r_hybrid": 2.479,
+      "r_excess_hybrid": 3.004,
       "designed_r_flag": null,
       "standalone_size_shares": 35,
       "standalone_size_inr": 101709.3,
@@ -3936,12 +4051,6 @@
           "circuit_x_budget": 4.829,
           "band_pct": 20.0,
           "band_source": "fallback_20"
-        }
-      ],
-      "state_history": [
-        {
-          "state": "FILLED",
-          "as_of": "2026-11-27"
         }
       ],
       "shadow_grade": "B",
@@ -3993,7 +4102,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "FILLED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "JSWSTEEL",
@@ -4036,6 +4151,9 @@
       "no_chase_above": 1332.51,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 1250.4,
       "risk_at_entry_pct": 3.67,
       "shares": 154.0832,
@@ -4047,7 +4165,7 @@
       "pnl_basis": "net of costs (ledger)",
       "bench_return_pct": -7.09,
       "excess_return_pct": 2.08,
-      "bench_through": "2026-12-04",
+      "bench_through": "2026-12-11",
       "sector": "Metals",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -4090,12 +4208,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "EXITED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "B",
       "shadow_p_win": 0.4946,
       "shadow_grade_score": 10,
@@ -4145,7 +4257,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "EXITED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "SAIL",
@@ -4188,6 +4306,9 @@
       "no_chase_above": 178.66,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 168.11,
       "risk_at_entry_pct": 2.57,
       "shares": 1159.1515,
@@ -4199,7 +4320,7 @@
       "pnl_basis": "net of costs (ledger)",
       "bench_return_pct": -6.48,
       "excess_return_pct": 1.59,
-      "bench_through": "2026-12-04",
+      "bench_through": "2026-12-11",
       "sector": "Metals",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -4242,12 +4363,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "EXITED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "C",
       "shadow_p_win": 0.4741,
       "shadow_grade_score": 8,
@@ -4297,7 +4412,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "EXITED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "HINDZINC",
@@ -4340,6 +4461,9 @@
       "no_chase_above": 640.66,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 586.85,
       "risk_at_entry_pct": 2.66,
       "shares": 331.73,
@@ -4351,7 +4475,7 @@
       "pnl_basis": "net of costs (ledger)",
       "bench_return_pct": -4.99,
       "excess_return_pct": 0.35,
-      "bench_through": "2026-12-04",
+      "bench_through": "2026-12-11",
       "sector": "Metals",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -4394,12 +4518,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "EXITED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "B",
       "shadow_p_win": 0.4946,
       "shadow_grade_score": 9,
@@ -4449,7 +4567,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "EXITED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "USHAMART",
@@ -4492,6 +4616,9 @@
       "no_chase_above": 507.22,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 479.0,
       "risk_at_entry_pct": 3.02,
       "shares": 404.9403,
@@ -4503,7 +4630,7 @@
       "pnl_basis": "net of costs (ledger)",
       "bench_return_pct": -7.54,
       "excess_return_pct": -0.2,
-      "bench_through": "2026-12-04",
+      "bench_through": "2026-12-11",
       "sector": "Metals",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -4546,12 +4673,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "EXITED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "A",
       "shadow_p_win": 0.5102,
       "shadow_grade_score": 12,
@@ -4601,7 +4722,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "EXITED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "ASTERDM",
@@ -4644,6 +4771,9 @@
       "no_chase_above": 809.32,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 745.05,
       "risk_at_entry_pct": 5.21,
       "shares": 254.4529,
@@ -4655,7 +4785,7 @@
       "pnl_basis": "net of costs (ledger)",
       "bench_return_pct": -5.64,
       "excess_return_pct": -4.28,
-      "bench_through": "2026-12-04",
+      "bench_through": "2026-12-11",
       "sector": "Pharma",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -4698,12 +4828,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "EXITED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "A",
       "shadow_p_win": 0.5102,
       "shadow_grade_score": 12,
@@ -4753,7 +4877,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "EXITED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "IDFCFIRSTB",
@@ -4796,6 +4926,9 @@
       "no_chase_above": 89.31,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 82.5,
       "risk_at_entry_pct": 4.39,
       "shares": 2317.7657,
@@ -4807,7 +4940,7 @@
       "pnl_basis": "net of costs (ledger)",
       "bench_return_pct": -5.64,
       "excess_return_pct": -0.77,
-      "bench_through": "2026-12-04",
+      "bench_through": "2026-12-11",
       "sector": "Banking",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -4850,12 +4983,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "EXITED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "B",
       "shadow_p_win": 0.4946,
       "shadow_grade_score": 9,
@@ -4905,7 +5032,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "EXITED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "ANGELONE",
@@ -4948,6 +5081,9 @@
       "no_chase_above": 306.43,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 289.05,
       "risk_at_entry_pct": 5.23,
       "shares": 655.7592,
@@ -4959,7 +5095,7 @@
       "pnl_basis": "net of costs (ledger)",
       "bench_return_pct": -1.28,
       "excess_return_pct": -5.26,
-      "bench_through": "2026-12-04",
+      "bench_through": "2026-12-11",
       "sector": "Finance_NBFC",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -5002,12 +5138,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "EXITED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "A",
       "shadow_p_win": 0.5102,
       "shadow_grade_score": 11,
@@ -5057,7 +5187,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "EXITED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "BANDHANBNK",
@@ -5100,6 +5236,9 @@
       "no_chase_above": 177.62,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 161.67,
       "risk_at_entry_pct": 8.66,
       "shares": 1129.9435,
@@ -5111,7 +5250,7 @@
       "pnl_basis": "net of costs (ledger)",
       "bench_return_pct": -3.28,
       "excess_return_pct": -7.57,
-      "bench_through": "2026-12-04",
+      "bench_through": "2026-12-11",
       "sector": "Banking",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -5154,12 +5293,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "EXITED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "A",
       "shadow_p_win": 0.5102,
       "shadow_grade_score": 11,
@@ -5209,7 +5342,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "EXITED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "CHOLAFIN",
@@ -5277,6 +5416,9 @@
       "no_chase_above": 1886.6,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 1795.1,
       "risk_at_entry_pct": 2.16,
       "shares": 109.0037,
@@ -5288,7 +5430,7 @@
       "pnl_basis": "net of costs (ledger)",
       "bench_return_pct": -1.28,
       "excess_return_pct": -8.52,
-      "bench_through": "2026-12-04",
+      "bench_through": "2026-12-11",
       "sector": "Finance_NBFC",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -5331,12 +5473,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "EXITED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "B",
       "shadow_p_win": 0.4946,
       "shadow_grade_score": 9,
@@ -5386,7 +5522,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "EXITED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "GESHIP",
@@ -5410,12 +5552,12 @@
       "exit_date": null,
       "exit_price": null,
       "exit_reason": null,
-      "last_price": 1683.7,
-      "price_return_pct": 20.18,
+      "last_price": 1582.9,
+      "price_return_pct": 12.99,
       "dividends_ps": 14.4,
-      "total_return_pct": 21.21,
+      "total_return_pct": 14.02,
       "r_multiple": null,
-      "sessions": 56,
+      "sessions": 61,
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
@@ -5429,18 +5571,21 @@
       "no_chase_above": 1432.11,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 1352.0,
       "risk_at_entry_pct": 3.49,
       "shares": 142.7613,
       "size_inr": 200000.0,
       "size_pct_book": 20.0,
-      "r_now": 4.27,
+      "r_now": 3.03,
       "r_partials_unrecorded": false,
-      "pnl_inr": 40367.18,
+      "pnl_inr": 25976.84,
       "pnl_basis": "marked at the latest close, before costs",
-      "bench_return_pct": 0.5,
-      "excess_return_pct": 19.68,
-      "bench_through": "2026-12-04",
+      "bench_return_pct": 0.8,
+      "excess_return_pct": 12.19,
+      "bench_through": "2026-12-11",
       "sector": "Infrastructure",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -5448,17 +5593,17 @@
       "sh0": 142.761,
       "risk0_inr": 8904.59,
       "blended_exit": 1525.691,
-      "gross_pnl_inr": 31343.71,
+      "gross_pnl_inr": 22709.52,
       "engine_cost_inr": 516.82,
-      "engine_net_inr": 30826.89,
+      "engine_net_inr": 22192.7,
       "statutory_inr": 71.92,
-      "net_inr": 30754.97,
+      "net_inr": 22120.78,
       "dividends_inr": 1233.46,
-      "net_total_inr": 31988.43,
+      "net_total_inr": 23354.24,
       "realised_net_inr": 6822.86,
-      "unrealised_gross_inr": 24220.03,
-      "r_gross": 3.52,
-      "r_net": 3.592,
+      "unrealised_gross_inr": 15585.84,
+      "r_gross": 2.55,
+      "r_net": 2.623,
       "win": true,
       "excluded": null,
       "capital_inr": 199999.98,
@@ -5467,8 +5612,8 @@
       "rule10": null,
       "atr13_signal": 104.8285,
       "r_unit_hybrid": 104.8285,
-      "r_hybrid": 2.137,
-      "r_excess_hybrid": 2.07,
+      "r_hybrid": 1.561,
+      "r_excess_hybrid": 1.454,
       "designed_r_flag": "stop distance < 1 ATR",
       "standalone_size_shares": 95,
       "standalone_size_inr": 133089.3,
@@ -5479,12 +5624,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "FILLED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "A",
       "shadow_p_win": 0.5102,
       "shadow_grade_score": 11,
@@ -5534,7 +5673,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "FILLED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "ABCAPITAL",
@@ -5577,6 +5722,9 @@
       "no_chase_above": 405.84,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 378.0,
       "risk_at_entry_pct": 6.69,
       "shares": 493.7053,
@@ -5588,7 +5736,7 @@
       "pnl_basis": "net of costs (ledger)",
       "bench_return_pct": -4.64,
       "excess_return_pct": -2.56,
-      "bench_through": "2026-12-04",
+      "bench_through": "2026-12-11",
       "sector": "Finance_NBFC",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -5631,12 +5779,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "EXITED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "C",
       "shadow_p_win": 0.4741,
       "shadow_grade_score": 7,
@@ -5686,7 +5828,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "EXITED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "CARBORUNIV",
@@ -5729,6 +5877,9 @@
       "no_chase_above": 1158.13,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": null,
       "risk_at_entry_pct": null,
       "shares": null,
@@ -5779,12 +5930,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "NOT_FILLED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "B",
       "shadow_p_win": 0.4946,
       "shadow_grade_score": 10,
@@ -5834,7 +5979,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "NOT_FILLED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "POWERINDIA",
@@ -5890,6 +6041,9 @@
       "no_chase_above": 32107.67,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 29645.0,
       "risk_at_entry_pct": 8.73,
       "shares": 6.1576,
@@ -5901,7 +6055,7 @@
       "pnl_basis": "net of costs (ledger)",
       "bench_return_pct": -5.76,
       "excess_return_pct": -4.99,
-      "bench_through": "2026-12-04",
+      "bench_through": "2026-12-11",
       "sector": "Industrials",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -5962,12 +6116,6 @@
           "band_source": "fallback_20"
         }
       ],
-      "state_history": [
-        {
-          "state": "EXITED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "B",
       "shadow_p_win": 0.4946,
       "shadow_grade_score": 9,
@@ -6017,7 +6165,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "EXITED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "MANAPPURAM",
@@ -6060,6 +6214,9 @@
       "no_chase_above": 344.02,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 313.15,
       "risk_at_entry_pct": 4.2,
       "shares": 611.8266,
@@ -6071,7 +6228,7 @@
       "pnl_basis": "net of costs (ledger)",
       "bench_return_pct": -1.42,
       "excess_return_pct": -3.76,
-      "bench_through": "2026-12-04",
+      "bench_through": "2026-12-11",
       "sector": "Finance_NBFC",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -6114,12 +6271,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "EXITED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "B",
       "shadow_p_win": 0.4946,
       "shadow_grade_score": 9,
@@ -6169,7 +6320,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "EXITED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "OBEROIRLTY",
@@ -6225,6 +6382,9 @@
       "no_chase_above": 1914.26,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 1754.3,
       "risk_at_entry_pct": 5.31,
       "shares": 107.9552,
@@ -6236,7 +6396,7 @@
       "pnl_basis": "net of costs (ledger)",
       "bench_return_pct": -2.03,
       "excess_return_pct": -6.43,
-      "bench_through": "2026-12-04",
+      "bench_through": "2026-12-11",
       "sector": "Infrastructure",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -6297,12 +6457,6 @@
           "band_source": "fallback_20"
         }
       ],
-      "state_history": [
-        {
-          "state": "EXITED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "B",
       "shadow_p_win": 0.4946,
       "shadow_grade_score": 9,
@@ -6352,7 +6506,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "EXITED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "STARHEALTH",
@@ -6376,12 +6536,12 @@
       "exit_date": null,
       "exit_price": null,
       "exit_reason": null,
-      "last_price": 589.0,
-      "price_return_pct": 6.94,
+      "last_price": 605.7,
+      "price_return_pct": 9.97,
       "dividends_ps": 0,
-      "total_return_pct": 6.94,
+      "total_return_pct": 9.97,
       "r_multiple": null,
-      "sessions": 47,
+      "sessions": 52,
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
@@ -6395,46 +6555,49 @@
       "no_chase_above": 574.89,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 513.0,
       "risk_at_entry_pct": 6.86,
       "shares": 363.1082,
       "size_inr": 200000.0,
       "size_pct_book": 20.0,
-      "r_now": 1.01,
+      "r_now": 1.45,
       "r_partials_unrecorded": true,
-      "pnl_inr": 13870.73,
+      "pnl_inr": 19934.64,
       "pnl_basis": "marked at the latest close, before costs",
-      "bench_return_pct": 3.01,
-      "excess_return_pct": 3.93,
-      "bench_through": "2026-12-04",
+      "bench_return_pct": 3.81,
+      "excess_return_pct": 6.16,
+      "bench_through": "2026-12-11",
       "sector": "Finance_NBFC",
       "grade": "A",
       "accounting_basis": "tranches",
       "stop0_source": "engine",
       "sh0": 363.1082,
       "risk0_inr": 13725.49,
-      "blended_exit": null,
-      "gross_pnl_inr": 13870.73,
-      "engine_cost_inr": 360.0,
-      "engine_net_inr": 13510.73,
-      "statutory_inr": 48.52,
-      "net_inr": 13462.21,
+      "blended_exit": 626.4,
+      "gross_pnl_inr": 22941.17,
+      "engine_cost_inr": 523.76,
+      "engine_net_inr": 22417.41,
+      "statutory_inr": 72.28,
+      "net_inr": 22345.13,
       "dividends_inr": 0,
-      "net_total_inr": 13462.21,
-      "realised_net_inr": 0.0,
-      "unrealised_gross_inr": 13870.73,
-      "r_gross": 1.011,
-      "r_net": 0.981,
+      "net_total_inr": 22345.13,
+      "realised_net_inr": 10672.63,
+      "unrealised_gross_inr": 11960.78,
+      "r_gross": 1.671,
+      "r_net": 1.628,
       "win": true,
       "excluded": null,
       "capital_inr": 200000.0,
-      "tranches_n": 0,
+      "tranches_n": 1,
       "ledger_net_pnl": null,
       "rule10": null,
       "atr13_signal": 34.1962,
       "r_unit_hybrid": 37.8,
-      "r_hybrid": 0.981,
-      "r_excess_hybrid": 0.542,
+      "r_hybrid": 1.628,
+      "r_excess_hybrid": 1.073,
       "designed_r_flag": null,
       "standalone_size_shares": 264,
       "standalone_size_inr": 145411.2,
@@ -6445,12 +6608,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "FILLED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "A",
       "shadow_p_win": 0.5102,
       "shadow_grade_score": 11,
@@ -6500,7 +6657,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "FILLED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "NUVAMA",
@@ -6524,12 +6687,12 @@
       "exit_date": null,
       "exit_price": null,
       "exit_reason": null,
-      "last_price": 1822.6,
-      "price_return_pct": 6.62,
+      "last_price": 1760.1,
+      "price_return_pct": 2.97,
       "dividends_ps": 0,
-      "total_return_pct": 6.62,
+      "total_return_pct": 2.97,
       "r_multiple": null,
-      "sessions": 43,
+      "sessions": 48,
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
@@ -6543,18 +6706,21 @@
       "no_chase_above": 1752.44,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 1605.1,
       "risk_at_entry_pct": 6.1,
       "shares": 117.0001,
       "size_inr": 200000.0,
       "size_pct_book": 20.0,
-      "r_now": 1.09,
+      "r_now": 0.49,
       "r_partials_unrecorded": true,
-      "pnl_inr": 13244.41,
+      "pnl_inr": 5931.91,
       "pnl_basis": "marked at the latest close, before costs",
-      "bench_return_pct": 3.71,
-      "excess_return_pct": 2.91,
-      "bench_through": "2026-12-04",
+      "bench_return_pct": 4.01,
+      "excess_return_pct": -1.04,
+      "bench_through": "2026-12-11",
       "sector": "Finance_NBFC",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -6562,17 +6728,17 @@
       "sh0": 117.0001,
       "risk0_inr": 12203.11,
       "blended_exit": 1918.0001,
-      "gross_pnl_inr": 17709.13,
+      "gross_pnl_inr": 13321.62,
       "engine_cost_inr": 521.57,
-      "engine_net_inr": 17187.56,
+      "engine_net_inr": 12800.05,
       "statutory_inr": 72.17,
-      "net_inr": 17115.39,
+      "net_inr": 12727.88,
       "dividends_inr": 0,
-      "net_total_inr": 17115.39,
+      "net_total_inr": 12727.88,
       "realised_net_inr": 9456.91,
-      "unrealised_gross_inr": 7946.65,
-      "r_gross": 1.451,
-      "r_net": 1.403,
+      "unrealised_gross_inr": 3559.14,
+      "r_gross": 1.092,
+      "r_net": 1.043,
       "win": true,
       "excluded": null,
       "capital_inr": 199999.97,
@@ -6581,8 +6747,8 @@
       "rule10": null,
       "atr13_signal": 152.5615,
       "r_unit_hybrid": 152.5615,
-      "r_hybrid": 0.959,
-      "r_excess_hybrid": 0.543,
+      "r_hybrid": 0.713,
+      "r_excess_hybrid": 0.264,
       "designed_r_flag": "stop distance < 1 ATR",
       "standalone_size_shares": 65,
       "standalone_size_inr": 111111.0,
@@ -6593,12 +6759,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "FILLED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "A",
       "shadow_p_win": 0.5102,
       "shadow_grade_score": 11,
@@ -6648,7 +6808,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "FILLED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "AARTIIND",
@@ -6691,6 +6857,9 @@
       "no_chase_above": 518.09,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 460.45,
       "risk_at_entry_pct": 6.98,
       "shares": 404.0404,
@@ -6702,7 +6871,7 @@
       "pnl_basis": "net of costs (ledger)",
       "bench_return_pct": -3.18,
       "excess_return_pct": -10.45,
-      "bench_through": "2026-12-04",
+      "bench_through": "2026-12-11",
       "sector": "Chemicals",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -6745,12 +6914,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "EXITED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "B",
       "shadow_p_win": 0.4946,
       "shadow_grade_score": 10,
@@ -6800,18 +6963,24 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "EXITED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "TECHM",
       "issued_date": "2026-10-16",
       "buy_window_start": "2026-10-19",
       "buy_window_end": "2026-10-23",
-      "band_low": 1442.5,
-      "band_high": 1797.0,
-      "card_entry": 1790.0,
-      "stop": 1611.0,
-      "target": 2148.0,
+      "band_low": 721.25,
+      "band_high": 898.5,
+      "card_entry": 895.0,
+      "stop": 805.5,
+      "target": 1074.0,
       "crs_rank": 0.2469,
       "ext_pct_over_sma44": 19.67,
       "first_seen_in": "2026-10-16",
@@ -6824,37 +6993,70 @@
       "exit_date": null,
       "exit_price": null,
       "exit_reason": null,
-      "last_price": 913.9,
-      "price_return_pct": 4.71,
-      "dividends_ps": 15.0,
-      "total_return_pct": 6.43,
+      "last_price": 955.5,
+      "price_return_pct": 9.48,
+      "dividends_ps": 7.5,
+      "total_return_pct": 10.34,
       "r_multiple": null,
-      "sessions": 33,
+      "sessions": 38,
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": true,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
-      "no_chase_price": 1794.94,
+      "no_chase_price": 897.47,
       "vendor_data_quarantined": false,
       "window_sessions": null,
-      "buy_zone_low": 1790.0,
-      "buy_zone_high": 1797.0,
-      "no_chase_above": 1843.7,
+      "buy_zone_low": 895.0,
+      "buy_zone_high": 898.5,
+      "no_chase_above": 921.85,
       "sessions_left": null,
       "ca_hold_reviewed": null,
-      "stop0": 1611.0,
-      "risk_at_entry_pct": -84.58,
+      "ca_restated": {
+        "factor": 0.5,
+        "ex_dates": [
+          "2026-11-30"
+        ],
+        "subjects": [
+          "Bonus 1:1"
+        ],
+        "source": "data/corporate_actions_post_harvest.csv (exchange ex-date)",
+        "fields": [
+          "band_low",
+          "band_high",
+          "card_entry",
+          "stop",
+          "target",
+          "buy_zone_low",
+          "buy_zone_high",
+          "no_chase_above",
+          "no_chase_price"
+        ]
+      },
+      "ca_issued_prices": {
+        "band_low": 1442.5,
+        "band_high": 1797.0,
+        "card_entry": 1790.0,
+        "stop": 1611.0,
+        "target": 2148.0,
+        "buy_zone_low": 1790.0,
+        "buy_zone_high": 1797.0,
+        "no_chase_above": 1843.7,
+        "no_chase_price": 1794.94
+      },
+      "card_exit": null,
+      "stop0": 805.5,
+      "risk_at_entry_pct": 7.71,
       "shares": 229.1528,
       "size_inr": 200000.0,
       "size_pct_book": 20.0,
-      "r_now": 0.0,
+      "r_now": 1.23,
       "r_partials_unrecorded": true,
-      "pnl_inr": 9422.76,
+      "pnl_inr": 18955.52,
       "pnl_basis": "marked at the latest close, before costs",
-      "bench_return_pct": 5.73,
-      "excess_return_pct": -1.02,
-      "bench_through": "2026-12-04",
+      "bench_return_pct": 6.25,
+      "excess_return_pct": 3.23,
+      "bench_through": "2026-12-11",
       "sector": "IT",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -6862,17 +7064,17 @@
       "sh0": 229.1519,
       "risk0_inr": 19999.99,
       "blended_exit": null,
-      "gross_pnl_inr": 9421.97,
+      "gross_pnl_inr": 18954.69,
       "engine_cost_inr": 360.0,
-      "engine_net_inr": 9061.97,
+      "engine_net_inr": 18594.69,
       "statutory_inr": 48.52,
-      "net_inr": 9013.45,
-      "dividends_inr": 3437.28,
-      "net_total_inr": 12450.73,
+      "net_inr": 18546.17,
+      "dividends_inr": 1718.64,
+      "net_total_inr": 20264.81,
       "realised_net_inr": 0.0,
-      "unrealised_gross_inr": 9421.97,
-      "r_gross": 0.471,
-      "r_net": 0.623,
+      "unrealised_gross_inr": 18954.69,
+      "r_gross": 0.948,
+      "r_net": 1.013,
       "win": true,
       "excluded": null,
       "capital_inr": 199999.95,
@@ -6881,40 +7083,34 @@
       "rule10": null,
       "atr13_signal": 47.9192,
       "r_unit_hybrid": 87.2783,
-      "r_hybrid": 0.623,
-      "r_excess_hybrid": 0.05,
+      "r_hybrid": 1.013,
+      "r_excess_hybrid": 0.388,
       "designed_r_flag": null,
-      "standalone_size_shares": 208,
-      "standalone_size_inr": 181538.24,
-      "standalone_size_risk_inr": 9967.18,
+      "standalone_size_shares": 148,
+      "standalone_size_inr": 129171.44,
+      "standalone_size_risk_inr": 9957.44,
       "standalone_size_binding_cap": "risk_budget",
-      "standalone_size_gap3x_x_budget": 2.99,
-      "standalone_size_circuit_x_budget": 8.859,
+      "standalone_size_gap3x_x_budget": 2.987,
+      "standalone_size_circuit_x_budget": 6.304,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": [
         {
           "trade_id": "TECHM:2026-10-19",
           "date": "2026-10-19",
-          "shares": 29,
+          "shares": 58,
           "inr": 50621.43,
           "risk_inr": 5062.14,
           "binding_cap": "heat",
           "equity_inr": 957457.58,
           "open_heat_pct": 5.464,
           "n_open": 4,
-          "actual_shares": 109.4812,
+          "actual_shares": 218.9624,
           "actual_risk_inr": 19110.67,
           "gap3x_x_budget": 1.586,
           "circuit_x_budget": 2.58,
           "band_pct": 20.0,
           "band_source": "fallback_20"
-        }
-      ],
-      "state_history": [
-        {
-          "state": "FILLED",
-          "as_of": "2026-11-27"
         }
       ],
       "shadow_grade": "B",
@@ -6966,7 +7162,23 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "FILLED",
+          "as_of": "2026-11-27"
+        },
+        {
+          "state": "FILLED",
+          "as_of": "2026-12-04",
+          "restated": {
+            "factor": 0.5,
+            "ex_dates": [
+              "2026-11-30"
+            ]
+          }
+        }
+      ]
     },
     {
       "ticker": "ACE",
@@ -6990,12 +7202,12 @@
       "exit_date": null,
       "exit_price": null,
       "exit_reason": null,
-      "last_price": 1320.7,
-      "price_return_pct": 13.79,
+      "last_price": 1329.2,
+      "price_return_pct": 14.53,
       "dividends_ps": 0,
-      "total_return_pct": 13.79,
+      "total_return_pct": 14.53,
       "r_multiple": null,
-      "sessions": 18,
+      "sessions": 23,
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
@@ -7009,18 +7221,21 @@
       "no_chase_above": 1195.42,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 1044.54,
       "risk_at_entry_pct": 10.0,
       "shares": 172.3247,
       "size_inr": 200000.0,
       "size_pct_book": 20.0,
-      "r_now": 1.38,
+      "r_now": 1.45,
       "r_partials_unrecorded": true,
-      "pnl_inr": 27589.18,
+      "pnl_inr": 29053.94,
       "pnl_basis": "marked at the latest close, before costs",
-      "bench_return_pct": 1.36,
-      "excess_return_pct": 12.43,
-      "bench_through": "2026-12-04",
+      "bench_return_pct": 1.85,
+      "excess_return_pct": 12.68,
+      "bench_through": "2026-12-11",
       "sector": "Infrastructure",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -7028,17 +7243,17 @@
       "sh0": 172.3247,
       "risk0_inr": 20000.0,
       "blended_exit": null,
-      "gross_pnl_inr": 27589.18,
+      "gross_pnl_inr": 29053.94,
       "engine_cost_inr": 700.0,
-      "engine_net_inr": 26889.18,
+      "engine_net_inr": 28353.94,
       "statutory_inr": 48.52,
-      "net_inr": 26840.66,
+      "net_inr": 28305.42,
       "dividends_inr": 0,
-      "net_total_inr": 26840.66,
+      "net_total_inr": 28305.42,
       "realised_net_inr": 0.0,
-      "unrealised_gross_inr": 27589.18,
-      "r_gross": 1.379,
-      "r_net": 1.342,
+      "unrealised_gross_inr": 29053.94,
+      "r_gross": 1.453,
+      "r_net": 1.415,
       "win": true,
       "excluded": null,
       "capital_inr": 200000.05,
@@ -7047,8 +7262,8 @@
       "rule10": null,
       "atr13_signal": 100.5683,
       "r_unit_hybrid": 116.06,
-      "r_hybrid": 1.342,
-      "r_excess_hybrid": 1.206,
+      "r_hybrid": 1.415,
+      "r_excess_hybrid": 1.23,
       "designed_r_flag": null,
       "standalone_size_shares": 86,
       "standalone_size_inr": 99811.6,
@@ -7059,12 +7274,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "FILLED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "C",
       "shadow_p_win": 0.4741,
       "shadow_grade_score": 8,
@@ -7114,7 +7323,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "FILLED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "BALRAMCHIN",
@@ -7138,12 +7353,12 @@
       "exit_date": null,
       "exit_price": null,
       "exit_reason": null,
-      "last_price": 697.2,
-      "price_return_pct": 5.8,
+      "last_price": 691.55,
+      "price_return_pct": 4.94,
       "dividends_ps": 0,
-      "total_return_pct": 5.8,
+      "total_return_pct": 4.94,
       "r_multiple": null,
-      "sessions": 17,
+      "sessions": 22,
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
@@ -7157,18 +7372,21 @@
       "no_chase_above": 689.33,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 602.33,
       "risk_at_entry_pct": 8.6,
       "shares": 303.4901,
       "size_inr": 200000.0,
       "size_pct_book": 20.0,
-      "r_now": 0.67,
+      "r_now": 0.57,
       "r_partials_unrecorded": true,
-      "pnl_inr": 11593.32,
+      "pnl_inr": 9878.6,
       "pnl_basis": "marked at the latest close, before costs",
-      "bench_return_pct": 0.5,
-      "excess_return_pct": 5.3,
-      "bench_through": "2026-12-04",
+      "bench_return_pct": 0.99,
+      "excess_return_pct": 3.95,
+      "bench_through": "2026-12-11",
       "sector": "Chemicals",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -7176,17 +7394,17 @@
       "sh0": 303.4901,
       "risk0_inr": 20000.0,
       "blended_exit": null,
-      "gross_pnl_inr": 11593.32,
+      "gross_pnl_inr": 9878.6,
       "engine_cost_inr": 360.0,
-      "engine_net_inr": 11233.32,
+      "engine_net_inr": 9518.6,
       "statutory_inr": 48.52,
-      "net_inr": 11184.8,
+      "net_inr": 9470.08,
       "dividends_inr": 0,
-      "net_total_inr": 11184.8,
+      "net_total_inr": 9470.08,
       "realised_net_inr": 0.0,
-      "unrealised_gross_inr": 11593.32,
-      "r_gross": 0.58,
-      "r_net": 0.559,
+      "unrealised_gross_inr": 9878.6,
+      "r_gross": 0.494,
+      "r_net": 0.474,
       "win": true,
       "excluded": null,
       "capital_inr": 199999.98,
@@ -7195,8 +7413,8 @@
       "rule10": null,
       "atr13_signal": 78.952,
       "r_unit_hybrid": 78.952,
-      "r_hybrid": 0.467,
-      "r_excess_hybrid": 0.425,
+      "r_hybrid": 0.396,
+      "r_excess_hybrid": 0.313,
       "designed_r_flag": "stop distance < 1 ATR",
       "standalone_size_shares": 126,
       "standalone_size_inr": 83034.0,
@@ -7207,12 +7425,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "FILLED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "B",
       "shadow_p_win": 0.4946,
       "shadow_grade_score": 10,
@@ -7262,7 +7474,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "FILLED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "FINCABLES",
@@ -7305,6 +7523,9 @@
       "no_chase_above": 1348.27,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": null,
       "risk_at_entry_pct": null,
       "shares": null,
@@ -7355,12 +7576,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "NOT_FILLED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "A",
       "shadow_p_win": 0.5102,
       "shadow_grade_score": 11,
@@ -7410,7 +7625,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "NOT_FILLED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "IIFL",
@@ -7453,6 +7674,9 @@
       "no_chase_above": 648.64,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": null,
       "risk_at_entry_pct": null,
       "shares": null,
@@ -7503,12 +7727,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "NOT_FILLED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "C",
       "shadow_p_win": 0.4741,
       "shadow_grade_score": 8,
@@ -7558,7 +7776,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "NOT_FILLED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "KALYANKJIL",
@@ -7601,6 +7825,9 @@
       "no_chase_above": 609.76,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": null,
       "risk_at_entry_pct": null,
       "shares": null,
@@ -7651,12 +7878,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "NOT_FILLED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "C",
       "shadow_p_win": 0.4741,
       "shadow_grade_score": 8,
@@ -7706,7 +7927,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "NOT_FILLED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "RBLBANK",
@@ -7730,12 +7957,12 @@
       "exit_date": null,
       "exit_price": null,
       "exit_reason": null,
-      "last_price": 408.9,
-      "price_return_pct": 5.88,
+      "last_price": 416.0,
+      "price_return_pct": 7.72,
       "dividends_ps": 0,
-      "total_return_pct": 5.88,
+      "total_return_pct": 7.72,
       "r_multiple": null,
-      "sessions": 14,
+      "sessions": 19,
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
@@ -7749,18 +7976,21 @@
       "no_chase_above": 397.32,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 374.05,
       "risk_at_entry_pct": 3.15,
       "shares": 517.8664,
       "size_inr": 200000.0,
       "size_pct_book": 20.0,
-      "r_now": 1.87,
-      "r_partials_unrecorded": true,
-      "pnl_inr": 11755.57,
+      "r_now": 2.27,
+      "r_partials_unrecorded": false,
+      "pnl_inr": 15432.42,
       "pnl_basis": "marked at the latest close, before costs",
-      "bench_return_pct": 0.54,
-      "excess_return_pct": 5.34,
-      "bench_through": "2026-12-04",
+      "bench_return_pct": 0.83,
+      "excess_return_pct": 6.89,
+      "bench_through": "2026-12-11",
       "sector": "Banking",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -7768,17 +7998,17 @@
       "sh0": 517.8664,
       "risk0_inr": 6292.08,
       "blended_exit": 410.5001,
-      "gross_pnl_inr": 12087.02,
+      "gross_pnl_inr": 14293.13,
       "engine_cost_inr": 513.06,
-      "engine_net_inr": 11573.96,
+      "engine_net_inr": 13780.07,
       "statutory_inr": 71.73,
-      "net_inr": 11502.23,
+      "net_inr": 13708.34,
       "dividends_inr": 0,
-      "net_total_inr": 11502.23,
+      "net_total_inr": 13708.34,
       "realised_net_inr": 4736.62,
-      "unrealised_gross_inr": 7053.34,
-      "r_gross": 1.921,
-      "r_net": 1.828,
+      "unrealised_gross_inr": 9259.45,
+      "r_gross": 2.272,
+      "r_net": 2.179,
       "win": true,
       "excluded": null,
       "capital_inr": 200000.0,
@@ -7787,8 +8017,8 @@
       "rule10": null,
       "atr13_signal": 26.1192,
       "r_unit_hybrid": 26.1192,
-      "r_hybrid": 0.85,
-      "r_excess_hybrid": 0.77,
+      "r_hybrid": 1.014,
+      "r_excess_hybrid": 0.891,
       "designed_r_flag": "stop distance < 1 ATR",
       "standalone_size_shares": 382,
       "standalone_size_inr": 147528.4,
@@ -7799,12 +8029,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "FILLED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "A",
       "shadow_p_win": 0.5102,
       "shadow_grade_score": 12,
@@ -7854,7 +8078,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "FILLED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "UNIONBANK",
@@ -7878,12 +8108,12 @@
       "exit_date": null,
       "exit_price": null,
       "exit_reason": null,
-      "last_price": 208.97,
-      "price_return_pct": 2.84,
+      "last_price": 213.34,
+      "price_return_pct": 5.0,
       "dividends_ps": 0,
-      "total_return_pct": 2.84,
+      "total_return_pct": 5.0,
       "r_multiple": null,
-      "sessions": 14,
+      "sessions": 19,
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
@@ -7897,18 +8127,21 @@
       "no_chase_above": 209.09,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 186.8,
       "risk_at_entry_pct": 8.07,
       "shares": 984.3004,
       "size_inr": 200000.0,
       "size_pct_book": 20.0,
-      "r_now": 0.35,
+      "r_now": 0.62,
       "r_partials_unrecorded": true,
-      "pnl_inr": 5689.26,
+      "pnl_inr": 9990.65,
       "pnl_basis": "marked at the latest close, before costs",
-      "bench_return_pct": 0.54,
-      "excess_return_pct": 2.3,
-      "bench_through": "2026-12-04",
+      "bench_return_pct": 1.03,
+      "excess_return_pct": 3.97,
+      "bench_through": "2026-12-11",
       "sector": "Banking",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -7916,17 +8149,17 @@
       "sh0": 984.3004,
       "risk0_inr": 16132.68,
       "blended_exit": null,
-      "gross_pnl_inr": 5689.26,
+      "gross_pnl_inr": 9990.65,
       "engine_cost_inr": 360.0,
-      "engine_net_inr": 5329.26,
+      "engine_net_inr": 9630.65,
       "statutory_inr": 48.52,
-      "net_inr": 5280.74,
+      "net_inr": 9582.13,
       "dividends_inr": 0,
-      "net_total_inr": 5280.74,
+      "net_total_inr": 9582.13,
       "realised_net_inr": 0.0,
-      "unrealised_gross_inr": 5689.26,
-      "r_gross": 0.353,
-      "r_net": 0.327,
+      "unrealised_gross_inr": 9990.65,
+      "r_gross": 0.619,
+      "r_net": 0.594,
       "win": true,
       "excluded": null,
       "capital_inr": 200000.0,
@@ -7935,8 +8168,8 @@
       "rule10": null,
       "atr13_signal": 10.4192,
       "r_unit_hybrid": 16.39,
-      "r_hybrid": 0.327,
-      "r_excess_hybrid": 0.26,
+      "r_hybrid": 0.594,
+      "r_excess_hybrid": 0.466,
       "designed_r_flag": null,
       "standalone_size_shares": 610,
       "standalone_size_inr": 123945.9,
@@ -7947,12 +8180,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "FILLED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "B",
       "shadow_p_win": 0.4946,
       "shadow_grade_score": 10,
@@ -8002,7 +8229,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "FILLED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "ADANIENSOL",
@@ -8045,6 +8278,9 @@
       "no_chase_above": 1536.55,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 1417.0,
       "risk_at_entry_pct": 6.32,
       "shares": 132.2227,
@@ -8056,7 +8292,7 @@
       "pnl_basis": "net of costs (ledger)",
       "bench_return_pct": 2.2,
       "excess_return_pct": -12.33,
-      "bench_through": "2026-12-04",
+      "bench_through": "2026-12-11",
       "sector": "Energy",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -8099,16 +8335,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "FILLED",
-          "as_of": "2026-11-27"
-        },
-        {
-          "state": "EXITED",
-          "as_of": "2026-12-04"
-        }
-      ],
       "shadow_grade": "A",
       "shadow_p_win": 0.5102,
       "shadow_grade_score": 11,
@@ -8158,7 +8384,17 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "FILLED",
+          "as_of": "2026-11-27"
+        },
+        {
+          "state": "EXITED",
+          "as_of": "2026-12-04"
+        }
+      ]
     },
     {
       "ticker": "APOLLOHOSP",
@@ -8182,12 +8418,12 @@
       "exit_date": null,
       "exit_price": null,
       "exit_reason": null,
-      "last_price": 9281.0,
-      "price_return_pct": 0.01,
+      "last_price": 9360.0,
+      "price_return_pct": 0.86,
       "dividends_ps": 0,
-      "total_return_pct": 0.01,
+      "total_return_pct": 0.86,
       "r_multiple": null,
-      "sessions": 9,
+      "sessions": 14,
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": true,
@@ -8201,18 +8437,21 @@
       "no_chase_above": 9476.0,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 8534.5,
       "risk_at_entry_pct": 8.03,
       "shares": 21.5517,
       "size_inr": 200000.0,
       "size_pct_book": 20.0,
-      "r_now": 0.0,
+      "r_now": 0.11,
       "r_partials_unrecorded": true,
-      "pnl_inr": 21.55,
+      "pnl_inr": 1724.14,
       "pnl_basis": "marked at the latest close, before costs",
-      "bench_return_pct": 0.73,
-      "excess_return_pct": -0.72,
-      "bench_through": "2026-12-04",
+      "bench_return_pct": 1.22,
+      "excess_return_pct": -0.36,
+      "bench_through": "2026-12-11",
       "sector": "Pharma",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -8220,18 +8459,18 @@
       "sh0": 21.5517,
       "risk0_inr": 16066.79,
       "blended_exit": null,
-      "gross_pnl_inr": 21.55,
+      "gross_pnl_inr": 1724.14,
       "engine_cost_inr": 360.0,
-      "engine_net_inr": -338.45,
+      "engine_net_inr": 1364.14,
       "statutory_inr": 48.52,
-      "net_inr": -386.97,
+      "net_inr": 1315.62,
       "dividends_inr": 0,
-      "net_total_inr": -386.97,
+      "net_total_inr": 1315.62,
       "realised_net_inr": 0.0,
-      "unrealised_gross_inr": 21.55,
-      "r_gross": 0.001,
-      "r_net": -0.024,
-      "win": false,
+      "unrealised_gross_inr": 1724.14,
+      "r_gross": 0.107,
+      "r_net": 0.082,
+      "win": true,
       "excluded": null,
       "capital_inr": 199999.78,
       "tranches_n": 0,
@@ -8239,8 +8478,8 @@
       "rule10": null,
       "atr13_signal": 465.3077,
       "r_unit_hybrid": 745.4999,
-      "r_hybrid": -0.024,
-      "r_excess_hybrid": -0.115,
+      "r_hybrid": 0.082,
+      "r_excess_hybrid": -0.07,
       "designed_r_flag": null,
       "standalone_size_shares": 13,
       "standalone_size_inr": 120640.0,
@@ -8250,11 +8489,23 @@
       "standalone_size_circuit_x_budget": 5.887,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null,
-      "state_history": [
+      "book_size_fills": [
         {
-          "state": "FILLED",
-          "as_of": "2026-11-27"
+          "trade_id": "APOLLOHOSP:2026-11-23",
+          "date": "2026-11-23",
+          "shares": 7,
+          "inr": 64960.0,
+          "risk_inr": 5218.5,
+          "binding_cap": "heat",
+          "equity_inr": 920988.48,
+          "open_heat_pct": 5.431,
+          "n_open": 5,
+          "actual_shares": 20.8898,
+          "actual_risk_inr": 15573.35,
+          "gap3x_x_budget": 1.7,
+          "circuit_x_budget": 3.442,
+          "band_pct": 20.0,
+          "band_source": "fallback_20"
         }
       ],
       "shadow_grade": "B",
@@ -8306,7 +8557,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "FILLED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "GLAXO",
@@ -8330,12 +8587,12 @@
       "exit_date": null,
       "exit_price": null,
       "exit_reason": null,
-      "last_price": 2913.3,
-      "price_return_pct": 6.32,
+      "last_price": 2884.8,
+      "price_return_pct": 5.28,
       "dividends_ps": 0,
-      "total_return_pct": 6.32,
+      "total_return_pct": 5.28,
       "r_multiple": null,
-      "sessions": 9,
+      "sessions": 14,
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
@@ -8349,18 +8606,21 @@
       "no_chase_above": 2809.43,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 2595.9,
       "risk_at_entry_pct": 5.26,
       "shares": 72.9927,
       "size_inr": 200000.0,
       "size_pct_book": 20.0,
-      "r_now": 1.2,
+      "r_now": 1.0,
       "r_partials_unrecorded": true,
-      "pnl_inr": 12649.64,
+      "pnl_inr": 10569.34,
       "pnl_basis": "marked at the latest close, before costs",
-      "bench_return_pct": 0.73,
-      "excess_return_pct": 5.59,
-      "bench_through": "2026-12-04",
+      "bench_return_pct": 1.22,
+      "excess_return_pct": 4.06,
+      "bench_through": "2026-12-11",
       "sector": "Pharma",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -8368,17 +8628,17 @@
       "sh0": 72.9927,
       "risk0_inr": 10518.26,
       "blended_exit": null,
-      "gross_pnl_inr": 12649.64,
+      "gross_pnl_inr": 10569.34,
       "engine_cost_inr": 700.0,
-      "engine_net_inr": 11949.64,
+      "engine_net_inr": 9869.34,
       "statutory_inr": 48.52,
-      "net_inr": 11901.12,
+      "net_inr": 9820.82,
       "dividends_inr": 0,
-      "net_total_inr": 11901.12,
+      "net_total_inr": 9820.82,
       "realised_net_inr": 0.0,
-      "unrealised_gross_inr": 12649.64,
-      "r_gross": 1.203,
-      "r_net": 1.131,
+      "unrealised_gross_inr": 10569.34,
+      "r_gross": 1.005,
+      "r_net": 0.934,
       "win": true,
       "excluded": null,
       "capital_inr": 200000.0,
@@ -8387,8 +8647,8 @@
       "rule10": null,
       "atr13_signal": 196.0385,
       "r_unit_hybrid": 196.0385,
-      "r_hybrid": 0.831,
-      "r_excess_hybrid": 0.729,
+      "r_hybrid": 0.687,
+      "r_excess_hybrid": 0.516,
       "designed_r_flag": "stop distance < 1 ATR",
       "standalone_size_shares": 51,
       "standalone_size_inr": 139740.0,
@@ -8399,12 +8659,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "record",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "FILLED",
-          "as_of": "2026-11-27"
-        }
-      ],
       "shadow_grade": "A",
       "shadow_p_win": 0.5102,
       "shadow_grade_score": 11,
@@ -8454,7 +8708,13 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "FILLED",
+          "as_of": "2026-11-27"
+        }
+      ]
     },
     {
       "ticker": "J&KBANK",
@@ -8478,12 +8738,12 @@
       "exit_date": null,
       "exit_price": null,
       "exit_reason": null,
-      "last_price": 148.68,
-      "price_return_pct": -5.12,
+      "last_price": 143.89,
+      "price_return_pct": -8.17,
       "dividends_ps": 0,
-      "total_return_pct": -5.12,
+      "total_return_pct": -8.17,
       "r_multiple": null,
-      "sessions": 4,
+      "sessions": 9,
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
@@ -8497,18 +8757,21 @@
       "no_chase_above": 171.38,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 149.75,
       "risk_at_entry_pct": 4.44,
       "shares": 1276.3242,
       "size_inr": 200000.0,
       "size_pct_book": 20.0,
-      "r_now": -1.15,
+      "r_now": -1.84,
       "r_partials_unrecorded": true,
-      "pnl_inr": -10236.12,
+      "pnl_inr": -16349.71,
       "pnl_basis": "marked at the latest close, before costs",
-      "bench_return_pct": -1.04,
-      "excess_return_pct": -4.08,
-      "bench_through": "2026-12-04",
+      "bench_return_pct": -0.56,
+      "excess_return_pct": -7.61,
+      "bench_through": "2026-12-11",
       "sector": "Banking",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -8516,17 +8779,17 @@
       "sh0": 1276.3242,
       "risk0_inr": 14613.91,
       "blended_exit": null,
-      "gross_pnl_inr": -10236.12,
+      "gross_pnl_inr": -16349.71,
       "engine_cost_inr": 360.0,
-      "engine_net_inr": -10596.12,
+      "engine_net_inr": -16709.71,
       "statutory_inr": 48.52,
-      "net_inr": -10644.64,
+      "net_inr": -16758.23,
       "dividends_inr": 0,
-      "net_total_inr": -10644.64,
+      "net_total_inr": -16758.23,
       "realised_net_inr": 0.0,
-      "unrealised_gross_inr": -10236.12,
-      "r_gross": -0.7,
-      "r_net": -0.728,
+      "unrealised_gross_inr": -16349.71,
+      "r_gross": -1.119,
+      "r_net": -1.147,
       "win": false,
       "excluded": null,
       "capital_inr": 200000.0,
@@ -8535,8 +8798,8 @@
       "rule10": null,
       "atr13_signal": 12.1377,
       "r_unit_hybrid": 12.1377,
-      "r_hybrid": -0.687,
-      "r_excess_hybrid": -0.553,
+      "r_hybrid": -1.082,
+      "r_excess_hybrid": -1.01,
       "designed_r_flag": "stop distance < 1 ATR",
       "standalone_size_shares": 823,
       "standalone_size_inr": 128964.1,
@@ -8547,16 +8810,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "record",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "WINDOW_OPEN",
-          "as_of": "2026-11-27"
-        },
-        {
-          "state": "FILLED",
-          "as_of": "2026-12-04"
-        }
-      ],
       "shadow_grade": "B",
       "shadow_p_win": 0.4946,
       "shadow_grade_score": 10,
@@ -8606,7 +8859,17 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "WINDOW_OPEN",
+          "as_of": "2026-11-27"
+        },
+        {
+          "state": "FILLED",
+          "as_of": "2026-12-04"
+        }
+      ]
     },
     {
       "ticker": "SOLARINDS",
@@ -8630,12 +8893,12 @@
       "exit_date": null,
       "exit_price": null,
       "exit_reason": null,
-      "last_price": 20040.0,
-      "price_return_pct": 2.92,
+      "last_price": 20025.0,
+      "price_return_pct": 2.84,
       "dividends_ps": 0,
-      "total_return_pct": 2.92,
+      "total_return_pct": 2.84,
       "r_multiple": null,
-      "sessions": 5,
+      "sessions": 10,
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": true,
@@ -8649,18 +8912,21 @@
       "no_chase_above": 20033.5,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 18050.0,
       "risk_at_entry_pct": 7.3,
       "shares": 10.2712,
       "size_inr": 200000.0,
       "size_pct_book": 20.0,
-      "r_now": 0.4,
+      "r_now": 0.39,
       "r_partials_unrecorded": true,
-      "pnl_inr": 5834.02,
+      "pnl_inr": 5679.95,
       "pnl_basis": "marked at the latest close, before costs",
-      "bench_return_pct": -1.44,
-      "excess_return_pct": 4.36,
-      "bench_through": "2026-12-04",
+      "bench_return_pct": -0.96,
+      "excess_return_pct": 3.8,
+      "bench_through": "2026-12-11",
       "sector": "Chemicals",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -8668,17 +8934,17 @@
       "sh0": 10.2712,
       "risk0_inr": 14605.65,
       "blended_exit": null,
-      "gross_pnl_inr": 5834.02,
+      "gross_pnl_inr": 5679.95,
       "engine_cost_inr": 360.0,
-      "engine_net_inr": 5474.02,
+      "engine_net_inr": 5319.95,
       "statutory_inr": 48.52,
-      "net_inr": 5425.5,
+      "net_inr": 5271.43,
       "dividends_inr": 0,
-      "net_total_inr": 5425.5,
+      "net_total_inr": 5271.43,
       "realised_net_inr": 0.0,
-      "unrealised_gross_inr": 5834.02,
-      "r_gross": 0.399,
-      "r_net": 0.371,
+      "unrealised_gross_inr": 5679.95,
+      "r_gross": 0.389,
+      "r_net": 0.361,
       "win": true,
       "excluded": null,
       "capital_inr": 200000.81,
@@ -8687,8 +8953,8 @@
       "rule10": null,
       "atr13_signal": 1675.6923,
       "r_unit_hybrid": 1675.6923,
-      "r_hybrid": 0.315,
-      "r_excess_hybrid": 0.482,
+      "r_hybrid": 0.306,
+      "r_excess_hybrid": 0.418,
       "designed_r_flag": "stop distance < 1 ATR",
       "standalone_size_shares": 5,
       "standalone_size_inr": 97360.0,
@@ -8698,15 +8964,23 @@
       "standalone_size_circuit_x_budget": 4.751,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
-      "book_size_fills": null,
-      "state_history": [
+      "book_size_fills": [
         {
-          "state": "WINDOW_OPEN",
-          "as_of": "2026-11-27"
-        },
-        {
-          "state": "FILLED",
-          "as_of": "2026-12-04"
+          "trade_id": "SOLARINDS:2026-11-30",
+          "date": "2026-11-30",
+          "shares": 2,
+          "inr": 38944.0,
+          "risk_inr": 3351.38,
+          "binding_cap": "heat",
+          "equity_inr": 939013.43,
+          "open_heat_pct": 5.543,
+          "n_open": 5,
+          "actual_shares": 9.3362,
+          "actual_risk_inr": 15644.67,
+          "gap3x_x_budget": 1.071,
+          "circuit_x_budget": 2.024,
+          "band_pct": 20.0,
+          "band_source": "fallback_20"
         }
       ],
       "shadow_grade": "A",
@@ -8758,7 +9032,17 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "WINDOW_OPEN",
+          "as_of": "2026-11-27"
+        },
+        {
+          "state": "FILLED",
+          "as_of": "2026-12-04"
+        }
+      ]
     },
     {
       "ticker": "TORNTPHARM",
@@ -8782,12 +9066,12 @@
       "exit_date": null,
       "exit_price": null,
       "exit_reason": null,
-      "last_price": 5000.5,
-      "price_return_pct": -0.59,
+      "last_price": 4988.0,
+      "price_return_pct": -0.83,
       "dividends_ps": 0,
-      "total_return_pct": -0.59,
+      "total_return_pct": -0.83,
       "r_multiple": null,
-      "sessions": 5,
+      "sessions": 10,
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
@@ -8801,18 +9085,21 @@
       "no_chase_above": 5185.02,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 4698.8,
       "risk_at_entry_pct": 6.58,
       "shares": 39.7614,
       "size_inr": 200000.0,
       "size_pct_book": 20.0,
-      "r_now": -0.09,
+      "r_now": -0.13,
       "r_partials_unrecorded": true,
-      "pnl_inr": -1172.96,
+      "pnl_inr": -1669.98,
       "pnl_basis": "marked at the latest close, before costs",
-      "bench_return_pct": -1.44,
-      "excess_return_pct": 0.85,
-      "bench_through": "2026-12-04",
+      "bench_return_pct": -0.96,
+      "excess_return_pct": 0.13,
+      "bench_through": "2026-12-11",
       "sector": "Pharma",
       "grade": "A",
       "accounting_basis": "tranches",
@@ -8820,17 +9107,17 @@
       "sh0": 39.7614,
       "risk0_inr": 13168.98,
       "blended_exit": null,
-      "gross_pnl_inr": -1172.96,
+      "gross_pnl_inr": -1669.98,
       "engine_cost_inr": 360.0,
-      "engine_net_inr": -1532.96,
+      "engine_net_inr": -2029.98,
       "statutory_inr": 48.52,
-      "net_inr": -1581.48,
+      "net_inr": -2078.5,
       "dividends_inr": 0,
-      "net_total_inr": -1581.48,
+      "net_total_inr": -2078.5,
       "realised_net_inr": 0.0,
-      "unrealised_gross_inr": -1172.96,
-      "r_gross": -0.089,
-      "r_net": -0.12,
+      "unrealised_gross_inr": -1669.98,
+      "r_gross": -0.127,
+      "r_net": -0.158,
       "win": false,
       "excluded": null,
       "capital_inr": 199999.84,
@@ -8839,8 +9126,8 @@
       "rule10": null,
       "atr13_signal": 209.4539,
       "r_unit_hybrid": 331.2001,
-      "r_hybrid": -0.12,
-      "r_excess_hybrid": 0.099,
+      "r_hybrid": -0.158,
+      "r_excess_hybrid": -0.012,
       "designed_r_flag": null,
       "standalone_size_shares": 30,
       "standalone_size_inr": 150900.0,
@@ -8851,16 +9138,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "WINDOW_OPEN",
-          "as_of": "2026-11-27"
-        },
-        {
-          "state": "FILLED",
-          "as_of": "2026-12-04"
-        }
-      ],
       "shadow_grade": "A",
       "shadow_p_win": 0.5102,
       "shadow_grade_score": 11,
@@ -8910,7 +9187,17 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "WINDOW_OPEN",
+          "as_of": "2026-11-27"
+        },
+        {
+          "state": "FILLED",
+          "as_of": "2026-12-04"
+        }
+      ]
     },
     {
       "ticker": "ZENTEC",
@@ -8934,12 +9221,12 @@
       "exit_date": null,
       "exit_price": null,
       "exit_reason": null,
-      "last_price": 1934.4,
-      "price_return_pct": 7.2,
+      "last_price": 1993.9,
+      "price_return_pct": 10.5,
       "dividends_ps": 0,
-      "total_return_pct": 7.2,
+      "total_return_pct": 10.5,
       "r_multiple": null,
-      "sessions": 5,
+      "sessions": 10,
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
@@ -8953,46 +9240,49 @@
       "no_chase_above": 1847.0,
       "sessions_left": null,
       "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
       "stop0": 1670.0,
       "risk_at_entry_pct": 7.45,
       "shares": 110.8402,
       "size_inr": 200000.0,
       "size_pct_book": 20.0,
-      "r_now": 0.97,
+      "r_now": 1.41,
       "r_partials_unrecorded": true,
-      "pnl_inr": 14409.22,
+      "pnl_inr": 21004.21,
       "pnl_basis": "marked at the latest close, before costs",
-      "bench_return_pct": -1.44,
-      "excess_return_pct": 8.64,
-      "bench_through": "2026-12-04",
+      "bench_return_pct": -0.7,
+      "excess_return_pct": 11.2,
+      "bench_through": "2026-12-11",
       "sector": "IT",
       "grade": "A",
       "accounting_basis": "tranches",
       "stop0_source": "engine",
       "sh0": 110.8402,
       "risk0_inr": 14896.92,
-      "blended_exit": null,
-      "gross_pnl_inr": 14409.22,
-      "engine_cost_inr": 360.0,
-      "engine_net_inr": 14049.22,
-      "statutory_inr": 48.52,
-      "net_inr": 14000.7,
+      "blended_exit": 2073.2001,
+      "gross_pnl_inr": 24520.08,
+      "engine_cost_inr": 525.45,
+      "engine_net_inr": 23994.63,
+      "statutory_inr": 72.37,
+      "net_inr": 23922.26,
       "dividends_inr": 0,
-      "net_total_inr": 14000.7,
-      "realised_net_inr": 0.0,
-      "unrealised_gross_inr": 14409.22,
-      "r_gross": 0.967,
-      "r_net": 0.94,
+      "net_total_inr": 23922.26,
+      "realised_net_inr": 11608.1,
+      "unrealised_gross_inr": 12602.53,
+      "r_gross": 1.646,
+      "r_net": 1.606,
       "win": true,
       "excluded": null,
       "capital_inr": 200000.06,
-      "tranches_n": 0,
+      "tranches_n": 1,
       "ledger_net_pnl": null,
       "rule10": null,
       "atr13_signal": 147.7462,
       "r_unit_hybrid": 147.7462,
-      "r_hybrid": 0.855,
-      "r_excess_hybrid": 1.031,
+      "r_hybrid": 1.461,
+      "r_excess_hybrid": 1.546,
       "designed_r_flag": "stop distance < 1 ATR",
       "standalone_size_shares": 67,
       "standalone_size_inr": 120894.8,
@@ -9003,16 +9293,6 @@
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "record",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "WINDOW_OPEN",
-          "as_of": "2026-11-27"
-        },
-        {
-          "state": "FILLED",
-          "as_of": "2026-12-04"
-        }
-      ],
       "shadow_grade": "B",
       "shadow_p_win": 0.4946,
       "shadow_grade_score": 9,
@@ -9062,10 +9342,19 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "WINDOW_OPEN",
+          "as_of": "2026-11-27"
+        },
+        {
+          "state": "FILLED",
+          "as_of": "2026-12-04"
+        }
+      ]
     },
     {
-      "id": "ABB:2026-12-04",
       "ticker": "ABB",
       "issued_date": "2026-12-04",
       "buy_window_start": "2026-12-07",
@@ -9078,20 +9367,21 @@
       "crs_rank": 0.0012,
       "ext_pct_over_sma44": 9.27,
       "first_seen_in": "current",
-      "state": "WINDOW_OPEN",
+      "id": "ABB:2026-12-04",
+      "state": "FILLED",
       "not_filled_reason": null,
       "not_filled_detail": null,
-      "entry_date": null,
-      "fill_price": null,
+      "entry_date": "2026-12-07",
+      "fill_price": 7417.0,
       "exit_date": null,
       "exit_price": null,
       "exit_reason": null,
-      "last_price": null,
-      "price_return_pct": null,
-      "dividends_ps": null,
-      "total_return_pct": null,
+      "last_price": 7343.0,
+      "price_return_pct": -1.0,
+      "dividends_ps": 0,
+      "total_return_pct": -1.0,
       "r_multiple": null,
-      "sessions": null,
+      "sessions": 5,
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
@@ -9099,74 +9389,65 @@
       "book_10l_exit_unrecorded": null,
       "no_chase_price": 8173.88,
       "vendor_data_quarantined": false,
-      "window_sessions": [
-        "2026-12-07",
-        "2026-12-08",
-        "2026-12-09",
-        "2026-12-10",
-        "2026-12-11"
-      ],
+      "window_sessions": null,
       "buy_zone_low": 7443.0,
       "buy_zone_high": 7530.0,
       "no_chase_above": 7666.29,
-      "sessions_left": 5,
+      "sessions_left": null,
       "ca_hold_reviewed": null,
-      "stop0": null,
-      "risk_at_entry_pct": null,
-      "shares": null,
-      "size_inr": null,
-      "size_pct_book": null,
-      "r_now": null,
-      "r_partials_unrecorded": null,
-      "pnl_inr": null,
-      "pnl_basis": null,
-      "bench_return_pct": null,
-      "excess_return_pct": null,
-      "bench_through": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
+      "stop0": 7052.0,
+      "risk_at_entry_pct": 4.92,
+      "shares": 26.9651,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": -0.2,
+      "r_partials_unrecorded": true,
+      "pnl_inr": -1995.42,
+      "pnl_basis": "marked at the latest close, before costs",
+      "bench_return_pct": 0.03,
+      "excess_return_pct": -1.03,
+      "bench_through": "2026-12-11",
       "sector": "Industrials",
       "grade": "A",
-      "accounting_basis": null,
-      "stop0_source": null,
-      "sh0": null,
-      "risk0_inr": null,
+      "accounting_basis": "tranches",
+      "stop0_source": "engine",
+      "sh0": 26.9651,
+      "risk0_inr": 9842.26,
       "blended_exit": null,
-      "gross_pnl_inr": null,
-      "engine_cost_inr": null,
-      "engine_net_inr": null,
-      "statutory_inr": null,
-      "net_inr": null,
-      "dividends_inr": null,
-      "net_total_inr": null,
-      "realised_net_inr": null,
-      "unrealised_gross_inr": null,
-      "r_gross": null,
-      "r_net": null,
-      "win": null,
+      "gross_pnl_inr": -1995.42,
+      "engine_cost_inr": 360.0,
+      "engine_net_inr": -2355.42,
+      "statutory_inr": 48.52,
+      "net_inr": -2403.94,
+      "dividends_inr": 0,
+      "net_total_inr": -2403.94,
+      "realised_net_inr": 0.0,
+      "unrealised_gross_inr": -1995.42,
+      "r_gross": -0.203,
+      "r_net": -0.244,
+      "win": false,
       "excluded": null,
-      "capital_inr": null,
-      "tranches_n": null,
+      "capital_inr": 200000.15,
+      "tranches_n": 0,
       "ledger_net_pnl": null,
       "rule10": null,
-      "atr13_signal": null,
-      "r_unit_hybrid": null,
-      "r_hybrid": null,
-      "r_excess_hybrid": null,
-      "designed_r_flag": null,
+      "atr13_signal": 457.6154,
+      "r_unit_hybrid": 457.6154,
+      "r_hybrid": -0.195,
+      "r_excess_hybrid": -0.2,
+      "designed_r_flag": "stop distance < 1 ATR",
       "standalone_size_shares": 21,
-      "standalone_size_inr": 156303.0,
+      "standalone_size_inr": 155757.0,
       "standalone_size_risk_inr": 9609.92,
       "standalone_size_binding_cap": "risk_budget",
       "standalone_size_gap3x_x_budget": 2.883,
-      "standalone_size_circuit_x_budget": 7.628,
+      "standalone_size_circuit_x_budget": 7.601,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "WINDOW_OPEN",
-          "as_of": "2026-12-04"
-        }
-      ],
       "shadow_grade": "A",
       "shadow_p_win": 0.5102,
       "shadow_grade_score": 13,
@@ -9216,10 +9497,19 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "WINDOW_OPEN",
+          "as_of": "2026-12-04"
+        },
+        {
+          "state": "FILLED",
+          "as_of": "2026-12-11"
+        }
+      ]
     },
     {
-      "id": "APARINDS:2026-12-04",
       "ticker": "APARINDS",
       "issued_date": "2026-12-04",
       "buy_window_start": "2026-12-07",
@@ -9232,20 +9522,21 @@
       "crs_rank": 0.0109,
       "ext_pct_over_sma44": 11.8,
       "first_seen_in": "current",
-      "state": "WINDOW_OPEN",
+      "id": "APARINDS:2026-12-04",
+      "state": "FILLED",
       "not_filled_reason": null,
       "not_filled_detail": null,
-      "entry_date": null,
-      "fill_price": null,
+      "entry_date": "2026-12-07",
+      "fill_price": 15556.0,
       "exit_date": null,
       "exit_price": null,
       "exit_reason": null,
-      "last_price": null,
-      "price_return_pct": null,
-      "dividends_ps": null,
-      "total_return_pct": null,
+      "last_price": 14730.0,
+      "price_return_pct": -5.31,
+      "dividends_ps": 0,
+      "total_return_pct": -5.31,
       "r_multiple": null,
-      "sessions": null,
+      "sessions": 5,
       "corporate_action_pending": false,
       "ca_hold": null,
       "book_10l_held": false,
@@ -9253,74 +9544,65 @@
       "book_10l_exit_unrecorded": null,
       "no_chase_price": 16708.77,
       "vendor_data_quarantined": false,
-      "window_sessions": [
-        "2026-12-07",
-        "2026-12-08",
-        "2026-12-09",
-        "2026-12-10",
-        "2026-12-11"
-      ],
+      "window_sessions": null,
       "buy_zone_low": 15567.0,
       "buy_zone_high": 15874.0,
       "no_chase_above": 16034.01,
-      "sessions_left": 5,
+      "sessions_left": null,
       "ca_hold_reviewed": null,
-      "stop0": null,
-      "risk_at_entry_pct": null,
-      "shares": null,
-      "size_inr": null,
-      "size_pct_book": null,
-      "r_now": null,
-      "r_partials_unrecorded": null,
-      "pnl_inr": null,
-      "pnl_basis": null,
-      "bench_return_pct": null,
-      "excess_return_pct": null,
-      "bench_through": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
+      "stop0": 14010.3,
+      "risk_at_entry_pct": 9.94,
+      "shares": 12.8568,
+      "size_inr": 200000.0,
+      "size_pct_book": 20.0,
+      "r_now": -0.53,
+      "r_partials_unrecorded": true,
+      "pnl_inr": -10619.7,
+      "pnl_basis": "marked at the latest close, before costs",
+      "bench_return_pct": 0.03,
+      "excess_return_pct": -5.34,
+      "bench_through": "2026-12-11",
       "sector": "Industrials",
       "grade": "A",
-      "accounting_basis": null,
-      "stop0_source": null,
-      "sh0": null,
-      "risk0_inr": null,
+      "accounting_basis": "tranches",
+      "stop0_source": "engine",
+      "sh0": 12.8568,
+      "risk0_inr": 20000.04,
       "blended_exit": null,
-      "gross_pnl_inr": null,
-      "engine_cost_inr": null,
-      "engine_net_inr": null,
-      "statutory_inr": null,
-      "net_inr": null,
-      "dividends_inr": null,
-      "net_total_inr": null,
-      "realised_net_inr": null,
-      "unrealised_gross_inr": null,
-      "r_gross": null,
-      "r_net": null,
-      "win": null,
+      "gross_pnl_inr": -10619.7,
+      "engine_cost_inr": 360.0,
+      "engine_net_inr": -10979.7,
+      "statutory_inr": 48.52,
+      "net_inr": -11028.22,
+      "dividends_inr": 0,
+      "net_total_inr": -11028.22,
+      "realised_net_inr": 0.0,
+      "unrealised_gross_inr": -10619.7,
+      "r_gross": -0.531,
+      "r_net": -0.551,
+      "win": false,
       "excluded": null,
-      "capital_inr": null,
-      "tranches_n": null,
+      "capital_inr": 200000.38,
+      "tranches_n": 0,
       "ledger_net_pnl": null,
       "rule10": null,
-      "atr13_signal": null,
-      "r_unit_hybrid": null,
-      "r_hybrid": null,
-      "r_excess_hybrid": null,
-      "designed_r_flag": null,
+      "atr13_signal": 1674.9436,
+      "r_unit_hybrid": 1674.9436,
+      "r_hybrid": -0.512,
+      "r_excess_hybrid": -0.515,
+      "designed_r_flag": "stop distance < 1 ATR",
       "standalone_size_shares": 5,
-      "standalone_size_inr": 77835.0,
+      "standalone_size_inr": 77780.0,
       "standalone_size_risk_inr": 8374.72,
       "standalone_size_binding_cap": "risk_budget",
       "standalone_size_gap3x_x_budget": 2.512,
-      "standalone_size_circuit_x_budget": 3.798,
+      "standalone_size_circuit_x_budget": 3.796,
       "standalone_size_band_pct": 20.0,
       "standalone_size_band_source": "fallback_20",
       "book_size_fills": null,
-      "state_history": [
-        {
-          "state": "WINDOW_OPEN",
-          "as_of": "2026-12-04"
-        }
-      ],
       "shadow_grade": "A",
       "shadow_p_win": 0.5102,
       "shadow_grade_score": 11,
@@ -9370,7 +9652,331 @@
         }
       },
       "shadow_grade_missing": [],
-      "shadow_grade_source": "backfilled"
+      "shadow_grade_source": "backfilled",
+      "state_history": [
+        {
+          "state": "WINDOW_OPEN",
+          "as_of": "2026-12-04"
+        },
+        {
+          "state": "FILLED",
+          "as_of": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "id": "CGCL:2026-12-11",
+      "ticker": "CGCL",
+      "issued_date": "2026-12-11",
+      "buy_window_start": "2026-12-14",
+      "buy_window_end": "2026-12-18",
+      "band_low": 212.05,
+      "band_high": 248.8,
+      "card_entry": 247.25,
+      "stop": 222.53,
+      "target": 296.69,
+      "crs_rank": 0.0298,
+      "ext_pct_over_sma44": 14.12,
+      "first_seen_in": "current",
+      "state": "WINDOW_OPEN",
+      "not_filled_reason": null,
+      "not_filled_detail": null,
+      "entry_date": null,
+      "fill_price": null,
+      "exit_date": null,
+      "exit_price": null,
+      "exit_reason": null,
+      "last_price": null,
+      "price_return_pct": null,
+      "dividends_ps": null,
+      "total_return_pct": null,
+      "r_multiple": null,
+      "sessions": null,
+      "corporate_action_pending": false,
+      "ca_hold": null,
+      "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
+      "no_chase_price": 259.99,
+      "vendor_data_quarantined": false,
+      "window_sessions": [
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-18"
+      ],
+      "buy_zone_low": 247.25,
+      "buy_zone_high": 248.8,
+      "no_chase_above": 254.67,
+      "sessions_left": 5,
+      "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
+      "stop0": null,
+      "risk_at_entry_pct": null,
+      "shares": null,
+      "size_inr": null,
+      "size_pct_book": null,
+      "r_now": null,
+      "r_partials_unrecorded": null,
+      "pnl_inr": null,
+      "pnl_basis": null,
+      "bench_return_pct": null,
+      "excess_return_pct": null,
+      "bench_through": null,
+      "sector": "Finance_NBFC",
+      "grade": "A",
+      "accounting_basis": null,
+      "stop0_source": null,
+      "sh0": null,
+      "risk0_inr": null,
+      "blended_exit": null,
+      "gross_pnl_inr": null,
+      "engine_cost_inr": null,
+      "engine_net_inr": null,
+      "statutory_inr": null,
+      "net_inr": null,
+      "dividends_inr": null,
+      "net_total_inr": null,
+      "realised_net_inr": null,
+      "unrealised_gross_inr": null,
+      "r_gross": null,
+      "r_net": null,
+      "win": null,
+      "excluded": null,
+      "capital_inr": null,
+      "tranches_n": null,
+      "ledger_net_pnl": null,
+      "rule10": null,
+      "atr13_signal": null,
+      "r_unit_hybrid": null,
+      "r_hybrid": null,
+      "r_excess_hybrid": null,
+      "designed_r_flag": null,
+      "standalone_size_shares": 404,
+      "standalone_size_inr": 99889.0,
+      "standalone_size_risk_inr": 9986.88,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.996,
+      "standalone_size_circuit_x_budget": 4.875,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "record",
+      "book_size_fills": null,
+      "shadow_grade": "B",
+      "shadow_p_win": 0.4946,
+      "shadow_grade_score": 10,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 1,
+          "known": true,
+          "ext": 0.141152,
+          "pct": 0.615385,
+          "n_ref": 52
+        },
+        "gap_through": {
+          "score": 0,
+          "known": true,
+          "count": 7,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 6.8e-05,
+          "position_inr": 99889.0,
+          "mtv20": 1459938782.69519
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 1,
+          "known": true,
+          "cluster": 2,
+          "n_open_same": 1
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "live",
+      "state_history": [
+        {
+          "state": "WINDOW_OPEN",
+          "as_of": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "id": "DATAPATTNS:2026-12-11",
+      "ticker": "DATAPATTNS",
+      "issued_date": "2026-12-11",
+      "buy_window_start": "2026-12-14",
+      "buy_window_end": "2026-12-18",
+      "band_low": 4284.0,
+      "band_high": 4992.0,
+      "card_entry": 4693.0,
+      "stop": 4284.0,
+      "target": 5511.0,
+      "crs_rank": 0.0466,
+      "ext_pct_over_sma44": 15.97,
+      "first_seen_in": "current",
+      "state": "WINDOW_OPEN",
+      "not_filled_reason": null,
+      "not_filled_detail": null,
+      "entry_date": null,
+      "fill_price": null,
+      "exit_date": null,
+      "exit_price": null,
+      "exit_reason": null,
+      "last_price": null,
+      "price_return_pct": null,
+      "dividends_ps": null,
+      "total_return_pct": null,
+      "r_multiple": null,
+      "sessions": null,
+      "corporate_action_pending": false,
+      "ca_hold": null,
+      "book_10l_held": false,
+      "book_10l": null,
+      "book_10l_exit_unrecorded": null,
+      "no_chase_price": 4856.08,
+      "vendor_data_quarantined": false,
+      "window_sessions": [
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-18"
+      ],
+      "buy_zone_low": 4693.0,
+      "buy_zone_high": 4833.79,
+      "no_chase_above": 4833.79,
+      "sessions_left": 5,
+      "ca_hold_reviewed": null,
+      "ca_restated": null,
+      "ca_issued_prices": null,
+      "card_exit": null,
+      "stop0": null,
+      "risk_at_entry_pct": null,
+      "shares": null,
+      "size_inr": null,
+      "size_pct_book": null,
+      "r_now": null,
+      "r_partials_unrecorded": null,
+      "pnl_inr": null,
+      "pnl_basis": null,
+      "bench_return_pct": null,
+      "excess_return_pct": null,
+      "bench_through": null,
+      "sector": "Industrials",
+      "grade": "A",
+      "accounting_basis": null,
+      "stop0_source": null,
+      "sh0": null,
+      "risk0_inr": null,
+      "blended_exit": null,
+      "gross_pnl_inr": null,
+      "engine_cost_inr": null,
+      "engine_net_inr": null,
+      "statutory_inr": null,
+      "net_inr": null,
+      "dividends_inr": null,
+      "net_total_inr": null,
+      "realised_net_inr": null,
+      "unrealised_gross_inr": null,
+      "r_gross": null,
+      "r_net": null,
+      "win": null,
+      "excluded": null,
+      "capital_inr": null,
+      "tranches_n": null,
+      "ledger_net_pnl": null,
+      "rule10": null,
+      "atr13_signal": null,
+      "r_unit_hybrid": null,
+      "r_hybrid": null,
+      "r_excess_hybrid": null,
+      "designed_r_flag": null,
+      "standalone_size_shares": 24,
+      "standalone_size_inr": 112632.0,
+      "standalone_size_risk_inr": 9816.0,
+      "standalone_size_binding_cap": "risk_budget",
+      "standalone_size_gap3x_x_budget": 2.945,
+      "standalone_size_circuit_x_budget": 5.496,
+      "standalone_size_band_pct": 20.0,
+      "standalone_size_band_source": "fallback_20",
+      "book_size_fills": null,
+      "shadow_grade": "A",
+      "shadow_p_win": 0.5102,
+      "shadow_grade_score": 11,
+      "shadow_grade_factors": {
+        "ext": {
+          "score": 1,
+          "known": true,
+          "ext": 0.159728,
+          "pct": 0.461538,
+          "n_ref": 52
+        },
+        "gap_through": {
+          "score": 2,
+          "known": true,
+          "count": 0,
+          "sessions": 252
+        },
+        "liquidity": {
+          "score": 2,
+          "known": true,
+          "ratio": 5.3e-05,
+          "position_inr": 112632.0,
+          "mtv20": 2121287315.0
+        },
+        "event": {
+          "score": 2,
+          "known": true,
+          "results_in_window": false,
+          "other_in_window": false
+        },
+        "crash": {
+          "score": 2,
+          "known": true,
+          "locks": 0,
+          "surv_flag": false
+        },
+        "cluster": {
+          "score": 0,
+          "known": true,
+          "cluster": 1,
+          "n_open_same": 4
+        },
+        "index_overlap": {
+          "score": 2,
+          "known": true,
+          "in_index": false
+        }
+      },
+      "shadow_grade_missing": [],
+      "shadow_grade_source": "live",
+      "state_history": [
+        {
+          "state": "WINDOW_OPEN",
+          "as_of": "2026-12-11"
+        }
+      ]
     }
   ]
 }

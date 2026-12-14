@@ -349,6 +349,28 @@ def check_benchmark_tri(path: Path | None = None, today: str | None = None) -> C
     return CheckResult(name, desc, _worst(fs), True, 1 if fs else 0, fs, note=note)
 
 
+def check_dividends_feed(path: Path | None = None) -> CheckResult:
+    """BUILD 8 (owner 2026-12-08): the weekly dividend top-up reads www.nseindia.com, which a GitHub Actions runner
+    may be refused. A failed or missing refresh is AMBER (display input only: total return per issued call), never
+    silent and never RED."""
+    name = "dividends-feed"
+    desc = "weekly dividend top-up (www.nseindia.com) reached its source"
+    p = path or ROOT / "results" / "dividends_feed_status.json"
+    try:
+        doc = json.loads(Path(p).read_text(encoding="utf-8"))
+    except Exception as exc:                          # noqa: BLE001 - a missing status is a finding, not a crash
+        f = Finding(f"{name}:no-status", AMBER, f"no dividend refresh status ({type(exc).__name__}); the top-up "
+                    "may not have run")
+        return CheckResult(name, desc, AMBER, True, None, [f], note="dividends: status missing")
+    if doc.get("ok"):
+        note = f"dividends: refreshed {doc.get('generated_at')}, {doc.get('appended', 0)} appended"
+        print(note)
+        return CheckResult(name, desc, GREEN, True, 0, [], note=note)
+    f = Finding(f"{name}:unavailable", AMBER, f"dividend top-up failed ({doc.get('reason')}); issued-call total "
+                "returns miss any dividend since the last good refresh")
+    return CheckResult(name, desc, AMBER, True, 1, [f], note="dividends: source unavailable")
+
+
 def check_ca_engine(path: Path | None = None) -> CheckResult:
     """The corporate-action engine's line (nq/data/ca_engine.py, results/ca_shadow.json).
 
@@ -387,6 +409,34 @@ def check_ca_engine(path: Path | None = None) -> CheckResult:
                               f"{d.get('symbol')} {d.get('date')}: {rule} ({mode}) - {d.get('note')}"))
     reach = rec.get("reachability") or {}
     note = f"{rec.get('summary')} | sources: " + ", ".join(f"{k} {v}" for k, v in reach.items())
+    print(note)
+    return CheckResult(name, desc, _worst(fs), True, 1 if fs else 0, fs, note=note)
+
+
+def check_ca_confirm_shadow(path: Path | None = None) -> CheckResult:
+    """The confirm-or-exit corporate-action rule in SHADOW (owner 2026-12-04; nq/data/ca_confirm.py,
+    results/ca_confirm_shadow.json): what it WOULD do beside each live hold. Owner page only. It never changes the
+    book, so its findings are AMBER; the live hold keeps its own RED line (ca-engine)."""
+    name = "ca-confirm-shadow"
+    desc = "confirm-or-exit CA rule (shadow): what it would do on each held gap"
+    p = path or ROOT / "results" / "ca_confirm_shadow.json"
+    if not p.exists():
+        f = Finding(f"{name}:not-run", AMBER, "no results/ca_confirm_shadow.json: the shadow pass did not run")
+        return CheckResult(name, desc, AMBER, True, 1, [f], note="ca confirm-or-exit (shadow): NOT RUN")
+    try:
+        rec = json.loads(p.read_text(encoding="utf-8"))
+    except Exception as exc:                          # noqa: BLE001
+        f = Finding(f"check-crashed:{name}", AMBER, f"could not read {p.name}: {exc}")
+        return CheckResult(name, desc, AMBER, False, None, [f], note="ca confirm-or-exit (shadow): unreadable")
+    fs: list[Finding] = []
+    if rec.get("error"):
+        fs.append(Finding(f"{name}:error", AMBER, f"confirm-or-exit shadow: {rec['error']}"))
+    for d in rec.get("decisions") or []:
+        if d.get("triggered") or d.get("amber_ca_expected"):
+            fs.append(Finding(f"{name}:{d.get('action')}:{d.get('symbol')}|{d.get('date')}", AMBER,
+                              f"{d.get('symbol')} {d.get('date')}: shadow would {d.get('action')} - {d.get('reason')}"))
+    note = (f"ca confirm-or-exit (shadow): {rec.get('held', 0)} held, {rec.get('gaps', 0)} gap(s)"
+            + (f", exchange days missing {len(rec['exchange_days_missing'])}" if rec.get("exchange_days_missing") else ""))
     print(note)
     return CheckResult(name, desc, _worst(fs), True, 1 if fs else 0, fs, note=note)
 
@@ -435,6 +485,34 @@ def check_surveillance(path: Path | None = None, refusals: Path | None = None, t
     return CheckResult(name, desc, _worst(fs), True, 1 if fs else 0, fs, note=note)
 
 
+def check_calendar_failsafe(path: Path | None = None, today: str | None = None) -> CheckResult:
+    """Holiday-calendar fail-safe past the published NSE list (owner decision 6, 2026-12-06;
+    scripts/calendar_failsafe.py, results/calendar_failsafe.json). A weekday with no bhavcopy by 19:00 IST is a
+    non-trading day: AMBER, never RED (it can only remove actions). Before the calendar runs out a missing record is
+    fine; after it, a missing record is AMBER."""
+    from config import NSE_HOLIDAYS_COVERED_THROUGH
+    name = "calendar-failsafe"
+    desc = "holiday fail-safe: weekdays with no bhavcopy by 19:00 IST past the published list"
+    p = path or ROOT / "results" / "calendar_failsafe.json"
+    today = today or str(__import__("datetime").date.today())
+    if not p.exists():
+        if today <= NSE_HOLIDAYS_COVERED_THROUGH:
+            note = "calendar fail-safe: not run yet (inside the published calendar)"
+            print(note)
+            return CheckResult(name, desc, GREEN, True, 0, [], note=note)
+        f = Finding(f"{name}:not-run", AMBER, "no results/calendar_failsafe.json past the published calendar")
+        return CheckResult(name, desc, AMBER, True, 1, [f], note="calendar fail-safe: NOT RUN")
+    try:
+        rec = json.loads(p.read_text(encoding="utf-8"))
+    except Exception as exc:                          # noqa: BLE001
+        f = Finding(f"check-crashed:{name}", AMBER, f"could not read {p.name}: {exc}")
+        return CheckResult(name, desc, AMBER, False, None, [f], note="calendar fail-safe: unreadable")
+    fs = [Finding(f"{name}:{x.get('date')}", AMBER, f"{x.get('date')}: {x.get('what')}") for x in rec.get("flags") or []]
+    note = f"calendar fail-safe {rec.get('as_of')}: {rec.get('decided')}"
+    print(note)
+    return CheckResult(name, desc, _worst(fs), True, 1 if fs else 0, fs, note=note)
+
+
 CHECKS: list[tuple[str, Callable[[], CheckResult]]] = [
     ("signal-quality-axes", check_signal_quality),
     ("watched-book-loggers", check_loggers),
@@ -442,11 +520,14 @@ CHECKS: list[tuple[str, Callable[[], CheckResult]]] = [
     ("data-quarantine", check_data_quarantine),
     ("degenerate-stop", check_degenerate_stops),
     ("ca-engine", check_ca_engine),
+    ("ca-confirm-shadow", check_ca_confirm_shadow),
     ("stop-record", check_stop_record),
     ("calendar-coverage", check_calendar),
+    ("calendar-failsafe", check_calendar_failsafe),
     ("benchmark-tri", check_benchmark_tri),
     ("call-tranches", check_call_tranches),
     ("surveillance-feed", check_surveillance),
+    ("dividends-feed", check_dividends_feed),
 ]
 
 
