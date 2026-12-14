@@ -1,0 +1,288 @@
+{
+  "anchor_member_quarters_incl_financials": {
+    "2017": 1885,
+    "2018": 1964,
+    "2019": 1993,
+    "2020": 2004,
+    "2021": 1992,
+    "2022": 1990,
+    "2023": 1998,
+    "2024": 1000
+  },
+  "by_year": {
+    "2017": {
+      "companies": 284,
+      "companies_incl_financials": 284,
+      "company_quarters": 300,
+      "filing_rows": 301,
+      "known_by_cutoff_share": 1.0,
+      "member_interior_missing_rate": 0.02912621359223301,
+      "member_missing_rate": 0.9908623643632211,
+      "member_quarters": 1751,
+      "member_quarters_status": {
+        "before_first_filing": 1662,
+        "filed_known_by_cutoff": 16,
+        "interior_missing": 51,
+        "never_files": 22
+      },
+      "pit_known_at_share": 1.0,
+      "revision_rows": 1,
+      "span_missing_quarters": 817,
+      "span_missing_rate": 0.7314234556848702,
+      "span_quarters": 1117,
+      "target_presence_share": {
+        "adj_core_eps": 0.9333333333333333,
+        "core_pat": 0.9433333333333334,
+        "pat": 0.9433333333333334
+      }
+    },
+    "2018": {
+      "companies": 1497,
+      "companies_incl_financials": 1522,
+      "company_quarters": 4126,
+      "filing_rows": 4148,
+      "known_by_cutoff_share": 0.9997589199614272,
+      "member_interior_missing_rate": 0.25315068493150683,
+      "member_missing_rate": 0.4273972602739726,
+      "member_quarters": 1825,
+      "member_quarters_status": {
+        "before_first_filing": 283,
+        "filed_known_by_cutoff": 1045,
+        "interior_missing": 462,
+        "never_files": 35
+      },
+      "pit_known_at_share": 1.0,
+      "revision_rows": 22,
+      "span_missing_quarters": 1510,
+      "span_missing_rate": 0.26792051100070974,
+      "span_quarters": 5636,
+      "target_presence_share": {
+        "adj_core_eps": 0.9624333494910324,
+        "core_pat": 0.9927290353853612,
+        "pat": 0.9951526902569074
+      }
+    },
+    "2019": {
+      "companies": 1619,
+      "companies_incl_financials": 1659,
+      "company_quarters": 5366,
+      "filing_rows": 5404,
+      "known_by_cutoff_share": 0.9994448556624722,
+      "member_interior_missing_rate": 0.12021563342318059,
+      "member_missing_rate": 0.17358490566037735,
+      "member_quarters": 1855,
+      "member_quarters_status": {
+        "before_first_filing": 63,
+        "filed_after_cutoff": 1,
+        "filed_known_by_cutoff": 1532,
+        "interior_missing": 223,
+        "never_files": 36
+      },
+      "pit_known_at_share": 1.0,
+      "revision_rows": 38,
+      "span_missing_quarters": 871,
+      "span_missing_rate": 0.1396504729838063,
+      "span_quarters": 6237,
+      "target_presence_share": {
+        "adj_core_eps": 0.9552739470741707,
+        "core_pat": 0.997018263138278,
+        "pat": 0.9972046216921356
+      }
+    },
+    "2020": {
+      "companies": 1662,
+      "companies_incl_financials": 1697,
+      "company_quarters": 6396,
+      "filing_rows": 6441,
+      "known_by_cutoff_share": 0.9996894892097501,
+      "member_interior_missing_rate": 0.008528784648187633,
+      "member_missing_rate": 0.04051172707889126,
+      "member_quarters": 1876,
+      "member_quarters_status": {
+        "before_first_filing": 12,
+        "filed_known_by_cutoff": 1800,
+        "interior_missing": 16,
+        "never_files": 48
+      },
+      "pit_known_at_share": 1.0,
+      "revision_rows": 45,
+      "span_missing_quarters": 119,
+      "span_missing_rate": 0.0182655410590944,
+      "span_quarters": 6515,
+      "target_presence_share": {
+        "adj_core_eps": 0.9926516572858036,
+        "core_pat": 0.9942151344590369,
+        "pat": 0.9943714821763602
+      }
+    },
+    "2021": {
+      "companies": 1771,
+      "companies_incl_financials": 1805,
+      "company_quarters": 6565,
+      "filing_rows": 6589,
+      "known_by_cutoff_share": 0.9980270147215056,
+      "member_interior_missing_rate": 0.02711323763955343,
+      "member_missing_rate": 0.07017543859649122,
+      "member_quarters": 1881,
+      "member_quarters_status": {
+        "before_first_filing": 33,
+        "filed_known_by_cutoff": 1749,
+        "interior_missing": 51,
+        "never_files": 48
+      },
+      "pit_known_at_share": 1.0,
+      "revision_rows": 24,
+      "span_missing_quarters": 291,
+      "span_missing_rate": 0.04244457409568261,
+      "span_quarters": 6856,
+      "target_presence_share": {
+        "adj_core_eps": 0.994973343488195,
+        "core_pat": 0.9974105102817974,
+        "pat": 0.9975628332063976
+      }
+    },
+    "2022": {
+      "companies": 1868,
+      "companies_incl_financials": 1904,
+      "company_quarters": 6740,
+      "filing_rows": 6763,
+      "known_by_cutoff_share": 0.9967470057666716,
+      "member_interior_missing_rate": 0.08174097664543524,
+      "member_missing_rate": 0.11411889596602973,
+      "member_quarters": 1884,
+      "member_quarters_status": {
+        "before_first_filing": 11,
+        "filed_known_by_cutoff": 1669,
+        "interior_missing": 154,
+        "never_files": 50
+      },
+      "pit_known_at_share": 1.0,
+      "revision_rows": 23,
+      "span_missing_quarters": 524,
+      "span_missing_rate": 0.07213656387665199,
+      "span_quarters": 7264,
+      "target_presence_share": {
+        "adj_core_eps": 0.9977744807121661,
+        "core_pat": 0.9995548961424332,
+        "pat": 0.9995548961424332
+      }
+    },
+    "2023": {
+      "companies": 1973,
+      "companies_incl_financials": 2014,
+      "company_quarters": 7551,
+      "filing_rows": 7596,
+      "known_by_cutoff_share": 0.9932859399684044,
+      "member_interior_missing_rate": 0.004772004241781549,
+      "member_missing_rate": 0.03499469777306469,
+      "member_quarters": 1886,
+      "member_quarters_status": {
+        "before_first_filing": 3,
+        "filed_after_cutoff": 2,
+        "filed_known_by_cutoff": 1818,
+        "interior_missing": 9,
+        "never_files": 54
+      },
+      "pit_known_at_share": 1.0,
+      "revision_rows": 45,
+      "span_missing_quarters": 88,
+      "span_missing_rate": 0.01151983243880089,
+      "span_quarters": 7639,
+      "target_presence_share": {
+        "adj_core_eps": 0.9982783737253343,
+        "core_pat": 0.9998675672096411,
+        "pat": 1.0
+      }
+    },
+    "2024": {
+      "companies": 2000,
+      "companies_incl_financials": 2041,
+      "company_quarters": 3949,
+      "filing_rows": 4005,
+      "known_by_cutoff_share": 0.4811485642946317,
+      "member_interior_missing_rate": 0.00211864406779661,
+      "member_missing_rate": 0.029661016949152543,
+      "member_quarters": 944,
+      "member_quarters_status": {
+        "filed_after_cutoff": 459,
+        "filed_known_by_cutoff": 457,
+        "interior_missing": 2,
+        "never_files": 26
+      },
+      "pit_known_at_share": 1.0,
+      "revision_rows": 56,
+      "span_missing_quarters": 12,
+      "span_missing_rate": 0.003029537995455693,
+      "span_quarters": 3961,
+      "target_presence_share": {
+        "adj_core_eps": 0.9994935426690301,
+        "core_pat": 1.0,
+        "pat": 1.0
+      }
+    }
+  },
+  "inputs": {
+    "membership": "nifty500_membership.csv",
+    "panel": "fundamentals_q.parquet"
+  },
+  "scope": {
+    "basis": "primary",
+    "financials": "excluded (L1 universe)",
+    "quarter_end_from": "2017-01-01",
+    "quarter_end_to": "2024-06-30"
+  },
+  "total_primary_from_2018": {
+    "companies": 2215,
+    "companies_incl_financials": 2265,
+    "company_quarters": 40693,
+    "filing_rows": 40946,
+    "known_by_cutoff_share": 0.9470033702925805,
+    "member_interior_missing_rate": 0.07546703974981483,
+    "member_missing_rate": 0.13324006254629248,
+    "member_quarters": 12151,
+    "member_quarters_status": {
+      "before_first_filing": 405,
+      "filed_after_cutoff": 462,
+      "filed_known_by_cutoff": 10070,
+      "interior_missing": 917,
+      "never_files": 297
+    },
+    "pit_known_at_share": 1.0,
+    "revision_rows": 253,
+    "span_missing_quarters": 3415,
+    "span_missing_rate": 0.07742359662646232,
+    "span_quarters": 44108,
+    "target_presence_share": {
+      "adj_core_eps": 0.9875900031946526,
+      "core_pat": 0.9974442778856314,
+      "pat": 0.9977883174010272
+    }
+  },
+  "total_with_2017": {
+    "companies": 2216,
+    "companies_incl_financials": 2266,
+    "company_quarters": 40993,
+    "filing_rows": 41247,
+    "known_by_cutoff_share": 0.9473901132203554,
+    "member_interior_missing_rate": 0.06963026902603942,
+    "member_missing_rate": 0.24126025032369444,
+    "member_quarters": 13902,
+    "member_quarters_status": {
+      "before_first_filing": 2067,
+      "filed_after_cutoff": 462,
+      "filed_known_by_cutoff": 10086,
+      "interior_missing": 968,
+      "never_files": 319
+    },
+    "pit_known_at_share": 1.0,
+    "revision_rows": 254,
+    "span_missing_quarters": 4232,
+    "span_missing_rate": 0.09357656163626313,
+    "span_quarters": 45225,
+    "target_presence_share": {
+      "adj_core_eps": 0.987192935379211,
+      "core_pat": 0.9970482765350182,
+      "pat": 0.9973897982582393
+    }
+  }
+}
