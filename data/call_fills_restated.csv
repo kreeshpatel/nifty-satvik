@@ -1,0 +1,7 @@
+# Calls that filled as published but that the ledger, rebuilt from inception each week, later lost or re-dated (owner
+# 2026-12-14: restate both; fault row 41). Record only: the engine, the signal ledger and the Rs 10L book never read this.
+# mode replay       the published fill is replayed through the live engine each scan (same exits, stop from that fill)
+# mode outcome_lost the call counts as filled; it has no exit or mark and stays out of every average
+id,mode,entry_date,fill_price,evidence
+GRAPHITE:2026-08-07,replay,2026-08-10,710.00,"results/archive/2026-08-14 to 2026-09-25: ACTIVE, bought 2026-08-10 at 710.00, stop 654.35. The ledger has shown 2026-07-27 at 675.80 since 2026-10-01."
+HEG:2026-07-24,outcome_lost,2026-07-27,650.00,"results/archive/2026-07-31 to 2026-09-25: ACTIVE, bought 2026-07-27 at 650.00, stop 585.00. Demerged 2026-09-07. Last seen 2026-09-25 at 244.35 plus 456.05 a share of demerger value. The vendor then cut its price history, so no exit can be rebuilt (owner 2026-10-13, option c)."

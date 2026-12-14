@@ -329,6 +329,9 @@ def apply_accounting(rows: list[dict], tranches: dict[str, dict] | None, rates: 
                 r[k] = None
         if r.get("state") not in ("FILLED", "EXITED") or r.get("fill_price") is None:
             continue
+        if (r.get("fill_restated") or {}).get("mode") == "outcome_lost":
+            r["excluded"] = "outcome not recorded"             # filled, but no exit or mark exists (owner 2026-12-14)
+            continue
         tid = f"{r['ticker']}:{r['entry_date']}"
         t = tranches.get(tid)
         divs = [(d, a) for d, a in dividends.get(r["ticker"], []) if r["entry_date"] < d <= (r.get("exit_date") or as_of)]
