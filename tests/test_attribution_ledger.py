@@ -454,3 +454,12 @@ def test_a_stop_recorded_under_the_entry_date_is_found_for_a_row_keyed_by_the_ca
     old = {("X", "2026-11-02"): {"engine_stop": 80.0, "engine_stop_source": "recorded"}}
     assert C._engine_stop_fields(old, {}, "X", "2026-12-04", entry=100.0, width_engine=None, bought="2026-12-07")["engine_stop"] is None
     assert C._engine_stop_fields(rec, {}, "X", "2026-12-04", entry=100.0, width_engine=None)["engine_stop"] is None
+
+
+def test_the_built_ledger_carries_the_recorded_stop_of_a_card_filled_the_next_monday(built):
+    """End to end on the committed record: the old card-date lookup left both of these without a stop."""
+    df = built.set_index("trade_id")
+    for tid, stop in (("ABB:2026-12-04", 7052.0), ("APARINDS:2026-12-04", 14000.4)):
+        assert df.loc[tid, "bought_date"] == "2026-12-07"
+        assert (df.loc[tid, "engine_stop"], df.loc[tid, "engine_stop_source"]) == (stop, "recorded")
+    assert C.missing_engine_stops(built) == []
