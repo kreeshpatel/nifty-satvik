@@ -795,6 +795,45 @@ def _ext_flags(entry: float, sma44: float) -> dict:
             "record_would_skip_as_extended": bool(entry > sma44 * (1.0 + float(cap)))}
 
 
+MIN_ZONE_ATR = 0.5               # C2 (owner 2026-12-08): the printed buy zone is at least this many weekly ATR13 wide
+
+
+def _signal_atr13(s, fri_idx):
+    """Weekly ATR13 at the signal week (the one hybrid R uses), or None: a missing ATR leaves the zone as it was."""
+    try:
+        import call_metrics as CM
+        j = int(fri_idx) + 1
+        a = CM.weekly_atr13_at(s["dates"][:j], s["h"][:j], s["l"][:j], s["c"][:j],
+                               str((pd.Timestamp(s["dates"][j - 1]) + pd.Timedelta(days=7)).date()))
+        return float(a) if a is not None and a == a and a > 0 else None
+    except Exception:  # noqa: BLE001 - display-only
+        return None
+
+
+def _min_zone_guidance(guide: dict, entry: float, stop: float, sma44: float, atr13) -> dict:
+    """C2 (owner 2026-12-08): widen a thin buy zone DOWNWARD to MIN_ZONE_ATR weekly ATR13, never to or below the stop,
+    and never print a zone above the no-chase price (SMA44 x (1 + ext_cap)). Display only: the engine's fill range is
+    the signal-week candle and is unchanged. {} for a card C1 handles (entry above the no-chase price)."""
+    lo, hi = guide.get("buy_zone_low"), guide.get("buy_zone_high")
+    if lo is None or hi is None:
+        return {}
+    out, cap = {}, LIVE_DISCIPLINE.get("ext_cap")
+    if cap is not None and sma44 == sma44 and sma44 > 0:
+        ceiling = sma44 * (1.0 + float(cap))
+        if entry > ceiling:
+            return {}
+        c = math.floor(ceiling * 100 + 1e-6) / 100.0
+        if hi > c:
+            hi = out["buy_zone_high"] = round(max(c, lo), 2)
+        if guide.get("no_chase_above") is not None and guide["no_chase_above"] > c:
+            out["no_chase_above"] = round(c, 2)
+    if atr13 and hi - lo < MIN_ZONE_ATR * atr13:
+        new_lo = round(max(hi - MIN_ZONE_ATR * atr13, stop + 0.01), 2)
+        if new_lo < lo:
+            out["buy_zone_low"] = new_lo
+    return out
+
+
 def _dip_only_guidance(entry: float, stop: float, week_low: float, week_high: float, sma44: float) -> dict:
     """C1 (owner 2026-12-13): a card whose entry is ABOVE the no-chase price cannot be bought where it stands, so it
     prints no normal buy zone. It prints the exact opens the RECORD would fill: strictly above the card's stop and the
@@ -946,6 +985,8 @@ def build_envelopes(P, out, ledger, out_paper, generated_at, mem=None, pretrade_
                                "stop_distance_pct": round((entry - stop) / entry * 100, 4),
                                "signal_week_low": round(float(lo), 2)})
             continue
+        guide = _buy_guidance(entry, lo, hi, *_sig_week_oc(s, ls["fri_idx"]))
+        guide.update(_min_zone_guidance(guide, entry, stop, sma_sig, _signal_atr13(s, ls["fri_idx"])))        # C2
         signals.append({
             "ticker": t, "entry": entry, "stop": stop,
             "stop_week_low": round(lo, 2),        # the taught rule's raw reference (informational)
@@ -958,7 +999,7 @@ def build_envelopes(P, out, ledger, out_paper, generated_at, mem=None, pretrade_
             # early-dip finding: trades that dip after entry are the losers). So surface a TIGHT buy
             # zone centred on the modelled entry and a ceiling not to chase past. Nothing traded
             # changes: `entry`/`stop`/`target`/bands stay byte-identical; these are display fields.
-            **_buy_guidance(entry, lo, hi, *_sig_week_oc(s, ls["fri_idx"])),
+            **guide,
             **_dip_only_guidance(entry, stop, lo, hi, sma_sig),   # C1: {} unless the entry is above the no-chase price
             # Modelled fill for the P&L tracker: the Monday open of the entry week (the week the buy
             # was indicated). The card's live P&L is (current − this) when the user has not recorded
