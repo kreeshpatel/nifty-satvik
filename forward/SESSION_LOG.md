@@ -378,3 +378,21 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
 - 2026-12-13 · MERGE · #292 held-name event flags (report-only) · owner go-ahead, CI green · ff6a1b1. Fault row 36 updated.
 - 2026-12-13 · FINDING · GFLLIMITED factor NOT changed (fault row 37): 25.6% is a tax book-value share, not a price factor.
   The register's 8.7213 is the exchange's own prices (880.85 / 101.00). Committed trades affected either way: none.
+- 2026-12-13 · CORRECTION · main CI went red on the merge of #292. Not #292: the 12-12 scan's data commit exposed the
+  recorded-stop lookup bug (fault row 38). Fixed by #297.
+- 2026-12-13 · MERGE · #297 recorded-stop join (owner conditions met: own CI green; record tooling only; regression test
+  fails on the old code and passes on the new; fault row 38) · 726df47 · main CI green.
+- 2026-12-13 · MERGE · #284 and #282 (0153-A1 draft and locked harness) · f70a137 · main CI green. 0153 stays UNSIGNED.
+- 2026-12-13 · DECISION (owner) / MERGE · #298 C1 as WARN ONLY (option C), not the original reject rule (fault row 39) ·
+  f9e4f7c · main CI green. The reject rule is DRAFT entry SL-16 for January.
+- 2026-12-13 · MERGE · #299 C2 minimum buy-zone width · d2bd8e1 · main CI green.
+- 2026-12-13 · PR · #300 C3-C6 record fixes · merge after its CI is green (owner go-ahead 2026-12-08).
+- 2026-12-13 · OPEN · C7 not built: the NSE per-stock API that carries the 4-level industry returned 403; the archive
+  list has one level only. Needs another source.
+- 2026-12-13 · DONE · scout triage (57 ideas: 2 DRAFT, 20 PARK, 35 DROP) and registry drafts SL-01..SL-18. Not evaluated.
+- 2026-12-13 · OPEN · 0153 power check restarted 2026-12-13 about 20:00 ET in C:/ns-a1, not finished at the pause. It
+  writes power_check.json only at the end; if that file is absent, rerun pipelines/diagnostics/l1_power_check.py.
+- 2026-12-13 · NEXT BATCH · power-check value; C7; D1 (method note first); E4 readiness (#240 and the rebuilt membership);
+  E1 chart viewer; D2-D6; E3 engine; E2 harness; B2 blind v2-final replica; `prod-fix` for the live split parser (row 36)
+  if the owner agrees; TECHM 2026-11-27 vendor error still RED in scan health.
+- 2026-12-13 · OPEN (owner) · restate HEG and GRAPHITE as filled in the record (row 41); other C-items need nothing.
