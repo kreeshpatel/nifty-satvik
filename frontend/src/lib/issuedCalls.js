@@ -165,6 +165,7 @@ export function statusChips(r) {
   if (r.corporate_action_pending) out.push({ key: 'ca', label: 'Corporate action pending', tip: CHIP_TIP.ca, tone: 'warn' });
   if (r.vendor_data_quarantined) out.push({ key: 'q', label: 'Vendor data quarantined', tip: CHIP_TIP.quarantine, tone: 'warn' });
   if (r.excluded === 'partial exits unrecorded (open)') out.push({ key: 'pu', label: 'Partials unrecorded', tip: 'This open call may have booked partial exits that the ledger does not record. It is left out of the averages until the scan records every tranche.', tone: 'warn' });
+  if (r.excluded === 'outcome not recorded') out.push({ key: 'ol', label: 'Outcome not recorded', tip: 'This call filled. Its price history was later cut by the data vendor, so no exit or current value can be rebuilt. It counts as filled and is left out of every average.', tone: 'warn' });
   if (r.book_10l_exit_unrecorded || unrecordedExits(r).length) out.push({ key: 'x', label: 'Exit not recorded', tip: CHIP_TIP.exit, tone: 'warn' });
   return out;
 }

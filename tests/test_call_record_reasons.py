@@ -27,6 +27,9 @@ def _row(**k):
 def _nulls(rows, declared):
     out = []
     for r in rows:
+        if r.get("excluded") == "outcome not recorded":        # declared in data/call_fills_restated.csv
+            assert r["state"] == "FILLED" and r["fill_restated"]["mode"] == "outcome_lost" and r["net_inr"] is None
+            continue
         need = ALWAYS + (FILLED if r["state"] in ("FILLED", "EXITED") else NOT_FILLED if r["state"] == "NOT_FILLED" else ())
         out += [(r["id"], f) for f in need if r.get(f) is None and (r["id"], f) not in declared]
     return out
@@ -95,3 +98,26 @@ def test_no_archived_scan_ever_published_a_name_held_from_an_earlier_week():
             if s.get("status") == "FRESH" and held.get(s["ticker"], "9999") <= s["signal_date"]:
                 dup.append((d.name, s["ticker"], held[s["ticker"]]))
     assert dup == []
+
+
+def test_restated_fills_follow_the_published_card_and_a_lost_outcome_stays_out_of_every_average():
+    """HEG and GRAPHITE (owner 2026-12-14, fault row 41)."""
+    rec = json.loads((ROOT / "results" / IC.OUT_FILE).read_text(encoding="utf-8"))
+    rows = {r["id"]: r for r in rec["rows"]}
+    g, h = rows["GRAPHITE:2026-08-07"], rows["HEG:2026-07-24"]
+    assert (g["entry_date"], g["fill_price"], g["stop0"], g["accounting_basis"]) == ("2026-08-10", 710.0, 654.35, "tranches")
+    assert (h["state"], h["entry_date"], h["fill_price"], h["excluded"]) == ("FILLED", "2026-07-27", 650.0, "outcome not recorded")
+    assert h["r_hybrid"] is None and h["price_return_pct"] is None
+    assert rec["summary"]["n_in_averages"] == rec["summary"]["filled"] - rec["summary"]["outcome_lost"]
+
+
+def test_a_lost_outcome_survives_a_rebuild_and_a_found_fill_wins():
+    card = {"ticker": "X", "signal_date": "2026-12-04", "buy_window_until": "2026-12-11", "status": "FRESH", "tier": "signal",
+            "entry": 100.0, "entry_low": 90.0, "entry_high": 110.0, "stop": 90.0, "target": 120.0, "ext_pct_over_sma44": 5.0}
+    snaps = [("2026-12-04", {"signals": [card]})]
+    note = [{"id": "X:2026-12-04", "mode": "outcome_lost", "entry_date": "2026-12-07", "fill_price": "101.0", "evidence": "e"}]
+    r = IC.build_rows(snaps, [], "2026-12-11", restated=note)[0]
+    assert (r["state"], r["fill_price"], r["fill_restated"]["mode"]) == ("FILLED", 101.0, "outcome_lost")
+    led = [{"ticker": "X", "signal_date": "2026-12-08", "status": "ACTIVE", "entry": 99.0, "current_price": 100.0}]
+    r = IC.build_rows(snaps, led, "2026-12-11", restated=note)[0]
+    assert r["fill_price"] == 99.0 and r["fill_restated"] is None, "the ledger's own fill is never replaced"

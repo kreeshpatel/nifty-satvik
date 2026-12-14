@@ -179,10 +179,63 @@ def build(led_all: list[dict], event_log: list[dict], open_positions: dict, P: d
             "trades": sorted(trades, key=lambda t: (t["entry_date"], t["ticker"]))}
 
 
+RESTATED_FILE = Path(__file__).resolve().parents[1] / "data" / "call_fills_restated.csv"
+
+
+def load_restated(path: Path = RESTATED_FILE) -> list[dict]:
+    import csv
+    if not Path(path).exists():
+        return []
+    with open(path, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(ln for ln in f if not ln.startswith("#")))
+
+
+def replay_restated(P: dict, as_of: str, cost_leg, rows: list[dict] | None = None, **kw) -> list[dict]:
+    """Owner 2026-12-14: each `replay` row of data/call_fills_restated.csv, run ALONE through the live engine from the
+    entry week the card was filled in. Returns call-tranche trades marked `restated_fill` with the ledger-shaped row the
+    call record joins to. Nothing here reaches the signal ledger or a book."""
+    import copy
+    import run_bhanushali_cron as C
+    import run_bhanushali_weekly_rank as R94
+    out = []
+    for x in (load_restated() if rows is None else rows):
+        if x["mode"] != "replay":
+            continue
+        t, ed = x["id"].split(":")[0], x["entry_date"]
+        s = copy.deepcopy(P[t])
+        # the entry window that contains the published fill date
+        keys = [k for k, v in s["entry_win"].items() if ed in {_d(s["dates"][j]) for j in v[0]}]
+        if len(keys) != 1:
+            raise ValueError(f"{x['id']}: no single signal week holds {ed}")
+        s["entry_win"] = {keys[0]: s["entry_win"][keys[0]]}
+        led, elog = [], []
+        st = R94.backtest({t: s}, None, ledger=led, start=ed, return_state=True, uncapped=True, a_grade={(t, keys[0])},
+                          event_log=elog, log_fills=True, **C.LIVE_DISCIPLINE, **C.LIVE_EXIT, **C.LIVE_STALENESS, **C.LIVE_FILL_GUARD)
+        tr = build(led, elog, st["open_positions"], {t: s}, as_of, cost_leg, **kw)["trades"]
+        if len(tr) != 1 or tr[0]["entry_date"] != ed or abs(float(tr[0]["entry"]) / float(x["fill_price"]) - 1) > 0.02:
+            raise ValueError(f"{x['id']}: the replay does not reproduce the published fill {ed} at {x['fill_price']}")
+        if led:
+            r = led[0]
+            row = {"ticker": t, "signal_date": ed, "status": "EXITED", "entry": round(float(r["entry"]), 2),
+                   "close_price": round(float(r["exit_px"]), 2), "close_date": _d(r["exit_date"]),
+                   "r_multiple": round(float(r["R"]), 2), "net_pnl": round(float(r["net_pnl"]), 2), "exit_reason": str(r["reason"])}
+        else:
+            row = {"ticker": t, "signal_date": ed, "status": "ACTIVE", "entry": round(float(tr[0]["entry"]), 2),
+                   "current_price": round(float(s["c"][-1]), 2)}
+        out.append({**tr[0], "restated_fill": x["id"], "ledger_row": row})
+    return out
+
+
 def write_from_scan(sd: Path, led_all, event_log, open_positions, P, as_of: str) -> dict:
     from run_bhanushali_sixstep import _cost_leg
     rec = build(led_all, event_log, open_positions, P, as_of, lambda adv, n: _cost_leg(adv, n),
                 ca_events=CR.load_events(as_of))
+    try:
+        extra = replay_restated(P, as_of, lambda adv, n: _cost_leg(adv, n), ca_events=CR.load_events(as_of))
+    except Exception as exc:  # noqa: BLE001 - keep last week's restated trade rather than lose it or the record
+        print(f"::warning::restated-fill replay FAILED ({type(exc).__name__}: {exc}); last scan's values carried", flush=True)
+        extra = [t for t in (load(Path(sd) / OUT_FILE) or {}).get("trades") or [] if t.get("restated_fill")]
+    rec["trades"] = sorted(rec["trades"] + extra, key=lambda t: (t["entry_date"], t["ticker"]))
     (Path(sd) / OUT_FILE).write_text(json.dumps(rec, indent=1, default=str) + "\n", encoding="utf-8")
     return rec
 

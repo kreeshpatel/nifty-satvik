@@ -87,7 +87,9 @@ OUTCOME_FIELDS = ("state", "not_filled_reason", "not_filled_detail", "entry_date
                   "card_exit",
                   # how the not-filled reason is known: at_decision | reconstructed | classified (C4); and which null
                   # fields were filled from data/call_record_fills.csv (C6)
-                  "not_filled_basis", "filled_fields") + CM.FIELDS + CM.HYBRID_FIELDS + SS.SHADOW_FIELDS + PGL.FIELDS
+                  "not_filled_basis", "filled_fields",
+                  # owner 2026-12-14 (fault row 41): {mode, evidence} when the fill follows the published card, not the ledger
+                  "fill_restated") + CM.FIELDS + CM.HYBRID_FIELDS + SS.SHADOW_FIELDS + PGL.FIELDS
 
 
 # ── inputs ────────────────────────────────────────────────────────────────────────────────────────────
@@ -275,7 +277,8 @@ def build_rows(snapshots: list[tuple[str, dict]], ledger: list[dict], as_of: str
                reviewed: set[tuple[str, str]] | None = None,
                refusals: list[dict] | None = None,
                ca_events: dict[str, list[dict]] | None = None,
-               exit_overrides: dict[str, dict] | None = None) -> list[dict]:
+               exit_overrides: dict[str, dict] | None = None,
+               restated: list[dict] | None = None) -> list[dict]:
     """One row per issued card. Pure: every input is passed in.
 
     snapshots  [(label, envelope)] in chronological order (archives, then the scan's own envelope)
@@ -334,7 +337,14 @@ def build_rows(snapshots: list[tuple[str, dict]], ledger: list[dict], as_of: str
                                        "no_chase_above": z0.get("no_chase_above"),
                                        "no_chase_price": no_chase_price(card0)}
         fill = _match_fill(card, ledger, w0, w1)
-        if fill is None:
+        rs = next((x for x in restated or [] if x["id"] == key), None)
+        if rs is not None and (fill is None) == (rs["mode"] == "outcome_lost"):
+            # the published fill, which the rebuilt ledger lost (no fill) or re-dated (the replayed fill is in `ledger`)
+            row["fill_restated"] = {"mode": rs["mode"], "evidence": rs["evidence"]}
+        if rs is not None and fill is None and rs["mode"] == "outcome_lost":
+            row["state"], row["entry_date"], row["fill_price"] = "FILLED", rs["entry_date"], float(rs["fill_price"])
+            row["corporate_action_pending"] = False
+        elif fill is None:
             if as_of < w1:
                 row["state"] = "WINDOW_OPEN"
                 # the window's NSE sessions, so the page can count those still ahead without its own calendar
@@ -530,7 +540,8 @@ def summarize(rows: list[dict]) -> dict:
     """Headline counts. Averages are over FILLED + EXITED rows only, excluding corporate-action-pending ones."""
     filled = [r for r in rows if r["state"] in ("FILLED", "EXITED")]
     notf = [r for r in rows if r["state"] == "NOT_FILLED"]
-    scored = [r for r in filled if not r.get("corporate_action_pending")]
+    lost = [r for r in filled if (r.get("fill_restated") or {}).get("mode") == "outcome_lost"]
+    scored = [r for r in filled if not r.get("corporate_action_pending") and r not in lost]
 
     def _avg(key):
         v = [float(r[key]) for r in scored if r.get(key) is not None]
@@ -539,7 +550,8 @@ def summarize(rows: list[dict]) -> dict:
     decided = len(filled) + len(notf)
     return {
         "issued": len(rows), "filled": len(filled), "exited": sum(r["state"] == "EXITED" for r in rows),
-        "open": sum(r["state"] == "FILLED" for r in rows), "not_filled": len(notf),
+        "open": sum(r["state"] == "FILLED" for r in rows) - len(lost), "not_filled": len(notf),
+        **({"outcome_lost": len(lost)} if lost else {}),
         "window_open": sum(r["state"] == "WINDOW_OPEN" for r in rows),
         "corporate_action_pending": sum(bool(r.get("corporate_action_pending")) for r in rows),
         "fill_rate_pct": round(len(filled) / decided * 100.0, 1) if decided else None,
@@ -564,6 +576,11 @@ def _cards_from_rows(rows: list[dict]) -> dict:
                          "ext_pct_over_sma44": r.get("ext_pct_over_sma44"), "grade": r.get("grade"),
                          "status": "FRESH", "tier": "signal"}
                         for r in rows or [] if r.get("issued_date")]}
+
+
+def _restated_notes() -> list[dict]:
+    import call_tranches as CT
+    return CT.load_restated()
 
 
 def _read_notes(path: Path) -> list[dict]:
@@ -681,6 +698,10 @@ def held_signals(P: dict, sig_hist: list, envelope: dict) -> list[dict]:
 
 
 def build_record(snapshots, ledger, as_of, prior_rows=None, bench_6040=None, tranches=None, **kw) -> dict:
+    # owner 2026-12-14: fills restated to the published card; a replayed one rides in the tranche record
+    kw["restated"] = restated = _restated_notes() if kw.get("restated") is None else kw["restated"]
+    ids = {x["id"] for x in restated}
+    ledger = list(ledger) + [t["ledger_row"] for t in (tranches or {}).get("trades") or [] if t.get("restated_fill") in ids]
     panel = kw.pop("panel", None)          # the scan's price panel, read only for the hybrid-R ATR
     fills, reasons, decisions = kw.pop("fills", None), kw.pop("reasons", None), kw.pop("decisions", None)
     ohlcv = kw.pop("ohlcv", None)          # daily OHLCV (with Volume), read only for the SHADOW sizing
