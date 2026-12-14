@@ -113,6 +113,7 @@ def test_no_call_is_removed_and_the_record_is_byte_identical(panel, monkeypatch)
 
     rec_on, on = scan()
     monkeypatch.setattr(C, "_dip_only_guidance", lambda *a: {})
+    monkeypatch.setattr(C, "_min_zone_guidance", lambda *a: {})                     # C2, same guarantee
     rec_off, off = scan()
     assert rec_on == rec_off
     assert on and [s["ticker"] for s in on] == [s["ticker"] for s in off]
