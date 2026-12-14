@@ -441,3 +441,16 @@ def test_a_failing_stop_record_never_aborts_the_scan(tmp_path):
     assert "write_stop_record(sd / STOP_RECORD_FILE" in main_src
     assert main_src.index("signals_history_weekly.json\").write_text") < main_src.index("write_stop_record(")
     assert main_src.index("write_stop_record(") < main_src.index("paper_portfolio_weekly.json\").write_text")
+
+
+def test_a_stop_recorded_under_the_entry_date_is_found_for_a_row_keyed_by_the_card_date():
+    """ABB / APARINDS 2026-12-04: cards of Friday 12-04 filled Monday 12-07. The scan recorded both stops under the
+    entry date; the exact card-date lookup missed them and turned the scan and CI red."""
+    rec = {("X", "2026-12-07"): {"engine_stop": 95.0, "engine_stop_source": "recorded"}}
+    for arch, now in ((rec, {}), ({}, rec)):
+        got = C._engine_stop_fields(arch, now, "X", "2026-12-04", entry=100.0, width_engine=5.0, bought="2026-12-07")
+        assert (got["engine_stop"], got["engine_stop_source"]) == (95.0, "recorded")
+    # an older trade in the same name is never borrowed, and an unfilled card gets nothing
+    old = {("X", "2026-11-02"): {"engine_stop": 80.0, "engine_stop_source": "recorded"}}
+    assert C._engine_stop_fields(old, {}, "X", "2026-12-04", entry=100.0, width_engine=None, bought="2026-12-07")["engine_stop"] is None
+    assert C._engine_stop_fields(rec, {}, "X", "2026-12-04", entry=100.0, width_engine=None)["engine_stop"] is None
