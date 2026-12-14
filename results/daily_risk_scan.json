@@ -7223,6 +7223,1398 @@
     "surveillance_last": "2026-12-11",
     "book_log_as_of": "2026-12-04"
    }
+  },
+  "2026-12-14": {
+   "date": "2026-12-14",
+   "level": "RED",
+   "counts": {
+    "RED": 1,
+    "AMBER": 7,
+    "GREEN": 21
+   },
+   "red_names": [
+    "HEG"
+   ],
+   "book": {
+    "equity_inr": 923390.74,
+    "as_of": "2026-12-11",
+    "n_positions": 6,
+    "heat_pct": 7.332,
+    "largest_name": {
+     "ticker": "TECHM",
+     "risk_pct": 2.07
+    },
+    "largest_cluster": {
+     "cluster": "IT",
+     "risk_pct": 2.07,
+     "basis": "sector"
+    },
+    "data_missing": {
+     "bhavcopy row for the name": 1,
+     "marks stale": 1
+    },
+    "flags": {
+     "red": [],
+     "amber": [
+      "data missing: bhavcopy row for the name (1 of 29 rows)",
+      "data missing: marks stale (1 of 29 rows)"
+     ]
+    },
+    "level": "AMBER"
+   },
+   "positions": [
+    {
+     "book": "10L",
+     "id": "CUB:2026-07-06",
+     "ticker": "CUB",
+     "entry_date": "2026-07-06",
+     "entry": 210.03230362144456,
+     "stop": 197.3511053628887,
+     "shares": 190.44689464576223,
+     "sector": "Banking",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-14",
+     "last_close": 206.7,
+     "unit": 15.0441,
+     "pnl_inr": -634.63,
+     "pnl_pct": -1.587,
+     "open_r": -0.222,
+     "excess_pct": -1.266,
+     "stop_dist_pct": 4.523,
+     "stop_dist_atr": 0.466,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-14"
+     },
+     "band_pct": null,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "events": [],
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "10L",
+     "id": "MCX:2026-08-17",
+     "ticker": "MCX",
+     "entry_date": "2026-08-17",
+     "entry": 2905.9797929272354,
+     "stop": 2615.381813634512,
+     "shares": 13.798230379147302,
+     "sector": "Finance_NBFC",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-14",
+     "last_close": 4127.0,
+     "unit": 290.598,
+     "pnl_inr": 16847.92,
+     "pnl_pct": 42.018,
+     "open_r": 4.202,
+     "excess_pct": 44.533,
+     "stop_dist_pct": 36.628,
+     "stop_dist_atr": 5.461,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-14"
+     },
+     "band_pct": null,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "events": [],
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "10L",
+     "id": "TECHM:2026-10-19",
+     "ticker": "TECHM",
+     "entry_date": "2026-10-19",
+     "entry": 872.7833342150171,
+     "stop": 785.5050007935155,
+     "shares": 218.96240280851364,
+     "sector": "IT",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-14",
+     "last_close": 949.0,
+     "unit": 87.2783,
+     "pnl_inr": 16688.58,
+     "pnl_pct": 8.733,
+     "open_r": 0.873,
+     "excess_pct": 2.445,
+     "stop_dist_pct": 17.228,
+     "stop_dist_atr": 2.917,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-14"
+     },
+     "band_pct": null,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "events": [
+      {
+       "date": "2026-12-04",
+       "kind": "acquisition_merger",
+       "status": "announced",
+       "text": "Amalgamation/Merger: Tech Mahindra Limited has informed the Exchange about Plan of Merger of wholly owned subsidiaries",
+       "source": "nse_archive_pr_an"
+      },
+      {
+       "date": "2026-12-04",
+       "kind": "acquisition_merger",
+       "status": "announced",
+       "text": "Amalgamation OR Merger-XBRL TECH MAHINDRA LIMITED has informed the Exchange regarding Amalgamation/ Merger",
+       "source": "nse_archive_pr_an"
+      },
+      {
+       "date": "2026-12-11",
+       "kind": "acquisition_merger",
+       "status": "announced",
+       "text": "Acquisition of 'to be incorporated companies'-XBRL TECH MAHINDRA LIMITED has informed the Exchange regarding Acquisition of to be incorporated companies",
+       "source": "nse_archive_pr_an"
+      }
+     ],
+     "flags": {
+      "red": [],
+      "amber": [
+       "event: acquisition merger (announced 2026-12-04): Amalgamation/Merger: Tech Mahindra Limited has informed the Exchange about Plan of Merger of wholly owned subsidiaries",
+       "event: acquisition merger (announced 2026-12-04): Amalgamation OR Merger-XBRL TECH MAHINDRA LIMITED has informed the Exchange regarding Amalgamation/ Merger",
+       "event: acquisition merger (announced 2026-12-11): Acquisition of 'to be incorporated companies'-XBRL TECH MAHINDRA LIMITED has informed the Exchange regarding Acquisition of to be incorporated companies"
+      ],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "AMBER"
+    },
+    {
+     "book": "10L",
+     "id": "FEDERALBNK:2026-10-26",
+     "ticker": "FEDERALBNK",
+     "entry_date": "2026-10-26",
+     "entry": 341.0,
+     "stop": 321.3500061035156,
+     "shares": 534.0980956169213,
+     "sector": "Banking",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-14",
+     "last_close": 350.35,
+     "unit": 19.65,
+     "pnl_inr": 4993.82,
+     "pnl_pct": 2.742,
+     "open_r": 0.476,
+     "excess_pct": -7.033,
+     "stop_dist_pct": 8.277,
+     "stop_dist_atr": 1.38,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-14"
+     },
+     "band_pct": null,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "events": [
+      {
+       "date": "2026-12-09",
+       "kind": "fund_raising",
+       "status": "announced",
+       "text": "Alteration Of Capital and Fund Raising-XBRL The Federal Bank  Limited has informed the Exchange regarding Allotment of Securities",
+       "source": "nse_archive_pr_an"
+      }
+     ],
+     "flags": {
+      "red": [],
+      "amber": [
+       "event: fund raising (announced 2026-12-09): Alteration Of Capital and Fund Raising-XBRL The Federal Bank  Limited has informed the Exchange regarding Allotment of Securities"
+      ],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "AMBER"
+    },
+    {
+     "book": "10L",
+     "id": "APOLLOHOSP:2026-11-23",
+     "ticker": "APOLLOHOSP",
+     "entry_date": "2026-11-23",
+     "entry": 9280.0,
+     "stop": 8534.5,
+     "shares": 20.88980174648839,
+     "sector": "Pharma",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-14",
+     "last_close": 9440.0,
+     "unit": 745.5,
+     "pnl_inr": 3342.37,
+     "pnl_pct": 1.724,
+     "open_r": 0.215,
+     "excess_pct": 0.469,
+     "stop_dist_pct": 9.592,
+     "stop_dist_atr": 1.948,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-14"
+     },
+     "band_pct": null,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "events": [],
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "10L",
+     "id": "SOLARINDS:2026-11-30",
+     "ticker": "SOLARINDS",
+     "entry_date": "2026-11-30",
+     "entry": 19472.0,
+     "stop": 18050.0,
+     "shares": 9.336241160403624,
+     "sector": "Chemicals",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-14",
+     "last_close": 19875.0,
+     "unit": 1675.6923,
+     "pnl_inr": 3762.51,
+     "pnl_pct": 2.07,
+     "open_r": 0.24,
+     "excess_pct": 2.992,
+     "stop_dist_pct": 9.182,
+     "stop_dist_atr": 1.128,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-14"
+     },
+     "band_pct": null,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "events": [],
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "call",
+     "id": "HEG:2026-07-24",
+     "ticker": "HEG",
+     "entry_date": "2026-07-27",
+     "entry": 650.0,
+     "stop": 579.43,
+     "shares": null,
+     "sector": "Industrials",
+     "mark_source": "vendor",
+     "last_date": "2026-12-11",
+     "last_close": 362.25,
+     "unit": 70.57,
+     "pnl_inr": null,
+     "pnl_pct": -44.269,
+     "open_r": -4.078,
+     "excess_pct": -43.994,
+     "stop_dist_pct": -59.953,
+     "stop_dist_atr": -5.338,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-14"
+     },
+     "band_pct": null,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "events": [],
+     "flags": {
+      "red": [
+       "open loss -4.08R, beyond 1.5R (gap through the stop)"
+      ],
+      "amber": [],
+      "info": [
+       "mark: vendor fallback (no exchange bhavcopy row for the scan date)",
+       "ATR13 unavailable at entry: unit = stop distance",
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [
+      "bhavcopy row for the name",
+      "marks stale"
+     ],
+     "level": "RED"
+    },
+    {
+     "book": "call",
+     "id": "TVSMOTOR:2026-07-24",
+     "ticker": "TVSMOTOR",
+     "entry_date": "2026-07-27",
+     "entry": 3905.0,
+     "stop": 3550.1,
+     "shares": 51.2164,
+     "sector": "Auto",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-14",
+     "last_close": 4390.0,
+     "unit": 354.9,
+     "pnl_inr": 24839.95,
+     "pnl_pct": 12.42,
+     "open_r": 1.367,
+     "excess_pct": 12.659,
+     "stop_dist_pct": 19.132,
+     "stop_dist_atr": 3.274,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-14"
+     },
+     "band_pct": null,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "events": [
+      {
+       "date": "2026-12-09",
+       "kind": "acquisition_merger",
+       "status": "announced",
+       "text": "Update-Sale or disposal of unit(s)/division(s)/subsidiary-XBRL TVS MOTOR COMPANY LIMITED has informed the Exchange regarding Update-Acquisition/Scheme/Sale/Disposal-XBRL",
+       "source": "nse_archive_pr_an"
+      },
+      {
+       "date": "2026-12-11",
+       "kind": "acquisition_merger",
+       "status": "announced",
+       "text": "Acquisition: TVS Motor Company Limited has informed the Exchange about Acquisition",
+       "source": "nse_archive_pr_an"
+      },
+      {
+       "date": "2026-12-11",
+       "kind": "acquisition_merger",
+       "status": "announced",
+       "text": "Acquisition (including agreement to acquire)-XBRL TVS MOTOR COMPANY LIMITED has informed the Exchange regarding Acquisition (including agreement to acquire)",
+       "source": "nse_archive_pr_an"
+      }
+     ],
+     "flags": {
+      "red": [],
+      "amber": [
+       "event: acquisition merger (announced 2026-12-09): Update-Sale or disposal of unit(s)/division(s)/subsidiary-XBRL TVS MOTOR COMPANY LIMITED has informed the Exchange regarding Update-Acquisition/Scheme/Sale/Disposal-XBRL",
+       "event: acquisition merger (announced 2026-12-11): Acquisition: TVS Motor Company Limited has informed the Exchange about Acquisition",
+       "event: acquisition merger (announced 2026-12-11): Acquisition (including agreement to acquire)-XBRL TVS MOTOR COMPANY LIMITED has informed the Exchange regarding Acquisition (including agreement to acquire)"
+      ],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "AMBER"
+    },
+    {
+     "book": "call",
+     "id": "ENGINERSIN:2026-08-07",
+     "ticker": "ENGINERSIN",
+     "entry_date": "2026-08-10",
+     "entry": 237.45,
+     "stop": 222.38,
+     "shares": 842.2826,
+     "sector": "Industrials",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-14",
+     "last_close": 307.55,
+     "unit": 19.8927,
+     "pnl_inr": 59044.01,
+     "pnl_pct": 29.522,
+     "open_r": 3.524,
+     "excess_pct": 32.086,
+     "stop_dist_pct": 27.693,
+     "stop_dist_atr": 2.722,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-14"
+     },
+     "band_pct": 20.0,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "events": [],
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "call",
+     "id": "GRAPHITE:2026-08-07",
+     "ticker": "GRAPHITE",
+     "entry_date": "2026-08-10",
+     "entry": 710.0,
+     "stop": 654.35,
+     "shares": 281.6901,
+     "sector": "Industrials",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-14",
+     "last_close": 796.2,
+     "unit": 60.4415,
+     "pnl_inr": 24281.69,
+     "pnl_pct": 12.141,
+     "open_r": 1.426,
+     "excess_pct": 14.705,
+     "stop_dist_pct": 17.816,
+     "stop_dist_atr": 2.288,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-14"
+     },
+     "band_pct": 20.0,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "events": [],
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "call",
+     "id": "PTCIL:2026-08-07",
+     "ticker": "PTCIL",
+     "entry_date": "2026-08-10",
+     "entry": 19299.0,
+     "stop": 17776.0,
+     "shares": 10.3632,
+     "sector": "Metals",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-14",
+     "last_close": 24980.0,
+     "unit": 1523.0,
+     "pnl_inr": 58873.34,
+     "pnl_pct": 29.437,
+     "open_r": 3.73,
+     "excess_pct": 32.001,
+     "stop_dist_pct": 28.839,
+     "stop_dist_atr": 3.335,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-14"
+     },
+     "band_pct": 20.0,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "events": [],
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "call",
+     "id": "ADANIPORTS:2026-08-14",
+     "ticker": "ADANIPORTS",
+     "entry_date": "2026-08-17",
+     "entry": 1700.0,
+     "stop": 1640.4,
+     "shares": 117.6471,
+     "sector": "Energy",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-14",
+     "last_close": 1862.5,
+     "unit": 78.8918,
+     "pnl_inr": 19117.65,
+     "pnl_pct": 9.559,
+     "open_r": 2.06,
+     "excess_pct": 12.074,
+     "stop_dist_pct": 11.925,
+     "stop_dist_atr": 2.328,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-14"
+     },
+     "band_pct": null,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "events": [
+      {
+       "date": "2026-12-07",
+       "kind": "acquisition_merger",
+       "status": "announced",
+       "text": "Acquisition (including agreement to acquire)-XBRL Adani Ports and Special Economic Zone Limited has informed the Exchange regarding Acquisition (including agreement to acquire)",
+       "source": "nse_archive_pr_an"
+      }
+     ],
+     "flags": {
+      "red": [],
+      "amber": [
+       "event: acquisition merger (announced 2026-12-07): Acquisition (including agreement to acquire)-XBRL Adani Ports and Special Economic Zone Limited has informed the Exchange regarding Acquisition (including agreement to acquire)"
+      ],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "AMBER"
+    },
+    {
+     "book": "call",
+     "id": "MCX:2026-08-14",
+     "ticker": "MCX",
+     "entry_date": "2026-08-17",
+     "entry": 2905.98,
+     "stop": 2620.35,
+     "shares": 68.8236,
+     "sector": "Finance_NBFC",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-14",
+     "last_close": 4127.0,
+     "unit": 285.63,
+     "pnl_inr": 84034.99,
+     "pnl_pct": 42.017,
+     "open_r": 4.275,
+     "excess_pct": 44.532,
+     "stop_dist_pct": 36.507,
+     "stop_dist_atr": 5.443,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-14"
+     },
+     "band_pct": null,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "events": [],
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "call",
+     "id": "GESHIP:2026-09-11",
+     "ticker": "GESHIP",
+     "entry_date": "2026-09-15",
+     "entry": 1400.94,
+     "stop": 1352.0,
+     "shares": 142.7613,
+     "sector": "Infrastructure",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-14",
+     "last_close": 1640.0,
+     "unit": 104.8286,
+     "pnl_inr": 34128.52,
+     "pnl_pct": 17.064,
+     "open_r": 2.28,
+     "excess_pct": 14.842,
+     "stop_dist_pct": 17.561,
+     "stop_dist_atr": 2.63,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-14"
+     },
+     "band_pct": 20.0,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "events": [],
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "call",
+     "id": "STARHEALTH:2026-09-25",
+     "ticker": "STARHEALTH",
+     "entry_date": "2026-09-28",
+     "entry": 550.8,
+     "stop": 513.0,
+     "shares": 363.1082,
+     "sector": "Finance_NBFC",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-14",
+     "last_close": 614.65,
+     "unit": 37.8,
+     "pnl_inr": 23184.46,
+     "pnl_pct": 11.592,
+     "open_r": 1.689,
+     "excess_pct": 8.041,
+     "stop_dist_pct": 16.538,
+     "stop_dist_atr": 2.48,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-14"
+     },
+     "band_pct": 20.0,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "events": [],
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "call",
+     "id": "NUVAMA:2026-10-01",
+     "ticker": "NUVAMA",
+     "entry_date": "2026-10-05",
+     "entry": 1709.4,
+     "stop": 1605.1,
+     "shares": 117.0001,
+     "sector": "Finance_NBFC",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-14",
+     "last_close": 1785.2,
+     "unit": 152.5615,
+     "pnl_inr": 8868.61,
+     "pnl_pct": 4.434,
+     "open_r": 0.497,
+     "excess_pct": -0.603,
+     "stop_dist_pct": 10.089,
+     "stop_dist_atr": 1.267,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-14"
+     },
+     "band_pct": 20.0,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "events": [
+      {
+       "date": "2026-12-08",
+       "kind": "fund_raising",
+       "status": "announced",
+       "text": "Alteration Of Capital and Fund Raising-XBRL Nuvama Wealth Management Limited has informed the Exchange regarding Allotment of Securities",
+       "source": "nse_archive_pr_an"
+      }
+     ],
+     "flags": {
+      "red": [],
+      "amber": [
+       "event: fund raising (announced 2026-12-08): Alteration Of Capital and Fund Raising-XBRL Nuvama Wealth Management Limited has informed the Exchange regarding Allotment of Securities"
+      ],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "AMBER"
+    },
+    {
+     "book": "call",
+     "id": "TECHM:2026-10-16",
+     "ticker": "TECHM",
+     "entry_date": "2026-10-19",
+     "entry": 872.78,
+     "stop": 805.5,
+     "shares": 229.1528,
+     "sector": "IT",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-14",
+     "last_close": 949.0,
+     "unit": 67.28,
+     "pnl_inr": 17466.03,
+     "pnl_pct": 8.733,
+     "open_r": 1.133,
+     "excess_pct": 2.445,
+     "stop_dist_pct": 15.121,
+     "stop_dist_atr": 2.561,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-14"
+     },
+     "band_pct": null,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "events": [
+      {
+       "date": "2026-12-04",
+       "kind": "acquisition_merger",
+       "status": "announced",
+       "text": "Amalgamation/Merger: Tech Mahindra Limited has informed the Exchange about Plan of Merger of wholly owned subsidiaries",
+       "source": "nse_archive_pr_an"
+      },
+      {
+       "date": "2026-12-04",
+       "kind": "acquisition_merger",
+       "status": "announced",
+       "text": "Amalgamation OR Merger-XBRL TECH MAHINDRA LIMITED has informed the Exchange regarding Amalgamation/ Merger",
+       "source": "nse_archive_pr_an"
+      },
+      {
+       "date": "2026-12-11",
+       "kind": "acquisition_merger",
+       "status": "announced",
+       "text": "Acquisition of 'to be incorporated companies'-XBRL TECH MAHINDRA LIMITED has informed the Exchange regarding Acquisition of to be incorporated companies",
+       "source": "nse_archive_pr_an"
+      }
+     ],
+     "flags": {
+      "red": [],
+      "amber": [
+       "event: acquisition merger (announced 2026-12-04): Amalgamation/Merger: Tech Mahindra Limited has informed the Exchange about Plan of Merger of wholly owned subsidiaries",
+       "event: acquisition merger (announced 2026-12-04): Amalgamation OR Merger-XBRL TECH MAHINDRA LIMITED has informed the Exchange regarding Amalgamation/ Merger",
+       "event: acquisition merger (announced 2026-12-11): Acquisition of 'to be incorporated companies'-XBRL TECH MAHINDRA LIMITED has informed the Exchange regarding Acquisition of to be incorporated companies"
+      ],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "AMBER"
+    },
+    {
+     "book": "call",
+     "id": "ACE:2026-11-08",
+     "ticker": "ACE",
+     "entry_date": "2026-11-09",
+     "entry": 1160.6,
+     "stop": 1044.54,
+     "shares": 172.3247,
+     "sector": "Infrastructure",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-14",
+     "last_close": 1336.4,
+     "unit": 116.06,
+     "pnl_inr": 30294.68,
+     "pnl_pct": 15.147,
+     "open_r": 1.515,
+     "excess_pct": 13.256,
+     "stop_dist_pct": 21.839,
+     "stop_dist_atr": 2.904,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-14"
+     },
+     "band_pct": 20.0,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "events": [],
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "call",
+     "id": "BALRAMCHIN:2026-11-08",
+     "ticker": "BALRAMCHIN",
+     "entry_date": "2026-11-11",
+     "entry": 659.0,
+     "stop": 602.33,
+     "shares": 303.4901,
+     "sector": "Chemicals",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-14",
+     "last_close": 694.8,
+     "unit": 78.952,
+     "pnl_inr": 10864.95,
+     "pnl_pct": 5.432,
+     "open_r": 0.453,
+     "excess_pct": 4.404,
+     "stop_dist_pct": 13.309,
+     "stop_dist_atr": 1.537,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-14"
+     },
+     "band_pct": 20.0,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "events": [],
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "call",
+     "id": "RBLBANK:2026-11-13",
+     "ticker": "RBLBANK",
+     "entry_date": "2026-11-16",
+     "entry": 386.2,
+     "stop": 374.05,
+     "shares": 517.8664,
+     "sector": "Banking",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-14",
+     "last_close": 415.1,
+     "unit": 26.1192,
+     "pnl_inr": 14966.34,
+     "pnl_pct": 7.483,
+     "open_r": 1.106,
+     "excess_pct": 6.416,
+     "stop_dist_pct": 9.889,
+     "stop_dist_atr": 1.59,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-14"
+     },
+     "band_pct": null,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "events": [
+      {
+       "date": "2026-12-14",
+       "kind": "fund_raising",
+       "status": "announced",
+       "text": "Alteration Of Capital and Fund Raising-XBRL RBL Bank Limited has informed the Exchange regarding Allotment of Securities",
+       "source": "nse_archive_pr_an"
+      }
+     ],
+     "flags": {
+      "red": [],
+      "amber": [
+       "event: fund raising (announced 2026-12-14): Alteration Of Capital and Fund Raising-XBRL RBL Bank Limited has informed the Exchange regarding Allotment of Securities"
+      ],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "AMBER"
+    },
+    {
+     "book": "call",
+     "id": "UNIONBANK:2026-11-13",
+     "ticker": "UNIONBANK",
+     "entry_date": "2026-11-16",
+     "entry": 203.19,
+     "stop": 186.8,
+     "shares": 984.3004,
+     "sector": "Banking",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-14",
+     "last_close": 202.56,
+     "unit": 16.39,
+     "pnl_inr": -620.11,
+     "pnl_pct": -0.31,
+     "open_r": -0.038,
+     "excess_pct": -1.377,
+     "stop_dist_pct": 7.78,
+     "stop_dist_atr": 1.395,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-14"
+     },
+     "band_pct": null,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "events": [],
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "call",
+     "id": "APOLLOHOSP:2026-11-20",
+     "ticker": "APOLLOHOSP",
+     "entry_date": "2026-11-23",
+     "entry": 9280.0,
+     "stop": 8534.5,
+     "shares": 21.5517,
+     "sector": "Pharma",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-14",
+     "last_close": 9440.0,
+     "unit": 745.5,
+     "pnl_inr": 3448.27,
+     "pnl_pct": 1.724,
+     "open_r": 0.215,
+     "excess_pct": 0.469,
+     "stop_dist_pct": 9.592,
+     "stop_dist_atr": 1.948,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-14"
+     },
+     "band_pct": null,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "events": [],
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "call",
+     "id": "GLAXO:2026-11-20",
+     "ticker": "GLAXO",
+     "entry_date": "2026-11-23",
+     "entry": 2740.0,
+     "stop": 2595.9,
+     "shares": 72.9927,
+     "sector": "Pharma",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-14",
+     "last_close": 2872.1,
+     "unit": 196.0385,
+     "pnl_inr": 9642.34,
+     "pnl_pct": 4.821,
+     "open_r": 0.674,
+     "excess_pct": 3.566,
+     "stop_dist_pct": 9.617,
+     "stop_dist_atr": 1.524,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-14"
+     },
+     "band_pct": 20.0,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "events": [],
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "call",
+     "id": "J&KBANK:2026-11-27",
+     "ticker": "J&KBANK",
+     "entry_date": "2026-12-01",
+     "entry": 156.7,
+     "stop": 149.75,
+     "shares": 1276.3242,
+     "sector": "Banking",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-14",
+     "last_close": 142.24,
+     "unit": 12.1377,
+     "pnl_inr": -18455.65,
+     "pnl_pct": -9.228,
+     "open_r": -1.191,
+     "excess_pct": -8.706,
+     "stop_dist_pct": -5.28,
+     "stop_dist_atr": -0.553,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-14"
+     },
+     "band_pct": 20.0,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "events": [],
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "call",
+     "id": "SOLARINDS:2026-11-27",
+     "ticker": "SOLARINDS",
+     "entry_date": "2026-11-30",
+     "entry": 19472.0,
+     "stop": 18050.0,
+     "shares": 10.2712,
+     "sector": "Chemicals",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-14",
+     "last_close": 19875.0,
+     "unit": 1675.6923,
+     "pnl_inr": 4139.29,
+     "pnl_pct": 2.07,
+     "open_r": 0.24,
+     "excess_pct": 2.992,
+     "stop_dist_pct": 9.182,
+     "stop_dist_atr": 1.128,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-14"
+     },
+     "band_pct": null,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "events": [],
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "call",
+     "id": "TORNTPHARM:2026-11-27",
+     "ticker": "TORNTPHARM",
+     "entry_date": "2026-11-30",
+     "entry": 5030.0,
+     "stop": 4698.8,
+     "shares": 39.7614,
+     "sector": "Pharma",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-14",
+     "last_close": 5093.0,
+     "unit": 331.2,
+     "pnl_inr": 2504.97,
+     "pnl_pct": 1.252,
+     "open_r": 0.19,
+     "excess_pct": 2.174,
+     "stop_dist_pct": 7.74,
+     "stop_dist_atr": 1.908,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-14"
+     },
+     "band_pct": null,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "events": [],
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "call",
+     "id": "ZENTEC:2026-11-27",
+     "ticker": "ZENTEC",
+     "entry_date": "2026-11-30",
+     "entry": 1804.4,
+     "stop": 1670.0,
+     "shares": 110.8402,
+     "sector": "IT",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-14",
+     "last_close": 1914.6,
+     "unit": 147.7462,
+     "pnl_inr": 12214.59,
+     "pnl_pct": 6.107,
+     "open_r": 0.746,
+     "excess_pct": 7.029,
+     "stop_dist_pct": 12.776,
+     "stop_dist_atr": 1.518,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-02",
+      "now": 0,
+      "now_list": "2026-12-14"
+     },
+     "band_pct": 20.0,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "events": [],
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "surveillance baseline is the first list (2026-12-02), after entry",
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "call",
+     "id": "ABB:2026-12-04",
+     "ticker": "ABB",
+     "entry_date": "2026-12-07",
+     "entry": 7417.0,
+     "stop": 7052.0,
+     "shares": 26.9651,
+     "sector": "Industrials",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-14",
+     "last_close": 7420.5,
+     "unit": 457.6154,
+     "pnl_inr": 94.38,
+     "pnl_pct": 0.047,
+     "open_r": 0.008,
+     "excess_pct": -0.016,
+     "stop_dist_pct": 4.966,
+     "stop_dist_atr": 0.811,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-07",
+      "now": 0,
+      "now_list": "2026-12-14"
+     },
+     "band_pct": null,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "events": [],
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    },
+    {
+     "book": "call",
+     "id": "APARINDS:2026-12-04",
+     "ticker": "APARINDS",
+     "entry_date": "2026-12-07",
+     "entry": 15556.0,
+     "stop": 14010.3,
+     "shares": 12.8568,
+     "sector": "Industrials",
+     "mark_source": "bhavcopy",
+     "last_date": "2026-12-14",
+     "last_close": 14850.0,
+     "unit": 1674.9436,
+     "pnl_inr": -9076.9,
+     "pnl_pct": -4.538,
+     "open_r": -0.422,
+     "excess_pct": -4.601,
+     "stop_dist_pct": 5.655,
+     "stop_dist_atr": 0.499,
+     "surveillance_stage": {
+      "base": 0,
+      "base_list": "2026-12-07",
+      "now": 0,
+      "now_list": "2026-12-14"
+     },
+     "band_pct": null,
+     "next_results": null,
+     "next_results_source": null,
+     "next_ca": null,
+     "events": [],
+     "flags": {
+      "red": [],
+      "amber": [],
+      "info": [
+       "pledge: no feed"
+      ]
+     },
+     "data_missing": [],
+     "level": "GREEN"
+    }
+   ],
+   "called": [
+    {
+     "id": "CGCL:2026-12-11",
+     "ticker": "CGCL",
+     "events": [],
+     "level": "GREEN",
+     "flags": {
+      "amber": []
+     }
+    },
+    {
+     "id": "DATAPATTNS:2026-12-11",
+     "ticker": "DATAPATTNS",
+     "events": [],
+     "level": "GREEN",
+     "flags": {
+      "amber": []
+     }
+    }
+   ],
+   "sources": {
+    "reachable": {
+     "bhavcopy": true,
+     "vendor_prices": true,
+     "results_calendar": true,
+     "corporate_actions": true,
+     "announcements": true,
+     "surveillance_record": true
+    },
+    "feeds": {
+     "results_calendar": "nse_archive_pr_bm",
+     "corporate_actions": "nse_archive_pr_bc",
+     "pr_zips": "20/21 PR zips",
+     "announcements": "nse_archive_pr_an",
+     "tri": "niftyindices_backpage"
+    },
+    "surveillance_last": "2026-12-14",
+    "book_log_as_of": "2026-12-11"
+   }
   }
  }
 }
