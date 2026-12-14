@@ -150,6 +150,11 @@ def main(bc_path, an_path, vendor_path, anchor_dir, out_dir) -> dict:
         atr = C.atr_pct(hlc[sym], day) if sym in hlc else None
         r2 = C.evaluate_v2(sym, day, prev, None if p is None else float(p["close"]),
                            None if p is None else float(p["open"]), cal, ss, vol, atr)
+        rf = C.evaluate_v2_final(sym, day, prev, None if p is None else float(p["close"]),
+                                 None if p is None else float(p["open"]), cal, ss, vol)
+        r.update(vf_action=rf["action"], vf_confirmed_by="|".join(rf["confirmed_by"]),
+                 vf_later_confirmed_by="|".join(rf["later_confirmed_by"]), vf_dated_no_match="|".join(rf["dated_no_match"]),
+                 vf_dated_mismatch_exit=bool(rf["dated_mismatch_exit"]))
         r.update(v2_action=r2["action"], v2_confirmed_by="|".join(r2["confirmed_by"]),
                  v2_later_confirmed_by="|".join(r2["later_confirmed_by"]), v2_amber_ca_expected=r2["amber_ca_expected"],
                  v2_dated_no_match="|".join(r2["dated_no_match"]), atr_pct=r2["atr_pct"], own_book=sym in own or bool(names & own))
@@ -166,7 +171,8 @@ def main(bc_path, an_path, vendor_path, anchor_dir, out_dir) -> dict:
         T = D[tcol]
         res = {}
         own = D["own_book"]
-        for name, col, later in (("confirm_or_exit_v2", "v2_action", "v2_later_confirmed_by"),):
+        for name, col, later in (("confirm_or_exit_v2", "v2_action", "v2_later_confirmed_by"),
+                                 ("confirm_or_exit_v2_final", "vf_action", "vf_later_confirmed_by")):
             keep, ex = D[col] == "restate", D[col] == "exit_pending_ca"
             res[name] = {"restated_correctly": int((keep & T).sum()), "unnecessary_exits": int((ex & T).sum()),
                          "unnecessary_exits_per_year": round(float((ex & T).sum()) / YEARS, 1),
@@ -223,6 +229,10 @@ def main(bc_path, an_path, vendor_path, anchor_dir, out_dir) -> dict:
         raise SystemExit("ANCHOR MISMATCH: v1 no longer reproduces 39 crashes held")
     held = D[(D["action"] == "restate") & ~D["truth"]]
     held2 = D[(D["v2_action"] == "restate") & ~D["truth"]]
+    heldf = D[(D["vf_action"] == "restate") & ~D["truth"]]
+    summ["vf_confirmations_by_source"] = D.loc[D["vf_action"] == "restate", "vf_confirmed_by"].str.split("|")         .explode().str.split(":").str[0].value_counts().to_dict()
+    summ["vf_dated_mismatch_exits"] = int(D["vf_dated_mismatch_exit"].sum())
+    summ["vf_dated_mismatch_exits_on_truth"] = int((D["vf_dated_mismatch_exit"] & D["truth"]).sum())
     summ["own_book_names"] = len(own)
     summ["own_book_holds"] = int(D["own_book"].sum())
     summ["v2_amber_ca_expected"] = int(D["v2_amber_ca_expected"].sum())
@@ -234,10 +244,12 @@ def main(bc_path, an_path, vendor_path, anchor_dir, out_dir) -> dict:
             "decision_session", "action", "red", "exit_session", "confirmed_by", "later_confirmed_by", "truth",
             "truth_sources", "truth_plus", "in_nifty500", "www_released", "original_released", "revised_released",
             "v2_action", "v2_confirmed_by", "v2_later_confirmed_by", "v2_amber_ca_expected", "v2_dated_no_match",
-            "atr_pct", "own_book"]
+            "atr_pct", "own_book", "vf_action", "vf_confirmed_by", "vf_later_confirmed_by", "vf_dated_no_match",
+            "vf_dated_mismatch_exit"]
     D[keep].to_csv(out / "decisions_confirm_or_exit.csv.gz", index=False)
     held[keep].to_csv(out / "crashes_held.csv", index=False)
     held2[keep].to_csv(out / "crashes_held_v2.csv", index=False)
+    heldf[keep].to_csv(out / "crashes_held_v2final.csv", index=False)
     (out / "summary.json").write_text(json.dumps(summ, indent=1, default=str), encoding="utf-8")
     print(json.dumps(summ, indent=1, default=str))
     return summ

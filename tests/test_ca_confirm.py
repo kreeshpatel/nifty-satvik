@@ -201,3 +201,101 @@ def test_atr_pct():
     px = pd.DataFrame({"high": 102.0, "low": 98.0, "close": 100.0}, index=CAL)
     assert abs(C.atr_pct(px, GAP) - 0.04) < 1e-9
     assert C.atr_pct(px.head(5), GAP) is None
+
+
+# ---- v2-final (owner 2026-12-06, decision 4; METHOD_v2final.md): fixed 2% tolerance, dated mismatch -> exit RED
+def _vf(ratio, sources=(), vol=None, open_ratio=None):
+    o = None if open_ratio is None else 100 * open_ratio
+    return C.evaluate_v2_final("ABC", GAP, 100.0, 100 * ratio, o, CAL, list(sources), vol)
+
+
+def test_v2final_bonus_with_matching_bc_ex_date_is_restated_and_kept():
+    r = _vf(0.5, [_src("bc", GAP, "2024-02-05", "BONUS 1:1")])
+    assert r["action"] == "restate" and not r["red"] and r["exit_session"] is None and r["rule"] == "v2-final"
+
+
+def test_v2final_tolerance_is_fixed_at_two_percent_with_no_atr():
+    src = [_src("bc", GAP, "2024-02-05", "BONUS 1:1")]
+    assert _vf(0.509, src)["action"] == "restate"                  # 1.8% off: inside 2%
+    r = _vf(0.53, src)                                              # 6% off: v2 with ATR 7% would have restated
+    assert r["action"] == "exit_pending_ca" and r["red"] and r["tolerance"] == 0.02 and r["atr_pct"] is None
+    assert C.evaluate_v2("ABC", GAP, 100.0, 53.0, None, CAL, src, None, 0.07)["action"] == "restate"
+
+
+def test_v2final_dated_source_whose_ratio_does_not_match_exits_red():
+    r = _vf(0.80, [_src("bc", GAP, "2024-02-05", "BONUS 1:1")])     # 1:1 bonus = 0.5, the gap is 0.80
+    assert r["action"] == "exit_pending_ca" and r["red"] and r["dated_mismatch_exit"]
+    assert r["exit_session"] == str(FRI.date()) and r["label"] == C.PENDING_LABEL
+
+
+def test_v2final_dated_source_with_no_ratio_exits_red_where_v2_kept_normal_stops():
+    src = [_src("bc", GAP, "2024-02-05", "DEMERGER")]
+    assert C.evaluate_v2("ABC", GAP, 100.0, 70.0, None, CAL, src, 4.0, None)["action"] == "normal"
+    r = _vf(0.70, src, vol=4.0)
+    assert r["action"] == "exit_pending_ca" and r["red"] and "no ratio" in r["dated_no_match"][0]
+    assert "restate if later confirmed" in r["reason"]
+
+
+def test_v2final_dated_source_two_sessions_away_is_not_dated():
+    r = _vf(0.70, [_src("bc", "2024-02-15", "2024-02-05", "DEMERGER")])
+    assert r["action"] == "normal" and not r["dated_no_match"]
+
+
+def test_v2final_mismatch_published_after_the_weekly_close_does_not_decide():
+    r = _vf(0.70, [_src("bc", GAP, "2024-02-20", "DEMERGER")])     # published after D: not known at D
+    assert r["action"] == "normal" and not r["dated_no_match"]
+
+
+def test_v2final_later_matching_source_is_a_restatement_not_a_hold():
+    r = _vf(0.5, [_src("bc", GAP, "2024-02-20", "BONUS 1:1")])
+    assert r["action"] == "exit_pending_ca" and r["red"] and r["later_confirmed_by"] and "restate" in r["reason"]
+
+
+def test_v2final_unconfirmed_ratio_shaped_or_volume_consistent_exits_red():
+    assert _vf(0.5)["action"] == "exit_pending_ca"                  # ratio-shaped, no source
+    r = _vf(0.70, vol=1.4)                                          # k = 1/0.7 = 1.43, volume x1.4 in band
+    assert r["action"] == "exit_pending_ca" and r["red"] and r["volume_consistent"]
+
+
+def test_v2final_other_gaps_get_normal_stops_and_small_gaps_never_trigger():
+    assert _vf(0.70, vol=4.0)["action"] == "normal"                 # crash, not shaped, volume off band
+    assert _vf(0.92)["action"] == "normal" and not _vf(0.92)["triggered"]
+
+
+def test_v2final_announcement_never_confirms_but_raises_amber():
+    r = _vf(0.5, [_src("an", None, "2024-01-10", "Board approves bonus 1:1")])
+    assert r["action"] == "exit_pending_ca" and r["amber_ca_expected"] and not r["confirmed_by"]
+
+
+def test_v2final_no_hold_survives_past_the_weekly_close():
+    srcs = [[], [_src("bc", GAP, "2024-02-05", "DEMERGER")], [_src("bc", GAP, "2024-02-05", "BONUS 1:1")],
+            [_src("an", None, "2024-02-05", "bonus")], [_src("bc", GAP, "2024-02-20", "BONUS 1:1")]]
+    for ratio in (0.5, 0.6, 0.7, 0.8, 0.83, 0.84):
+        for s in srcs:
+            for vol in (None, 1.0, 1.5, 2.0, 5.0):
+                r = _vf(ratio, s, vol=vol)
+                # only a confirmed restatement keeps the position; every exit is at the weekly close and RED
+                assert r["action"] in ("restate", "exit_pending_ca", "normal")
+                if r["action"] == "exit_pending_ca":
+                    assert r["red"] and r["exit_session"] == str(FRI.date())
+                if r["action"] == "restate":
+                    assert r["confirmed_by"]
+
+
+def test_v2final_calendar_end_is_a_fail_safe_exit():
+    r = C.evaluate_v2_final("ABC", CAL[-1], 100.0, 50.0, None, CAL, [], None)
+    assert r["action"] == "exit_pending_ca" and r["red"]
+
+
+def test_shadow_carries_v2final_beside_v2():
+    idx = pd.bdate_range("2024-01-01", periods=40)
+    close = pd.Series(100.0, index=idx)
+    close.iloc[30:] = 70.0
+    vol = pd.Series(1000.0, index=idx)
+    vol.iloc[30:] = 10000.0                                         # x10: off the 0.6k..1.6k band for k = 1.43
+    df = pd.DataFrame({"Open": close, "High": close, "Low": close, "Close": close, "Volume": vol})
+    src = {"ABC": [_src("bc", idx[30], idx[25], "DEMERGER")]}
+    rows = C.shadow_positions({"ABC": df}, {"ABC": {"entry_date": str(idx[5].date())}}, src, idx[-1], lookback=15)
+    g = [r for r in rows if r.get("triggered")]
+    assert len(g) == 1 and g[0]["action"] == "normal" and g[0]["v2final_action"] == "exit_pending_ca"
+    assert g[0]["v2final_red"] is True

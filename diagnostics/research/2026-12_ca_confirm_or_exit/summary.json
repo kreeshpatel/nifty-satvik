@@ -43,6 +43,24 @@
     "restate": 481
    }
   },
+  "confirm_or_exit_v2_final": {
+   "restated_correctly": 367,
+   "unnecessary_exits": 1644,
+   "unnecessary_exits_per_year": 219.9,
+   "unnecessary_exits_own_book": 18,
+   "unnecessary_exits_own_book_per_year": 2.41,
+   "real_CA_to_normal_stops": 10,
+   "crashes_correctly_exited": 3523,
+   "crashes_held_past_weekly_close": 0,
+   "crashes_held_nifty500": 0,
+   "crashes_held_own_book": 0,
+   "restatements_needed": 367,
+   "action_counts": {
+    "exit_pending_ca": 3949,
+    "normal": 1228,
+    "restate": 367
+   }
+  },
   "confirm_or_exit": {
    "unnecessary_exits_own_book_per_year": 2.01,
    "crashes_held_own_book": 0,
@@ -113,6 +131,24 @@
     "restate": 481
    }
   },
+  "confirm_or_exit_v2_final": {
+   "restated_correctly": 367,
+   "unnecessary_exits": 1646,
+   "unnecessary_exits_per_year": 220.1,
+   "unnecessary_exits_own_book": 18,
+   "unnecessary_exits_own_book_per_year": 2.41,
+   "real_CA_to_normal_stops": 12,
+   "crashes_correctly_exited": 3519,
+   "crashes_held_past_weekly_close": 0,
+   "crashes_held_nifty500": 0,
+   "crashes_held_own_book": 0,
+   "restatements_needed": 367,
+   "action_counts": {
+    "exit_pending_ca": 3949,
+    "normal": 1228,
+    "restate": 367
+   }
+  },
   "confirm_or_exit": {
    "unnecessary_exits_own_book_per_year": 2.01,
    "crashes_held_own_book": 0,
@@ -164,6 +200,13 @@
    "restatements_needed": 798
   }
  },
+ "vf_confirmations_by_source": {
+  "bc": 475,
+  "vendor": 333,
+  "register": 15
+ },
+ "vf_dated_mismatch_exits": 351,
+ "vf_dated_mismatch_exits_on_truth": 351,
  "own_book_names": 53,
  "own_book_holds": 86,
  "v2_amber_ca_expected": 644,
