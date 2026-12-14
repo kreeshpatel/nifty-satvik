@@ -530,6 +530,9 @@ def build_monitor(envelope: dict, ohlcv: dict, history: list | None = None) -> d
             lo = float(sig.get("buy_zone_low") or sig.get("entry_low") or 0.0)
             hi = float(sig.get("buy_zone_high") or sig.get("entry_high") or 0.0)
             bw = sig.get("buy_window_until")
+            if sig.get("buy_only_if_dips"):                             # C1: those bounds are whole paise, INCLUSIVE;
+                # half a paisa each side makes the strict test below include them. No fillable open at all -> no band.
+                lo, hi = (lo - 0.005, hi + 0.005) if sig.get("buy_zone_low") is not None else (0.0, 0.0)
             in_range = bool(lo and hi and lo < last_open < hi)          # D9: strict, as the engine fills
             # B-4: the buy window closes on a CALENDAR date, so it must be compared against TODAY, not
             # against the as-of of the data we happen to hold. With a stale feed the old comparison
