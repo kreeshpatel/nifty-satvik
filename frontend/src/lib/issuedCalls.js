@@ -17,6 +17,9 @@ export const REASON_LABEL = {
   guard_refused: 'Refused by a guard',
   open_at_or_below_stop: 'Not filled: open at or below stop',
   pretrade_refused: 'Not filled: surveillance / trade-to-trade / upper-limit lock',
+  filled_then_erased: 'Filled, then lost when the ledger was rebuilt',
+  published_after_window: 'Published after its buy window closed',
+  signal_withdrawn: 'Signal withdrawn: the data vendor removed the bar behind it',
   unknown: 'Reason not recorded',
 };
 
@@ -127,7 +130,7 @@ export function sessionsLeft(r, today = todayIST()) {
 export const thisWeek = (rows) => (rows || []).filter((r) => r.state === STATE.WINDOW_OPEN)
   .sort((a, b) => String(a.ticker).localeCompare(String(b.ticker)));
 
-export const NF_SHORT = { outside_band: 'outside band', no_chase_breached: 'no-chase', seats_full: 'no capital', guard_refused: 'guard', open_at_or_below_stop: 'open ≤ stop', pretrade_refused: 'pre-trade check', unknown: 'reason unknown' };
+export const NF_SHORT = { outside_band: 'outside band', no_chase_breached: 'no-chase', seats_full: 'no capital', guard_refused: 'guard', open_at_or_below_stop: 'open ≤ stop', pretrade_refused: 'pre-trade check', filled_then_erased: 'filled, then lost', published_after_window: 'published late', signal_withdrawn: 'signal withdrawn', unknown: 'reason unknown' };
 
 export const CHIP_TIP = {
   ca: 'Frozen for a corporate-action review (a bonus, split or demerger the price feed may not have adjusted). Left out of every average until it is resolved.',
@@ -140,6 +143,9 @@ export const CHIP_TIP = {
     guard_refused: 'An open qualified, but a guard refused the fill (index membership, a data quarantine, or a restated week).',
     open_at_or_below_stop: 'Every qualifying open was at or below the card’s stop, so the fill would have started already stopped out.',
     pretrade_refused: 'A pre-trade check refused the fill: GSM, long-term ASM stage II+, the trade-to-trade segment, or a session that opened locked at the upper price limit.',
+    filled_then_erased: 'The call did fill. A later rebuild of the ledger dropped the trade, so its outcome is not recorded.',
+    published_after_window: 'The call was first published after its buy window had closed, so nobody could act on it.',
+    signal_withdrawn: 'The data vendor later removed the price bar this signal was built on.',
     unknown: 'The records do not settle why this call was not filled.',
   },
 };

@@ -56,6 +56,8 @@ dashboard/backend/.env
 # Watcher: tests/test_ca_hold_guard.py::test_the_reviews_file_is_tracked_not_ignored.
 !data/corporate_action_reviews.csv
 !data/record_exit_overrides.csv
+!data/call_record_fills.csv
+!data/call_reasons_reconstructed.csv
 # Raw exchange closes on the guard's probe grid. Small, exchange-sourced, and committed on
 # purpose: nq.data.adjustment_guard must be able to run without the network, or it gets skipped
 # on the day the network is flaky. Producer: scripts/build_raw_close_reference.py
@@ -118,6 +120,8 @@ results/*
 !results/paper_trades_10l.jsonl
 # Every tranche of every call-record trade (scripts/call_tranches.py), written by the cron, 2026-11-29. Same trap.
 !results/call_tranches.json
+# Why each call was not taken, append-only (C4, 2026-12-13). Same trap.
+!results/call_decisions.jsonl
 # Append-only lifecycle notes beside the status (pipelines/lifecycle/notes.py), 2026-11-29. Same trap.
 !results/lifecycle_notes.jsonl
 # GENUINE_MOVE hold releases (live 2026-11-29) and the corporate-action engine audit: append-only.

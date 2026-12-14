@@ -20,7 +20,9 @@
     "averages": "over FILLED and EXITED calls only; corporate-action-pending calls excluded",
     "r_hybrid": "PRIMARY R (owner 2026-12-03): net R x (entry - stop0) / max(entry - stop0, 1.0 x weekly ATR13 at the signal week); the IDEA-26 / #244 unit. Display only: no fill, stop or size changes",
     "r_net": "designed R: net R on the stop distance (entry - stop0) alone; flagged 'stop distance < 1 ATR' when the stop sits inside one weekly ATR13",
-    "r_excess_hybrid": "hybrid R less the Nifty Midcap 150 TRI return over the same days, in hybrid units"
+    "r_excess_hybrid": "hybrid R less the Nifty Midcap 150 TRI return over the same days, in hybrid units",
+    "crs_rank": "relative strength at the signal week: (close / Nifty 50) / its 40-week average - 1. Higher is stronger. A distance, not a rank; unchanged since 2026-07-06 (fault row 40)",
+    "not_filled_basis": "at_decision = logged by the scan that closed the window; reconstructed = worked out later from archives; classified = derived from the window's opens"
   },
   "summary": {
     "issued": 55,
@@ -38,9 +40,12 @@
       "outside_band": 3,
       "no_chase_breached": 1,
       "seats_full": 0,
-      "guard_refused": 3,
+      "guard_refused": 0,
       "pretrade_refused": 0,
-      "unknown": 1
+      "unknown": 0,
+      "filled_then_erased": 2,
+      "published_after_window": 1,
+      "signal_withdrawn": 1
     }
   },
   "risk_summary": {
@@ -1265,7 +1270,7 @@
       "stop": 34710.0,
       "target": 37080.0,
       "crs_rank": 0.1063,
-      "ext_pct_over_sma44": null,
+      "ext_pct_over_sma44": 8.15,
       "first_seen_in": "2026-07-24",
       "id": "3MINDIA:2026-07-24",
       "state": "EXITED",
@@ -1287,7 +1292,7 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
-      "no_chase_price": null,
+      "no_chase_price": 39389.74,
       "vendor_data_quarantined": false,
       "window_sessions": null,
       "buy_zone_low": null,
@@ -1407,7 +1412,11 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": {
+        "ext_pct_over_sma44": "reconstructed 2026-12-13"
+      },
+      "not_filled_basis": null
     },
     {
       "ticker": "GESHIP",
@@ -1420,7 +1429,7 @@
       "stop": 1340.0,
       "target": 1633.7,
       "crs_rank": 0.1386,
-      "ext_pct_over_sma44": null,
+      "ext_pct_over_sma44": 12.98,
       "first_seen_in": "2026-07-24",
       "id": "GESHIP:2026-07-24",
       "state": "EXITED",
@@ -1455,7 +1464,7 @@
         }
       ],
       "book_10l_exit_unrecorded": false,
-      "no_chase_price": null,
+      "no_chase_price": 1527.24,
       "vendor_data_quarantined": false,
       "window_sessions": null,
       "buy_zone_low": null,
@@ -1593,7 +1602,11 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": {
+        "ext_pct_over_sma44": "reconstructed 2026-12-13"
+      },
+      "not_filled_basis": null
     },
     {
       "ticker": "HEG",
@@ -1610,8 +1623,8 @@
       "first_seen_in": "2026-07-24",
       "id": "HEG:2026-07-24",
       "state": "NOT_FILLED",
-      "not_filled_reason": "unknown",
-      "not_filled_detail": "the artifacts do not settle it (no daily opens, or no extension recorded on the card)",
+      "not_filled_reason": "filled_then_erased",
+      "not_filled_detail": "Reconstructed: This call DID fill: 2026-07-27 at 650.00, held through the 2026-09-07 demerger. The vendor then cut HEG's price history to start 2026-07-17, so the rebuilt ledger could not form the 44-week average and dropped the trade. Its outcome is not recorded (owner decision 2026-10-13, option c).",
       "entry_date": null,
       "fill_price": null,
       "exit_date": null,
@@ -1756,7 +1769,11 @@
           "state": "NOT_FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": {
+        "ext_pct_over_sma44": "unrecoverable: the vendor cut HEG's history to start 2026-07-17 (exchange closes without dividend adjustment give 16.32)"
+      },
+      "not_filled_basis": "reconstructed"
     },
     {
       "ticker": "M&MFIN",
@@ -1769,7 +1786,7 @@
       "stop": 317.6,
       "target": 434.3,
       "crs_rank": 0.1276,
-      "ext_pct_over_sma44": null,
+      "ext_pct_over_sma44": 10.3,
       "first_seen_in": "2026-07-24",
       "id": "M&MFIN:2026-07-24",
       "state": "EXITED",
@@ -1791,7 +1808,7 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
-      "no_chase_price": null,
+      "no_chase_price": 387.85,
       "vendor_data_quarantined": false,
       "window_sessions": null,
       "buy_zone_low": null,
@@ -1911,7 +1928,11 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": {
+        "ext_pct_over_sma44": "reconstructed 2026-12-13"
+      },
+      "not_filled_basis": null
     },
     {
       "ticker": "TVSMOTOR",
@@ -1924,7 +1945,7 @@
       "stop": 3550.1,
       "target": 4510.4,
       "crs_rank": 0.1167,
-      "ext_pct_over_sma44": null,
+      "ext_pct_over_sma44": 8.2,
       "first_seen_in": "2026-07-24",
       "id": "TVSMOTOR:2026-07-24",
       "state": "FILLED",
@@ -1946,7 +1967,7 @@
       "book_10l_held": false,
       "book_10l": null,
       "book_10l_exit_unrecorded": null,
-      "no_chase_price": null,
+      "no_chase_price": 4292.27,
       "vendor_data_quarantined": false,
       "window_sessions": null,
       "buy_zone_low": null,
@@ -2062,7 +2083,11 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": {
+        "ext_pct_over_sma44": "reconstructed 2026-12-13"
+      },
+      "not_filled_basis": null
     },
     {
       "ticker": "CHOLAFIN",
@@ -2213,7 +2238,9 @@
           "state": "NOT_FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": "classified"
     },
     {
       "ticker": "GVT&D",
@@ -2368,7 +2395,9 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "ENGINERSIN",
@@ -2519,7 +2548,9 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "GRAPHITE",
@@ -2536,8 +2567,8 @@
       "first_seen_in": "2026-08-07",
       "id": "GRAPHITE:2026-08-07",
       "state": "NOT_FILLED",
-      "not_filled_reason": "guard_refused",
-      "not_filled_detail": "already held in the signal ledger since 2026-07-27",
+      "not_filled_reason": "filled_then_erased",
+      "not_filled_detail": "Reconstructed: This call DID fill: 2026-08-10 at 710.00 and was held in every scan to 2026-09-25. When HEG dropped out of the ledger, GRAPHITE moved up into the top five of the week of 2026-07-27, and the rebuilt ledger now books one GRAPHITE trade from 2026-07-27 at 675.80 instead. It was not held when the card was published.",
       "entry_date": null,
       "fill_price": null,
       "exit_date": null,
@@ -2670,7 +2701,9 @@
           "state": "NOT_FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": "reconstructed"
     },
     {
       "ticker": "HINDALCO",
@@ -2825,7 +2858,9 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "NATIONALUM",
@@ -2842,8 +2877,8 @@
       "first_seen_in": "2026-08-14__rerun-20260816T004818Z",
       "id": "NATIONALUM:2026-08-07",
       "state": "NOT_FILLED",
-      "not_filled_reason": "guard_refused",
-      "not_filled_detail": "an in-band open under the no-chase cap, but no fill: index membership, a data quarantine, or the week's Grade-A set restated when the ledger was rebuilt",
+      "not_filled_reason": "published_after_window",
+      "not_filled_detail": "Reconstructed: No buyer could act on this call: it was first published by the 2026-08-16 re-run, after its window closed on 2026-08-14. The scans of 2026-08-07 and 2026-08-12 ranked it outside the week's top five.",
       "entry_date": null,
       "fill_price": null,
       "exit_date": null,
@@ -2976,7 +3011,9 @@
           "state": "NOT_FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": "reconstructed"
     },
     {
       "ticker": "PTCIL",
@@ -3127,7 +3164,9 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "UNIONBANK",
@@ -3282,7 +3321,9 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "ADANIPORTS",
@@ -3433,7 +3474,9 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "APLAPOLLO",
@@ -3629,7 +3672,9 @@
           "state": "EXITED",
           "as_of": "2026-12-04"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "CCL",
@@ -3784,7 +3829,9 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "IKS",
@@ -3939,7 +3986,9 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "MCX",
@@ -4108,7 +4157,9 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "JSWSTEEL",
@@ -4263,7 +4314,9 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "SAIL",
@@ -4418,7 +4471,9 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "HINDZINC",
@@ -4573,7 +4628,9 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "USHAMART",
@@ -4728,7 +4785,9 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "ASTERDM",
@@ -4883,7 +4942,9 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "IDFCFIRSTB",
@@ -5038,7 +5099,9 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "ANGELONE",
@@ -5193,7 +5256,9 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "BANDHANBNK",
@@ -5348,7 +5413,9 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "CHOLAFIN",
@@ -5528,7 +5595,9 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "GESHIP",
@@ -5679,7 +5748,9 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "ABCAPITAL",
@@ -5834,7 +5905,9 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "CARBORUNIV",
@@ -5985,7 +6058,9 @@
           "state": "NOT_FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": "classified"
     },
     {
       "ticker": "POWERINDIA",
@@ -6171,7 +6246,9 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "MANAPPURAM",
@@ -6326,7 +6403,9 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "OBEROIRLTY",
@@ -6512,7 +6591,9 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "STARHEALTH",
@@ -6663,7 +6744,9 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "NUVAMA",
@@ -6814,7 +6897,9 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "AARTIIND",
@@ -6969,7 +7054,9 @@
           "state": "EXITED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "TECHM",
@@ -7178,7 +7265,9 @@
             ]
           }
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "ACE",
@@ -7329,7 +7418,9 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "BALRAMCHIN",
@@ -7480,7 +7571,9 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "FINCABLES",
@@ -7497,8 +7590,8 @@
       "first_seen_in": "2026-11-08",
       "id": "FINCABLES:2026-11-08",
       "state": "NOT_FILLED",
-      "not_filled_reason": "guard_refused",
-      "not_filled_detail": "an in-band open under the no-chase cap, but no fill: index membership, a data quarantine, or the week's Grade-A set restated when the ledger was rebuilt",
+      "not_filled_reason": "signal_withdrawn",
+      "not_filled_detail": "Reconstructed: The signal rested on the 2026-11-08 special-session bar (close 1,309.00 after 1,091.00 on 2026-11-06). The vendor later withdrew that bar for every name; without it the week does not signal, so the rebuilt ledger holds no order. Opens of 1,220.00, 1,239.90 and 1,250.00 on 2026-11-11 to 11-13 were inside the fill bounds.",
       "entry_date": null,
       "fill_price": null,
       "exit_date": null,
@@ -7631,7 +7724,9 @@
           "state": "NOT_FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": "reconstructed"
     },
     {
       "ticker": "IIFL",
@@ -7782,7 +7877,9 @@
           "state": "NOT_FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": "classified"
     },
     {
       "ticker": "KALYANKJIL",
@@ -7933,7 +8030,9 @@
           "state": "NOT_FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": "classified"
     },
     {
       "ticker": "RBLBANK",
@@ -8084,7 +8183,9 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "UNIONBANK",
@@ -8235,7 +8336,9 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "ADANIENSOL",
@@ -8394,7 +8497,9 @@
           "state": "EXITED",
           "as_of": "2026-12-04"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "APOLLOHOSP",
@@ -8563,7 +8668,9 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "GLAXO",
@@ -8714,7 +8821,9 @@
           "state": "FILLED",
           "as_of": "2026-11-27"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "J&KBANK",
@@ -8869,7 +8978,9 @@
           "state": "FILLED",
           "as_of": "2026-12-04"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "SOLARINDS",
@@ -9042,7 +9153,9 @@
           "state": "FILLED",
           "as_of": "2026-12-04"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "TORNTPHARM",
@@ -9197,7 +9310,9 @@
           "state": "FILLED",
           "as_of": "2026-12-04"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "ZENTEC",
@@ -9352,7 +9467,9 @@
           "state": "FILLED",
           "as_of": "2026-12-04"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "ABB",
@@ -9507,7 +9624,9 @@
           "state": "FILLED",
           "as_of": "2026-12-11"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "ticker": "APARINDS",
@@ -9662,7 +9781,9 @@
           "state": "FILLED",
           "as_of": "2026-12-11"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "id": "CGCL:2026-12-11",
@@ -9819,7 +9940,9 @@
           "state": "WINDOW_OPEN",
           "as_of": "2026-12-11"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     },
     {
       "id": "DATAPATTNS:2026-12-11",
@@ -9976,7 +10099,9 @@
           "state": "WINDOW_OPEN",
           "as_of": "2026-12-11"
         }
-      ]
+      ],
+      "filled_fields": null,
+      "not_filled_basis": null
     }
   ]
 }

@@ -55,7 +55,12 @@ SCHEMA_VERSION = 1
 
 STATES = ("WINDOW_OPEN", "FILLED", "NOT_FILLED", "EXITED")
 REASONS = ("outside_band", "no_chase_breached", "seats_full", "guard_refused", "open_at_or_below_stop",
-           "pretrade_refused", "unknown")
+           "pretrade_refused", "unknown",
+           # C4 (owner 2026-12-08): reasons only evidence can give, from data/call_reasons_reconstructed.csv
+           "filled_then_erased", "published_after_window", "signal_withdrawn")
+REASONS_FILE = ROOT / "data" / "call_reasons_reconstructed.csv"
+FILLS_FILE = ROOT / "data" / "call_record_fills.csv"
+DECISIONS_FILE = "call_decisions.jsonl"      # results/: one row per not-taken call, written once, when it is decided
 EXT_CAP = 0.20     # LIVE_DISCIPLINE["ext_cap"] — the fill-time extension refusal ("no chase")
 
 CA_ISSUED_PRICE_FIELDS = ("band_low", "band_high", "card_entry", "stop", "target")
@@ -79,7 +84,10 @@ OUTCOME_FIELDS = ("state", "not_filled_reason", "not_filled_detail", "entry_date
                   # fault row 33); ca_issued_prices keeps the card's printed values
                   "ca_restated", "ca_issued_prices",
                   # an exit booked on the card's date and the exchange open, not the rebuilt ledger's (owner 2026-12-06)
-                  "card_exit") + CM.FIELDS + CM.HYBRID_FIELDS + SS.SHADOW_FIELDS + PGL.FIELDS
+                  "card_exit",
+                  # how the not-filled reason is known: at_decision | reconstructed | classified (C4); and which null
+                  # fields were filled from data/call_record_fills.csv (C6)
+                  "not_filled_basis", "filled_fields") + CM.FIELDS + CM.HYBRID_FIELDS + SS.SHADOW_FIELDS + PGL.FIELDS
 
 
 # ── inputs ────────────────────────────────────────────────────────────────────────────────────────────
@@ -558,11 +566,128 @@ def _cards_from_rows(rows: list[dict]) -> dict:
                         for r in rows or [] if r.get("issued_date")]}
 
 
+def _read_notes(path: Path) -> list[dict]:
+    import csv
+    if not Path(path).exists():
+        return []
+    with open(path, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(ln for ln in f if not ln.startswith("#")))
+
+
+def load_decisions(path: Path) -> dict[str, dict]:
+    """{call id: its logged decision}. The first row of an id wins: a decision is written once."""
+    out: dict[str, dict] = {}
+    try:
+        for ln in Path(path).read_text(encoding="utf-8").splitlines():
+            if ln.strip():
+                d = json.loads(ln)
+                if d.get("outcome") == "not_filled":
+                    out.setdefault(d["id"], d)
+    except FileNotFoundError:
+        pass
+    return out
+
+
+def apply_reasons(rows: list[dict], reconstructed: list[dict], decisions: dict[str, dict]) -> None:
+    """C4: a NOT_FILLED row says how its reason is known. A decision logged by the scan beats a later
+    classification; a reconstructed reason is always labelled so. The state never changes here."""
+    rec = {r["id"]: r for r in reconstructed}
+    for r in rows:
+        r["not_filled_basis"] = None
+        if r.get("state") != "NOT_FILLED":
+            continue
+        if r["id"] in rec:
+            r["not_filled_reason"] = rec[r["id"]]["reason"]
+            r["not_filled_detail"] = "Reconstructed: " + rec[r["id"]]["detail"]
+            r["not_filled_basis"] = "reconstructed"
+        elif r["id"] in decisions:
+            d = decisions[r["id"]]
+            r["not_filled_reason"], r["not_filled_detail"] = d["rule"], d["detail"]
+            r["not_filled_basis"] = "at_decision"
+        else:
+            r["not_filled_basis"] = "classified"
+
+
+def apply_fills(rows: list[dict], fills: list[dict]) -> None:
+    """C6: fill a NULL field from the fills register; never overwrite a value."""
+    by = {}
+    for f in fills:
+        by.setdefault(f["id"], []).append(f)
+    for r in rows:
+        done = {}
+        for f in by.get(r["id"], []):
+            val = float(f["value"]) if f["value"] != "" else None
+            if r.get(f["field"]) is None or r[f["field"]] == val:          # null, or filled by an earlier run
+                done[f["field"]], r[f["field"]] = f["basis"], val
+        r["filled_fields"] = done or None
+        if "ext_pct_over_sma44" in done and r.get("ext_pct_over_sma44") is not None:
+            r["no_chase_price"] = no_chase_price({"ext_pct_over_sma44": r["ext_pct_over_sma44"], "entry": r["card_entry"]})
+
+
+def log_decisions(path: Path, rows: list[dict], opens: dict, held_signals: list[dict], decided_at: str) -> int:
+    """C4: append one row per call NOT taken, with the rule, its inputs and the date, at the scan that decides it.
+
+    not_filled   the first scan on which a call's window has closed without a fill
+    already_held a name that signalled this week but is held, so no card is published (C3)
+    Append-only and idempotent on (id, outcome). Record-only: nothing reads it back into a selection or a fill."""
+    path = Path(path)
+    seen = set()
+    if path.exists():
+        for ln in path.read_text(encoding="utf-8").splitlines():
+            if ln.strip():
+                d = json.loads(ln)
+                seen.add((d["id"], d["outcome"]))
+    out = []
+    for r in rows:
+        if r.get("state") != "NOT_FILLED" or r.get("not_filled_basis") != "classified":
+            continue
+        if _days(r["buy_window_end"], decided_at) > 7:                     # an older call was not decided by this scan
+            continue
+        w0, w1 = r["buy_window_start"], r["buy_window_end"]
+        out.append({"id": r["id"], "outcome": "not_filled", "decided_at": decided_at, "rule": r["not_filled_reason"],
+                    "detail": r["not_filled_detail"], "basis": "at_decision",
+                    "inputs": {"window": [w0, w1], "opens": [[d, o] for d, o in opens.get(r["ticker"], []) if w0 <= d <= w1],
+                               "band_low": r.get("band_low"), "band_high": r.get("band_high"), "stop": r.get("stop"),
+                               "no_chase_price": r.get("no_chase_price"), "crs_rank": r.get("crs_rank")}})
+    out += [{"id": f"{h['ticker']}:{h['signal_date']}", "outcome": "already_held", "decided_at": decided_at,
+             "rule": "already_held", "detail": f"already held in the signal ledger since {h['held_since']}; no new call",
+             "basis": "at_decision", "inputs": h} for h in held_signals]
+    new = [d for d in out if (d["id"], d["outcome"]) not in seen]
+    if new:
+        with open(path, "a", encoding="utf-8", newline="\n") as f:
+            f.writelines(json.dumps(d, sort_keys=True) + "\n" for d in new)
+    return len(new)
+
+
+def _days(a: str, b: str) -> int:
+    return (date.fromisoformat(str(b)[:10]) - date.fromisoformat(str(a)[:10])).days
+
+
+def held_signals(P: dict, sig_hist: list, envelope: dict) -> list[dict]:
+    """C3: names whose latest completed week signalled while the ledger already holds them from an earlier week."""
+    import pandas as pd
+    carded = {s.get("ticker") for s in (envelope or {}).get("signals") or [] if s.get("status") == "FRESH"}
+    out = []
+    for h in sig_hist or []:
+        s = (P or {}).get(h.get("ticker")) if h.get("status") == "ACTIVE" else None
+        ls = (s or {}).get("last_signal")
+        if not ls or h["ticker"] in carded:
+            continue
+        fri = str(pd.Timestamp(s["dates"][ls["fri_idx"]]).date())
+        if str(h["signal_date"])[:10] <= fri:
+            out.append({"ticker": h["ticker"], "signal_date": fri, "held_since": str(h["signal_date"])[:10],
+                        "crs_rank": round(float(ls.get("rank", 0.0)), 4)})
+    return out
+
+
 def build_record(snapshots, ledger, as_of, prior_rows=None, bench_6040=None, tranches=None, **kw) -> dict:
     panel = kw.pop("panel", None)          # the scan's price panel, read only for the hybrid-R ATR
+    fills, reasons, decisions = kw.pop("fills", None), kw.pop("reasons", None), kw.pop("decisions", None)
     ohlcv = kw.pop("ohlcv", None)          # daily OHLCV (with Volume), read only for the SHADOW sizing
     snaps = ([("record", _cards_from_rows(prior_rows))] if prior_rows else []) + list(snapshots)
     rows = merge_append_only(prior_rows or [], build_rows(snaps, ledger, as_of, **kw), as_of)
+    apply_fills(rows, _read_notes(FILLS_FILE) if fills is None else fills)
+    apply_reasons(rows, _read_notes(REASONS_FILE) if reasons is None else reasons, decisions or {})
     tri = kw.get("tri") or []
     # the trade-accounting standard (owner 2026-11-29): tranches when the cron wrote them, else the ledger
     tranches = card_exit_tranches(tranches, rows)
@@ -609,6 +734,10 @@ def build_record(snapshots, ledger, as_of, prior_rows=None, bench_6040=None, tra
             "sessions_left": "WINDOW_OPEN rows: NSE sessions of the buy window after the record's as-of date",
             "window_sessions": "WINDOW_OPEN rows only: the buy window's NSE sessions (the page counts those not yet past)",
             "vendor_data_quarantined": "the name is in this scan's vendor-data quarantine (data_quarantine.json or the scan's suspect list)",
+            "crs_rank": "relative strength at the signal week: (close / Nifty 50) / its 40-week average - 1. Higher is "
+                        "stronger. A distance, not a rank; unchanged since 2026-07-06 (fault row 40)",
+            "not_filled_basis": "at_decision = logged by the scan that closed the window; reconstructed = worked out later "
+                                "from archives; classified = derived from the window's opens",
             "averages": "over FILLED and EXITED calls only; corporate-action-pending calls excluded",
             "r_hybrid": "PRIMARY R (owner 2026-12-03): net R x (entry - stop0) / max(entry - stop0, 1.0 x weekly ATR13 at "
                         "the signal week); the IDEA-26 / #244 unit. Display only: no fill, stop or size changes",
@@ -688,8 +817,13 @@ def write_from_scan(sd: Path, envelope: dict, sig_hist: list, generated_at: str,
                        ca_pending=_ca_pending(envelope), book_10l=book, paper_trades=_paper_trades(sd),
                        quarantined=quarantined_names(sd, envelope), tri=CM.load_tri(), bench_6040=_bench_6040(),
                        tranches=_tranches(sd), reviewed=load_reviewed(), refusals=_refusals(sd),
-                       ohlcv=_ohlcv_for_shadow())
+                       ohlcv=_ohlcv_for_shadow(), decisions=load_decisions(Path(sd) / DECISIONS_FILE))
     write_record(Path(sd) / OUT_FILE, rec)
+    try:                                                   # C4/C3: the decision log costs itself, never the record
+        n = log_decisions(Path(sd) / DECISIONS_FILE, rec["rows"], opens, held_signals(P, sig_hist, envelope), str(generated_at)[:10])
+        print(f"call decisions: {n} new row(s) logged", flush=True)
+    except Exception as exc:  # noqa: BLE001
+        print(f"::warning::call decision log FAILED ({type(exc).__name__}: {exc})", flush=True)
     return rec
 
 

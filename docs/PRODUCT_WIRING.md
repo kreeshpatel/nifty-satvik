@@ -30,7 +30,7 @@ Written by the weekly scanner (Saturday).
 | `buy_zone_high` | FRESH | · | · | · | · | ✓ | ✓ | · | · | · | · | · | · | **2** |
 | `buy_zone_low` | FRESH | · | · | · | · | ✓ | ✓ | · | · | · | · | · | · | **2** |
 | `ca_hold` | ACTIVE | · | · | · | · | ✓ | · | · | · | · | · | · | · | **1** |
-| `close` | ACTIVE,FRESH,HIT_STOP,HIT_TARGET | ✓ | · | ✓ | ✓ | · | ✓ | · | ✓ | ✓ | ✓ | ✓ | · | **8** |
+| `close` | ACTIVE,FRESH,HIT_STOP,HIT_TARGET | ✓ | · | ✓ | ✓ | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | · | **9** |
 | `corporate_actions` | ACTIVE | · | ✓ | · | ✓ | · | · | · | · | · | ✓ | · | · | **3** |
 | `crs_rank` | FRESH | · | · | · | · | ✓ | · | · | ✓ | · | · | · | · | **2** |
 | `current_price` | ACTIVE,FRESH,HIT_STOP,HIT_TARGET | ✓ | · | · | · | ✓ | ✓ | · | ✓ | ✓ | ✓ | · | · | **6** |
