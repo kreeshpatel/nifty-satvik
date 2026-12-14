@@ -1,10 +1,7 @@
 {
-  "cash": 161632.19256350023,
+  "cash": 2847.1965200142804,
   "peak": 1026655.7556091606,
-  "pending": [
-    "WELCORP",
-    "GLAND"
-  ],
+  "pending": [],
   "positions": {
     "GRANULES": {
       "ticker": "GRANULES",
@@ -16,8 +13,8 @@
       "peak": 850.425,
       "atr_pct": 3.040402578645517,
       "adv": 1306881966.3125,
-      "days_held": 49,
-      "last_mark": 826.6500244140625,
+      "days_held": 50,
+      "last_mark": 841.5,
       "absent_run": 0
     },
     "BHEL": {
@@ -30,8 +27,8 @@
       "peak": 446.5,
       "atr_pct": 3.204999406252899,
       "adv": 5156073568.151816,
-      "days_held": 37,
-      "last_mark": 433.75,
+      "days_held": 38,
+      "last_mark": 428.8999938964844,
       "absent_run": 0
     },
     "APARINDS": {
@@ -44,8 +41,8 @@
       "peak": 16048.019999999999,
       "atr_pct": 4.5328872850792905,
       "adv": 1928474141.1499999,
-      "days_held": 36,
-      "last_mark": 14730.0,
+      "days_held": 37,
+      "last_mark": 14850.0,
       "absent_run": 0
     },
     "JINDALSAW": {
@@ -58,8 +55,8 @@
       "peak": 266.98607388305663,
       "atr_pct": 4.907817861516225,
       "adv": 446021582.74664915,
-      "days_held": 34,
-      "last_mark": 235.9600067138672,
+      "days_held": 35,
+      "last_mark": 232.1199951171875,
       "absent_run": 0
     },
     "KIRLOSENG": {
@@ -72,8 +69,8 @@
       "peak": 1911.300048828125,
       "atr_pct": 5.438070617750554,
       "adv": 1220773940.7654905,
-      "days_held": 33,
-      "last_mark": 1636.699951171875,
+      "days_held": 34,
+      "last_mark": 1590.0,
       "absent_run": 0
     },
     "SYRMA": {
@@ -86,8 +83,8 @@
       "peak": 1667.0,
       "atr_pct": 4.7746779696643635,
       "adv": 2489264674.5,
-      "days_held": 21,
-      "last_mark": 1637.5,
+      "days_held": 22,
+      "last_mark": 1660.0,
       "absent_run": 0
     },
     "SAILIFE": {
@@ -100,8 +97,8 @@
       "peak": 2031.9000244140625,
       "atr_pct": 3.7244317094722876,
       "adv": 3510304443.846588,
-      "days_held": 16,
-      "last_mark": 2014.199951171875,
+      "days_held": 17,
+      "last_mark": 2029.5,
       "absent_run": 0
     },
     "WELSPUNLIV": {
@@ -114,8 +111,8 @@
       "peak": 291.8999938964844,
       "atr_pct": 4.220790469385986,
       "adv": 3210594193.2656236,
-      "days_held": 14,
-      "last_mark": 283.5,
+      "days_held": 15,
+      "last_mark": 284.6000061035156,
       "absent_run": 0
     },
     "SONACOMS": {
@@ -128,8 +125,8 @@
       "peak": 983.7999877929688,
       "atr_pct": 2.8314711540859094,
       "adv": 2122084534.375,
-      "days_held": 11,
-      "last_mark": 982.5999755859375,
+      "days_held": 12,
+      "last_mark": 980.0,
       "absent_run": 0
     },
     "HFCL": {
@@ -142,8 +139,8 @@
       "peak": 185.8000030517578,
       "atr_pct": 6.8674038738997,
       "adv": 1495165480.9636116,
-      "days_held": 10,
-      "last_mark": 182.5500030517578,
+      "days_held": 11,
+      "last_mark": 178.0800018310547,
       "absent_run": 0
     },
     "LAURUSLABS": {
@@ -153,11 +150,11 @@
       "qty": 13,
       "stop": 2465.1776805558357,
       "target": 3352.597461,
-      "peak": 2740.0,
+      "peak": 2775.0,
       "atr_pct": 2.7004298133292344,
       "adv": 7586115487.500001,
-      "days_held": 3,
-      "last_mark": 2724.0,
+      "days_held": 4,
+      "last_mark": 2775.0,
       "absent_run": 0
     },
     "CHENNPETRO": {
@@ -170,8 +167,8 @@
       "peak": 1241.420448852539,
       "atr_pct": 4.98867295860096,
       "adv": 1054256537.85,
-      "days_held": 3,
-      "last_mark": 1174.800048828125,
+      "days_held": 4,
+      "last_mark": 1125.9000244140625,
       "absent_run": 0
     },
     "AEGISLOG": {
@@ -184,8 +181,36 @@
       "peak": 1398.199951171875,
       "atr_pct": 4.6700006326439,
       "adv": 1127427211.5800414,
-      "days_held": 1,
-      "last_mark": 1398.199951171875,
+      "days_held": 2,
+      "last_mark": 1364.5999755859375,
+      "absent_run": 0
+    },
+    "WELCORP": {
+      "ticker": "WELCORP",
+      "entry_date": "2026-12-14 00:00:00",
+      "entry": 2228.513602294922,
+      "qty": 50,
+      "stop": 1815.517190662101,
+      "target": 2730.3748655317386,
+      "peak": 2228.513602294922,
+      "atr_pct": 5.049692408109739,
+      "adv": 1509506618.1840332,
+      "days_held": 0,
+      "last_mark": 2228.513602294922,
+      "absent_run": 0
+    },
+    "GLAND": {
+      "ticker": "GLAND",
+      "entry_date": "2026-12-14 00:00:00",
+      "entry": 3368.083102294922,
+      "qty": 14,
+      "stop": 3009.576321551032,
+      "target": 4126.575416931739,
+      "peak": 3368.083102294922,
+      "atr_pct": 2.9003373240197217,
+      "adv": 837809810.2118164,
+      "days_held": 0,
+      "last_mark": 3368.083102294922,
       "absent_run": 0
     }
   },
@@ -1547,6 +1572,12 @@
       "equity": 994695.92,
       "cash": 161632.19,
       "n_positions": 13
+    },
+    {
+      "date": "2026-12-14",
+      "equity": 989227.27,
+      "cash": 2847.2,
+      "n_positions": 15
     }
   ],
   "config": {
