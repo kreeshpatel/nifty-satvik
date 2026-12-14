@@ -35,6 +35,7 @@ def _nulls(rows, declared):
 def test_the_committed_record_is_complete_or_says_why_not():
     rows = json.loads((ROOT / "results" / IC.OUT_FILE).read_text(encoding="utf-8"))["rows"]
     fills = IC._read_notes(IC.FILLS_FILE)
+    assert fills and IC._read_notes(IC.REASONS_FILE), "the two registers must be committed (data/* is gitignored)"
     assert all(f["value"] != "" or f["basis"].startswith("unrecoverable") for f in fills)
     declared = {(f["id"], f["field"]) for f in fills if f["value"] == ""}
     assert _nulls(rows, declared) == []

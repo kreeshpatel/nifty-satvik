@@ -1,0 +1,9 @@
+# Values the card did not carry at issue (C6, owner 2026-12-08). value empty = unrecoverable. Applied only to a null field.
+# Extension: card entry / 44-week average on the vendor's price basis of the issue date (fresh vendor closes divided by
+# vendor close / exchange close on that day). Control: GVT&D 2026-07-31 reproduces its printed 14.98.
+id,field,value,basis
+3MINDIA:2026-07-24,ext_pct_over_sma44,8.15,reconstructed 2026-12-13
+GESHIP:2026-07-24,ext_pct_over_sma44,12.98,reconstructed 2026-12-13
+M&MFIN:2026-07-24,ext_pct_over_sma44,10.3,reconstructed 2026-12-13
+TVSMOTOR:2026-07-24,ext_pct_over_sma44,8.2,reconstructed 2026-12-13
+HEG:2026-07-24,ext_pct_over_sma44,,unrecoverable: the vendor cut HEG's history to start 2026-07-17 (exchange closes without dividend adjustment give 16.32)
