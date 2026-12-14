@@ -41,6 +41,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import math
 import subprocess
 import sys
@@ -173,10 +174,93 @@ def ca_pending_exits(rows: list[dict] | None, today: str) -> list[dict]:
             and r.get("exit_date") and lo <= str(r["exit_date"])[:10] <= today]
 
 
+# ----------------------------------------------------------------------------------------------- event flags (A2)
+# Owner 2026-12-08, Part A2: held-name event flags, REPORT-ONLY (no trading action). Source: the exchange's daily PR
+# zip on the archive host, file anDDMMYYYY.txt (the day's corporate announcements: company, symbol, category, text)
+# and bmDDMMYYYY.txt (board-meeting intimations: symbol, meeting date, purpose). AMBER on any HELD or CALLED name
+# with a pending or just-announced material event; the flag shows the announcement text and date.
+EVENT_LOOKBACK_DAYS = 10          # an announcement filed within this many calendar days is "just announced"
+EVENT_KINDS = (
+    # (kind, regex on category + text, case-insensitive). Order matters only for the label; every match is kept.
+    ("open_offer", r"open offer|substantial acquisition of shares|takeover"),
+    ("acquisition_merger", r"\bacquisition\b|\bacquire\b|\bmerger\b|amalgamation|scheme of arrangement|demerger"),
+    ("fund_raising", r"fund ?rais|\bqip\b|qualified institution|rights issue|preferential (issue|allotment)"),
+    ("change_of_control", r"change (in|of) control|change in (the )?management control"),
+)
+# Category noise that names a material word without being an event of its own (e.g. a trading-window notice that
+# mentions a scheme). Kept short and explicit [assumed: refined on the first months of flags].
+EVENT_EXCLUDE = r"trading window|loss of share certificate|duplicate share certificate|monitoring agency"
+
+
+def parse_an(text: str, file_date: str) -> list[dict]:
+    """Rows of one anDDMMYYYY.txt: 'Company SYMBOL : Category SYMBOL : text'. XBRL rows have the form
+    'Company SYMBOL : Category-XBRL Company has informed ...' (two parts). Header line skipped."""
+    out = []
+    for line in text.splitlines()[1:]:
+        parts = [x.strip() for x in line.split(" : ", 2)]
+        if len(parts) < 2 or not parts[0]:
+            continue
+        sym = parts[0].split()[-1]
+        cat = parts[1]
+        if cat.endswith(" " + sym):
+            cat = cat[: -len(sym) - 1].strip()
+        body = " ".join((parts[2] if len(parts) == 3 else "").replace(" ", " ").replace("Â", " ").split())
+        out.append({"symbol": sym, "category": cat, "text": body, "file_date": file_date, "source": "nse_archive_pr_an"})
+    return out
+
+
+def classify_event(category: str, text: str = "") -> list[str]:
+    s = f"{category} {text}".lower()
+    if re.search(EVENT_EXCLUDE, s):
+        return []
+    return [k for k, rx in EVENT_KINDS if re.search(rx, s)]
+
+
+def held_name_events(an_rows, bm_rows, names, today: str, lookback_days: int = EVENT_LOOKBACK_DAYS) -> dict:
+    """{symbol: [{date, kind, text, source}]} for symbols in ``names``: announcements filed in the last
+    ``lookback_days`` (just announced) and board meetings dated today or later whose purpose is material (pending).
+    Results meetings are not repeated here: the results-within-5-sessions rule already reads bm."""
+    lo = str((pd.Timestamp(today) - pd.Timedelta(days=lookback_days)).date())
+    want = set(names)
+    out: dict[str, list] = {}
+    for x in an_rows or []:
+        if x["symbol"] not in want or not (lo <= x["file_date"] <= today):
+            continue
+        for k in classify_event(x["category"], x["text"]):
+            e = {"date": x["file_date"], "kind": k, "status": "announced",
+                 "text": (x["category"] + (": " + x["text"] if x["text"] else ""))[:240], "source": x["source"]}
+            if e not in out.setdefault(x["symbol"], []):
+                out[x["symbol"]].append(e)
+    for x in bm_rows or []:
+        if x["symbol"] not in want:
+            continue
+        d = pd.to_datetime(x["bm_date"], format="%d-%b-%Y", errors="coerce")
+        if pd.isna(d) or str(d.date()) < today:
+            continue
+        for k in classify_event(x["purpose"]):
+            e = {"date": str(d.date()), "kind": k, "status": "pending board meeting",
+                 "text": f"board meeting {d.date()}: {x['purpose']}"[:240], "source": "nse_archive_pr_bm"}
+            if e not in out.setdefault(x["symbol"], []):
+                out[x["symbol"]].append(e)
+    for v in out.values():
+        v.sort(key=lambda e: (e["date"], e["kind"]))
+    return out
+
+
+def event_flag_lines(events: list[dict]) -> list[str]:
+    return [f"{e['kind'].replace('_', ' ')} ({e['status']} {e['date']}): {e['text']}" for e in events]
+
+
+def called_names(rows) -> list[dict]:
+    """Issued calls whose entry window is still open (CALLED, not yet held)."""
+    return [{"id": r["id"], "ticker": r["ticker"]} for r in rows or [] if r.get("state") == "WINDOW_OPEN"]
+
+
 # ----------------------------------------------------------------------------------------------- the scan
 def scan(today: str, positions: list[dict], book_meta: dict, *, prices: dict | None, tri: list | None,
          surveillance: dict | None, results_cal: dict | None, ca_events: dict | None, calendar,
-         marks: dict | None = None, sources: dict | None = None, ca_exits: list[dict] | None = None) -> dict:
+         marks: dict | None = None, sources: dict | None = None, ca_exits: list[dict] | None = None,
+         events: dict | None = None, called: list[dict] | None = None, events_missing: bool = False) -> dict:
     """Pure: every input is passed in. marks {ticker: {date, close, prev_close, high, low}} from the exchange
     bhavcopy for the scan date, None when unreachable (PRIMARY for the mark); prices {ticker: daily OHLCV} from the
     vendor (history for ATR13 and the corporate-action basis check, and the flagged fallback mark);
@@ -317,6 +401,12 @@ def scan(today: str, positions: list[dict], book_meta: dict, *, prices: dict | N
             for e in ev:
                 n = sessions_after(today, e["ex_date"], calendar)
                 (red if n <= CA_RED_WINDOW else info).append(f"{e['kind']} ex-date {e['ex_date']} ({n} sessions)")
+        # material corporate events (A2, report-only). events_missing = the announcements feed was unreachable.
+        if events_missing:
+            dm.append("announcements feed")
+        elif events is not None:
+            row["events"] = events.get(t, [])
+            amber.extend(f"event: {x}" for x in event_flag_lines(row["events"]))
         if p.get("ca_record"):
             # Part A1 (owner 2026-12-08): a held name frozen by the corporate-action hold is RED; unless a source
             # confirms the event first, it exits at the next weekly close as 'pending CA confirmation'.
@@ -363,8 +453,17 @@ def scan(today: str, positions: list[dict], book_meta: dict, *, prices: dict | N
     counts = {lv: sum(1 for r in rows if r["level"] == lv) for lv in ("RED", "AMBER", "GREEN")}
     red_names = sorted({r["ticker"] for r in rows if r["level"] == "RED"})
     level = "RED" if (red_names or book_red) else ("AMBER" if counts["AMBER"] or book["level"] == "AMBER" else "GREEN")
+    called_rows = []
+    for c in called or []:
+        ev = None if events_missing else (events or {}).get(c["ticker"], [])
+        called_rows.append({"id": c["id"], "ticker": c["ticker"], "events": ev,
+                            "level": "AMBER" if (ev or ev is None) else "GREEN",
+                            "flags": {"amber": ([f"event: {x}" for x in event_flag_lines(ev)] if ev
+                                                else (["data missing: announcements feed"] if ev is None else []))}})
+    if level == "GREEN" and any(c["level"] == "AMBER" for c in called_rows):
+        level = "AMBER"
     return {"date": today, "level": level, "counts": counts, "red_names": red_names, "book": book,
-            "positions": rows, "sources": sources}
+            "positions": rows, "called": called_rows, "sources": sources}
 
 
 # ----------------------------------------------------------------------------------------------- output
@@ -427,7 +526,7 @@ def _sector_of():
 PR_LOOKBACK_DAYS = 30     # an intimation (bm) or a record date (bc) is published days to weeks before the event
 
 
-def fetch_pr_feeds(today: str, lookback_days: int = PR_LOOKBACK_DAYS, session=None):
+def fetch_pr_feeds(today: str, lookback_days: int = PR_LOOKBACK_DAYS, session=None, with_an: bool = False):
     """(bm_rows, bc_rows, note) from the exchange's daily PR zip on the ARCHIVE host (the host Actions reaches for the
     bhavcopy; owner route (i), 2026-12-03). Each session's zip carries bmDDMMYYYY.txt (board-meeting intimations
     made that day: symbol, meeting date, purpose) and bcDDMMYYYY.csv (record / ex-dates announced: series, symbol,
@@ -440,7 +539,8 @@ def fetch_pr_feeds(today: str, lookback_days: int = PR_LOOKBACK_DAYS, session=No
     from nq.data import bhavcopy as BC
     pol = BC._Polite(session)
     end = pd.Timestamp(today)
-    bm, bc, got, days = [], [], 0, 0
+    bm, bc, an, got, days = [], [], [], 0, 0
+    an_lo = str((end - pd.Timedelta(days=EVENT_LOOKBACK_DAYS)).date())
     for ts in pd.bdate_range(end - pd.Timedelta(days=lookback_days), end):
         days += 1
         try:
@@ -460,12 +560,16 @@ def fetch_pr_feeds(today: str, lookback_days: int = PR_LOOKBACK_DAYS, session=No
                     if len(parts) == 3 and parts[0]:
                         bm.append({"symbol": parts[0].split()[-1], "bm_date": parts[1], "purpose": parts[2],
                                    "file_date": str(ts.date())})
+            elif low.startswith("an") and with_an and str(ts.date()) >= an_lo:
+                an.extend(parse_an(z.read(n).decode("latin1"), str(ts.date())))
             elif low.startswith("bc"):
                 df = pd.read_csv(io.BytesIO(z.read(n)), dtype=str)
                 for r in df[df["SERIES"].str.strip() == "EQ"].itertuples(index=False):
                     bc.append({"symbol": r.SYMBOL.strip(), "exDate": r.EX_DT, "subject": str(r.PURPOSE).strip(),
                                "file_date": str(ts.date())})
     note = f"{got}/{days} PR zips"
+    if with_an:      # (A2) the announcements of the last EVENT_LOOKBACK_DAYS ride along in the same zips
+        return (bm, bc, an, note) if got else (None, None, None, note)
     return (bm, bc, note) if got else (None, None, note)
 
 
@@ -653,15 +757,21 @@ def main(argv=None) -> int:
     cal = lambda x, y: TC.sessions_between(x, y)  # noqa: E731
     horizon = str((pd.Timestamp(today) + pd.Timedelta(days=14)).date())
     marks = fetch_marks(today, tickers)
-    rc, ca, feed_src = fetch_calendars(today, horizon)
+    bm, bc, an, pr_note = fetch_pr_feeds(today, with_an=True)
+    rc, ca, feed_src = fetch_calendars(today, horizon, pr=lambda _d: (bm, bc, pr_note))
+    called = called_names(rows)
+    events = (held_name_events(an, bm, tickers + [c["ticker"] for c in called], today) if an is not None else None)
+    feed_src["announcements"] = "nse_archive_pr_an" if an is not None else None
     surv = SV.load_record()
     reach = {"bhavcopy": marks is not None, "vendor_prices": prices is not None, "results_calendar": rc is not None,
-             "corporate_actions": ca is not None, "surveillance_record": bool(surv.get("lists") or surv.get("bands"))}
+             "corporate_actions": ca is not None, "announcements": an is not None,
+             "surveillance_record": bool(surv.get("lists") or surv.get("bands"))}
     tri = fetch_tri(today)
     feed_src["tri"] = getattr(fetch_tri, "last_source", None)
     entry = scan(today, positions, meta, prices=prices, marks=marks, tri=tri, surveillance=surv,
                  results_cal=rc, ca_events=ca, calendar=cal, sources={"reachable": reach, "feeds": feed_src},
-                 ca_exits=ca_pending_exits(rows, today))
+                 ca_exits=ca_pending_exits(rows, today), events=events, called=called,
+                 events_missing=events is None)
     print(json.dumps({"date": entry["date"], "level": entry["level"], "counts": entry["counts"],
                       "sources": entry["sources"], "data_missing": entry["book"].get("data_missing"),
                       "red_names": entry["red_names"], "book": {k: entry["book"].get(k) for k in

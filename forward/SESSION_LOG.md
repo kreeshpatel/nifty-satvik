@@ -364,3 +364,17 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
 - 2026-12-08 · OPEN · owner items: v2-final live switch is blocked by the 94% hand-check (options in #286); fault row
   36 parser fix (live change); sign or edit 0153-A1 and review its 6 [proposed] rows (#284); approve #290, then turn
   off the laptop task `weekly-research-scout`; the Actions "create pull requests" setting; the blind v2-final replica.
+
+## 2026-12-13
+
+- 2026-12-13 · FINDING · main = 28784bf at start (7447fdc + cron commits); last code CI green. The 2026-12-12 Saturday scan
+  published, then failed its health gate RED: (a) TECHM 2026-11-27 vendor error on a held name, again; (b) ABB and
+  APARINDS (2026-12-04) have no recorded engine stop in `results/stop_record_weekly.json`.
+- 2026-12-13 · FINDING · B3's staged cron change explained: C:/ns-a1 was stopped in the middle of merging main (MERGE_HEAD
+  cc5e48f), so #285's and other main commits showed as staged beside B3's own four files. B3 changed no cron line. The
+  half-merge was aborted, B3 committed alone (5607f09), then main merged (5e85488, `prod-fix:` subject because the
+  merge brings main's cron commits). No override, no --no-verify.
+- 2026-12-13 · FINDING · the power check had died with the session (no power_check.json). Restarted in the background.
+- 2026-12-13 · MERGE · #292 held-name event flags (report-only) · owner go-ahead, CI green · ff6a1b1. Fault row 36 updated.
+- 2026-12-13 · FINDING · GFLLIMITED factor NOT changed (fault row 37): 25.6% is a tax book-value share, not a price factor.
+  The register's 8.7213 is the exchange's own prices (880.85 / 101.00). Committed trades affected either way: none.

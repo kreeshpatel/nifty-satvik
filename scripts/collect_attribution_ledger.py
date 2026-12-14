@@ -203,13 +203,18 @@ def _archived_engine_stops() -> dict[tuple[str, str], dict]:
     return out
 
 
-def _engine_stop_fields(arch: dict, now: dict, tkr: str, sig: str, entry, width_engine) -> dict:
-    """First archived value wins; then the current scan's record; else inferred from return / R (marked)."""
+def _engine_stop_fields(arch: dict, now: dict, tkr: str, sig: str, entry, width_engine, bought=None) -> dict:
+    """First archived value wins; then the current scan's record; else inferred from return / R (marked).
+
+    The stop record is keyed by the ENTRY date, while a row first seen as a buy card is keyed by the card's Friday.
+    So the exact key is tried first and then `bought`, the row's own entry date (ABB / APARINDS 2026-12-04, filled
+    2026-12-07: recorded, but read as missing; fault register row 38). Never a nearest-date guess."""
     blank = {f: None for f in ENGINE_FIELDS}
-    a = arch.get((tkr, sig))
+    keys = [(tkr, sig)] + ([(tkr, bought)] if bought and bought != sig else [])
+    a = next((arch[k] for k in keys if k in arch), None)
     if a is not None:
         return {**blank, **a}
-    h = now.get((tkr, sig))
+    h = next((now[k] for k in keys if k in now), None)
     if h is not None and h.get("engine_stop") is not None:
         return {**blank, **{f: h.get(f) for f in ENGINE_FIELDS}, "engine_stop_source": "recorded"}
     if entry and width_engine:
@@ -339,7 +344,8 @@ def build() -> pd.DataFrame:
         row["width_gap_pct"] = L.width_gap_pct(row["stop_width_pct_card"], row["stop_width_pct_engine"])
         row["stop_width_pct"] = row["stop_width_pct_engine"] or row["stop_width_pct_card"]
         row["stop_width_basis"] = "engine" if row["stop_width_pct_engine"] else "card"
-        row.update(_engine_stop_fields(arch_stops, hist_now, tkr, sig, entry, row["stop_width_pct_engine"]))
+        row.update(_engine_stop_fields(arch_stops, hist_now, tkr, sig, entry, row["stop_width_pct_engine"],
+                                       bought=bought))
         # A card that was never bought is not a trade. Three states, so "no outcome" cannot read as a
         # defect for a signal that simply never filled (5 of the 46 rows).
         row["state"] = ("closed" if o.get("exit_reason") else ("open" if bought else "not_entered"))
