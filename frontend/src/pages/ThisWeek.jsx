@@ -418,10 +418,12 @@ export default function ThisWeek() {
                   <div>
                     <div className="ns-sym">{sym}</div>
                     <div className="ns-meta">
-                      Buy {buyLowOf(s) != null && buyHighOf(s) != null
-                        ? <>between <b className="tnum">{fmtNum(buyLowOf(s))}</b>–<b className="tnum">{fmtNum(buyHighOf(s))}</b></>
-                        : <>near <b className="tnum">{fmtNum(s.entry)}</b></>}
-                      {' '}· stop <b className="tnum">{fmtNum(s.stop)}</b>
+                      {s.buy_only_if_dips && s.buy_note ? <b>{s.buy_note}</b> : (<>
+                        Buy {buyLowOf(s) != null && buyHighOf(s) != null
+                          ? <>between <b className="tnum">{fmtNum(buyLowOf(s))}</b>–<b className="tnum">{fmtNum(buyHighOf(s))}</b></>
+                          : <>near <b className="tnum">{fmtNum(s.entry)}</b></>}
+                        {' '}· stop <b className="tnum">{fmtNum(s.stop)}</b>
+                      </>)}
                     </div>
                     {(() => { const w = cardStatus(s).window; return w && (w.text || w.until || w.state) ? (
                       <div className="ns-meta">

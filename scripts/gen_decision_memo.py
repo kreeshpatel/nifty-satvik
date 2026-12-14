@@ -45,6 +45,8 @@ def build_memo(sig: dict, ctx: dict | None = None) -> dict:
         hi_b = sig.get("buy_zone_high", sig.get("entry_high"))
         decision, do = "APPROVED", (f"Execute — buy in the band [{lo_b}, "
                                     f"{hi_b}]; fund strongest CRS rank first.")
+        if sig.get("buy_only_if_dips"):                    # C1: the entry is above the no-chase price
+            decision, do = "WATCHLIST", sig.get("buy_note") or "Not buyable at current price."
     else:
         decision, do = "WATCHLIST", "Monitor — below the A-grade / actionable bar; do not fund yet."
     return {

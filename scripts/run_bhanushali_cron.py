@@ -39,6 +39,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -794,6 +795,31 @@ def _ext_flags(entry: float, sma44: float) -> dict:
             "record_would_skip_as_extended": bool(entry > sma44 * (1.0 + float(cap)))}
 
 
+def _dip_only_guidance(entry: float, stop: float, week_low: float, week_high: float, sma44: float) -> dict:
+    """C1 (owner 2026-12-13): a card whose entry is ABOVE the no-chase price cannot be bought where it stands, so it
+    prints no normal buy zone. It prints the exact opens the RECORD would fill: strictly above the card's stop and the
+    signal-week low, strictly below the signal-week high, and at or below SMA44 x (1 + ext_cap) (the engine's in-range
+    branch, its no-fill-at-or-below-stop guard and its ext_cap test). Both ends are whole paise and inclusive: the
+    "buffer" above the stop is one paisa, because the engine's test is strict. Display only: the card is still
+    issued and the engine is not told anything. {} when the entry is at or below the no-chase price."""
+    cap = LIVE_DISCIPLINE.get("ext_cap")
+    if cap is None or sma44 != sma44 or sma44 <= 0 or not entry > sma44 * (1.0 + float(cap)):
+        return {}
+    eps = 1e-6                                              # float noise at a whole paisa, far below one
+    ceiling = sma44 * (1.0 + float(cap))
+    floor_px = _record_stop(entry, week_low)               # the engine's own unrounded card stop, not the printed one
+    lo = (math.floor(floor_px * 100 + eps) + 1) / 100.0
+    hi = min(math.floor(ceiling * 100 + eps) / 100.0, (math.ceil(week_high * 100 - eps) - 1) / 100.0)
+    head = "Not buyable at current price."
+    if lo > hi:                                             # the stop sits at or above the no-chase price
+        return {"buy_zone_low": None, "buy_zone_high": None, "no_chase_above": round(hi, 2), "buy_only_if_dips": True,
+                "buy_note": f"{head} No open in the buy window can be filled; stop {stop:.2f}."}
+    return {"buy_zone_low": round(lo, 2), "buy_zone_high": round(hi, 2), "no_chase_above": round(hi, 2),
+            "buy_only_if_dips": True,
+            "buy_note": f"{head} Buy only if it opens between {lo:.2f} and {hi:.2f} during the buy window; "
+                        f"stop {stop:.2f}."}
+
+
 def _sma44_now(P, t, p=None):
     """The most recent 44-week SMA for ticker t (the runner's exit reference).
 
@@ -933,6 +959,7 @@ def build_envelopes(P, out, ledger, out_paper, generated_at, mem=None, pretrade_
             # zone centred on the modelled entry and a ceiling not to chase past. Nothing traded
             # changes: `entry`/`stop`/`target`/bands stay byte-identical; these are display fields.
             **_buy_guidance(entry, lo, hi, *_sig_week_oc(s, ls["fri_idx"])),
+            **_dip_only_guidance(entry, stop, lo, hi, sma_sig),   # C1: {} unless the entry is above the no-chase price
             # Modelled fill for the P&L tracker: the Monday open of the entry week (the week the buy
             # was indicated). The card's live P&L is (current − this) when the user has not recorded
             # an actual fill. None until the entry week opens.

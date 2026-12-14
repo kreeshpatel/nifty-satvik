@@ -110,9 +110,10 @@ def calls_section(results: Path):
         lines.append(f"No new calls in the {sig.get('generated_at', '?')} scan.")
     for s in sorted(fresh, key=lambda x: x.get("crs_rank") if x.get("crs_rank") is not None else 9):
         t = s.get("ticker")
-        lines.append(f"{t}: buy {_num(s.get('buy_zone_low'))}-{_num(s.get('buy_zone_high'))} "
-                     f"(no chase above {_num(s.get('no_chase_above'))}), stop {_num(s.get('stop'))}, "
-                     f"buy window until {s.get('buy_window_until', '?')}"
+        what = (f"{t}: {s['buy_note']} " if s.get("buy_only_if_dips") and s.get("buy_note") else
+                f"{t}: buy {_num(s.get('buy_zone_low'))}-{_num(s.get('buy_zone_high'))} "
+                f"(no chase above {_num(s.get('no_chase_above'))}), stop {_num(s.get('stop'))}, ")
+        lines.append(what + f"buy window until {s.get('buy_window_until', '?')}"
                      + (f"; REFUSED at the open: {s['pretrade_refusal']}" if s.get("pretrade_refusal") else ""))
         r = issued.get(f"{t}:{s.get('signal_date')}")
         if r is None:
