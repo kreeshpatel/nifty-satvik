@@ -1,39 +1,22 @@
 {
-  "generated_at": "2026-12-14",
+  "generated_at": "2026-12-15",
   "signals": [
     {
-      "ticker": "DIVISLAB",
-      "entry": 12901.45,
-      "stop": 11844.56,
-      "target": 15806.86,
+      "ticker": "CHENNPETRO",
+      "entry": 1143.97,
+      "stop": 923.96,
+      "target": 1401.59,
       "target_pct": 22.52,
-      "current_price": 12895.0,
-      "close": 12895.0,
-      "signal_date": "2026-12-14",
+      "current_price": 1143.4,
+      "close": 1143.4,
+      "signal_date": "2026-12-15",
       "hold_days": 63,
       "grade": "B",
       "tier": "signal",
       "status": "FRESH",
       "buy_window": "T+1..T+3 at open",
-      "indicative_close": 12895.0,
-      "indicative_entry": 12901.45
-    },
-    {
-      "ticker": "HONASA",
-      "entry": 529.91,
-      "stop": 463.53,
-      "target": 649.25,
-      "target_pct": 22.52,
-      "current_price": 529.65,
-      "close": 529.65,
-      "signal_date": "2026-12-14",
-      "hold_days": 63,
-      "grade": "B",
-      "tier": "signal",
-      "status": "FRESH",
-      "buy_window": "T+1..T+3 at open",
-      "indicative_close": 529.65,
-      "indicative_entry": 529.91
+      "indicative_close": 1143.4,
+      "indicative_entry": 1143.97
     }
   ],
   "regime": {
@@ -42,13 +25,13 @@
     "vix": 0,
     "breadth": 0
   },
-  "n_positions": 13,
-  "cash": 80966.6,
+  "n_positions": 14,
+  "cash": 11753.58,
   "kill_state": {
-    "wr_last20": 60.0,
+    "wr_last20": 55.0,
     "wr_breach": false,
-    "sharpe_30d": -0.024,
-    "sharpe_30d_breach": true,
+    "sharpe_30d": 1.264,
+    "sharpe_30d_breach": false,
     "mode": "observe"
   }
 }
