@@ -83,9 +83,10 @@ export default function TrackRecordV7() {
 
       <div className="d7-alert" role="note">
         <b>Not a certified or forward-verified track record.</b>
-        {/* meta.note is the model config's research note (2026-12-16 audit: internal shorthand shown to members). */}
-        <span>{meta.certification || 'In-sample simulation; below the certification bar.'} A simulation on 2017–2026 history:
-          the live paper record since mid-2026 is the real test, and it is shown in full on the Research page.</span>
+        {/* meta.certification and meta.note are the model config's research shorthand ("UNDERPOWERED (DSR 0.894 < 0.95 —
+            closest ever) …"); the 2026-12-16 audit found them shown to members verbatim. Plain words instead. */}
+        <span>A simulation on 2017–2026 history{meta.dsr != null ? `, below our certification bar (deflated Sharpe ${Number(meta.dsr).toFixed(2)} against 0.95)` : ''}.
+          The live paper record since mid-2026 is the real test, and it is shown in full on the Research page.</span>
       </div>
 
       {isLoading && <div className="d7-panel"><div className="d7-skel" /><div className="d7-skel" /><div className="d7-skel" /></div>}
