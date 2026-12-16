@@ -9,8 +9,9 @@
  *          because config P exits in three tranches (40%@2R / 40% pattern / 20% runner).
  *
  * The disciplined default is pre-filled so confirming is one action; editing is the exception (spec §2).
- * Validation is soft — an out-of-range price or oversell shows an inline warning but never blocks the
- * save (spec §3); the durable warnings come back from the server and surface as toasts via the hook.
+ * Validation is soft — an out-of-range price shows an inline warning but never blocks the save (spec §3).
+ * The one hard stop is an oversell (2026-12-16 audit): selling more than the ledger holds is refused here,
+ * and the server books only the shares held. The durable warnings surface as toasts via the hook.
  */
 import React, { useEffect, useMemo, useState } from 'react';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
@@ -56,8 +57,13 @@ export default function ExecutionCaptureModal({
   const defaultPrice = useMemo(() => {
     if (!sig) return '';
     if (!isSell) return sig.entry ?? '';
-    if (tranche === 'target') return sig.target ?? sig.exitLevel ?? sig.entry ?? '';
-    return sig.exitLevel ?? sig.target ?? sig.current_price ?? '';
+    // A limit at the +2R target fills at the target only once the price has reached it; otherwise, and for every
+    // manual sell, start from the last close (2026-12-16 audit: a manual sell defaulted to the target, so one click
+    // could record a profit the market never paid).
+    const last = sig.current_price ?? null;
+    if (tranche === 'target' && sig.target != null && (last == null || last >= sig.target)) return sig.target;
+    if (tranche === 'pattern' || tranche === 'runner') return sig.exitLevel ?? last ?? '';
+    return last ?? sig.exitLevel ?? sig.entry ?? '';
   }, [sig, isSell, tranche]);
 
   // The disciplined default qty: buy → the sizer qty; sell → the tranche fraction of the remainder.
@@ -82,6 +88,7 @@ export default function ExecutionCaptureModal({
   const validPrice = Number.isFinite(priceNum) && priceNum > 0;
 
   const remainderAfter = isSell && remaining != null && validQty ? remaining - qtyNum : null;
+  const oversell = remainderAfter != null && remainderAfter < 0;
 
   // Stage 6 behavioral guards. R at this sell price (1R = entry - stop, from the frozen card).
   const rAtPrice = useMemo(() => {
@@ -106,8 +113,6 @@ export default function ExecutionCaptureModal({
   // Inline soft warnings (mirror the server's; shown live so the user sees them before saving).
   const warn = useMemo(() => {
     const w = [];
-    if (isSell && remaining != null && validQty && qtyNum > remaining)
-      w.push(`You're selling ${qtyNum} but only ${remaining} remain.`);
     if (validPrice && dayRange?.low && dayRange?.high && !(priceNum >= dayRange.low && priceNum <= dayRange.high))
       w.push(`Price ${priceNum} is outside today's range [${dayRange.low}, ${dayRange.high}].`);
     return w;
@@ -116,7 +121,7 @@ export default function ExecutionCaptureModal({
   if (!sig) return null;
 
   const submit = () => {
-    if (!signalId || !validQty || !validPrice) return;
+    if (!signalId || !validQty || !validPrice || oversell) return;
     const done = (res) => { onRecorded?.(res, { mode, signalId }); onClose?.(); };
     if (isSell) {
       recordSell.mutate(
@@ -157,6 +162,7 @@ export default function ExecutionCaptureModal({
               <span>Quantity {isSell ? 'sold' : ''}</span>
               <input
                 type="number" min="1" step="1" inputMode="numeric" className="ecm-input tnum"
+                max={isSell && remaining != null ? remaining : undefined} aria-invalid={oversell || undefined}
                 value={qty} onChange={(e) => setQty(e.target.value)} autoFocus
               />
             </label>
@@ -182,13 +188,18 @@ export default function ExecutionCaptureModal({
             )}
             {remainderAfter != null && (
               <span className={remainderAfter < 0 ? 'num-bear' : ''}>
-                {' '}· {Math.max(0, remainderAfter)} left after
+                {' '}· {remainderAfter} left after
               </span>
             )}
           </div>
 
+          {oversell && (
+            <div className="ecm-error" role="alert">
+              You hold {remaining}. Record at most {remaining}, or record the missing buy first.
+            </div>
+          )}
           {warn.map((w, i) => (
-            <div key={i} className="ecm-warn num-warn">⚠ {w}</div>
+            <div key={i} className="ecm-warn">⚠ {w}</div>
           ))}
 
           {/* Stage 6 — behavioral guards. Copy nudges; never block (their capital, their report). */}
@@ -214,12 +225,12 @@ export default function ExecutionCaptureModal({
           )}
 
           <div className="ecm-actions">
-            <button type="button" className="ri-btn" onClick={() => onClose?.()} disabled={busy}>
+            <button type="button" className="ns-btn" onClick={() => onClose?.()} disabled={busy}>
               Cancel
             </button>
             <button
-              type="button" className="ri-sizer-btn ecm-confirm"
-              onClick={submit} disabled={!validQty || !validPrice || busy}
+              type="button" className="ns-btn ns-btn--primary"
+              onClick={submit} disabled={!validQty || !validPrice || oversell || busy}
             >
               {busy ? 'Saving…' : isSell ? 'Record sell' : 'Record buy'}
             </button>
