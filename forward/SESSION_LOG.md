@@ -403,3 +403,21 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
   prod/restate-heg-graphite: GRAPHITE replayed from its published fill each scan; HEG filled, outcome not recorded,
   outside every average. Headline mean hybrid R -0.155 -> -0.114; filled 45 -> 47. Closed-only mean unchanged.
 - 2026-12-14 · MERGE · #300 C3-C6 record fixes · ea623ef (2026-12-13 evening) · main CI green.
+
+## 2026-12-16
+
+- 2026-12-16 · FINDING · frontend UX audit (local stack, member + admin, phone and desktop):
+  `docs/audits/2026-12-16_frontend_ux_audit.md`. Three P0s: the Record-a-fill dialog unstyled since 860807d; an
+  oversell booked as profit; public pages describing a different rule.
+- 2026-12-16 · DECISION (owner) · "Fix the P0s", then "Merge all three".
+- 2026-12-16 · MERGE · #304 dialog styles + class-coverage test · 903f169.
+  **Process slip:** merged while main CI was red. The #301 merge run had failed on a stale
+  docs/PRODUCT_WIRING.md (it went stale when #301 and #302 both merged). The status was printed and not acted on. No code
+  was broken; #304's own map regeneration turned main green (run on 903f169: success). From now on, check main's
+  status before every merge command, not in the same command.
+- 2026-12-16 · MERGE · #305 oversell never booked + sell defaults to the last close · 5ba6e2d · main green.
+- 2026-12-16 · MERGE · #306 landing + Track record describe the live rule; landing counts new calls only · a250685 ·
+  main green (updated with main and re-tested before merging).
+- 2026-12-16 · OPEN · deploy: the frontend goes out through Vercel from main. The backend parts of #305 (ledger) and
+  #306 (landing count) need a Fly deploy (owner runs deploy/v4proxy.py). Open audit items P1-P3 are in the audit file.
+
