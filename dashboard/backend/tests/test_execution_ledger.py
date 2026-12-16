@@ -122,6 +122,9 @@ def test_oversell_warns_but_records(client: TestClient, make_user: Any, auth_coo
     assert r.status_code == 201
     assert any("only 10 remain" in w for w in r.json()["warnings"])     # warned...
     assert r.json()["position"]["remaining_qty"] == 0                    # ...but recorded (floored)
+    # ...and only the 10 shares actually held are booked (2026-12-16 audit: 25 had been booked as profit)
+    pos = r.json()["position"]
+    assert pos["realized_pnl"] == 100.0 and pos["oversold_qty"] == 15
 
 
 def test_position_audit_trail_endpoint(client: TestClient, make_user: Any, auth_cookies: Any) -> None:
