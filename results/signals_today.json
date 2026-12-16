@@ -1,22 +1,22 @@
 {
-  "generated_at": "2026-12-15",
+  "generated_at": "2026-12-16",
   "signals": [
     {
-      "ticker": "CHENNPETRO",
-      "entry": 1143.97,
-      "stop": 923.96,
-      "target": 1401.59,
+      "ticker": "SYRMA",
+      "entry": 1595.8,
+      "stop": 1357.45,
+      "target": 1955.17,
       "target_pct": 22.52,
-      "current_price": 1143.4,
-      "close": 1143.4,
-      "signal_date": "2026-12-15",
+      "current_price": 1595.0,
+      "close": 1595.0,
+      "signal_date": "2026-12-16",
       "hold_days": 63,
       "grade": "B",
       "tier": "signal",
       "status": "FRESH",
       "buy_window": "T+1..T+3 at open",
-      "indicative_close": 1143.4,
-      "indicative_entry": 1143.97
+      "indicative_close": 1595.0,
+      "indicative_entry": 1595.8
     }
   ],
   "regime": {
@@ -26,11 +26,11 @@
     "breadth": 0
   },
   "n_positions": 14,
-  "cash": 11753.58,
+  "cash": 86211.9,
   "kill_state": {
-    "wr_last20": 55.0,
+    "wr_last20": 60.0,
     "wr_breach": false,
-    "sharpe_30d": 1.264,
+    "sharpe_30d": 0.924,
     "sharpe_30d_breach": false,
     "mode": "observe"
   }

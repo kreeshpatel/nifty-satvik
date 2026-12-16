@@ -838,5 +838,20 @@
     "net_pct": 2.68,
     "net_pnl": 2111.62,
     "hold_days": 15
+  },
+  {
+    "ticker": "SYRMA",
+    "entry_date": "2026-11-11",
+    "exit_date": "2026-12-16",
+    "entry": 1481.74,
+    "exit": 1594.2,
+    "qty": 55,
+    "days_held": 24,
+    "reason": "trailing",
+    "return_pct": 7.59,
+    "pnl": 5965.48,
+    "net_pct": 7.59,
+    "net_pnl": 5965.48,
+    "hold_days": 24
   }
 ]
