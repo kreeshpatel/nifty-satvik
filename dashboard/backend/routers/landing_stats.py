@@ -172,8 +172,11 @@ def _weekly_swing_block() -> dict | None:
         from github_data import fetch_github_json
         d = fetch_github_json("results/signals_today_weekly.json") or {}
         signals = d.get("signals")
-        if not isinstance(signals, list) or not signals:
+        if not isinstance(signals, list):
             return None
+        # NEW calls only (2026-12-16 audit): the envelope also carries every HOLD / SELL card, so counting all of it
+        # told visitors "30 fresh setups" in a week with 2 new buys.
+        signals = [s for s in signals if isinstance(s, dict) and str(s.get("status", "")).upper() == "FRESH"]
 
         from collections import Counter
         grades = Counter(
