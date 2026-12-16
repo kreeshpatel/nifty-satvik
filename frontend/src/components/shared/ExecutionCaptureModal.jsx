@@ -188,7 +188,7 @@ export default function ExecutionCaptureModal({
           </div>
 
           {warn.map((w, i) => (
-            <div key={i} className="ecm-warn num-warn">⚠ {w}</div>
+            <div key={i} className="ecm-warn">⚠ {w}</div>
           ))}
 
           {/* Stage 6 — behavioral guards. Copy nudges; never block (their capital, their report). */}
@@ -214,11 +214,11 @@ export default function ExecutionCaptureModal({
           )}
 
           <div className="ecm-actions">
-            <button type="button" className="ri-btn" onClick={() => onClose?.()} disabled={busy}>
+            <button type="button" className="ns-btn" onClick={() => onClose?.()} disabled={busy}>
               Cancel
             </button>
             <button
-              type="button" className="ri-sizer-btn ecm-confirm"
+              type="button" className="ns-btn ns-btn--primary"
               onClick={submit} disabled={!validQty || !validPrice || busy}
             >
               {busy ? 'Saving…' : isSell ? 'Record sell' : 'Record buy'}
