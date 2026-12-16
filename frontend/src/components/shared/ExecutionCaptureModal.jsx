@@ -116,7 +116,7 @@ export default function ExecutionCaptureModal({
     if (validPrice && dayRange?.low && dayRange?.high && !(priceNum >= dayRange.low && priceNum <= dayRange.high))
       w.push(`Price ${priceNum} is outside today's range [${dayRange.low}, ${dayRange.high}].`);
     return w;
-  }, [isSell, remaining, validQty, qtyNum, validPrice, priceNum, dayRange]);
+  }, [validPrice, priceNum, dayRange]);   // the oversell check moved out of this list (#305)
 
   if (!sig) return null;
 
