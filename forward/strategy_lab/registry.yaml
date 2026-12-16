@@ -1,0 +1,220 @@
+# Strategy-lab registry. EVERY ENTRY IS A DRAFT: nothing here has been evaluated on historical outcomes (research freeze
+# to 2027-01-01), nothing runs, and no trial is counted. An entry may run only after the owner signs it (status: SIGNED,
+# signed_by, signed_on); each signature adds 1 to the lifetime trial count used by the deflated Sharpe. Rules, ranges and
+# kill tests are fixed at signature and not revisited. `enabled: false` = the data it needs is not in the repo.
+schema_version: 1
+as_of: 2026-12-13
+
+defaults:
+  universe: Nifty 500, point-in-time membership on the signal date
+  prices: exchange prices adjusted for splits and bonuses, not dividends; dividends credited as cash on the ex-date
+  signal_time: last session of the week or month; data known at that close only
+  fill: next session's open; a buy at an upper-locked open is refused, an exit on a lower-locked session is deferred
+  costs: full Indian delivery cost stack plus the engine's slippage
+  tax: 20% short-term, 12.5% long-term capital gains, FIFO lots
+  book: Rs 10,00,000 paper; each position risks 1.0% of equity on the hybrid unit max(entry - stop, 1 x weekly ATR13); 20% cap per name
+  exit_if_unstated: first weekly close below the 44-week average
+  benchmark: Nifty Midcap150 Momentum 50 TRI (after costs and tax)
+  # The same test for every entry unless it states its own. N = lifetime trial count at evaluation.
+  kill_test: >
+    Over the forward paper record, read once at 52 weeks and not before 26: KILL if the deflated Sharpe at the lifetime
+    trial count is below 0.95 AND the excess return over the benchmark has a block-bootstrap interval that does not
+    exclude zero; KILL at any time if the weekly drawdown passes -25%. UNDERPOWERED is a valid outcome.
+
+entries:
+  - id: SL-01
+    origin: F1
+    name: Residual momentum 12-1
+    family: underreaction
+    reason: Holders react slowly to firm-specific news; stripping out market and sector moves leaves that slow part. They sell to us too early.
+    rules: >
+      Monthly. Regress 36 months of monthly stock returns on Midcap 150, a size spread (Smallcap 250 minus Nifty 100) and
+      the stock's sector index. Score = sum of residuals over months t-12 to t-2, divided by their standard deviation.
+      Enter the top 25 by score; exit a holding when it falls below rank 40.
+    prior: 0011 and 0096 (KILL on other books, not re-tested under the current harness)
+    data_missing: [sector index history, point-in-time sector map]
+    enabled: false
+  - id: SL-02
+    origin: F2
+    name: 52-week-high proximity
+    family: underreaction
+    reason: Holders anchor on the old high and sell into it, so good news is priced late.
+    rules: Monthly. Score = close / highest close of the past 52 weeks. Enter the top 25; exit below rank 40. Ties broken by higher 12-1 month return.
+    prior: O-015 / 0079 (higher IC, lower Sharpe as a ranker on the long-horizon book)
+    data_missing: []
+    enabled: true
+  - id: SL-03
+    origin: F3
+    name: Donchian breakout with volume
+    family: underreaction
+    reason: A new range high on heavy volume is fresh information; holders who sell at the breakout sell to us.
+    rules: >
+      Weekly. Enter when the weekly close exceeds the highest high of the previous L weeks and week volume is at least 1.5
+      times its 20-week average. L is averaged over 15, 20 and 25 (one third of the position each, no selection). Stop =
+      the lowest low of the previous L/2 weeks, rounded up. If more than 10 names signal, take the highest volume ratio.
+    prior: 0131 (breakouts beat the touch on the population, cost the capped book)
+    data_missing: []
+    enabled: true
+  - id: SL-04
+    origin: F4
+    name: Moving-average cross 10/40 weeks
+    family: underreaction
+    reason: Slow reactors to a change of trend. SCOUT-33 (long lookbacks) is the same bullet.
+    rules: >
+      Weekly. Hold a name while its short average is above its long average; enter on the cross, exit on the reverse cross.
+      Averaged over (8, 35), (10, 40) and (12, 45), one third each. At most 25 names, ranked by 12-1 month return.
+    prior: 0132 (daily Supertrend system flat)
+    data_missing: []
+    enabled: true
+  - id: SL-05
+    origin: F5 / E2
+    name: Learned chart-pattern model
+    family: underreaction
+    reason: Price shapes may hold slow reaction that hand-written patterns miss.
+    rules: The E2 harness's frozen model; monthly, top 25 by predicted 13-week excess return, exit below rank 40.
+    prior: 0123 (graded chart structure separated nothing)
+    data_missing: [E2 harness, survivorship-free price panel 2010 onward]
+    enabled: false
+  - id: SL-06
+    origin: F6
+    name: Delivery filter on momentum entries
+    family: crowd type
+    reason: A large move on low delivery is short-term churn that reverses; on high delivery it is accumulation. We stop buying from churners.
+    rules: >
+      On SL-02's entries only. Drop an entry when the signal week's return is above its own 80th percentile of the past 52
+      weeks AND the week's delivery share is below its own 40th percentile. Removes entries, adds none.
+    prior: 0118 / 0119 (real on the population, negative at the swing book's funding margin)
+    data_missing: []
+    enabled: true
+  - id: SL-07
+    origin: F7
+    name: Promoter open-market buying cluster
+    family: information
+    reason: Promoters know more than the holders who sell to them, and to us.
+    rules: Enter when two or more promoter-group persons buy in the open market within 30 days, total at least 0.1% of shares; hold 26 weeks.
+    prior: none
+    data_missing: [insider-trading disclosures (PIT regulation 7) history]
+    enabled: false
+  - id: SL-08
+    origin: F8
+    name: Earnings trend (0153 L1)
+    family: information
+    reason: Holders extrapolate the last quarter and miss a steady trend.
+    rules: Pre-registration 0153 and its amendment 0153-A1, both unsigned. Listed here for completeness; governed there.
+    prior: none
+    data_missing: []
+    enabled: false
+  - id: SL-09
+    origin: F9
+    name: Midcap 150 rebalance effect
+    family: forced flows
+    reason: Index funds must trade at the rebalance whatever the price.
+    rules: Buy announced additions at the open after the announcement, sell at the close of the effective date. Long only; deletions are not traded.
+    prior: none
+    data_missing: [Midcap 150 announcement and effective dates]
+    enabled: false
+  - id: SL-10
+    origin: F10
+    name: ATR-floor stop
+    family: risk control
+    reason: Not an edge claim. Stops inside one week's normal range are hit by noise; constant rupee risk is what differs from KILL-06.
+    rules: The live swing rule with stop = min(signal-week low, entry - 1.0 x weekly ATR13) and size cut so the rupee risk is unchanged.
+    prior: KILL-06 (wider stop, size not cut)
+    must_report: effect on the top tenth of winners
+    data_missing: []
+    enabled: true
+  - id: SL-11
+    origin: F11
+    name: Sector-burst cap
+    family: risk control
+    reason: Not an edge claim. Several calls from one group in a few weeks are one bet.
+    rules: The live swing rule; at most 2 new calls from one correlation cluster (the #218 clusters, as of the signal date) in any rolling 4 weeks. The strongest crs_rank is kept.
+    prior: "#244 found no clustering cost"
+    must_report: effect on the top tenth of winners
+    data_missing: [NSE basic-industry classification (refused by the NSE site, 403), used only as a second definition]
+    enabled: true
+  - id: SL-12
+    origin: F12
+    name: Relative stop
+    family: risk control
+    reason: Not an edge claim. Keeps a stock that fell with the market and drops one that fell by itself.
+    rules: >
+      The live swing rule, with the absolute stop replaced. Exit at the next open after a weekly close at which the stock's
+      return since entry is below Midcap 150's by more than 1.5 x (weekly ATR13 at the signal / entry price).
+    prior: KILL-12 (stop overrides)
+    must_report: effect on the top tenth of winners; worst single loss, because no absolute stop remains
+    data_missing: []
+    enabled: true
+  - id: SL-13
+    origin: F13, merged with 0154
+    name: Losing-streak brake
+    family: risk control
+    reason: Not an edge claim. Streaks of stops may mark a market the rule does not suit.
+    rules: The live swing rule; after 3 stop exits within 2 weeks, no new entries for 2 weeks. Open positions are untouched.
+    prior: KILL-09 (regime gates)
+    must_report: effect on the top tenth of winners
+    data_missing: []
+    enabled: true
+  - id: SL-14
+    origin: F14
+    name: Gap-up entry
+    family: underreaction
+    reason: If stocks that open above the band are the stronger ones, the band sells us the weaker half.
+    rules: The live swing rule; if the first window open is above the band top by at most 0.5 x weekly ATR13 and below the no-chase price, fill at that open.
+    prior: KILL-04 (tighter cap)
+    condition: Only offered for signature if diagnostic D1 shows that names which ran away outperform the filled ones.
+    data_missing: []
+    enabled: false
+  - id: SL-15
+    origin: F15
+    name: Trend filter on the core book
+    family: risk control
+    reason: Not an edge claim. Equity falls cluster below the long average.
+    rules: The D1 core book; hold the equity leg while Midcap 150 TRI is above its 200-day average at month end, else hold arbitrage.
+    prior: KILL-09 (regime gates, on stock books)
+    must_report: switches per year and the tax they cost
+    data_missing: []
+    enabled: true
+  - id: SL-16
+    origin: owner 2026-12-13 (C1, option A)
+    name: Clip the zone, then reject entries 20% or more over the 44-week average
+    family: risk control
+    reason: Not an edge claim. It stops a card being published that cannot be bought where it stands; the cost is the dips it would have bought.
+    rules: >
+      The live swing rule. First cap the buy-zone top at the no-chase price (44-week average x 1.20). Then publish no card,
+      and place no order, when the card entry is 20% or more above the 44-week average.
+    prior: KILL-04 (tighter ext_cap). Fault register row 39.
+    cited_cases: # issued calls; hybrid R as of the 2026-12-11 scan. Known outcomes, so they are NOT evidence for or against.
+      - {call: "MCX 2026-08-14", ext_pct: 16.75, outcome: "filled, +2.48", under_this_rule: kept}
+      - {call: "TECHM 2026-10-16", ext_pct: 19.67, outcome: "filled, +1.01", under_this_rule: kept}
+      - {call: "ACE 2026-11-08", ext_pct: 18.64, outcome: "filled, +1.42", under_this_rule: kept}
+      - {call: "BALRAMCHIN 2026-11-08", ext_pct: 20.35, outcome: "filled, +0.40", under_this_rule: rejected}
+      - {call: "J&KBANK 2026-11-27", ext_pct: 20.02, outcome: "filled, -1.08", under_this_rule: rejected}
+      - {call: "FINCABLES 2026-11-08", ext_pct: 24.94, outcome: not filled, under_this_rule: rejected}
+      - {call: "KALYANKJIL 2026-11-08", ext_pct: 27.09, outcome: not filled, under_this_rule: rejected}
+    must_report: fills removed, and the effect on the top tenth of winners
+    data_missing: []
+    enabled: true
+  - id: SL-17
+    origin: SCOUT-36
+    name: Earnings-window momentum
+    family: information
+    reason: Holders are slow to act on results; the part of momentum earned around results is that slow part.
+    rules: >
+      Monthly, the 0001 universe. Score = sum over the past 12 months (skipping the last) of each results event's return
+      over Midcap 150 from the session before to the session after the NSE notice; a notice after 15:30 counts as the next
+      session. Enter the top 30; exit below rank 45.
+    prior: KILL-11 (trading the event itself); 0128
+    must_clear_first: read Gerard-Jehl in full (only a summary was read) and count NSE notices after 15:30
+    data_missing: [results calendar refresh from Actions (local only)]
+    enabled: false
+  - id: SL-18
+    origin: SCOUT-37
+    name: Low-turnover tilt inside momentum
+    family: underreaction
+    reason: Heavily traded winners are bought by attention-driven buyers who overpay; quiet winners are noticed late.
+    rules: Monthly, the 0001 universe. Take the top 60 by the 0001 score, then hold the 30 with the lowest 12-month share turnover (traded value / free-float value). Exit below score rank 90.
+    prior: none
+    unsourced: the only source is a blog backtest (freefincal, 2026-03)
+    data_missing: [point-in-time free-float market value]
+    enabled: false
