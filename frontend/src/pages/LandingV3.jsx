@@ -27,14 +27,6 @@ const signed = (v, dp = 0) => (v == null ? '—' : `${v > 0 ? '+' : ''}${num(v, 
 const toTime = (t) => { const s = String(t); return s.length === 7 ? `${s}-01` : s.length === 4 ? `${s}-01-01` : s.slice(0, 10); };
 const istDate = (d) => d.toLocaleString('en-IN', {timeZone: 'Asia/Kolkata', weekday: 'short', day: 'numeric', month: 'short' });
 
-/* Product-shot rows — labelled "Sample" on screen; no live call is implied. */
-const SAMPLE = [
-  ['MCX', '2,815.40', '2,426.70', '3,592.80', '+27.6', '2.0R'],
-  ['SYRMA', '1,376.70', '1,193.90', '1,742.30', '+26.6', '2.0R'],
-  ['LAURUSLABS', '1,543.10', '1,402.60', '1,824.10', '+18.2', '2.0R'],
-  ['PTCIL', '9,640.00', '8,125.00', '12,670.00', '+31.4', '2.0R'],
-];
-
 function SecHead({ id, eyebrow, title, sub }) {
   return (
     <header className="v7-sh">
@@ -161,10 +153,10 @@ export default function LandingV3() {
 
               {weekly ? (
                 <dl className="v7-kpis" aria-label="This week's scan">
-                  <div><dt>Fresh setups</dt><dd data-num>{num(weekly.n_signals)}</dd></div>
-                  <div><dt>Grade A · B</dt><dd data-num>{num(weekly.grade_a)}<small> · {num(weekly.grade_b)}</small></dd></div>
-                  <div><dt>Avg target</dt><dd data-num className="v7-up">{signed(weekly.avg_target_upside_pct, 1)}%</dd></div>
-                  <div><dt>Horizon</dt><dd data-num>{num(weekly.hold_days)}<small>d</small></dd></div>
+                  <div><dt>New calls this week</dt><dd data-num>{num(weekly.n_signals)}</dd></div>
+                  <div><dt>Avg to first target</dt><dd data-num className="v7-up">{weekly.avg_target_upside_pct != null ? `${signed(weekly.avg_target_upside_pct, 1)}%` : '—'}</dd></div>
+                  <div><dt>Buy window closes</dt><dd data-num>{weekly.buy_window_until ? new Date(`${weekly.buy_window_until}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '—'}</dd></div>
+                  <div><dt>Holding period</dt><dd>No time limit</dd></div>
                 </dl>
               ) : (
                 <dl className="v7-kpis" aria-label="Backtest at a glance">
@@ -221,13 +213,6 @@ export default function LandingV3() {
               <div className="v7-shot-chart">
                 <LwChart series={growth} height={220} fill label={`Growth of ₹100, ${bt.period}: strategy ₹${last ? num(last.s) : '—'} vs Nifty 500 ₹${last ? num(last.b) : '—'} (backtest, in-sample)`} />
               </div>
-              <table className="v7-mini" aria-label="Sample research calls">
-                <caption>Research calls <span>Sample</span></caption>
-                <thead><tr><th scope="col">Symbol</th><th scope="col">Entry</th><th scope="col">Stop</th><th scope="col">Target</th><th scope="col">Upside</th><th scope="col">R:R</th></tr></thead>
-                <tbody>{SAMPLE.map(([s, e, st, t, u, rr]) => (
-                  <tr key={s}><th scope="row">{s}</th><td>{e}</td><td className="v7-down">{st}</td><td className="v7-up">{t}</td><td className="v7-up">▲ {u}%</td><td>{rr}</td></tr>
-                ))}</tbody>
-              </table>
               <figcaption className="v7-shot-foot">
                 <span>Source: survivorship-corrected backtest, net of costs, before STCG</span>
                 <span>Not certified · DSR {num(bt.dsr, 2)}</span>
@@ -278,9 +263,9 @@ export default function LandingV3() {
                 <tbody>
                   <tr><th scope="row">Entry</th><td data-num>₹2,872</td></tr>
                   <tr><th scope="row">Stop</th><td data-num className="v7-down">₹2,786</td></tr>
-                  <tr><th scope="row">Target</th><td data-num className="v7-up">₹3,066</td></tr>
-                  <tr><th scope="row">Risk : reward</th><td data-num>1 : 2.2</td></tr>
-                  <tr><th scope="row">Hold window</th><td>Multi-week</td></tr>
+                  <tr><th scope="row">First target</th><td data-num className="v7-up">₹3,044</td></tr>
+                  <tr><th scope="row">Risk : reward</th><td data-num>1 : 2</td></tr>
+                  <tr><th scope="row">Holding period</th><td>No time limit</td></tr>
                 </tbody>
                 <tfoot><tr><td colSpan="2">Illustrative example — not a live recommendation.</td></tr></tfoot>
               </table>
@@ -364,7 +349,7 @@ export default function LandingV3() {
           <div className="v7-foot-grid">
             <div>
               <a className="v7-brand" href="#top"><BrandMark size={20} /><span>Nifty Satvik</span></a>
-              <p>Systematic swing research for the Nifty 500. Walk-forward validated; you place every order in your own broker.</p>
+              <p>Systematic swing research for the Nifty 500. One frozen rule, judged on its forward record; you place every order in your own broker.</p>
             </div>
             <nav aria-label="Product"><h4>Product</h4><ul>
               <li><button type="button" onClick={() => go('how')}>How it works</button></li>

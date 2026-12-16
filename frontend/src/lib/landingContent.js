@@ -1,5 +1,6 @@
 /** Reviewed landing copy and fallback data (moved out of LandingV3, 2026-11-05). Compliance
- * wording here is load-bearing: change it only with the owner. Figures come from
+ * wording here is load-bearing: change it only with the owner. Rewritten 2026-12-16 (owner: "fix the P0s", audit
+ * docs/audits/2026-12-16_frontend_ux_audit.md) so every rule described matches forward/specs/swing_live.md. Figures come from
  * GET /api/landing-stats; FALLBACK is the reviewed copy shown only when the API is down. */
 export const FALLBACK = {
   backtest: { cagr_pct: 24.7, sharpe: 1.13, win_rate_pct: 59.2, total_trades: 255,
@@ -36,27 +37,27 @@ export const FALLBACK = {
 };
 
 export const STEPS = [
-  ['Scan', 'Every Saturday we refresh point-in-time prices and fundamentals across the full Nifty 500 large- and mid-cap universe and rebuild the book from the weekly close. No lookahead, ever.'],
-  ['Rank', 'Each name is scored cross-sectionally on trend quality and risk. The ranking rule is proprietary and frozen — derived once from history, then never touched.'],
-  ['Screen', 'Only the top-ranked names that also pass strict liquidity and solvency filters survive. Most days that is one or two. Often zero — and that restraint is part of the edge.'],
-  ['Risk-size', 'Each survivor ships as a complete plan — entry, a hard stop, a target, and a size set to a fixed risk budget with a volatility cap — ready for you to place.'],
+  ['Scan', 'Every Saturday evening we rebuild the weekly book from point-in-time prices across the Nifty 500 large- and mid-cap universe, using only completed weeks. No lookahead.'],
+  ['Find', 'A setup is a strong week that pulls back to a rising long-term average and closes above it. The exact rule is frozen — fixed before the paper record began, never re-fitted since.'],
+  ['Rank', 'The week’s setups are ranked against each other on relative strength. Only the top five become calls. Some weeks there are fewer; occasionally none.'],
+  ['Plan', 'Each call ships as a complete plan — a buy band, a stop, a first target and the exit rules — with a size set from a fixed risk budget and capped at 20% of capital in one name.'],
 ];
 
 export const PLAN_PARTS = [
-  ['Conviction + grade', 'A cross-sectional rank of trend quality against risk, distilled into an A–D grade. Only the top grades ship as signals.'],
-  ['Entry, stop, target', 'Concrete prices — an ATR-based stop and a fixed profit target — not a vague “buy now and hope.”'],
+  ['Ranked, then cut to five', 'Setups are ranked against each other every week; only the five strongest are published as calls.'],
+  ['Entry, stop, target', 'Concrete prices — a buy band for the week, a stop under the signal week’s low (never more than 10% away) and a first target at twice the risk — not “buy at CMP”.'],
   ['Position size', 'Scaled to your account and capped so risk per trade stays bounded. You place the order yourself and record the fill you actually got.'],
-  ['Exit logic', 'A multi-week horizon with a hard stop, a target, a trailing stop, and a time cap. The rule tells you when to leave — target, stop, or time.'],
+  ['Exit logic', 'A rule for every share: 40% at the first target, 40% on an exhaustion week once the trade is well up, and the last 20% when a weekly close breaks the long-term average. The stop exits everything. There is no time limit.'],
 ];
 
 export const IS = [
-  ['Cross-sectional conviction', 'Every name is ranked against the whole universe on trend quality and risk; only the strongest, most liquid, most solvent names clear the bar.'],
-  ['Asymmetry by construction', 'Hard ATR stops and a fixed profit target turn an above-even win rate into wins that outweigh the losses.'],
-  ['Restraint', 'Most days it stays silent. Not trading the marginal setups is part of the return.'],
+  ['Relative strength', 'Each week’s setups are ranked against each other; only the strongest five clear the bar.'],
+  ['Asymmetry by construction', 'The stop caps each loss, while winners keep running on the exit rule — so a few large wins carry the book, and most trades can lose.'],
+  ['Restraint', 'Most weeks bring only a few new calls. Not trading the marginal setups is part of the design.'],
 ];
 
 export const ISNT = [
-  ['Not a direction oracle', 'It wins about 60% of the time in backtest — an edge, not clairvoyance. It ranks trend quality across names; it does not promise any single stock simply “goes up”.'],
+  ['Not a direction oracle', 'About 59% of trades won in the 2017–2026 backtest. The live paper record since mid-2026 is weaker — fewer than half have won so far — and members see it in full. Neither promises that any single stock goes up.'],
   ['Not AI sector rotation', 'It doesn’t decide which sector leads. That layer is still in shadow research, graded before it can touch a trade.'],
   ['Not a guarantee', 'Backtests flatter, the drawdown is deep, some years are flat, and the live record is still being earned.'],
 ];
@@ -65,13 +66,13 @@ export const FAQ = [
   ['Is Nifty Satvik SEBI-registered?', 'No. Nifty Satvik is not a SEBI-registered investment advisor or research analyst. We publish research and decision-support signals — not personalised investment advice — and we never manage your capital. Every order is placed by you, in your own broker account.'],
   ['Do I need a Zerodha Kite account?', 'No. Nifty Satvik does not connect to your broker and does not place orders. You read the plan here and place every order yourself, in whatever broker you already use, then record what you actually filled so the track record reflects your trades rather than ours.'],
   ['What’s the minimum capital to start?', 'There’s no hard floor, but we recommend ₹2,00,000 minimum. Position sizes scale with your equity, and small accounts have trouble respecting stops on higher-priced names like NESTLEIND or BAJFINANCE.'],
-  ['How is this different from a Telegram tip channel?', 'Three differences. (1) Every signal has explicit entry, stop, and target — no “buy at CMP”. (2) Every signal is walk-forward backtested before it ships — no “this stock looks good”. (3) Every trade is logged with timestamps, fills, and P&L — no screenshots, no selective memory.'],
+  ['How is this different from a Telegram tip channel?', 'Three differences. (1) Every signal has explicit entry, stop, and target — no “buy at CMP”. (2) Every call comes from one frozen rule, tested on 2017–2026 history before the paper record began — no “this stock looks good”. (3) Every trade is logged with timestamps, fills, and P&L — no screenshots, no selective memory.'],
   ['What does it cost?', 'Nothing today. Nifty Satvik is private and invite-only — not a paid subscription. You keep your own broker account; we don’t charge a fee or manage your money. Revoke access anytime — your journal and track-record data stay readable.'],
-  ['What happens on a flat or bearish day?', 'The dashboard says so plainly — “No fresh signals today — next scan at 16:15 IST.” The system is designed to underfit; on many weekdays it surfaces zero A-grade signals. Patience is part of the edge.'],
+  ['What happens in a quiet or falling market?', 'The book is rescored once a week, on Saturday evening. Some weeks bring one or two new calls, occasionally none, and the app says so plainly. Weekday closes only re-price what you already hold. Patience is part of the design.'],
 ];
 
 export const METHOD = [
-  ['Walk-forward only', 'Every model is tested on out-of-sample bars it never saw at training. We measure what generalises — not what fits the past.'],
+  ['Frozen, then tested forward', 'The rule was fixed before the paper record began and is not re-fitted to recent results. The forward record, not the backtest, is the test.'],
   ['Costs are baked in', 'Brokerage and STT are modelled into every backtested trade. The numbers you see are after costs, not before.'],
   ['The live record is the judge', 'Backtests can flatter. Live trading began recently and the forward record only grows — that’s the test we hold ourselves to.'],
   ['We kill our own ideas', 'Every research idea is pre-registered with a pass/fail bar before we see results. Most get killed. Only what survives reaches your dashboard.'],

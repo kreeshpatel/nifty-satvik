@@ -83,7 +83,9 @@ export default function TrackRecordV7() {
 
       <div className="d7-alert" role="note">
         <b>Not a certified or forward-verified track record.</b>
-        <span>{meta.certification || 'In-sample simulation; below the certification bar.'} {meta.note || ''}</span>
+        {/* meta.note is the model config's research note (2026-12-16 audit: internal shorthand shown to members). */}
+        <span>{meta.certification || 'In-sample simulation; below the certification bar.'} A simulation on 2017–2026 history:
+          the live paper record since mid-2026 is the real test, and it is shown in full on the Research page.</span>
       </div>
 
       {isLoading && <div className="d7-panel"><div className="d7-skel" /><div className="d7-skel" /><div className="d7-skel" /></div>}
@@ -120,7 +122,7 @@ export default function TrackRecordV7() {
                   </table></div>
                 </Panel>
               </div>
-              <Panel id="trades" title="Recent trades" meta={`last ${trades.length} exits · newest first`}>
+              <Panel id="trades" title="Recent trades" meta={`last ${trades.length} exits · newest first · backtest exits follow an earlier rule with a 13-week time limit; the live rule has none`}>
                 <div className="d7-tw"><table className="d7-t">
                   <thead><tr><th scope="col">Symbol</th><th scope="col">Entry</th><th scope="col" className="r">Price</th><th scope="col">Exit</th><th scope="col" className="r">Price</th><th scope="col">Reason</th><th scope="col" className="r">Weeks</th><th scope="col" className="r">R</th></tr></thead>
                   <tbody>{trades.map((t, i) => (
