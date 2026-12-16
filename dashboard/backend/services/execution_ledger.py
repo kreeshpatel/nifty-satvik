@@ -139,8 +139,9 @@ def position_state(events: list[ExecutionEvent], stop: float | None = None,
 
     Returns remaining qty, average buy price, realized P&L (Rs and %), realized R (if a stop is given),
     cost basis of the remaining shares, and a status (OPEN | CLOSED | EMPTY). Oversell (selling more
-    than held, a self-report error) is tolerated: realized P&L still uses the last known average cost
-    and remaining is floored at 0 — validate() warns at capture time so it rarely reaches here.
+    than held, a self-report error) is tolerated but never booked: realized P&L counts only the shares
+    actually held at that sell, the excess is reported as `oversold_qty`, and remaining is floored at 0
+    (2026-12-16 audit: selling 500 of 404 had booked profit on 96 shares that never existed).
 
     `corporate_actions` are the B′ demerger notes the weekly book recorded for this signal (PR #98).
     A demerger splits the share that was bought, so on the ex-date the cost of the shares still held
@@ -157,6 +158,8 @@ def position_state(events: list[ExecutionEvent], stop: float | None = None,
     total_buy_qty = 0
     total_buy_cost = 0.0
     total_sold_qty = 0
+    matched_sold_qty = 0  # sold shares that were actually held (the only ones realized P&L counts)
+    oversold_qty = 0      # sold beyond what was held: a self-report error, recorded but never booked
     realized = 0.0        # Rs realized across all sells
     sold_basis = 0.0      # cost basis of the sold shares (for realized %)
     raw_buy_cost = 0.0    # what the reader actually paid, before any demerger re-base
@@ -192,11 +195,13 @@ def position_state(events: list[ExecutionEvent], stop: float | None = None,
             raw_buy_cost += e.qty * e.price
             raw_cost += e.qty * e.price
         else:  # SELL
-            avg = (cost / shares) if shares > 0 else (total_buy_cost / total_buy_qty if total_buy_qty else 0.0)
-            realized += e.qty * (e.price - avg)
-            sold_basis += e.qty * avg
-            total_sold_qty += e.qty
+            avg = (cost / shares) if shares > 0 else 0.0
             reduce = min(e.qty, shares)
+            realized += reduce * (e.price - avg)
+            sold_basis += reduce * avg
+            total_sold_qty += e.qty
+            matched_sold_qty += reduce
+            oversold_qty += e.qty - reduce
             if shares > 0:
                 raw_cost -= (raw_cost / shares) * reduce
             cost -= avg * reduce
@@ -218,17 +223,18 @@ def position_state(events: list[ExecutionEvent], stop: float | None = None,
     realized_pct = round(realized / sold_basis * 100, 2) if sold_basis > 0 else None
 
     realized_r = None
-    if stop is not None and avg_buy is not None and total_sold_qty > 0:
+    if stop is not None and avg_buy is not None and matched_sold_qty > 0:
         # The frozen stop was snapshotted at the signal, so it predates the demerger the same way the
         # fill does; re-base it by the ratios actually applied, or the risk unit is a pre-ex price
         # under a post-ex cost and realized R comes back negative-denominator (i.e. dropped).
         risk_per_share = avg_buy - float(stop) * applied
         if risk_per_share > 0:
-            realized_r = round(realized / (risk_per_share * total_sold_qty), 3)
+            realized_r = round(realized / (risk_per_share * matched_sold_qty), 3)
 
     return {
         "remaining_qty": max(0, remaining),
         "raw_remaining_qty": remaining,                 # can be negative if oversold (data error)
+        "oversold_qty": oversold_qty,                   # sold beyond what was held; never in realized P&L
         "avg_buy_price": round(avg_buy, 2) if avg_buy is not None else None,
         # What the reader paid, un-adjusted — the figure their broker and their own notes still show.
         "raw_avg_buy_price": round(raw_avg_buy, 2) if raw_avg_buy is not None else None,

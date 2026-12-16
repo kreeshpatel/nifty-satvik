@@ -166,7 +166,7 @@ export default function PortfolioV7() {
                     <td className={`r ${tone(r.pnlPct)}`} data-num>{pct(r.pnlPct)}</td>
                     <td className="d7-col-rail"><Rail entry={r.call.entry} stop={r.call.stop} target={r.call.target} price={r.last} /></td>
                     <td className="r"><button type="button" className="d7-btn"
-                      onClick={() => setCapture({ mode: 'sell', sig: { sym: r.t, signalId: r.p.signal_id, entry: r.call.entry, stop: r.call.stop, target: r.call.target } })}>Record sell</button></td>
+                      onClick={() => setCapture({ mode: 'sell', sig: { sym: r.t, signalId: r.p.signal_id, entry: r.call.entry, stop: r.call.stop, target: r.call.target, current_price: r.last } })}>Record sell</button></td>
                   </tr>
                 ))}</tbody>
               </table></div>
