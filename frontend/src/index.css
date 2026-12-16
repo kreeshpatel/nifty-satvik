@@ -23,6 +23,9 @@
    safe-area helpers, hover-stickiness fix, touch targets. */
 @import './styles/mobile.css';
 
+/* Record-a-fill dialog (restored 2026-12-16; see the file header). */
+@import './styles/execution-capture.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
