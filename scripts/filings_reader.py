@@ -77,6 +77,12 @@ HARMLESS = (r"trading window|newspaper (publication|advertisement)|loss of share
             r"|analysts?/?(institutional)? investor meet|copy of newspaper|certificate under regulation|esop|esos"
             r"|allotment of (equity )?shares under|compliance certificate|shareholding pattern|change in address"
             r"|disclosure under regulation 30.{0,20}(meet|call)|earnings call|transcript|audio recording")
+# Boilerplate removed before the rules run: the regulation a filing is made UNDER ("Regulation 30 of SEBI (LODR)
+# Regulations, 2015") names SEBI in almost every disclosure, and business order wins ("receipt of work order") use
+# the word "order". Neither is an event on the list.
+NOISE = (r"sebi\s*\([^)]{0,120}\)\s*(regulations?)?(,?\s*\d{4})?|regulation\s+\d+[a-z]?(\s*\(\d+\))?"
+         r"|(receipt|receiving|bagging|award|placement|execution) of (an? |the )?(new )?(work |purchase |export |supply )?orders?"
+         r"|(work|purchase|export|supply|repeat|new) orders?|orders? (worth|valued|value|from|for supply|received)")
 LABELS = ("RED", "AMBER", "OTHER")
 KINDS = tuple(k for k, _ in RED_RULES) + tuple(k for k, _ in AMBER_RULES) + ("other",)
 
@@ -84,7 +90,7 @@ KINDS = tuple(k for k, _ in RED_RULES) + tuple(k for k, _ in AMBER_RULES) + ("ot
 def label_keywords(category: str, text: str = "") -> tuple[str | None, str | None]:
     """(label, kind) from the closed list, or (None, None) when the keywords leave the row open. RED wins over AMBER;
     a harmless category reads OTHER without a model call."""
-    s = f"{category} {text}".lower()
+    s = re.sub(NOISE, " ", f"{category} {text}".lower())
     for k, rx in RED_RULES:
         if re.search(rx, s):
             return "RED", k

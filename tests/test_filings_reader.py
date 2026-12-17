@@ -34,6 +34,11 @@ NEG = [  # harmless or ordinary: never RED
     ("Credit Rating", "CRISIL reaffirmed AA+ with stable outlook"),
     ("Updates", "Receipt of an order worth Rs 450 crore from NHAI"),
     ("Outcome of Board Meeting", "Approved the results for the quarter ended September 30, 2026"),
+    ("Updates", "Disclosure under Regulation 30 of SEBI (LODR) Regulations - receipt of order from NTPC"),
+    ("Bagging/Receiving of orders/contracts", "Intimation under SEBI (Listing Obligations and Disclosure Requirements) "
+                                              "Regulations, 2015 regarding receipt of work order worth Rs 120 crore"),
+    ("Disclosure under SEBI (SAST) Regulations", "Acquisition of shares by an investor"),
+    ("Shareholders meeting", "Scrutinizer report; resolution for appointment of statutory auditors"),
 ]
 
 
