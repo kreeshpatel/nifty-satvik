@@ -7,7 +7,7 @@ files are executable, but a local hook can always be skipped (another machine, a
 missing interpreter). This script runs the same two checks on a pull request:
 
 1. commit-msg: every commit in the range is passed to `guard_production_commit.check()` with that
-   commit's own message and files. For an ordinary commit the files are its own changes; for a merge
+   commit's own message and files (deletions and renames out of a live path included). For an ordinary commit the files are its own changes; for a merge
    they are only the files the merge itself edited (`git diff-tree --cc`, i.e. conflict
    resolutions), so merging main into a branch does not re-check main's own commits. A commit whose
    message has a line that is exactly `NQ_GOVERNANCE_OVERRIDE=1` is accepted, matching the hook's
@@ -55,8 +55,8 @@ def commit_msg_failures(base: str, head: str) -> list[str]:
         if len(parents) > 1:  # merge: only what the merge itself changed (conflict resolutions)
             files = _git("diff-tree", "--cc", "--no-commit-id", "--name-only", sha).split()
         else:
-            files = _git("diff-tree", "--no-commit-id", "--name-only", "-r",
-                         "--diff-filter=ACMR", sha).split()
+            files = _git("diff-tree", "--no-commit-id", "--name-only", "-r", "--no-renames",
+                         "--diff-filter=ACMRD", sha).split()
         err = check(message, files)
         if err:
             failures.append(f"commit {sha[:10]}:{err}")

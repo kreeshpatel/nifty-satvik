@@ -137,5 +137,41 @@ def test_ci_mirror_checks_conflict_resolutions_in_merges(tmp_path: Path, monkeyp
 
 
 def test_ci_runs_the_mirror_on_pull_requests():
-    ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
-    assert "scripts/check_hooks_ci.py" in ci and "github.event_name == 'pull_request'" in ci
+    wf = (ROOT / ".github" / "workflows" / "commit-hooks.yml").read_text(encoding="utf-8")
+    assert "scripts/check_hooks_ci.py" in wf and "pull_request:" in wf
+    assert "paths-ignore" not in wf and "paths:" not in wf, "the mirror must run on results-only PRs too"
+
+
+@pytest.mark.parametrize("op", ["delete", "rename_out", "rename_in"])
+def test_deletes_and_renames_on_live_paths_are_refused(tmp_path: Path, monkeypatch, op: str):
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import check_hooks_ci as C
+
+    _git(tmp_path, "init", "-q")
+    _commit(tmp_path, "docs/elsewhere.md", "x" * 200)
+    base = _commit(tmp_path, "models/bhanushali_weekly/config.json", "prod-fix: seed " + "y" * 200)
+    ident = ["-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "core.hooksPath=/dev/null"]
+    live, outside = "models/bhanushali_weekly/config.json", "archive/config.json"
+    if op == "delete":
+        _git(tmp_path, "rm", "-q", live)
+    elif op == "rename_out":
+        (tmp_path / "archive").mkdir()
+        _git(tmp_path, "mv", live, outside)
+    else:
+        _git(tmp_path, "mv", "docs/elsewhere.md", "models/bhanushali_weekly/elsewhere.md")
+    _git(tmp_path, *ident, "commit", "-q", "-m", f"chore: {op}")
+    head = _git(tmp_path, "rev-parse", "HEAD").strip()
+    monkeypatch.setattr(C, "ROOT", tmp_path)
+    assert len(C.commit_msg_failures(base, head)) == 1
+
+
+def test_local_hook_sees_staged_deletions(tmp_path: Path, monkeypatch):
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import guard_production_commit as G
+
+    _git(tmp_path, "init", "-q")
+    _commit(tmp_path, "models/bhanushali_weekly/config.json", "prod-fix: seed")
+    _git(tmp_path, "rm", "-q", "models/bhanushali_weekly/config.json")
+    monkeypatch.chdir(tmp_path)
+    assert G.staged_files() == ["models/bhanushali_weekly/config.json"]
+    assert G.check("chore: tidy", G.staged_files()) is not None
