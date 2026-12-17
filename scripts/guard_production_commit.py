@@ -49,7 +49,9 @@ _TYPE = re.compile(r"^(prod-fix|prod-override)(\([^)]*\))?:", re.M)
 
 
 def staged_files() -> list[str]:
-    out = subprocess.run(["git", "diff", "--cached", "--name-only", "--diff-filter=ACMR"],
+    # D and --no-renames (2026-12-17): deleting a live-book file, or renaming it out of the live paths, is a
+    # change to the live book too; a rename then shows as a delete of the old path plus an add of the new one.
+    out = subprocess.run(["git", "diff", "--cached", "--name-only", "--no-renames", "--diff-filter=ACMRD"],
                          capture_output=True, text=True, check=False)
     return [ln.strip().replace("\\", "/") for ln in out.stdout.splitlines() if ln.strip()]
 
