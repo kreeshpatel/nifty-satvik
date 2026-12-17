@@ -1,22 +1,22 @@
 {
-  "generated_at": "2026-12-16",
+  "generated_at": "2026-12-17",
   "signals": [
     {
-      "ticker": "SYRMA",
-      "entry": 1595.8,
-      "stop": 1357.45,
-      "target": 1955.17,
+      "ticker": "HFCL",
+      "entry": 176.75,
+      "stop": 137.66,
+      "target": 216.55,
       "target_pct": 22.52,
-      "current_price": 1595.0,
-      "close": 1595.0,
-      "signal_date": "2026-12-16",
+      "current_price": 176.66,
+      "close": 176.66,
+      "signal_date": "2026-12-17",
       "hold_days": 63,
       "grade": "B",
       "tier": "signal",
       "status": "FRESH",
       "buy_window": "T+1..T+3 at open",
-      "indicative_close": 1595.0,
-      "indicative_entry": 1595.8
+      "indicative_close": 176.66,
+      "indicative_entry": 176.75
     }
   ],
   "regime": {
@@ -26,11 +26,11 @@
     "breadth": 0
   },
   "n_positions": 14,
-  "cash": 86211.9,
+  "cash": 74353.98,
   "kill_state": {
     "wr_last20": 60.0,
     "wr_breach": false,
-    "sharpe_30d": 0.924,
+    "sharpe_30d": 1.528,
     "sharpe_30d_breach": false,
     "mode": "observe"
   }

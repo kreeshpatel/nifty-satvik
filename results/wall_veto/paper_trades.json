@@ -853,5 +853,35 @@
     "net_pct": 7.59,
     "net_pnl": 5965.48,
     "hold_days": 24
+  },
+  {
+    "ticker": "SAILIFE",
+    "entry_date": "2026-11-18",
+    "exit_date": "2026-12-17",
+    "entry": 1752.38,
+    "exit": 2145.94,
+    "qty": 50,
+    "days_held": 20,
+    "reason": "target",
+    "return_pct": 22.46,
+    "pnl": 19424.69,
+    "net_pct": 22.46,
+    "net_pnl": 19424.69,
+    "hold_days": 20
+  },
+  {
+    "ticker": "HFCL",
+    "entry_date": "2026-11-27",
+    "exit_date": "2026-12-17",
+    "entry": 160.24,
+    "exit": 176.57,
+    "qty": 379,
+    "days_held": 14,
+    "reason": "trailing",
+    "return_pct": 10.19,
+    "pnl": 6023.73,
+    "net_pct": 10.19,
+    "net_pnl": 6023.73,
+    "hold_days": 14
   }
 ]

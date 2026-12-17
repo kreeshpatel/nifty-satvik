@@ -1,8 +1,9 @@
 {
-  "cash": 90414.3485412643,
+  "cash": 174924.55919054634,
   "peak": 1026655.7556091606,
   "pending": [
-    "SYRMA"
+    "HFCL",
+    "SAILIFE"
   ],
   "positions": {
     "GRANULES": {
@@ -15,8 +16,8 @@
       "peak": 864.9000244140625,
       "atr_pct": 3.040402578645517,
       "adv": 1306881966.3125,
-      "days_held": 52,
-      "last_mark": 854.2000122070312,
+      "days_held": 53,
+      "last_mark": 849.75,
       "absent_run": 0
     },
     "BHEL": {
@@ -26,11 +27,11 @@
       "qty": 2,
       "stop": 384.8643914734972,
       "target": 534.3930179335327,
-      "peak": 447.04998779296875,
+      "peak": 455.70001220703125,
       "atr_pct": 3.204999406252899,
       "adv": 5156073568.151816,
-      "days_held": 40,
-      "last_mark": 447.04998779296875,
+      "days_held": 41,
+      "last_mark": 455.70001220703125,
       "absent_run": 0
     },
     "APARINDS": {
@@ -43,8 +44,8 @@
       "peak": 16048.019999999999,
       "atr_pct": 4.5328872850792905,
       "adv": 1928474141.1499999,
-      "days_held": 39,
-      "last_mark": 14669.0,
+      "days_held": 40,
+      "last_mark": 15492.0,
       "absent_run": 0
     },
     "JINDALSAW": {
@@ -57,8 +58,8 @@
       "peak": 266.98607388305663,
       "atr_pct": 4.907817861516225,
       "adv": 446021582.74664915,
-      "days_held": 37,
-      "last_mark": 235.00999450683594,
+      "days_held": 38,
+      "last_mark": 232.11000061035156,
       "absent_run": 0
     },
     "KIRLOSENG": {
@@ -71,22 +72,8 @@
       "peak": 1911.300048828125,
       "atr_pct": 5.438070617750554,
       "adv": 1220773940.7654905,
-      "days_held": 36,
-      "last_mark": 1678.4000244140625,
-      "absent_run": 0
-    },
-    "SAILIFE": {
-      "ticker": "SAILIFE",
-      "entry_date": "2026-11-18 00:00:00",
-      "entry": 1752.37575,
-      "qty": 50,
-      "stop": 1512.8493901652826,
-      "target": 2147.0107689,
-      "peak": 2076.300048828125,
-      "atr_pct": 3.7244317094722876,
-      "adv": 3510304443.846588,
-      "days_held": 19,
-      "last_mark": 2068.800048828125,
+      "days_held": 37,
+      "last_mark": 1642.0999755859375,
       "absent_run": 0
     },
     "WELSPUNLIV": {
@@ -96,11 +83,11 @@
       "qty": 365,
       "stop": 213.0709236436421,
       "target": 308.90477519999996,
-      "peak": 291.8999938964844,
+      "peak": 292.29998779296875,
       "atr_pct": 4.220790469385986,
       "adv": 3210594193.2656236,
-      "days_held": 17,
-      "last_mark": 286.20001220703125,
+      "days_held": 18,
+      "last_mark": 292.29998779296875,
       "absent_run": 0
     },
     "SONACOMS": {
@@ -110,25 +97,11 @@
       "qty": 33,
       "stop": 793.4317502671921,
       "target": 1084.844151,
-      "peak": 999.0,
+      "peak": 1005.0,
       "atr_pct": 2.8314711540859094,
       "adv": 2122084534.375,
-      "days_held": 14,
-      "last_mark": 981.0,
-      "absent_run": 0
-    },
-    "HFCL": {
-      "ticker": "HFCL",
-      "entry_date": "2026-11-27 00:00:00",
-      "entry": 160.24008366394042,
-      "qty": 379,
-      "stop": 119.85417893694577,
-      "target": 196.32615050505981,
-      "peak": 185.8000030517578,
-      "atr_pct": 6.8674038738997,
-      "adv": 1495165480.9636116,
-      "days_held": 13,
-      "last_mark": 183.60000610351562,
+      "days_held": 15,
+      "last_mark": 1005.0,
       "absent_run": 0
     },
     "LAURUSLABS": {
@@ -141,8 +114,8 @@
       "peak": 2826.5,
       "atr_pct": 2.7004298133292344,
       "adv": 7586115487.500001,
-      "days_held": 6,
-      "last_mark": 2662.0,
+      "days_held": 7,
+      "last_mark": 2745.0,
       "absent_run": 0
     },
     "CHENNPETRO": {
@@ -155,8 +128,8 @@
       "peak": 1241.420448852539,
       "atr_pct": 4.98867295860096,
       "adv": 1054256537.85,
-      "days_held": 6,
-      "last_mark": 1130.300048828125,
+      "days_held": 7,
+      "last_mark": 1144.300048828125,
       "absent_run": 0
     },
     "AEGISLOG": {
@@ -169,8 +142,8 @@
       "peak": 1398.199951171875,
       "atr_pct": 4.6700006326439,
       "adv": 1127427211.5800414,
-      "days_held": 4,
-      "last_mark": 1349.800048828125,
+      "days_held": 5,
+      "last_mark": 1396.300048828125,
       "absent_run": 0
     },
     "WELCORP": {
@@ -180,11 +153,11 @@
       "qty": 50,
       "stop": 1815.517190662101,
       "target": 2730.3748655317386,
-      "peak": 2228.513602294922,
+      "peak": 2228.800048828125,
       "atr_pct": 5.049692408109739,
       "adv": 1509506618.1840332,
-      "days_held": 2,
-      "last_mark": 2189.199951171875,
+      "days_held": 3,
+      "last_mark": 2228.800048828125,
       "absent_run": 0
     },
     "GLAND": {
@@ -197,8 +170,22 @@
       "peak": 3368.083102294922,
       "atr_pct": 2.9003373240197217,
       "adv": 837809810.2118164,
-      "days_held": 2,
-      "last_mark": 3328.10009765625,
+      "days_held": 3,
+      "last_mark": 3353.10009765625,
+      "absent_run": 0
+    },
+    "SYRMA": {
+      "ticker": "SYRMA",
+      "entry_date": "2026-12-17 00:00:00",
+      "entry": 1595.7975,
+      "qty": 56,
+      "stop": 1365.9042226245153,
+      "target": 1955.171097,
+      "peak": 1595.7975,
+      "atr_pct": 3.9253865226208258,
+      "adv": 1992802896.0,
+      "days_held": 0,
+      "last_mark": 1595.7975,
       "absent_run": 0
     }
   },
@@ -886,6 +873,30 @@
       "reason": "trailing",
       "return_pct": 7.59,
       "pnl": 5965.48
+    },
+    {
+      "ticker": "SAILIFE",
+      "entry_date": "2026-11-18",
+      "exit_date": "2026-12-17",
+      "entry": 1752.38,
+      "exit": 2145.94,
+      "qty": 50,
+      "days_held": 20,
+      "reason": "target",
+      "return_pct": 22.46,
+      "pnl": 19424.69
+    },
+    {
+      "ticker": "HFCL",
+      "entry_date": "2026-11-27",
+      "exit_date": "2026-12-17",
+      "entry": 160.24,
+      "exit": 176.57,
+      "qty": 379,
+      "days_held": 14,
+      "reason": "trailing",
+      "return_pct": 10.19,
+      "pnl": 6023.73
     }
   ],
   "equity_curve": [
@@ -1590,6 +1601,12 @@
       "equity": 992777.39,
       "cash": 90414.35,
       "n_positions": 14
+    },
+    {
+      "date": "2026-12-17",
+      "equity": 1010117.09,
+      "cash": 174924.56,
+      "n_positions": 13
     }
   ],
   "config": {
