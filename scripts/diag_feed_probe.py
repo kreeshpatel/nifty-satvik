@@ -91,56 +91,85 @@ def _json_note(r):
 # link to the filing; it holds >= 5 items; the newest item is < 6 h old when probed after the close; and an item's link
 # resolves (one HEAD request, no download). The note below is STRUCTURE ONLY: counts, field names, ages, no company
 # names or announcement text.
+# Checker tightened after the day-1 review (2026-12-17, lead-quant defects 1-5; the marks themselves are unchanged):
+# a stock id counts only when an id field holds a value (a symbol-like title is reported, never counted); every item
+# needs a non-empty subject; the newest age must lie in [0, 6) h, so a future stamp (time-zone error) fails.
+# "span_h" (newest minus oldest stamp) and "title_symbolish" were ADDED AFTER FIRST LOOK; they are context, not marks.
 _SYM = re.compile(r"^[A-Z0-9&][A-Z0-9&.\-]{1,19}\b")
 _MAX_XML = 5_000_000
+_ID_FIELDS = ("symbol", "isin", "scripcode", "scrip_cd", "sm_isin")
+_TIME_FIELDS = ("pubdate", "updated", "date", "an_dt", "sort_date", "dt")
+_DATE_FORMATS = ("%d-%b-%Y %H:%M:%S", "%d-%b-%Y %H:%M", "%d-%b-%Y", "%d-%m-%Y %H:%M:%S", "%d/%m/%Y %H:%M:%S")
+_IST = timezone(timedelta(hours=5, minutes=30))
 
 
 def _when(text):
     if not text:
         return None
-    for parse in (parsedate_to_datetime,
-                  lambda t: datetime.strptime(t.strip(), "%d-%b-%Y %H:%M:%S"),
-                  lambda t: datetime.fromisoformat(t.strip())):
+    t = str(text).strip()
+    parsers = [parsedate_to_datetime, datetime.fromisoformat]
+    parsers += [(lambda x, f=f: datetime.strptime(x, f)) for f in _DATE_FORMATS]
+    for parse in parsers:
         try:
-            dt = parse(text)
-            return dt if dt.tzinfo else dt.replace(tzinfo=timezone(timedelta(hours=5, minutes=30)))
+            dt = parse(t)
+            return dt if dt.tzinfo else dt.replace(tzinfo=_IST)
         except (TypeError, ValueError, IndexError):
             continue
     return None
+
+
+def items_structure(items: list[dict], now: datetime) -> dict:
+    """Structural summary of announcement items given as {lower-case field: text}. Counts only, no content."""
+    tags, linked, pdf, timed, has_time_field, ids, titled, symbolish, first_link, stamps = set(), 0, 0, 0, 0, 0, 0, 0, None, []
+    for kids in items:
+        kids = {k: ("" if v is None else str(v).strip()) for k, v in kids.items()}
+        tags |= set(kids)
+        link = kids.get("link") or kids.get("attchmntfile") or ""
+        if link.startswith("http"):
+            linked += 1
+            first_link = first_link or link
+            pdf += link.lower().endswith(".pdf")
+        raw = next((kids[k] for k in _TIME_FIELDS if kids.get(k)), "")
+        has_time_field += bool(raw)
+        when = _when(raw)
+        if when:
+            timed += 1
+            stamps.append(when)
+        title = kids.get("title") or kids.get("desc") or kids.get("subject") or ""
+        titled += bool(title)
+        ids += any(kids.get(k) for k in _ID_FIELDS)
+        symbolish += bool(_SYM.match(title))
+    newest = max(stamps) if stamps else None
+    return {
+        "items": len(items), "fields": sorted(tags), "with_link": linked, "pdf_links": pdf,
+        "with_time": timed, "with_time_field": has_time_field, "with_stock_id": ids, "with_subject": titled,
+        "title_symbolish": symbolish,
+        "newest_age_h": round((now - newest).total_seconds() / 3600, 1) if newest else None,
+        "oldest": min(stamps).date().isoformat() if stamps else None,
+        "span_h": round((newest - min(stamps)).total_seconds() / 3600, 1) if stamps else None,
+        "first_link": first_link,
+    }
 
 
 def rss_structure(content: bytes, now: datetime) -> dict:
     """Structural summary of an RSS/XML feed. Raises ValueError when it is not parseable XML."""
     if len(content) > _MAX_XML:
         raise ValueError("feed larger than 5 MB")
+    if b"<!DOCTYPE" in content[:4096].upper() or b"<!ENTITY" in content.upper():
+        raise ValueError("feed declares a DTD or entities; not parsed")     # stdlib-only hardening (no defusedxml)
     root = ET.fromstring(content)
     items = root.findall(".//item") or root.findall(".//{*}entry") or list(root)
-    tags, linked, pdf, timed, symbolish, first_link, stamps = set(), 0, 0, 0, 0, None, []
-    for it in items:
-        kids = {c.tag.split("}")[-1].lower(): (c.text or c.attrib.get("href") or "").strip() for c in it}
-        tags |= set(kids)
-        link = kids.get("link", "")
-        if link.startswith("http"):
-            linked += 1
-            first_link = first_link or link
-            pdf += link.lower().endswith(".pdf")
-        when = _when(kids.get("pubdate") or kids.get("updated") or kids.get("date"))
-        if when:
-            timed += 1
-            stamps.append(when)
-        title = kids.get("title", "")
-        has_id = any(k in kids for k in ("symbol", "isin", "scripcode", "scrip_cd"))
-        symbolish += bool(has_id or _SYM.match(title))
-    n = len(items)
-    newest = max(stamps) if stamps else None
-    return {
-        "items": n, "fields": sorted(tags), "with_link": linked, "pdf_links": pdf, "with_time": timed,
-        "with_stock_id": symbolish,
-        "newest_age_h": round((now - newest).total_seconds() / 3600, 1) if newest else None,
-        "oldest": min(stamps).date().isoformat() if stamps else None,
-        "span_h": round((newest - min(stamps)).total_seconds() / 3600, 1) if stamps else None,
-        "first_link": first_link,
-    }
+    rows = [{c.tag.split("}")[-1].lower(): (c.text or c.attrib.get("href") or "") for c in it} for it in items]
+    return items_structure(rows, now)
+
+
+def json_structure(payload, now: datetime) -> dict:
+    """Structural summary of a JSON announcements list (NSE corporate-announcements). Raises on another shape."""
+    if isinstance(payload, dict):
+        payload = payload.get("data", payload.get("Table"))
+    if not isinstance(payload, list):
+        raise ValueError("not a list")
+    return items_structure([{str(k).lower(): v for k, v in x.items()} for x in payload if isinstance(x, dict)], now)
 
 
 def verdict(st: dict) -> str:
@@ -149,25 +178,38 @@ def verdict(st: dict) -> str:
     n = st["items"]
     if n < 5:
         fails.append("items<5")
-    for key, label in (("with_stock_id", "stock id"), ("with_time", "timestamp"), ("with_link", "link")):
+    for key, label in (("with_stock_id", "stock id"), ("with_time", "timestamp"), ("with_subject", "subject"),
+                       ("with_link", "link")):
         if n and st[key] < n:
             fails.append(f"{label} {st[key]}/{n}")
-    if "title" not in st["fields"]:
-        fails.append("no subject field")
-    if st["newest_age_h"] is None or st["newest_age_h"] >= 6:
-        fails.append(f"newest {st['newest_age_h']}h")
+    if n and st["with_time"] < st.get("with_time_field", 0):
+        fails.append("some timestamps not parsed by the probe")
+    age = st["newest_age_h"]
+    if age is None or not 0 <= age < 6:
+        fails.append(f"newest {age}h")
     return "PASS (day)" if not fails else "FAIL: " + "; ".join(fails)
 
 
-def _rss_note_factory(now, carry):
+def _note_factory(now, carry, structure):
     def note(r):
-        st = rss_structure(r.content, now)
+        st = structure(r)
         carry["first_link"] = st.pop("first_link")
         return verdict(st) + " | " + json.dumps(st, separators=(",", ":"))
     return note
 
 
-def run_announcements(p, now: datetime | None = None) -> None:
+def _rss_note_factory(now, carry):
+    return _note_factory(now, carry, lambda r: rss_structure(r.content, now))
+
+
+def _check_links(p, todo):
+    for name, link in todo:
+        p.get("announcement links", f"{name}: first item link (HEAD only)", link, method="HEAD")
+
+
+def run_announcements(p, now: datetime | None = None) -> list[tuple[str, str]]:
+    """Probe the feeds. HEAD-checks links on other hosts at once; returns the www.nseindia.com links, which must
+    wait for that host's cookie warm-up (a cold 403 there would stop the whole host for the run)."""
     now = now or datetime.now(timezone.utc)
     ARC = "https://nsearchives.nseindia.com/content/RSS"
     feeds = [
@@ -179,20 +221,38 @@ def run_announcements(p, now: datetime | None = None) -> None:
         ("BSE www", "notices xml", "https://www.bseindia.com/data/xml/notices.xml"),
         ("BSE www", "announcements xml (candidate)", "https://www.bseindia.com/data/xml/announcements.xml"),
     ]
+    now_links, later = [], []
     for group, name, url in feeds:
         carry: dict = {}
         row = p.get(group, name, url, note=_rss_note_factory(now, carry))
         link = carry.get("first_link")
         if row["status"] == 200 and link:
-            p.get(group, f"{name}: first item link (HEAD only)", link, method="HEAD")
+            (later if urlparse(link).netloc == "www.nseindia.com" else now_links).append((name, link))
+    _check_links(p, now_links)
     p.rows.append({"group": "Fly #269", "name": "throwaway-machine fetcher", "host": "-",
                    "status": "not testable", "content_type": "", "note": "no FLY_API_TOKEN (OWN-03); no request sent"})
+    return later
+
+
+def run_nse_announcements_api(p, d: date, hdr: dict, now: datetime | None = None) -> list[tuple[str, str]]:
+    """NSE's own corporate-announcements API, ADDED AFTER FIRST LOOK (day-1 review, 2026-12-17): never probed on day 1,
+    and the most likely full-day source. Same pass marks; called after the www cookie warm-up."""
+    now = now or datetime.now(timezone.utc)
+    W = "https://www.nseindia.com"
+    a, b = d.strftime("%d-%m-%Y"), now.astimezone(_IST).strftime("%d-%m-%Y")   # files' day to today, IST
+    carry: dict = {}
+    row = p.get("www announcements API (added after first look)", "corporate-announcements",
+                f"{W}/api/corporate-announcements?index=equities&from_date={a}&to_date={b}", headers=hdr,
+                note=_note_factory(now, carry, lambda r: json_structure(r.json(), now)))
+    link = carry.get("first_link")
+    return [("corporate-announcements", link)] if row["status"] == 200 and link else []
+
 
 def run(d: date, p: Prober | None = None) -> list[dict]:
     p = p or Prober()
     # Announcements FIRST (2026-12-17): the first 403 from a host stops that host, and on 2026-12-17 the archive
     # host answered 403 to the daily index file, so the RSS feeds after it were never tried.
-    run_announcements(p)
+    nse_links = run_announcements(p)
     ddmmyyyy, ddmmyy = d.strftime("%d%m%Y"), d.strftime("%d%m%y")
     a, b = (d - timedelta(days=14)).strftime("%d-%m-%Y"), (d + timedelta(days=30)).strftime("%d-%m-%Y")
     ARC = "https://nsearchives.nseindia.com"
@@ -208,6 +268,8 @@ def run(d: date, p: Prober | None = None) -> list[dict]:
     p.get("www CA API", "corporates-corporateActions", f"{W}/api/corporates-corporateActions?index=equities&from_date={a}&to_date={b}", headers=hdr, note=_json_note)
     p.get("www board meetings API", "corporate-board-meetings", f"{W}/api/corporate-board-meetings?index=equities&from_date={a}&to_date={b}", headers=hdr, note=_json_note)
     p.get("www board meetings API", "event-calendar", f"{W}/api/event-calendar", headers=hdr, note=_json_note)
+    nse_links += run_nse_announcements_api(p, d, hdr)
+    _check_links(p, nse_links)                                    # www links only after the warm-up
     # ---- niftyindices TRI with the existing session flow (pipelines/build/fetch_benchmark_tri.py)
     N = "https://www.niftyindices.com"
     p.get("niftyindices", "historical-data page (cookie)", f"{N}/reports/historical-data")

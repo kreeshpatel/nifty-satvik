@@ -450,4 +450,9 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
 - 2026-12-17 · PR · swing desk step 1 (owner: "build steps 1 to 4 ... one PR each, report-only"): design saved as
   `forward/owner/swing-desk-design.md`; feed probe gains an announcements group (NSE RSS on the archives host, BSE www
   xml, Fly #269 marked not testable). Pass marks fixed before the first run. Measurement only, no trial, no data committed.
+- 2026-12-17 · CORRECTION · #311 day-1 review (lead-quant): the first-run 403 was not timing (four hosts refused, three
+  answered 200 four minutes later) — likelier a runner-address block [inferred]; FAULT_REGISTER row 42. Checker tightened,
+  marks unchanged: an id field must hold a value, every item needs a subject, newest age in [0, 6) h, dates without
+  seconds read, www.nseindia.com links checked only after its warm-up. Added after first look: NSE corporate-announcements
+  API, span_h and title_symbolish (context, not marks). BSE announcements.xml day-1 PASS stands; it holds ~18 items.
 
