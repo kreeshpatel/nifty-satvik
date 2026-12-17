@@ -436,4 +436,12 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
 - 2026-12-17 · HELD · six owner documents scanned: no secrets, account numbers or real position sizes; one personal
   detail (the owner's travel plan, twice). Not committed until the owner says keep or remove. record.md (#289-#309),
   research-plan.md (status column) and mind-map.md (SYS-10) updates prepared, committed after the documents.
+- 2026-12-17 · LOGGED LATE · #291 merged 2026-12-08 (1a882e0) and was never logged here. Owner-named live change, can
+  only add exits: a corporate-action hold still unresolved at the first weekly close after its trigger exits at that
+  close (`ca_pending_confirmation`), RED in the EOD scan; dated block `live_ca_hold_weekly_cap`. Source: the PR
+  description and the GitHub merge record.
+- 2026-12-17 · REVIEW (lead-quant) · #309: hook fix safe; tightened in this PR: override must be its own message line,
+  merge conflict resolutions are checked, CI job tested; RP-07 kept TODO and RP-09 IN PROGRESS (overstated in the first
+  draft); #301 dated 12-16. Follow-up, not this PR: results-only PRs skip CI, deletions on live paths are not guarded
+  (pre-existing in the hook), the hooks job is not a required check.
 

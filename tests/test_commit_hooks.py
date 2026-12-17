@@ -96,9 +96,46 @@ def test_ci_mirror_refuses_what_the_commit_msg_hook_refuses(tmp_path: Path, monk
     _commit(tmp_path, "docs/note.md", "docs: harmless")
     bad = _commit(tmp_path, "models/bhanushali_weekly/config.json", "tweak the live config")
     _commit(tmp_path, "models/bhanushali_weekly/x.json", "prod-fix(card): declared fix")
-    _commit(tmp_path, "models/bhanushali_weekly/y.json", "chore: NQ_GOVERNANCE_OVERRIDE=1 stated")
+    _commit(tmp_path, "models/bhanushali_weekly/y.json", "chore: stated override\n\nNQ_GOVERNANCE_OVERRIDE=1")
+    quoted = _commit(tmp_path, "models/bhanushali_weekly/z.json", "chore: never use NQ_GOVERNANCE_OVERRIDE=1 here")
     head = _git(tmp_path, "rev-parse", "HEAD").strip()
 
     monkeypatch.setattr(C, "ROOT", tmp_path)
     failures = C.commit_msg_failures(base, head)
-    assert len(failures) == 1 and failures[0].startswith(f"commit {bad[:10]}"), failures
+    assert [f[7:17] for f in failures] == [bad[:10], quoted[:10]], failures
+
+
+def test_ci_mirror_checks_conflict_resolutions_in_merges(tmp_path: Path, monkeypatch):
+    """Merging main into a branch must not re-check main, but an edit made IN the merge must be."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import check_hooks_ci as C
+
+    _git(tmp_path, "init", "-q", "-b", "main")
+    base = _commit(tmp_path, "models/bhanushali_weekly/config.json", "prod-fix: base")
+    _git(tmp_path, "checkout", "-q", "-b", "side")
+    _commit(tmp_path, "docs/a.md", "docs: side")
+    _git(tmp_path, "checkout", "-q", "main")
+    _commit(tmp_path, "models/bhanushali_weekly/config.json", "prod-fix: main change")
+    _git(tmp_path, "checkout", "-q", "side")
+    ident = ["-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "core.hooksPath=/dev/null"]
+    _git(tmp_path, *ident, "merge", "-q", "--no-edit", "main")
+    clean = _git(tmp_path, "rev-parse", "HEAD").strip()
+    monkeypatch.setattr(C, "ROOT", tmp_path)
+    assert C.commit_msg_failures(base, clean) == []  # main's prod-fix commit is out of range for the merge
+
+    _git(tmp_path, "checkout", "-q", "main")
+    _commit(tmp_path, "models/bhanushali_weekly/config.json", "prod-fix: main again")
+    _git(tmp_path, "checkout", "-q", "side")
+    _commit(tmp_path, "models/bhanushali_weekly/config.json", "prod-fix: side edit")
+    subprocess.run(["git", *ident, "merge", "-q", "main"], cwd=tmp_path, capture_output=True, check=False)
+    (tmp_path / "models/bhanushali_weekly/config.json").write_text("resolved by hand", encoding="utf-8")
+    _git(tmp_path, "add", "-A")
+    _git(tmp_path, *ident, "commit", "-q", "-m", "Merge main")
+    merge = _git(tmp_path, "rev-parse", "HEAD").strip()
+    failures = C.commit_msg_failures(clean, merge)
+    assert [f[7:17] for f in failures] == [merge[:10]], failures
+
+
+def test_ci_runs_the_mirror_on_pull_requests():
+    ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+    assert "scripts/check_hooks_ci.py" in ci and "github.event_name == 'pull_request'" in ci

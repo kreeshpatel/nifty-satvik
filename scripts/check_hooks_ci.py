@@ -6,10 +6,12 @@ went in unchecked. `scripts/session_brief.py` now sets the hooks path at session
 files are executable, but a local hook can always be skipped (another machine, a GUI client, a
 missing interpreter). This script runs the same two checks on a pull request:
 
-1. commit-msg: every non-merge commit in the range is passed to
-   `guard_production_commit.check()` with that commit's own message and files, exactly as the hook
-   would have seen it. A commit that says `NQ_GOVERNANCE_OVERRIDE=1` in its message is accepted,
-   matching the hook's documented override ("say so in the commit message").
+1. commit-msg: every commit in the range is passed to `guard_production_commit.check()` with that
+   commit's own message and files. For an ordinary commit the files are its own changes; for a merge
+   they are only the files the merge itself edited (`git diff-tree --cc`, i.e. conflict
+   resolutions), so merging main into a branch does not re-check main's own commits. A commit whose
+   message has a line that is exactly `NQ_GOVERNANCE_OVERRIDE=1` is accepted, matching the hook's
+   documented override ("say so in the commit message"); merely quoting the variable is not.
 2. pre-commit: the two generated maps are regenerated and must be byte-identical to the committed
    copies (`docs/DEPENDENCY_MAP.md`, `docs/PRODUCT_WIRING.md`).
 
@@ -20,6 +22,7 @@ straight to main and never pass through a pull request, so they are out of scope
 """
 from __future__ import annotations
 
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -29,7 +32,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from guard_production_commit import check  # noqa: E402
 
-OVERRIDE = "NQ_GOVERNANCE_OVERRIDE=1"
+OVERRIDE = re.compile(r"^\s*NQ_GOVERNANCE_OVERRIDE=1\s*$", re.M)
 MAPS = (
     ("scripts/gen_depgraph.py", "docs/DEPENDENCY_MAP.md"),
     ("scripts/gen_wiring_map.py", "docs/PRODUCT_WIRING.md"),
@@ -44,12 +47,16 @@ def _git(*args: str) -> str:
 def commit_msg_failures(base: str, head: str) -> list[str]:
     """One error string per commit in base..head that the commit-msg hook would have refused."""
     failures = []
-    for sha in _git("rev-list", "--no-merges", "--reverse", f"{base}..{head}").split():
+    for sha in _git("rev-list", "--reverse", f"{base}..{head}").split():
         message = _git("log", "-1", "--format=%B", sha)
-        if OVERRIDE in message:
+        if OVERRIDE.search(message):
             continue
-        files = _git("diff-tree", "--no-commit-id", "--name-only", "-r",
-                     "--diff-filter=ACMR", sha).split()
+        parents = _git("rev-list", "--parents", "-n", "1", sha).split()[1:]
+        if len(parents) > 1:  # merge: only what the merge itself changed (conflict resolutions)
+            files = _git("diff-tree", "--cc", "--no-commit-id", "--name-only", sha).split()
+        else:
+            files = _git("diff-tree", "--no-commit-id", "--name-only", "-r",
+                         "--diff-filter=ACMR", sha).split()
         err = check(message, files)
         if err:
             failures.append(f"commit {sha[:10]}:{err}")
