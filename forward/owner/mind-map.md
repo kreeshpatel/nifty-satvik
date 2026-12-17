@@ -151,7 +151,7 @@ systems:
     status: designed
     parts:
       - {name: pre-trade grade, evidence: [IDEA-27]}
-      - {name: post-trade process vs outcome grade, evidence: [IDEA-27], note: "RP-06 on the closed calls"}
+      - {name: post-trade process vs outcome grade, evidence: [IDEA-27, "#312"], note: "RP-06 on the closed calls; journal on every close in review (#312)"}
 
 strategy_plan:   # proposed 2026-12-02 (brainstorm); nothing adopted; January tests decide
   principle: "3 different return sources, low correlation, weighted by risk inside the p95 DD budget; one shared risk layer. ST-22: at -25% the index core earns ~12% after tax with ~+/-7pp uncertainty; quality/low-vol add ~0.1pp"
