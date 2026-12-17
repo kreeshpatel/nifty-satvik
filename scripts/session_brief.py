@@ -114,7 +114,33 @@ def branch() -> str:
         return UNKNOWN
 
 
+def ensure_hooks_path(root: Path = ROOT) -> str:
+    """Point git at the committed hooks when nothing else is configured.
+
+    A fresh clone (every cloud session) has `core.hooksPath` unset, so the commit-msg and
+    pre-commit hooks in `.githooks/` never run. This sets it only when it is unset, so a
+    deliberate local setting is never overwritten. Like everything here, it never raises.
+    """
+    try:
+        if not (root / ".githooks").is_dir():
+            return UNKNOWN
+        cur = subprocess.run(
+            ["git", "config", "--get", "core.hooksPath"],
+            cwd=root, capture_output=True, text=True, timeout=5, check=False,
+        ).stdout.strip()
+        if cur:
+            return f"core.hooksPath already set ({cur})"
+        done = subprocess.run(
+            ["git", "config", "core.hooksPath", ".githooks"],
+            cwd=root, capture_output=True, text=True, timeout=5, check=False,
+        )
+        return "core.hooksPath set to .githooks" if done.returncode == 0 else UNKNOWN
+    except (OSError, subprocess.SubprocessError):
+        return UNKNOWN
+
+
 def brief() -> str:
+    hooks = ensure_hooks_path()
     return "\n".join([
         "## nifty-satvik — standing state (generated at session start, from the ledgers)",
         "",
@@ -126,6 +152,7 @@ def brief() -> str:
         f"- Pinned anchor: {anchor()}",
         f"- Interpreter: {interpreter()}",
         f"- Branch: `{branch()}`",
+        f"- Commit hooks: {hooks}",
         "",
         "**Route the task before doing it** — `/session-router` classifies it as MEASUREMENT / "
         "RESEARCH / ENGINE / REFACTOR / PRODUCT and names the gate each class must clear. Research "

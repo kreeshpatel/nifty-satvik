@@ -34,6 +34,7 @@ REQUIRED_AGENTS = [
     "overfit-skeptic",
     "red-team",
     "blind-replica",
+    "lead-quant",
 ]
 
 
