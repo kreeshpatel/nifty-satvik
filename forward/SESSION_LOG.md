@@ -421,3 +421,9 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
 - 2026-12-16 · OPEN · deploy: the frontend goes out through Vercel from main. The backend parts of #305 (ledger) and
   #306 (landing count) need a Fly deploy (owner runs deploy/v4proxy.py). Open audit items P1-P3 are in the audit file.
 
+## 2026-12-17
+
+- 2026-12-17 · PR · setup/owner-mode: lead-quant subagent, CLAUDE.md "Owner mode" section, forward/owner/README.md.
+  Docs and config only; no live path touched. The six owner documents (owner-guide, testing-workflow, research-plan,
+  system-blueprint, mind-map, record) were not in the request and are pending; record.md and mind-map.md updates
+  start once they are committed. Not merged.

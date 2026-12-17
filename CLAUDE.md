@@ -36,6 +36,29 @@ starting.**
 8. **Owner decisions are listed separately at the end**, each with the options and the evidence for each. Do not
    merge, sign or change capital without the owner's explicit word naming the item.
 
+## Owner mode
+
+The owner is not a programmer and writes in plain words. Owner-level documents live in
+[`forward/owner/`](forward/owner/README.md). For **every** owner request:
+
+1. Call the [`lead-quant`](.claude/agents/lead-quant.md) subagent to plan. Show the owner the plan and the approval
+   list. For MEASUREMENT or DOCS work with no approvals needed, proceed without waiting; otherwise wait for "go".
+2. Build on a branch, with tests.
+3. For any number that drives a decision, call `blind-replica` (and `overfit-skeptic` or `red-team` when a strategy
+   result is involved).
+4. Call `lead-quant` to review the finished work against the repo.
+5. Reply to the owner with lead-quant's verdict (at most 15 lines, plain English, decision list). No raw logs unless
+   asked.
+6. Update [`forward/owner/record.md`](forward/owner/record.md) (decision log, PR ledger, open items),
+   [`forward/owner/mind-map.md`](forward/owner/mind-map.md) (only the nodes affected) and
+   [`forward/SESSION_LOG.md`](forward/SESSION_LOG.md) in the same PR.
+
+**Approvals that stay with the owner:** merging, any live-behaviour change, signing a registry entry, opening a sealed
+holdout, money. Check main's CI status before every merge command, never in the same command.
+
+**Glossary for owner replies:** use the words in [`forward/owner/owner-guide.md`](forward/owner/owner-guide.md) §7;
+explain any other term in one line.
+
 ## Dependency map maintenance
 
 After editing any `nq/**` module or root `config.py`, regenerate the import map and
