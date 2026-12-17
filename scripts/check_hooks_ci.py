@@ -7,8 +7,8 @@ files are executable, but a local hook can always be skipped (another machine, a
 missing interpreter). This script runs the same two checks on a pull request:
 
 1. commit-msg: every commit in the range is passed to `guard_production_commit.check()` with that
-   commit's own message and files (deletions and renames out of a live path included). For an ordinary commit the files are its own changes; for a merge
-   they are only the files the merge itself edited (`git diff-tree --cc`, i.e. conflict
+   commit's own message and files, deletions and renames out of a live path included. For an
+   ordinary commit the files are its own changes; for a merge they are only the files the merge itself edited (`git diff-tree --cc`, i.e. conflict
    resolutions), so merging main into a branch does not re-check main's own commits. A commit whose
    message has a line that is exactly `NQ_GOVERNANCE_OVERRIDE=1` is accepted, matching the hook's
    documented override ("say so in the commit message"); merely quoting the variable is not.
