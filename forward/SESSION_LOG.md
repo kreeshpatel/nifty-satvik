@@ -427,3 +427,13 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
   Docs and config only; no live path touched. The six owner documents (owner-guide, testing-workflow, research-plan,
   system-blueprint, mind-map, record) were not in the request and are pending; record.md and mind-map.md updates
   start once they are committed. Not merged.
+- 2026-12-17 · FINDING · commit hooks never ran in cloud clones: `.githooks/*` stored 100644 and `core.hooksPath` unset
+  in a fresh clone, so git skipped commit-msg and pre-commit with only a hint (this session's c96ffc9 included; both
+  checks were re-run by hand and pass). Fixed on #309 (5401c19): hooks 100755, the SessionStart brief sets
+  `core.hooksPath` when unset, CI job "Commit hooks (CI mirror)" runs both checks on every PR commit. Proven in a
+  fresh clone: unlabelled live-path commit REFUSED; nq/ commit ran the map regeneration.
+- 2026-12-17 · FIX · `label_screen_ledger.md` "Running screen count: 19" → 25 (rows 1-25 exist; counts unchanged).
+- 2026-12-17 · HELD · six owner documents scanned: no secrets, account numbers or real position sizes; one personal
+  detail (the owner's travel plan, twice). Not committed until the owner says keep or remove. record.md (#289-#309),
+  research-plan.md (status column) and mind-map.md (SYS-10) updates prepared, committed after the documents.
+
