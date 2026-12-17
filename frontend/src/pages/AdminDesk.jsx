@@ -51,7 +51,8 @@ export function DeskTab() {
           { key: 'exit_stage', header: 'Exit stage', render: (x) => (x ? (
             <span data-testid="desk-exit-stage" className="t-ui-footnote">
               {x.stage}{x.next_level != null ? ` · next ${num(x.next_level)}` : ''}
-              {x.r_to_level != null ? ` (${num(x.r_to_level)}R away)` : ''}
+              {x.r_to_level != null ? ` (${num(x.r_to_level)}R away)` : ''}{x.next ? ` · ${x.next}` : ''}
+              {(x.checks || []).length ? ` · check: ${x.checks.join('; ')}` : ''}
             </span>) : '—') },
           { key: 'flags', header: 'Flags', render: (f) => (
             <span className="t-ui-footnote" style={{ color: 'var(--text-2)' }}>
@@ -61,7 +62,12 @@ export function DeskTab() {
       </Part>
       <Part title="News lines (filings, last 7 days)" part={d.filings} testid="desk-filings">
         <ul className="t-ui-body" style={{ margin: 0, paddingLeft: 18 }}>
-          {(d.filings?.rows || []).length === 0 && <li>No RED or AMBER filing on a held or called name.</li>}
+          {(d.filings?.data_missing_days || []).length > 0 && (
+            <li data-testid="desk-filings-missing" style={{ color: 'var(--warn)' }}>
+              Announcements feed missing on {d.filings.data_missing_days.join(', ')}: those days were not read.
+            </li>)}
+          {(d.filings?.rows || []).length === 0 && (d.filings?.data_missing_days || []).length === 0 && (
+            <li>No RED or AMBER filing on a held or called name.</li>)}
           {(d.filings?.rows || []).map((x, i) => (
             <li key={i}><StatusChip tone={TONE[x.label]}>{x.label}</StatusChip> {x.symbol} {x.file_date}: {x.kind?.replace(/_/g, ' ')} — {x.category}</li>
           ))}
@@ -80,12 +86,14 @@ export function DeskTab() {
       <Part title="Latest closed calls (journal)" part={d.journal} testid="desk-journal">
         <ul className="t-ui-body" style={{ margin: 0, paddingLeft: 18 }}>
           {(d.journal?.rows || []).map((g) => (
-            <li key={g.id}>{g.ticker} closed {g.exit_date} ({g.exit_reason || '—'}): process {g.process_score ?? '—'}/5, {num(g.R)}R</li>
+            <li key={g.id}>{g.ticker} closed {g.exit_date} ({g.exit_reason || '—'}): process {g.process_score ?? '—'}/5, {num(g.R)}R (graded R)</li>
           ))}
         </ul>
       </Part>
       <p className="t-ui-footnote" style={{ color: 'var(--text-3)', margin: 0 }}>
         Report-only. Every value is copied from the committed result files; nothing here places, changes or sizes a trade.
+        Open R is the hybrid measure. Exit stage is read from the Saturday card, and its distance is in designed R
+        (card entry minus card stop), not Open R. The journal&apos;s R is the post-trade grader&apos;s R.
       </p>
     </div>
   );

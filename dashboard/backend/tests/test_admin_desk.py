@@ -24,6 +24,8 @@ BRIEF = {"as_of": "2026-12-12", "sections": [
     {"key": "scorecard", "title": "Scorecard", "ok": True, "lines": ["x"]}]}
 JOURNAL = {"entries": {"A:1": {"id": "A:1", "ticker": "A", "exit_date": "2026-08-03", "process_score": 5, "R": -0.57},
                        "B:1": {"id": "B:1", "ticker": "B", "exit_date": "2026-12-10", "process_score": 4, "R": 1.2}}}
+PART = {"results/daily_risk_scan.json": "positions", "results/filings_reader.json": "filings",
+        "results/weekly_owner_brief.json": "week", "results/call_journal.json": "journal"}
 FILES = {"results/daily_risk_scan.json": SCAN, "results/filings_reader.json": FILINGS,
          "results/weekly_owner_brief.json": BRIEF, "results/call_journal.json": JOURNAL}
 
@@ -60,8 +62,9 @@ def test_each_missing_file_fails_open(client: TestClient, make_user: Any, auth_c
     _serve(monkeypatch, {k: v for k, v in FILES.items() if k != missing})
     r = client.get("/api/admin/desk", cookies=auth_cookies(make_user(name="O", is_admin=True)))
     assert r.status_code == 200
-    assert any(part.get("available") is False and part.get("note") == "not available yet"
-               for part in r.json().values() if isinstance(part, dict))
+    b = r.json()
+    assert b[PART[missing]]["available"] is False and b[PART[missing]]["note"] == "not available yet"
+    assert all(b[k]["available"] for f, k in PART.items() if f != missing)      # the others still render
 
 
 def test_rows_without_the_new_fields_still_render(client: TestClient, make_user: Any, auth_cookies: Any,
