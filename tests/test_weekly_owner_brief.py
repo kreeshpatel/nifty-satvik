@@ -49,7 +49,11 @@ def state(tmp_path):
         "labels": [{"symbol": "MCX", "file_date": "2026-12-04", "category": "Resignation of Statutory Auditors",
                     "label": "RED", "kind": "auditor_resignation", "by": "keywords"},
                    {"symbol": "ABB", "file_date": "2026-12-04", "category": "Trading Window", "label": "OTHER",
-                    "kind": "other", "by": "keywords"}]}}})
+                    "kind": "other", "by": "keywords"},
+                   {"symbol": "CDE", "file_date": "2026-12-04", "category": "Updates", "label": "AMBER",
+                    "kind": "not_classified", "by": "none"},
+                   {"symbol": "FGH", "file_date": "2026-12-04", "category": "Updates", "label": "AMBER",
+                    "kind": "not_classified", "by": "none"}]}}})
     _write(tmp_path, "weekly_review_scorecard.json", {"status": "KILL (pre-committed)", "headline": "41/40 closed",
                                                       "forward": {"n_closed": 41, "expectancy_R": -1.28,
                                                                   "win_rate_pct": 4.9, "maxdd_pct": -14.5}})
@@ -79,6 +83,7 @@ def test_renders_every_section_from_a_fixture_state(state):
     fl = _sec(b, "filings")["lines"]
     assert fl[0].startswith("RED MCX 2026-12-04: auditor resignation") and not any("ABB" in x for x in fl)
     assert "model calls 1" in fl[-1]
+    assert any("2 filing(s) not classified" in x for x in fl) and not any("CDE" in x or "FGH" in x for x in fl)
     sc = " ".join(_sec(b, "scorecard")["lines"])
     assert "KILL (pre-committed)" in sc and "after-tax 60/40 100.40" in sc and "Momentum 50 TRI 101.20" in sc
     h = " ".join(_sec(b, "health")["lines"])

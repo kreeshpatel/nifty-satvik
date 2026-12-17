@@ -17,7 +17,7 @@ A results miss is out of scope: the one-line text does not carry the numbers.
 Keywords decide first. Only rows the keywords leave open, and whose category is not on a fixed harmless list, go to
 the model, all in ONE batched call a day. The model call is OFF unless FILINGS_AI=on and ANTHROPIC_API_KEY are both
 set (the owner approves the spend first). With it off, or past the cap, open rows read AMBER "not classified".
-Hard caps: MAX_CALLS_PER_DAY calls a day and MONTHLY_USD_CAP a month, read from the cost log before every call.
+Normally one call a day; hard caps: MAX_CALLS_PER_DAY calls a day and MONTHLY_USD_CAP a month, read from the cost log before every call.
 
     python scripts/filings_reader.py [--date YYYY-MM-DD] [--no-write]
 """
@@ -46,30 +46,40 @@ KEEP_DAYS = 60
 SEEN_DAYS = 30
 
 MODEL = "claude-haiku-5-5"                 # design doc module 7: "cheapest model"
-USD_PER_MTOK_IN, USD_PER_MTOK_OUT = 0.10, 0.50   # Haiku 5.5, prompts up to 100K tokens (skill table, 2026-11-03)
+# Haiku 5.5 list price for prompts up to 100K tokens, from the Claude API reference table cached 2026-11-03 [assumed
+# current]; re-check on the pricing page before the owner turns the call on.
+USD_PER_MTOK_IN, USD_PER_MTOK_OUT = 0.10, 0.50
 MAX_CALLS_PER_DAY = 5
 MONTHLY_USD_CAP = 3.0
 MAX_ROWS_PER_CALL = 60
 
 # ---- the closed list (keep in step with the METHOD file; the tests read both) ---------------------------------------
+_SEBI = r"(\bsebi\b|securities and exchange board of india)"
 RED_RULES = (
-    ("auditor_resignation", r"(resignation|resigned|resigns)\b.{0,60}\b(statutory )?auditor|auditor.{0,40}(resign|resignation)"),
+    ("auditor_resignation", r"resign\w*\b.{0,60}\bstatutory auditor|statutory auditor.{0,40}resign"),
     ("fraud_forensic", r"\bfraud\b|forensic audit|siphon|diversion of funds|misappropriat"),
     ("default_or_d_rating", r"\bdefault(ed)?\b.{0,40}(payment|interest|principal|loan|debenture|ncd|repayment)"
                             r"|(rating|rated).{0,60}\b(d|default)\b(?![a-z])|credit rating.{0,40}\bd\b"),
-    ("insolvency", r"insolvency|\bibc\b|\bnclt\b.{0,80}(admit|admission|initiat|cirp)|\bcirp\b|corporate insolvency"),
-    ("regulator_order", r"\bsebi\b.{0,40}\b(order|penalt|show cause|debar|restrain|impound)|"
-                        r"(order|penalt|show cause|debar).{0,40}\bsebi\b|exchange.{0,30}(suspension|penalty order)"),
+    ("insolvency", r"\bnclt\b.{0,80}(admit|admission|initiat)|\bcirp\b.{0,40}(initiat|commence|admit)"
+                   r"|(admit|admission|initiat)\w*.{0,60}(corporate insolvency|insolvency resolution process|\bcirp\b)"),
+    ("regulator_order", _SEBI + r".{0,60}\b(order|penalt|show cause|debar|restrain|impound|adjudicat)"
+                        r"|\b(order|penalt|show cause|debar|adjudicat)\w*.{0,60}" + _SEBI),
     ("pledge_invoked", r"(invocation|invoked|invoke)\b.{0,40}pledge|pledge.{0,40}(invocation|invoked)"),
     ("trading_suspended", r"suspension of trading|trading.{0,20}suspended"),
     ("tax_search", r"\b(income tax|it department|gst|dgg?i|enforcement directorate|\bed\b).{0,40}(search|raid|survey)"
                    r"|(search|raid|survey).{0,40}(income tax|tax authorit|enforcement directorate)"),
 )
+# ADDED AFTER FIRST LOOK (lead-quant review of #313, 2026-12-17; listed in the METHOD file): a row whose text denies
+# or nils the event, or describes buying an asset through an insolvency process, never reads RED from keywords; it is
+# left open (model, or AMBER "not classified").
+NEGATION = (r"\bnil\b|\bno default\b|not (been )?(in )?default|\bno (such )?(search|invocation|default|fraud)"
+            r"|not aware|no (adverse|material) (impact|effect)|resolution plan|acquisition of .{0,60}(under|through) "
+            r"(the )?(ibc|insolvency)")
 AMBER_RULES = (
     ("key_officer_resignation", r"(resignation|resigned|resigns|cessation).{0,80}\b(ceo|cfo|chief executive|chief financial"
                                 r"|managing director|\bmd\b|whole[- ]time director)"),
     ("promoter_sale", r"promoter.{0,40}(sale|sold|disposal|dispose|offer for sale)|\bofs\b"),
-    ("rating_cut", r"(rating|outlook).{0,60}(downgrad|revised downward|lowered|negative)"),
+    ("rating_cut", r"downgrad|revised downward|lowered|outlook.{0,30}(revised )?to negative|negative outlook"),
     ("material_litigation", r"litigation|lawsuit|arbitral award|court order|winding up petition"),
 )
 HARMLESS = (r"trading window|newspaper (publication|advertisement)|loss of share certificate|duplicate share certificate"
@@ -81,8 +91,9 @@ HARMLESS = (r"trading window|newspaper (publication|advertisement)|loss of share
 # Regulations, 2015") names SEBI in almost every disclosure, and business order wins ("receipt of work order") use
 # the word "order". Neither is an event on the list.
 NOISE = (r"sebi\s*\([^)]{0,120}\)\s*(regulations?)?(,?\s*\d{4})?|regulation\s+\d+[a-z]?(\s*\(\d+\))?"
-         r"|(receipt|receiving|bagging|award|placement|execution) of (an? |the )?(new )?(work |purchase |export |supply )?orders?"
-         r"|(work|purchase|export|supply|repeat|new) orders?|orders? (worth|valued|value|from|for supply|received)")
+         r"|sebi (listing|lodr|takeover|sast|pit|insider|ica?dr)[a-z ,()]{0,60}regulations?(,?\s*\d{4})?"
+         r"|(receipt|receiving|bagging|award|placement|execution) of (an? |the )?(new )?(work|purchase|export|supply"
+         r"|repeat|epc) orders?|(work|purchase|export|supply|repeat|epc) orders?|orders? (worth|valued at|for supply)")
 LABELS = ("RED", "AMBER", "OTHER")
 KINDS = tuple(k for k, _ in RED_RULES) + tuple(k for k, _ in AMBER_RULES) + ("other",)
 
@@ -91,12 +102,15 @@ def label_keywords(category: str, text: str = "") -> tuple[str | None, str | Non
     """(label, kind) from the closed list, or (None, None) when the keywords leave the row open. RED wins over AMBER;
     a harmless category reads OTHER without a model call."""
     s = re.sub(NOISE, " ", f"{category} {text}".lower())
+    t = re.sub(NOISE, " ", text.lower())
+    negated = re.search(NEGATION, s)
     for k, rx in RED_RULES:
-        if re.search(rx, s):
-            return "RED", k
+        # a default disclosure category is filed for nil statements too: the text itself must state the default
+        if re.search(rx, t if k == "default_or_d_rating" else s):
+            return (None, None) if negated else ("RED", k)
     for k, rx in AMBER_RULES:
         if re.search(rx, s):
-            return "AMBER", k
+            return (None, None) if negated else ("AMBER", k)
     if re.search(HARMLESS, s):
         return "OTHER", "other"
     return None, None
@@ -189,8 +203,8 @@ def run(today: str, an_rows: list[dict] | None, names: set[str], seen: dict, cos
     fresh = []
     for r in rows:
         rid = row_id(r)
-        if rid in seen:
-            continue
+        if rid in seen and not (ai_on and str(seen[rid]).startswith("open|")):
+            continue          # labelled before; a row left open is retried once the model is on
         lab, kind = label_keywords(r["category"], r["text"])
         fresh.append({"id": rid, "symbol": r["symbol"], "file_date": r["file_date"], "category": r["category"],
                       "text": r["text"][:300], "label": lab, "kind": kind, "by": "keywords" if lab else None})
@@ -218,13 +232,13 @@ def run(today: str, an_rows: list[dict] | None, names: set[str], seen: dict, cos
     for x in fresh:
         if x["label"] is None:
             x.update({"label": "AMBER", "kind": "not_classified", "by": "none"})
-        seen[x["id"]] = x["file_date"]
+        seen[x["id"]] = ("open|" if x["kind"] == "not_classified" else "") + x["file_date"]
     entry["labels"] = sorted(fresh, key=lambda x: ({"RED": 0, "AMBER": 1, "OTHER": 2}[x["label"]], x["symbol"]))
     entry["counts"] = {lv: sum(1 for x in fresh if x["label"] == lv) for lv in LABELS}
     entry["counts"]["rows_for_held_or_called"] = len(rows)
     entry["counts"]["new"] = len(fresh)
     lo = str((pd.Timestamp(today) - pd.Timedelta(days=SEEN_DAYS)).date())
-    seen = {k: v for k, v in seen.items() if v >= lo}
+    seen = {k: v for k, v in seen.items() if str(v).split("|")[-1] >= lo}
     return entry, seen, new_cost
 
 
@@ -253,11 +267,16 @@ def write(entry: dict, seen: dict, new_cost: list[dict]) -> None:
         doc = {}
     days = doc.get("days") or {}
     prev = days.get(entry["date"])
-    if prev:      # a second run the same day adds to that day's labels, never drops them
-        have = {x["id"] for x in prev.get("labels", [])}
-        entry["labels"] = prev.get("labels", []) + [x for x in entry["labels"] if x["id"] not in have]
+    if prev:      # a second run the same day adds to that day's labels and spend, never drops them
+        mine = {x["id"]: x for x in entry["labels"]}
+        entry["labels"] = [mine.pop(x["id"], x) for x in prev.get("labels", [])] + list(mine.values())
         for lv in LABELS:
             entry["counts"][lv] = sum(1 for x in entry["labels"] if x["label"] == lv)
+        entry["counts"]["new"] = entry["counts"].get("new", 0) + (prev.get("counts") or {}).get("new", 0)
+        pa = prev.get("ai") or {}
+        entry["ai"]["calls"] += pa.get("calls", 0)
+        entry["ai"]["usd"] = round(entry["ai"]["usd"] + pa.get("usd", 0.0), 6)
+        entry["ai"]["cap_hit"] = entry["ai"]["cap_hit"] or bool(pa.get("cap_hit"))
     days[entry["date"]] = entry
     keep = sorted(days)[-KEEP_DAYS:]
     doc.update({"_doc": "Filings reader 7a, report-only (scripts/filings_reader.py; swing desk step 3). Labels the "

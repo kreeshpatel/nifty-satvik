@@ -46,7 +46,7 @@ It stays "no feed" until 7b.
 ## The model
 
 - **Model.** `claude-haiku-5-5`; the design doc says "cheapest model".
-- **When it runs.** Only for rows the keywords leave open, all in **one batched call a day**. The output is held to a
+- **When it runs.** Only for rows the keywords leave open, normally in **one batched call a day** (a day with more than 60 open rows uses more calls, up to the cap below). The output is held to a
   fixed JSON schema.
 - **Off by default.** It runs only when `FILINGS_AI=on` and `ANTHROPIC_API_KEY` are both set, after owner approval.
 - **Hard caps.** At most 5 calls a day and $3 a month, read from `results/filings_ai_cost.jsonl` before every call.
@@ -86,3 +86,27 @@ IDEA-02 backtest signals without their own look-ahead check.
 2. **Model hindsight on old rows.** The look-ahead note above; the replay measures labels only.
 3. **One-line text hides the event.** Logged as a limit of the `an` source. 7b answers it.
 4. **A late-published zip missed.** The reader reads the last 5 sessions of zips, and dedupe drops repeats.
+
+## Added after first look (2026-12-17)
+
+These changes were made after reading the reader's labels on hand-written test rows. None of them came from the
+replay, which has not run yet. They are counted as a revision of the closed list before the replay. Marks M1 to M4
+are unchanged.
+
+1. **NOISE strip** (commit 30e4e70b). Before the rules run, the reader removes the names of SEBI regulations
+   ("SEBI (LODR) Regulations, 2015", "Regulation 30") and the wording of order wins. The reason: every disclosure
+   cites a SEBI regulation, and every order win contains "order", so both read as a SEBI order.
+2. **Rule refinements** (from the lead-quant review of #313, defects 1 to 6):
+   - `regulator_order` now also catches "Securities and Exchange Board of India" and adjudication orders. The bare
+     "exchange ... suspension" alternative is gone, because exchange suspension is `trading_suspended`.
+   - `default_or_d_rating`: a default category with no text, or with "Nil", stays open. The text has to state the
+     default.
+   - `auditor_resignation`: statutory auditors only; internal, cost and secretarial auditors do not count.
+   - `insolvency`: only admission or initiation against the company. A bare "IBC" mention does not count, and nor
+     does an acquisition through a resolution plan.
+   - **Negation guard**: a row whose text says nil, "no default", "no invocation" or "not aware" stays open, and is
+     never RED or AMBER from keywords.
+3. **Open rows are retried.** A row left "not classified" while the model is off is labelled once the model is
+   turned on.
+4. **Price.** The cost log uses Haiku 5.5 at $0.10 / $0.50 per million tokens, from the API reference table cached on
+   2026-11-03 [assumed]. Check it on the pricing page before the owner turns the call on.

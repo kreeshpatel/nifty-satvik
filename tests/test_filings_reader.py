@@ -19,7 +19,10 @@ def _an(sym, cat, text="", d=D):
 POS = [  # (category, text, label, kind)
     ("Resignation of Statutory Auditors", "", "RED", "auditor_resignation"),
     ("Updates", "Initiation of forensic audit by the lenders", "RED", "fraud_forensic"),
-    ("Default on Payment of Interest/Repayment of Principal amount on Loans", "", "RED", "default_or_d_rating"),
+    ("Default on Payment of Interest/Repayment of Principal amount on Loans",
+     "The company has defaulted on payment of interest on NCDs due on 15 December", "RED", "default_or_d_rating"),
+    ("Updates", "Order received from SEBI imposing a penalty", "RED", "regulator_order"),
+    ("Updates", "Adjudication order passed by the Securities and Exchange Board of India", "RED", "regulator_order"),
     ("Credit Rating", "CARE has revised the rating to D", "RED", "default_or_d_rating"),
     ("Updates", "NCLT admitted the petition and initiated CIRP", "RED", "insolvency"),
     ("Action(s) initiated or orders passed", "SEBI passed an order debarring the promoters", "RED", "regulator_order"),
@@ -40,6 +43,20 @@ NEG = [  # harmless or ordinary: never RED
     ("Disclosure under SEBI (SAST) Regulations", "Acquisition of shares by an investor"),
     ("Shareholders meeting", "Scrutinizer report; resolution for appointment of statutory auditors"),
 ]
+# Added after first look (lead-quant review of #313, defects 1-6): each read RED (or AMBER) before the fix. They must
+# now stay open (model, or AMBER "not classified" with the model off), never RED.
+OPEN = [
+    ("Updates", "Company has informed the Exchange about suspension of operations at its plant for maintenance"),
+    ("Updates", "Penalty levied by the GST department, disclosed under SEBI Listing Obligations Regulations"),
+    ("Default on Payment of Interest/Repayment of Principal amount on Loans", "Nil"),
+    ("Default on Payment of Interest/Repayment of Principal amount on Loans", ""),
+    ("Updates", "No Default Statement for the quarter ended September 30, 2026"),
+    ("Resignation", "Resignation of the internal auditor"), ("Resignation", "Resignation of the secretarial auditor"),
+    ("Updates", "Acquisition of XYZ Ltd under IBC through a resolution plan approved by NCLT"),
+    ("Updates", "No invocation of pledge has taken place"),
+    ("Credit Rating", "Outlook revised to Positive from Negative"),
+    ("Clarification", "The company is not aware of any income tax search"),
+]
 
 
 def test_closed_list_keywords():
@@ -47,6 +64,8 @@ def test_closed_list_keywords():
         assert R.label_keywords(cat, text) == (lab, kind), (cat, text)
     for cat, text in NEG:
         assert R.label_keywords(cat, text)[0] != "RED", (cat, text)
+    for cat, text in OPEN:
+        assert R.label_keywords(cat, text) == (None, None), (cat, text)
     assert R.label_keywords("Trading Window", "")[0] == "OTHER"
 
 
@@ -137,3 +156,31 @@ def test_no_key_shaped_strings_and_no_trading_imports():
     assert "sk-ant-" not in src
     for bad in ("nq.engine", "run_bhanushali", "models.bhanushali"):
         assert bad not in src
+
+
+def test_open_rows_are_retried_once_the_model_is_on():
+    rows = [_an("AAA", "Updates", "Clarification on news item")]
+    e, seen, _ = R.run(D, rows, {"AAA"}, {}, [])
+    assert e["labels"][0]["kind"] == "not_classified"
+    e2, _, _ = R.run(D, rows, {"AAA"}, seen, [])                       # model still off: not repeated
+    assert e2["labels"] == []
+    fc = FakeClient({"labels": [{"i": 0, "label": "OTHER", "kind": "other", "reason": "routine"}]})
+    e3, seen3, _ = R.run(D, rows, {"AAA"}, seen, [], client=fc, ai_on=True)
+    assert fc.calls == 1 and e3["labels"][0]["label"] == "OTHER"
+    e4, _, _ = R.run(D, rows, {"AAA"}, seen3, [], client=FakeClient({"labels": []}), ai_on=True)
+    assert e4["labels"] == []                                           # labelled now: never asked again
+
+
+def test_same_day_rerun_adds_spend_and_replaces_relabelled_rows(tmp_path, monkeypatch):
+    for n in ("OUT", "SEEN", "COST_LOG"):
+        monkeypatch.setattr(R, n, tmp_path / n)
+    rows = [_an("AAA", "Updates", "Clarification on news item")]
+    fc = FakeClient({"labels": []})
+    e, seen, cost = R.run(D, rows, {"AAA"}, {}, [], client=fc, ai_on=True)
+    R.write(e, seen, cost)
+    fc2 = FakeClient({"labels": [{"i": 0, "label": "OTHER", "kind": "other", "reason": "routine"}]})
+    e2, seen2, cost2 = R.run(D, rows, {"AAA"}, seen, cost, client=fc2, ai_on=True)
+    R.write(e2, seen2, cost2)
+    day = json.loads((tmp_path / "OUT").read_text())["days"][D]
+    assert day["ai"]["calls"] == 2 and len(day["labels"]) == 1 and day["labels"][0]["label"] == "OTHER"
+    assert len((tmp_path / "COST_LOG").read_text().splitlines()) == 2

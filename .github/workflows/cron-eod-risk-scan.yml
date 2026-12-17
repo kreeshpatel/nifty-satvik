@@ -68,6 +68,7 @@ jobs:
         # call a day to the cheapest model, capped at 5 calls a day and $3 a month. Never sets the scan's level or
         # the RED issue. A failure leaves the scan alone.
         continue-on-error: true
+        timeout-minutes: 5          # never eats the job's time: the scan record commits after this step
         env:
           FILINGS_AI: ${{ vars.FILINGS_AI }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

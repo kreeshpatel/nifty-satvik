@@ -222,9 +222,13 @@ def filings_section(results: Path, days: int = 7):
         if e.get("data_missing"):
             lines.append(f"{d}: {MISSING} (announcements file unreachable)")
         for x in e.get("labels") or []:
-            if x.get("label") in ("RED", "AMBER"):
+            if x.get("label") in ("RED", "AMBER") and x.get("kind") != "not_classified":
                 lines.append(f"{x['label']} {x['symbol']} {x['file_date']}: {x['kind'].replace('_', ' ')} - "
                              f"{x['category']}" + (f" ({x['by']})" if x.get("by") else ""))
+        opn = sum(1 for x in e.get("labels") or [] if x.get("kind") == "not_classified")
+        if opn:     # one count line, not one AMBER line each: with the model off most open rows are routine
+            lines.append(f"{d}: {opn} filing(s) not classified (model off, capped or failed); "
+                         "see results/filings_reader.json")
     if not lines:
         lines.append(f"{recent[0]} to {recent[-1]}: no RED or AMBER filing on a held or called name")
     ai = [doc["days"][d].get("ai") or {} for d in recent]
