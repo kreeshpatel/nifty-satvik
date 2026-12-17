@@ -41,17 +41,19 @@ def test_grade_is_the_rp06_grade_unchanged():
         assert mine[k] == (ref[k].item() if hasattr(ref[k], "item") else ref[k])
 
 
-def test_missing_prices_and_clusters_are_noted_not_fatal():
-    cl, src = J.load_clusters()
-    g = J.grade_calls([_row()], {}, _tri(), cl)[0]
-    assert any("no price history" in n for n in g["notes"])
+def test_a_call_without_prices_or_tri_cover_is_deferred_not_frozen():
+    cl, _ = J.load_clusters()
+    assert J.grade_calls([_row()], {}, _tri(), cl) == []                                   # download failed
+    assert J.grade_calls([_row()], {"AAA": _px(end="2026-07-31")}, _tri(), cl) == []      # history stops before exit
+    assert J.grade_calls([_row()], {"AAA": _px()}, _tri()[:"2026-07-15"], cl) == []       # TRI stops before exit
+    g = J.grade_calls([_row()], {"AAA": _px()}, _tri(), cl)[0]
     assert any("cluster share n/a" in n for n in g["notes"])
 
 
-def test_a_short_tri_is_noted():
+def test_a_dividend_during_the_hold_is_noted():
     cl, _ = J.load_clusters()
-    g = J.grade_calls([_row()], {"AAA": _px()}, _tri()[:"2026-07-15"], cl)[0]
-    assert any("market return cut" in n for n in g["notes"])
+    g = J.grade_calls([{**_row(), "dividends_ps": 2.5}], {"AAA": _px()}, _tri(), cl)[0]
+    assert any("dividend during the hold" in n for n in g["notes"])
 
 
 def test_entries_are_append_only_and_record_changes_are_noted():
@@ -70,7 +72,7 @@ def test_anchor_check_reproduces_the_committed_rp06_file_from_its_own_rows():
     a = pd.read_csv(J.ANCHOR_CSV)
     grades = a.to_dict("records")
     res = J.anchor_check(grades)
-    assert res["ok"] and res["n_both"] == 22 and res["per_call_differences"] == []
+    assert res["ok"] and res["matches"] == "raw headline" and res["n_both"] == 22 and res["per_call_differences"] == []
     assert abs(res["market_share_of_losses"] - 0.7027) < 1e-3 and res["market_share_ok"]
 
 
@@ -86,3 +88,14 @@ def test_the_journal_never_writes_the_record():
     src = (ROOT / "scripts" / "call_journal.py").read_text()
     assert "ISSUED.write" not in src and "issued_calls.json\").write" not in src
     assert json.loads((ROOT / "results" / "issued_calls.json").read_text())["rows"]
+
+
+def test_the_flagged_manappuram_difference_reproduces_the_corrected_figures():
+    a = pd.read_csv(J.ANCHOR_CSV)
+    grades = a.to_dict("records")
+    for g in grades:
+        if g["id"] == "MANAPPURAM:2026-09-25":
+            g.update({"process_score": 4, "p_slippage_band": 1, "good_process": True})
+    res = J.anchor_check(grades)
+    assert res["ok"] and res["matches"] == "corrected figures"
+    assert all(d.endswith("(known, flagged in advance)") for d in res["per_call_differences"])

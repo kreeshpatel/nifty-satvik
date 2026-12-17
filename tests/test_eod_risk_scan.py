@@ -440,3 +440,17 @@ def test_attach_exit_stages_is_display_only():
     assert before == after
     assert "exit_stage" in entry["positions"][0] and "exit_stage" not in entry["positions"][1]
     assert entry["exit_stage_meta"]["calls"] == 1 and entry["exit_stage_meta"]["display_only"]
+
+
+def test_exit_stage_notes_a_target_reached_since_the_card():
+    x = S.exit_stage_for(_call_row(last=111.0), _card(), None)
+    assert "likely filled" in x["next"] and x["r_to_level"] == -0.2
+    x = S.exit_stage_for(_call_row(), _card(pending={"kind": "full", "reason": "stop", "fills": "next open"}), None)
+    assert "record updates Saturday" in x["next"]
+
+
+def test_a_broken_card_file_never_stops_the_scan_save(monkeypatch):
+    import inspect
+    src = inspect.getsource(S.main)
+    i = src.index("attach_exit_stages(entry")
+    assert "try:" in src[max(0, i - 200):i] and src.index("write(entry)") > i

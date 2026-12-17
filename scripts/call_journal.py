@@ -40,6 +40,12 @@ ANCHOR_CSV = ROOT / "diagnostics" / "research" / "2026-12_rp06_post_trade" / "pe
 ANCHOR = {"n": 22, "avg_process_score": 4.4545, "two_by_two": {"good_process|good_outcome": 1,
           "good_process|bad_outcome": 20, "bad_process|good_outcome": 0, "bad_process|bad_outcome": 1},
           "market_share_of_losses": 0.7027}
+# The RP-06 write-up flagged MANAPPURAM's slippage fail in advance as a vendor back-adjustment
+# (diagnostics/research/2026-12_rp06_post_trade.md:98,128); on fresh vendor prices it passes, which gives the corrected
+# figures avg 4.50 and 2x2 1/21/0/0 (regrade 2026-12-17, Actions run 50145361227). Either set reproduces the anchor.
+ANCHOR_KNOWN = {"MANAPPURAM:2026-09-25": {"process_score": (3, 4), "p_slippage_band": (0, 1)}}
+ANCHOR_CORRECTED = {"avg_process_score": 4.5, "two_by_two": {"good_process|good_outcome": 1,
+                    "good_process|bad_outcome": 21, "bad_process|good_outcome": 0, "bad_process|bad_outcome": 0}}
 SCHEMA = 1
 R_TOL = 0.005               # R is copied from the record, so it must match to rounding
 SHARE_TOL_REL = 0.05        # CLAUDE.md rule 3: more than 5% relative is a stop-and-reconcile
@@ -62,6 +68,13 @@ def load_clusters():
         return pd.DataFrame({"month_end": pd.to_datetime([]), "symbol": [], "cluster": []}), "n/a (file absent)"
 
 
+def ready(r: dict, px: dict, tri_last) -> bool:
+    """A call is graded only when its price history reaches the exit and the TRI covers the exit date."""
+    df = px.get(r["ticker"])
+    xd = pd.Timestamp(r["exit_date"])
+    return df is not None and len(df) and df.index.max() >= xd and tri_last >= xd
+
+
 def grade_calls(rows: list[dict], raw: dict, tri: pd.Series, cl) -> list[dict]:
     import diag_rp06_post_trade_2026_12 as G
     import diag_stop_forensics_2026_12 as F
@@ -70,12 +83,13 @@ def grade_calls(rows: list[dict], raw: dict, tri: pd.Series, cl) -> list[dict]:
     tri_last = tri.index.max()
     out = []
     for r in rows:
+        if not ready(r, px, tri_last):
+            continue              # not graded now: graded on a later run, never frozen without its inputs
         g = {k: _clean(v) for k, v in G.grade(r, px, tri, cl, pxo).items()}
         notes = []
-        if r["ticker"] not in px:
-            notes.append("no price history: slippage, exit-rule and outcome split not checkable")
-        if pd.Timestamp(r["exit_date"]) > tri_last + pd.Timedelta(days=1):
-            notes.append(f"market return cut at the TRI's last day {tri_last.date()}")
+        if float(r.get("dividends_ps") or 0) > 0:
+            notes.append("dividend during the hold: the vendor's opens are dividend-adjusted, so the slippage and "
+                         "exit-price checks may fail on the adjustment alone")
         if not g.get("n_peers"):
             notes.append("cluster share n/a (no peers): folded into the stock share")
         g["notes"] = notes
@@ -98,7 +112,8 @@ def anchor_check(grades: list[dict], anchor_csv: Path = ANCHOR_CSV) -> dict:
         g = mine[x["id"]]
         for k in ("process_score", "p_in_zone", "p_size_rule", "p_stop_honoured", "p_exit_rule", "p_slippage_band"):
             if int(x[k]) != int(g[k]):
-                diffs.append(f"{x['id']}: {k} anchor {int(x[k])} vs {int(g[k])}")
+                known = ANCHOR_KNOWN.get(x["id"], {}).get(k) == (int(x[k]), int(g[k]))
+                diffs.append(f"{x['id']}: {k} anchor {int(x[k])} vs {int(g[k])}" + (" (known, flagged in advance)" if known else ""))
         if abs(float(x["R"]) - float(g["R"])) > R_TOL:
             diffs.append(f"{x['id']}: R anchor {x['R']} vs {g['R']}")
     sub = [mine[i] for i in both]
@@ -111,9 +126,14 @@ def anchor_check(grades: list[dict], anchor_csv: Path = ANCHOR_CSV) -> dict:
     tot = sum(g["R"] for g in los)
     mkt = sum(g["R_market"] or 0.0 for g in los) / tot if tot else None
     share_ok = mkt is not None and abs(mkt / ANCHOR["market_share_of_losses"] - 1) <= SHARE_TOL_REL
-    ok = (n == ANCHOR["n"] and not diffs and two == ANCHOR["two_by_two"]
-          and avg is not None and abs(avg - ANCHOR["avg_process_score"]) < 1e-3)
-    return {"ok": ok, "market_share_ok": share_ok, "n_both": n, "avg_process_score": _clean(avg), "two_by_two": two,
+    unknown = [d for d in diffs if not d.endswith("(known, flagged in advance)")]
+    raw = (not diffs and two == ANCHOR["two_by_two"] and avg is not None
+           and abs(avg - ANCHOR["avg_process_score"]) < 1e-3)
+    corrected = (not unknown and two == ANCHOR_CORRECTED["two_by_two"] and avg is not None
+                 and abs(avg - ANCHOR_CORRECTED["avg_process_score"]) < 1e-3)
+    ok = n == ANCHOR["n"] and (raw or corrected)
+    return {"ok": ok, "matches": "raw headline" if raw else ("corrected figures" if corrected else None),
+            "market_share_ok": share_ok, "n_both": n, "avg_process_score": _clean(avg), "two_by_two": two,
             "market_share_of_losses": _clean(mkt), "anchor": ANCHOR, "per_call_differences": diffs}
 
 
@@ -149,7 +169,7 @@ def main(argv=None) -> int:
     import diag_stop_forensics_2026_12 as F
     ic = json.loads(ISSUED.read_text(encoding="utf-8"))
     exited = [r for r in ic["rows"] if r.get("state") == "EXITED" and r.get("exit_date") and r.get("exit_price")]
-    doc = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+    doc = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}   # a corrupt file fails loudly
     have = set((doc.get("entries") or {}).keys())
     anchor_ids = set(pd.read_csv(ANCHOR_CSV)["id"]) if ANCHOR_CSV.exists() else set()
     todo = [r for r in exited if r["id"] in anchor_ids] if a.anchor_only else [r for r in exited if r["id"] not in have]
@@ -182,11 +202,15 @@ def main(argv=None) -> int:
     doc = merge(doc, new, ic["rows"], meta)
     if anc is not None and not a.anchor_only:
         doc["anchor_check"] = {"run_at": meta["run_at"], "inputs": meta["inputs"], **anc}
-    print(json.dumps({"graded_now": [g["id"] for g in new], "n_entries": len(doc["entries"]),
+    doc["last_run"]["deferred"] = sorted({r["id"] for r in check} - {g["id"] for g in grades})
+    print(json.dumps({"graded_now": [g["id"] for g in new], "deferred": doc["last_run"]["deferred"],
+                      "n_entries": len(doc["entries"]),
                       "anchor": anc, "inputs": meta["inputs"],
                       "record_changed_since_graded": doc["last_run"]["record_changed_since_graded"]}, indent=1))
     if not a.no_write and not a.anchor_only:
-        OUT.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        tmp = OUT.with_suffix(".json.tmp")          # atomic: a half-written file never replaces the journal
+        tmp.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        tmp.replace(OUT)
     return 0
 
 

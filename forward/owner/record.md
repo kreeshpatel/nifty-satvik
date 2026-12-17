@@ -11,6 +11,8 @@
 ## Open items
 | Due | Item | Owner |
 |---|---|---|
+| open | Record vs engine gaps made visible by the exit-stage column (#312): HEG has no Saturday card; GRAPHITE's issued call (fill 08-10) and the engine's card (lot bought 07-27) are different lots. Pre-existing (fault row 41) | Claude Code |
+| follow-up | Journal price basis: grade dividend-affected calls on unadjusted opens, or keep the note (#312 marks them) | Claude Code |
 | open | RP-05 is IN PROGRESS here (SYS-04 L4 shadow clock) while the mind map SYS-04 node still reads missing / parked: reconcile at the next mind-map pass | Claude Code |
 | next | Merge #309 (owner mode) after main CI check; then every task updates this record, the mind map and SESSION_LOG in the same PR | Kreesh |
 | open | Scan-health issues #293 (TECHM vendor error), #294 / #295 (ABB, APARINDS no recorded stop); RED risk flags #303 | Claude Code |

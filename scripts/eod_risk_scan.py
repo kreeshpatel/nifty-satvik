@@ -482,7 +482,7 @@ def exit_stage_for(row: dict, card: dict | None, trade: dict | None) -> dict:
     how far price must still rise to reach a target or arm level; for the runner floor (44-week SMA at the Saturday
     scan) it is negative, the cushion above the floor."""
     out = {"stage": None, "next": None, "next_level": None, "r_to_level": None, "fraction_remaining": None,
-           "card_date": None, "checks": []}
+           "bought_date": None, "card_generated_at": None, "checks": []}
     frac_tr = None
     if trade and _f(trade.get("sh0")):
         frac_tr = _r(float(trade.get("remaining_shares") or 0) / float(trade["sh0"]), 4)
@@ -494,7 +494,8 @@ def exit_stage_for(row: dict, card: dict | None, trade: dict | None) -> dict:
         out["fraction_remaining"] = frac_tr
         return out
     es, plan = card["exit_stage"], card["exit_plan"]
-    out["card_date"] = card.get("bought_date")
+    out["bought_date"] = card.get("bought_date")
+    out["card_generated_at"] = card.get("_generated_at")
     out["fraction_remaining"] = es.get("fraction_remaining")
     if frac_tr is not None and es.get("fraction_remaining") is not None \
             and abs(frac_tr - float(es["fraction_remaining"])) > STAGE_FRACTION_TOL:
@@ -529,6 +530,10 @@ def exit_stage_for(row: dict, card: dict | None, trade: dict | None) -> dict:
         out["stage"] = "unrecognised card exit plan"
     out["next_level"] = _r(level)
     last = _f(row.get("last_close"))
+    if out["stage"].startswith("1 of 3") and level is not None and last is not None and last >= level:
+        out["next"] = "target level reached since the card: the +2R limit has likely filled; the record updates Saturday"
+    if pend:
+        out["next"] += " (as of the Saturday card; the record updates Saturday)"
     if level is not None and last is not None and unit:
         out["r_to_level"] = _r((level - last) / unit, 3)
     return out
@@ -537,7 +542,8 @@ def exit_stage_for(row: dict, card: dict | None, trade: dict | None) -> dict:
 def attach_exit_stages(entry: dict, cards_doc: dict | None, tranches_doc: dict | None) -> dict:
     """Adds row['exit_stage'] to every issued-call row of a finished scan entry. Display only: no level or flag
     changes. Cards are matched on (ticker, bought_date == entry_date), tranches on trade_id 'TICKER:entry_date'."""
-    cards = {(c.get("ticker"), str(c.get("bought_date"))[:10]): c
+    gen = (cards_doc or {}).get("generated_at")
+    cards = {(c.get("ticker"), str(c.get("bought_date"))[:10]): {**c, "_generated_at": gen}
              for c in (cards_doc or {}).get("signals") or [] if c.get("exit_stage")}
     trades = {t.get("trade_id"): t for t in (tranches_doc or {}).get("trades") or []}
     n = mism = 0
@@ -867,7 +873,11 @@ def main(argv=None) -> int:
                  results_cal=rc, ca_events=ca, calendar=cal, sources={"reachable": reach, "feeds": feed_src},
                  ca_exits=ca_pending_exits(rows, today), events=events, called=called,
                  events_missing=events is None)
-    attach_exit_stages(entry, _load_json(CARDS), _load_json(TRANCHES))
+    try:                     # display only: a bad card or tranche field must never stop the save or the RED issue
+        attach_exit_stages(entry, _load_json(CARDS), _load_json(TRANCHES))
+    except Exception as exc:  # noqa: BLE001 - fail-open
+        print(f"::warning::exit-stage column skipped ({type(exc).__name__}: {exc})", flush=True)
+        entry["exit_stage_meta"] = {"error": f"{type(exc).__name__}", "display_only": True}
     print(json.dumps({"date": entry["date"], "level": entry["level"], "counts": entry["counts"],
                       "sources": entry["sources"], "data_missing": entry["book"].get("data_missing"),
                       "red_names": entry["red_names"], "book": {k: entry["book"].get(k) for k in
