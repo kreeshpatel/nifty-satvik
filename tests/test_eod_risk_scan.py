@@ -387,3 +387,56 @@ def test_tri_comes_from_the_backpage_endpoint_and_parses_in_memory():
     s = Sess()
     assert S.fetch_tri_live("NIFTY MIDCAP 150", "2026-11-01", "2026-12-03", session=s) == [("2026-12-03", 29200.25)]
     assert s.posts == ["https://www.niftyindices.com/BackPage/getTotalReturnIndexString"]
+
+
+# ---- exit stage (swing desk step 2, display only) ----------------------------------------------------------------------
+def _card(target=False, pattern=False, pending=None, frac=1.0, entry=100.0, stop=95.0):
+    return {"ticker": "AAA", "bought_date": "2026-11-30", "entry": entry, "stop": stop,
+            "exit_plan": {"tranches": [{"type": "target", "level": 110.0}, {"type": "pattern", "arm": 112.5},
+                                       {"type": "runner", "level": 98.0}]},
+            "exit_stage": {"target_booked": target, "pattern_booked": pattern, "fraction_remaining": frac,
+                           "pending_exit": pending}}
+
+
+def _call_row(last=105.0, entry=100.0):
+    return {"book": "call", "id": "AAA:2026-11-27", "ticker": "AAA", "entry_date": "2026-11-30", "entry": entry,
+            "last_close": last, "level": "GREEN", "flags": {"red": [], "amber": [], "info": []}}
+
+
+def test_exit_stage_reads_the_card_and_places_the_mark_in_designed_r():
+    x = S.exit_stage_for(_call_row(), _card(), None)
+    assert x["stage"].startswith("1 of 3") and x["next_level"] == 110.0 and x["r_to_level"] == 1.0
+    x = S.exit_stage_for(_call_row(last=113.0), _card(target=True, frac=0.6), None)
+    assert x["stage"].startswith("2 of 3") and "ARMED" in x["next"] and x["r_to_level"] == -0.1
+    x = S.exit_stage_for(_call_row(last=120.0), _card(target=True, pattern=True, frac=0.2), None)
+    assert x["stage"].startswith("3 of 3") and x["r_to_level"] == -4.4         # cushion above the 44-week SMA
+    x = S.exit_stage_for(_call_row(), _card(pending={"kind": "full", "reason": "stop", "fills": "next open"}), None)
+    assert x["stage"] == "exit pending" and x["r_to_level"] is None
+
+
+def test_exit_stage_cross_checks_the_tranche_record():
+    tr = {"sh0": 100.0, "remaining_shares": 60.0, "tranches": [{"fraction_of_original": 0.4}]}
+    assert S.exit_stage_for(_call_row(), _card(target=True, frac=0.6), tr)["checks"] == []
+    assert "tranche record holds 0.60" in S.exit_stage_for(_call_row(), _card(frac=1.0), tr)["checks"][0]
+    over = {"sh0": 100.0, "remaining_shares": 0.0, "tranches": [{"fraction_of_original": 0.6}] * 2}
+    assert any("above 1" in c for c in S.exit_stage_for(_call_row(), _card(frac=0.0), over)["checks"])
+
+
+def test_exit_stage_without_a_card_or_on_another_basis_shows_no_distance():
+    assert S.exit_stage_for(_call_row(), None, None)["stage"].startswith("n/a")
+    x = S.exit_stage_for(_call_row(entry=50.0), _card(), None)                 # e.g. a 1:2 split since the card
+    assert x["r_to_level"] is None and "price basis" in x["checks"][0]
+
+
+def test_attach_exit_stages_is_display_only():
+    entry = {"level": "GREEN", "counts": {"RED": 0, "AMBER": 0, "GREEN": 2},
+             "positions": [_call_row(), {**_call_row(), "book": "10L"}]}
+    before = json.dumps({k: entry[k] for k in ("level", "counts")}) + json.dumps(
+        [(r["level"], r["flags"]) for r in entry["positions"]])
+    S.attach_exit_stages(entry, {"signals": [_card()], "generated_at": "2026-12-11"},
+                         {"trades": [{"trade_id": "AAA:2026-11-30", "sh0": 1.0, "remaining_shares": 1.0}]})
+    after = json.dumps({k: entry[k] for k in ("level", "counts")}) + json.dumps(
+        [(r["level"], r["flags"]) for r in entry["positions"]])
+    assert before == after
+    assert "exit_stage" in entry["positions"][0] and "exit_stage" not in entry["positions"][1]
+    assert entry["exit_stage_meta"]["calls"] == 1 and entry["exit_stage_meta"]["display_only"]

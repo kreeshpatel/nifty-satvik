@@ -56,6 +56,8 @@ sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 OUT = ROOT / "results" / "daily_risk_scan.json"
 POSITION_LOG = ROOT / "results" / "brain" / "position_log.csv.gz"
 ISSUED = ROOT / "results" / "issued_calls.json"
+CARDS = ROOT / "results" / "signals_today_weekly.json"
+TRANCHES = ROOT / "results" / "call_tranches.json"
 ISSUE_PREFIX = "RED risk flags"
 SCHEMA = 1
 
@@ -466,6 +468,92 @@ def scan(today: str, positions: list[dict], book_meta: dict, *, prices: dict | N
             "positions": rows, "called": called_rows, "sources": sources}
 
 
+# ----------------------------------------------------------------------------------------------- exit stage
+# Swing desk step 2 (owner 2026-12-17, design module 6): which exit stage each issued call is in. DISPLAY ONLY: it
+# never changes a level, a flag colour, an exit or a size. The stage is READ from the Saturday held card, which the
+# live code writes (run_bhanushali_cron._exit_plan / _exit_stage); nothing here re-implements the exit rule. Today's
+# mark only places the price against the card's next level, in DESIGNED R (card entry minus card stop, the unit the
+# card's levels are built from), which is kept apart from the hybrid `open_r` above.
+STAGE_FRACTION_TOL = 0.01
+
+
+def exit_stage_for(row: dict, card: dict | None, trade: dict | None) -> dict:
+    """{stage, next, next_level, r_to_level, fraction_remaining, checks}. r_to_level = (level - mark) / designed R:
+    how far price must still rise to reach a target or arm level; for the runner floor (44-week SMA at the Saturday
+    scan) it is negative, the cushion above the floor."""
+    out = {"stage": None, "next": None, "next_level": None, "r_to_level": None, "fraction_remaining": None,
+           "card_date": None, "checks": []}
+    frac_tr = None
+    if trade and _f(trade.get("sh0")):
+        frac_tr = _r(float(trade.get("remaining_shares") or 0) / float(trade["sh0"]), 4)
+        booked = sum(float(t.get("fraction_of_original") or 0) for t in trade.get("tranches") or [])
+        if booked > 1 + STAGE_FRACTION_TOL:
+            out["checks"].append(f"tranche record books {booked:.2f} of the original (above 1)")
+    if not card or not card.get("exit_stage") or not card.get("exit_plan"):
+        out["stage"] = "n/a (no Saturday card for this call)"
+        out["fraction_remaining"] = frac_tr
+        return out
+    es, plan = card["exit_stage"], card["exit_plan"]
+    out["card_date"] = card.get("bought_date")
+    out["fraction_remaining"] = es.get("fraction_remaining")
+    if frac_tr is not None and es.get("fraction_remaining") is not None \
+            and abs(frac_tr - float(es["fraction_remaining"])) > STAGE_FRACTION_TOL:
+        out["checks"].append(f"card holds {es['fraction_remaining']:.2f}, tranche record holds {frac_tr:.2f}")
+    tr = {t.get("type"): t for t in plan.get("tranches") or []}
+    entry, stop = _f(card.get("entry")), _f(card.get("stop"))
+    unit = (entry - stop) if entry is not None and stop is not None and entry > stop else None
+    if unit and row.get("entry") and abs(float(row["entry"]) / entry - 1) > 0.01:
+        out["checks"].append("card entry and report entry differ by more than 1% (price basis): distance not shown")
+        unit = None
+    pend = es.get("pending_exit")
+    level = None
+    if pend:
+        out["stage"] = "exit pending"
+        out["next"] = f"{pend.get('kind')} exit ({pend.get('reason')}), {pend.get('fills')}"
+    elif not es.get("target_booked") and "target" in tr:
+        out["stage"] = "1 of 3: full position"
+        level = _f(tr["target"].get("level"))
+        out["next"] = "sell the target tranche at the +2R resting limit"
+    elif not es.get("pattern_booked") and "pattern" in tr:
+        out["stage"] = "2 of 3: target booked"
+        level = _f(tr["pattern"].get("arm"))
+        last = _f(row.get("last_close"))
+        armed = last is not None and level is not None and last >= level
+        out["next"] = ("pattern tranche ARMED: sells on a blow-off week (Saturday scan)" if armed
+                       else "pattern tranche arms at +2.5R")
+    elif "runner" in tr:
+        out["stage"] = "3 of 3: runner"
+        level = _f(tr["runner"].get("level"))
+        out["next"] = "runner exits on a weekly close below the 44-week SMA (level as of the Saturday scan)"
+    else:
+        out["stage"] = "unrecognised card exit plan"
+    out["next_level"] = _r(level)
+    last = _f(row.get("last_close"))
+    if level is not None and last is not None and unit:
+        out["r_to_level"] = _r((level - last) / unit, 3)
+    return out
+
+
+def attach_exit_stages(entry: dict, cards_doc: dict | None, tranches_doc: dict | None) -> dict:
+    """Adds row['exit_stage'] to every issued-call row of a finished scan entry. Display only: no level or flag
+    changes. Cards are matched on (ticker, bought_date == entry_date), tranches on trade_id 'TICKER:entry_date'."""
+    cards = {(c.get("ticker"), str(c.get("bought_date"))[:10]): c
+             for c in (cards_doc or {}).get("signals") or [] if c.get("exit_stage")}
+    trades = {t.get("trade_id"): t for t in (tranches_doc or {}).get("trades") or []}
+    n = mism = 0
+    for row in entry.get("positions") or []:
+        if row.get("book") != "call":
+            continue
+        k = (row.get("ticker"), str(row.get("entry_date"))[:10])
+        row["exit_stage"] = exit_stage_for(row, cards.get(k), trades.get(f"{k[0]}:{k[1]}"))
+        n += 1
+        mism += bool(row["exit_stage"]["checks"])
+    entry["exit_stage_meta"] = {"cards_generated_at": (cards_doc or {}).get("generated_at"),
+                                "tranches_as_of": (tranches_doc or {}).get("as_of"), "calls": n,
+                                "calls_with_check_notes": mism, "display_only": True}
+    return entry
+
+
 # ----------------------------------------------------------------------------------------------- output
 def write(entry: dict, path: Path = OUT) -> dict:
     """Append-safe and idempotent: entries are keyed by date; a re-run on the same day replaces that day's entry
@@ -731,6 +819,13 @@ def fetch_tri(today: str):
     return tri
 
 
+def _load_json(path: Path) -> dict | None:
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001 - display only: a missing file leaves the stage column empty
+        return None
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", default=None, help="scan date (default: today IST)")
@@ -772,6 +867,7 @@ def main(argv=None) -> int:
                  results_cal=rc, ca_events=ca, calendar=cal, sources={"reachable": reach, "feeds": feed_src},
                  ca_exits=ca_pending_exits(rows, today), events=events, called=called,
                  events_missing=events is None)
+    attach_exit_stages(entry, _load_json(CARDS), _load_json(TRANCHES))
     print(json.dumps({"date": entry["date"], "level": entry["level"], "counts": entry["counts"],
                       "sources": entry["sources"], "data_missing": entry["book"].get("data_missing"),
                       "red_names": entry["red_names"], "book": {k: entry["book"].get(k) for k in
