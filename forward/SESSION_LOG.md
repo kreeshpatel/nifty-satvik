@@ -447,4 +447,7 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
 - 2026-12-17 · DECISION (owner) · "Remove travel plan": the six owner documents committed to `forward/owner/` with the
   travel plan removed from two lines; then record.md (#289-#309), research-plan.md (status column) and mind-map.md
   (SYS-10) updated as prepared.
+- 2026-12-17 · PR · swing desk step 1 (owner: "build steps 1 to 4 ... one PR each, report-only"): design saved as
+  `forward/owner/swing-desk-design.md`; feed probe gains an announcements group (NSE RSS on the archives host, BSE www
+  xml, Fly #269 marked not testable). Pass marks fixed before the first run. Measurement only, no trial, no data committed.
 
