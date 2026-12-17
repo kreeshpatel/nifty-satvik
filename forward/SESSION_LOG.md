@@ -447,4 +447,9 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
 - 2026-12-17 · DECISION (owner) · "Remove travel plan": the six owner documents committed to `forward/owner/` with the
   travel plan removed from two lines; then record.md (#289-#309), research-plan.md (status column) and mind-map.md
   (SYS-10) updated as prepared.
-
+- 2026-12-17 · PR · swing desk step 3 [#313](https://github.com/kreeshpatel/nifty-satvik/pull/313), filings reader 7a,
+  report-only, no live change: labels the exchange `an` lines for held and called names from a closed RED / AMBER list
+  (method frozen first: `diagnostics/research/2026-12_filings_reader_METHOD.md`), keywords first; the model call
+  (cheapest model, one batched call a day, 5 calls / $3 a month caps, cost log) is OFF until the owner sets FILINGS_AI.
+  Own section in the weekly brief; never sets the scan level or the RED issue (phase B needs the owner). Replay marks
+  M1-M4 not yet run (needs the archive-depth probe and the labelled sample). No trial.

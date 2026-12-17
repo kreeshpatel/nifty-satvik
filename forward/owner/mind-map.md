@@ -170,7 +170,7 @@ phases:
 
 ideas:            # brainstorm parking lot; status parked unless promoted
   - {id: IDEA-01, name: written predictions and self-grading, note: "each call states expected R + spread; weekly calibration"}
-  - {id: IDEA-02, name: reason-based stops, note: "exit when the thesis dies (e.g. earnings miss, pledge invocation), not only on price; information-triggered, untested by F0117 (price-path only); must NOT become holding past the stop (KILL-12)"}
+  - {id: IDEA-02, name: reason-based stops, note: "exit when the thesis dies (e.g. earnings miss, pledge invocation), not only on price; information-triggered, untested by F0117 (price-path only); must NOT become holding past the stop (KILL-12); data layer: filings reader 7a (#313, report-only, closed RED/AMBER list, method frozen in diagnostics/research/2026-12_filings_reader_METHOD.md)"}
   - {id: IDEA-03, name: meta-labelling, note: "P(success) per candidate -> selection, sizing, state-conditional stop/target/horizon; triple-barrier labels, purged CV, uniqueness weights, monotonic shrunk model, Kalman-updated coefficients, conformal calibration", must_beat: [F0111, F0112, F0004, ST-13]}
   - {id: IDEA-04, name: champion/challenger shadow models}
   - {id: IDEA-05, name: daily analyzer, note: "daily refresh and re-scoring; daily decision limited to entry timing inside the buy window", must_beat: [F0117]}
