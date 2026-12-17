@@ -99,3 +99,16 @@ def test_the_flagged_manappuram_difference_reproduces_the_corrected_figures():
     res = J.anchor_check(grades)
     assert res["ok"] and res["matches"] == "corrected figures"
     assert all(d.endswith("(known, flagged in advance)") for d in res["per_call_differences"])
+
+
+def test_a_failed_anchor_writes_nothing(tmp_path, monkeypatch):
+    out = tmp_path / "call_journal.json"
+    monkeypatch.setattr(J, "OUT", out)
+    monkeypatch.setattr(J, "anchor_check", lambda grades, *a, **k: {"ok": False})
+    a = pd.read_csv(J.ANCHOR_CSV)
+    monkeypatch.setattr(J, "grade_calls", lambda rows, raw, tri, cl: [
+        {"id": r["id"], "record": {"exit_date": str(r["exit_date"])[:10], "exit_price": r["exit_price"]}} for r in rows])
+    monkeypatch.setattr(J, "load_clusters", lambda: (None, "n/a"))
+    monkeypatch.setattr(pd, "read_pickle", lambda p: {t: None for t in a["ticker"]})
+    J.main(["--ohlcv", "x.pkl"])
+    assert not out.exists()

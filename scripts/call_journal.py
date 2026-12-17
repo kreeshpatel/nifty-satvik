@@ -199,6 +199,11 @@ def main(argv=None) -> int:
     meta = {"run_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "issued_calls_as_of": ic.get("as_of"),
             "inputs": {"prices": src, "tri_last": str(tri.index.max().date()), "clusters": cl_src}, "anchor": anc}
     new = [g for g in grades if g["id"] not in have and not a.anchor_only]
+    if anc is not None and not anc["ok"]:
+        # CLAUDE.md rule 4: an anchor that does not reproduce stops the run. Nothing is appended, because an
+        # append-only grade could never be redone.
+        new = []
+        print("::error::call journal anchor did not reproduce; nothing written", flush=True)
     doc = merge(doc, new, ic["rows"], meta)
     if anc is not None and not a.anchor_only:
         doc["anchor_check"] = {"run_at": meta["run_at"], "inputs": meta["inputs"], **anc}
@@ -207,7 +212,7 @@ def main(argv=None) -> int:
                       "n_entries": len(doc["entries"]),
                       "anchor": anc, "inputs": meta["inputs"],
                       "record_changed_since_graded": doc["last_run"]["record_changed_since_graded"]}, indent=1))
-    if not a.no_write and not a.anchor_only:
+    if not a.no_write and not a.anchor_only and (anc is None or anc["ok"]):
         tmp = OUT.with_suffix(".json.tmp")          # atomic: a half-written file never replaces the journal
         tmp.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         tmp.replace(OUT)
