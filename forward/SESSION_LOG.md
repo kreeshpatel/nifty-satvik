@@ -444,4 +444,7 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
   merge conflict resolutions are checked, CI job tested; RP-07 kept TODO and RP-09 IN PROGRESS (overstated in the first
   draft); #301 dated 12-16. Follow-up, not this PR: results-only PRs skip CI, deletions on live paths are not guarded
   (pre-existing in the hook), the hooks job is not a required check.
+- 2026-12-17 · DECISION (owner) · "Remove travel plan": the six owner documents committed to `forward/owner/` with the
+  travel plan removed from two lines; then record.md (#289-#309), research-plan.md (status column) and mind-map.md
+  (SYS-10) updated as prepared.
 

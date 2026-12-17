@@ -11,7 +11,7 @@
 - Update protocol: change only the nodes affected, bump `updated`, and add a line to `claude/record.md`.
 
 ```yaml
-updated: 2026-12-04
+updated: 2026-12-17
 repo: kreeshpatel/nifty-satvik
 
 mission:
@@ -137,6 +137,8 @@ systems:
       - {name: branch protection, status: done, note: "no force-push/deletion; no required checks (Actions not exemptable)"}
       - {name: CODEOWNERS, status: done}
       - {name: one Claude Code session + SESSION_LOG, status: done}
+      - {name: owner mode (lead-quant plans and reviews; owner docs in forward/owner/, kept by Claude Code), status: in_progress, evidence: ["#309"]}
+      - {name: commit hooks run in every clone (executable, hooksPath set at session start) + CI mirror on PRs, status: in_progress, evidence: ["#309"], note: "before this, cloud-session commits skipped both hooks"}
   - id: SYS-11
     name: Member product and compliance
     status: blocked

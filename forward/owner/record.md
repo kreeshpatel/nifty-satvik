@@ -11,6 +11,12 @@
 ## Open items
 | Due | Item | Owner |
 |---|---|---|
+| open | RP-05 is IN PROGRESS here (SYS-04 L4 shadow clock) while the mind map SYS-04 node still reads missing / parked: reconcile at the next mind-map pass | Claude Code |
+| next | Merge #309 (owner mode) after main CI check; then every task updates this record, the mind map and SESSION_LOG in the same PR | Kreesh |
+| open | Scan-health issues #293 (TECHM vendor error), #294 / #295 (ABB, APARINDS no recorded stop); RED risk flags #303 | Claude Code |
+| owner | Fly deploy for the backend parts of #305 and #306 (deploy/v4proxy.py) until FLY_API_TOKEN is added | Kreesh |
+| open | #286 v2-final stays SHADOW (hand-check 94%); fault row 36 split-parser prod-fix if the owner agrees; fully blind v2-final replica owed | Claude Code / Kreesh |
+| open | 0153 L1 power check unfinished; C7 needs a 4-level industry source; frontend audit P1-P3 items | Claude Code |
 | 2026-12-05 | (dry run passed 12-02) Saturday scan checklist: stop record, tranches, six R mismatches + 17 pre-archive, dividends, TRI, daily curve, CA shadow line, APLAPOLLO exit + hold-week cost, recomputed headline, live buy bands; first live run of pre-trade refusals | Claude Code |
 | next | Merge #285 (calendar fail-safe + late-bhavcopy rerun), #284 (0153-A1 draft: verdict baseline = 0153 §b drift version), #288, #287; v2-final re-measure + hand-check as a GitHub Actions research job (cloud session cannot reach nsearchives), then live switch only if conditions met; move owner-only shadow fields out of the public repo; BUILD 8: Actions research runner | Claude Code |
 | owner | FLY_API_TOKEN: unblocks #239 and a one-off test of whether NSE answers from Fly sin (Fly has no Mumbai region) | Kreesh |
@@ -26,6 +32,11 @@
 ## Decision log
 | Date | Decision |
 |---|---|
+| 2026-12-17 | Owner mode set up (#309, open): lead-quant subagent plans every owner request and reviews every result; owner documents moved into the repo at `forward/owner/` and maintained by Claude Code from now on; CLAUDE.md "Owner mode" section. Commit hooks found never running in cloud clones (stored non-executable, `core.hooksPath` unset): fixed in #309 (executable, set by the SessionStart hook, CI mirror on every PR). Stale "Running screen count: 19" in the screen ledger corrected to 25 (rows 1-25 exist; counts unchanged) |
+| 2026-12-16 | Frontend UX audit (`docs/audits/2026-12-16_frontend_ux_audit.md`), three P0s. Owner: "Fix the P0s", then "Merge all three": #304 903f169 (Record-a-fill dialog styled again + class-coverage test), #305 5ba6e2d (an oversell is never booked as profit; sells default to the last close), #306 a250685 (landing and Track record describe the live rule; weekly count = new calls only); #307 1dee561 log; #308 61285a9 unblocks the Vercel build (stale useMemo deps from #305); #301 784988b registry drafts and scout triage. PROCESS SLIP: #304 merged while main CI was red (stale docs/PRODUCT_WIRING.md after #301 and #302 both merged); no code broken, #304 turned main green. Rule from now on: check main's CI status before every merge command, never in the same command. Backend parts of #305/#306 need a Fly deploy (owner) |
+| 2026-12-14 | Owner: restate HEG 2026-07-24 and GRAPHITE 2026-08-07 as filled (fault row 41); #302 660d269. Headline mean hybrid R −0.155 → −0.114; filled 45 → 47; closed-only mean unchanged. #300 C3-C6 record fixes merged ea623ef (decisions logged when made, reconstructed reasons labelled, record-completeness test) |
+| 2026-12-13 | 12-12 Saturday scan published, then failed its health gate RED: TECHM 2026-11-27 vendor error again (issue #293) and no recorded engine stop for ABB / APARINDS 2026-12-04 (#294, #295). Main CI went red on the merge of #292; cause was the recorded-stop lookup bug (fault row 38), fixed by #297 726df47. GFLLIMITED factor NOT changed (fault row 37: 25.6% is a tax book-value share). Merged #292 ff6a1b1 (held-name event flags, report-only), #284 + #282 f70a137 (0153-A1 draft and locked harness; 0153 stays UNSIGNED). Owner: C1 as WARN ONLY (option C), #298 f9e4f7c; the reject rule becomes DRAFT SL-16 for January (fault row 39). #299 d2bd8e1 C2 minimum buy-zone width 0.5 × weekly ATR13. C7 (4-level industry) not built: NSE per-stock API 403. Scout triage 57 ideas (2 DRAFT, 20 PARK, 35 DROP) and registry drafts SL-01..SL-18, nothing evaluated (merged 2026-12-16 as #301 784988b). 0153 power check unfinished |
+| 2026-12-08 | (later) #285 holiday fail-safe merged aa30bc6 (owner go-ahead; removes actions only), #288 7b09166, #287 cc5e48f (sizes stay off the public issue). v2-final (#286) measured locally: 0 crashes held, 219.9 unnecessary exits/yr (own book 2.41/yr), 367 restated; hand-check 47/50 = 94.0%, so the owner's 100% condition FAILS and it is NOT switched live (stays SHADOW, fault row 36). #289 558a096: scorecard §10.2 KILL and the 26-week rule both honoured; week 26 ends 2027-01-22. Owner on 0153-A1: candidate must beat BOTH seasonal random-walk baselines (no drift and drift), each at R ≤ 0.95 with the bootstrap interval below 1.00; secondary target pbeit + finance_costs; synthetic signal PASS, null FAIL. #290 7447fdc BUILD 8 (scout to Actions, ops-health line, dividend feed AMBER). #291 1a882e0 (owner-named live change, can only add exits): interim cap, a corporate-action hold unresolved at the first weekly close after its trigger exits at that close (`ca_pending_confirmation`), RED in the EOD scan [from the PR description; not in SESSION_LOG] |
 | 2026-12-08 | Main CI green again: #283 merged d96d1f7 (TECHM all price fields restated, factor 0.5, ex 2026-11-30; J&KBANK snapshot). APLAPOLLO booked exited at the 12-07 open 1,596.40; issue #263 closed by the 12-07 EOD scan. Scorecard §10.2 = 'kill if net Sharpe < 0' on the capped ₹10L book NAV Sharpe −1.304 (tripped; the −1.28R/4.9% figures were closed-only; all 43 filled calls hybrid −0.172R). v2-final (#286, shadow) built but not measured: Claude Code ran in a cloud session whose proxy refuses nsearchives (403), so no live switch. 0153-A1 draft #284 (17 gaps: 11 owner defaults, 6 proposed). Holiday fail-safe #285 (NSE 2027 list unpublished on 12-07). Weekly brief #287 (sizes kept off the public issue). Lead-quant: §10.2 applies at the January review (a pre-committed kill on the right metric is not amended after it fires; swing becomes paper-only, consistent with RP-21); verdict baseline = 0153 §b drift version (harder, committed), no-drift reported; secondary target pbeit + finance_costs; run the v2-final measurement as an Actions job, not on a laptop; owner-only shadow fields sit in the public results/issued_calls.json and must move to a private store before any paid members (also a SEBI RA point) |
 | 2026-12-06 | Merged #275 0e099b7, #276 9978890, #277 ffce21b, #278 0bc5765, #279 5fd6a71 (shadow v2); #277-#279 merged with main CI red on 2 pre-existing failures (TECHM card stop not restated after 1:1 bonus = fault row 33; stale J&KBANK test). v2 CA rule: 0 crashes held (all/N500/own book) but the 0 is structural (truth set contains v2's sources); unnecessary exits 189/yr universe, 2.41/yr own book (www 1.87); 124 real CAs to normal stops; ATR tolerance median 10.4% (too wide). 0153 L1 harness #282 locked by signature line; 0153 leaves 17 gaps (gap 12: holdout scoring to 2026 vs stop at 2024-06); synthetic signal found / null rejected; data ready (2,215 companies, 40,693 quarters, 100% filing timestamps). 12-05 scan ran: scorecard 'KILL (pre-committed)' at 41 closed trades, 22 weeks (conflicts with 26-week rule; −1.28R / 4.9% win is closed-only, loser-biased); APLAPOLLO record exit 11-30 vs card 12-07; issue #263 open. Lead-quant: fix TECHM + test now (owner go-ahead); record follows the card for APLAPOLLO; KILL recorded, no automatic action, January decides (already recommending drop RP-21); v2 live with fixed 2% and mismatch→exit+RED since every v2 outcome is money-safe and holds are capped at one weekly close; gap 12 = develop to 2024-06 then one sealed holdout read 2024-07..2026-06 counted as a sealed open |
 | 2026-12-04 | #273 583f7e8, #274 7ac6e35 merged. 0001-m (#276): monthly config key RebalanceConfig.execution='once', record starts Jan 2027, as-coded frozen after 2026-12-31. Grade column renamed first_day_fill (#275). Circuit locks (#277): 0 locked stop exits live/capped; uncapped −1.48R of +249.6R; 0001 21.73→21.49%: negligible, IDEA-33 closed (realistic lock handling ON by default for any NEW engine). Pre-trade grade (#278): flat, Brier 0.2494 vs base 0.2518, UNDERPOWERED: no selection signal (consistent with ST-04). Confirm-or-exit (#279) FAILS: 39 real crashes held (11 Nifty 500), all 'confirmed' only by An announcements; still far better than www (1,004) and #274 rules (1,703 / 176); unnecessary exits 160/yr universe-wide, 0 of 829 source-backed CAs exited. Lead-quant error: my rule let ANY source within ±5 sessions confirm; An carries announcement dates, not ex-dates. v2 = confirmation needs an ex-date source within ±1 session AND announced ratio matching the observed gap; An only raises AMBER. Labelled a post-first-look revision; the forward shadow record is the real test |
@@ -68,13 +79,34 @@
 ## PR ledger (merged unless stated)
 | PR | What |
 |---|---|
-| #288 | ROADMAP + SESSION_LOG (open) |
-| #287 | BUILD 7 weekly owner brief (open) |
-| #286 | Confirm-or-exit v2-final, shadow; measurement pending (open) |
-| #285 | Holiday calendar fail-safe (open; live change) |
-| #284 | 0153-A1 draft amendment, UNSIGNED (open) |
+| #309 | Owner mode: lead-quant subagent, `forward/owner/` documents, commit hooks run in every clone + CI mirror, screen-ledger line (open) |
+| #308 | Unblock the Vercel production build, stale useMemo deps from #305 (merged 61285a9) |
+| #307 | Session log: 2026-12-16 frontend audit and P0 merges (merged 1dee561) |
+| #306 | Landing and Track record describe the live rule; weekly count is new calls only (merged a250685) |
+| #305 | An oversell is never booked as profit; sells default to the last close (merged 5ba6e2d) |
+| #304 | Record-a-fill dialog styled again + rendered-class coverage check (merged 903f169, while main CI was red: process slip) |
+| #303 | Issue: RED risk flags 2026-12-17 |
+| #302 | Restate HEG and GRAPHITE as filled, fault row 41 (merged 660d269) |
+| #301 | Strategy-lab registry drafts SL-01..18, scout triage, session log; nothing evaluated (merged 784988b) |
+| #300 | C3-C6 record fixes: decisions logged when made, reconstructed reasons labelled, completeness test (merged ea623ef) |
+| #299 | C2 minimum buy-zone width 0.5 × weekly ATR13, prod-override (merged d2bd8e1) |
+| #298 | C1 'Not buyable at current price' warning with the record's fill bounds, warn only (merged f9e4f7c) |
+| #297 | Recorded stops found by entry date, fault row 38; turned main green (merged 726df47) |
+| #296 | Issue: Weekly brief 2026-12-11 |
+| #295 | Issue: scan-health stop-record APARINDS 2026-12-04 |
+| #294 | Issue: scan-health stop-record ABB 2026-12-04 |
+| #293 | Issue: scan-health TECHM 2026-11-27 vendor error |
+| #292 | Held-name material-event flags in the daily EOD scan, report-only (merged ff6a1b1) |
+| #291 | Interim cap: no corporate-action hold survives past the next weekly close, owner-named live change (merged 1a882e0) |
+| #290 | BUILD 8 laptop independence: scout to Actions, ops-health line, dividend feed AMBER (merged 7447fdc) |
+| #289 | decisions.md: scorecard KILL + 26-week rule both honoured; week 26 = 2027-01-22 (merged 558a096) |
+| #288 | ROADMAP + SESSION_LOG (merged 7b09166) |
+| #287 | BUILD 7 weekly owner brief (merged cc5e48f) |
+| #286 | Confirm-or-exit v2-final, shadow; measured 2026-12-08, hand-check 94% so not switched live (open) |
+| #285 | Holiday calendar fail-safe (merged aa30bc6; live change, owner go-ahead) |
+| #284 | 0153-A1 draft amendment, UNSIGNED (merged f70a137) |
 | #283 | TECHM restatement + J&KBANK test, main green (merged d96d1f7) |
-| #282 | BUILD 6 0153 L1 harness, locked by signature (open) |
+| #282 | BUILD 6 0153 L1 harness, locked by signature (merged f70a137) |
 | #279 | Confirm-or-exit v2 CA rule, shadow (merged 5fd6a71) |
 | #278 | BUILD 5 pre-trade grade, silent, display off (merged 0bc5765) |
 | #277 | Circuit-lock setting OFF for old engines, ON standard for new (merged ffce21b) |
@@ -150,3 +182,4 @@
 | #156 | Hedge bound + breakout sleeve (open until January) |
 
 *Note (2026-12-17): this record was last updated in the brainstorm/prompting chats on 2026-12-08. Work from 2026-12-08 to 2026-12-17 (#289–#309) is in `forward/SESSION_LOG.md`; from now on Claude Code maintains this file.*
+*2026-12-17: #289–#309 added above by Claude Code from `forward/SESSION_LOG.md` and the GitHub PR list (#293–#296 and #303 are issues, not PRs); the open/merged state of #282, #284–#288 brought up to date. Older open items above are left as written; the five newest rows supersede them where they overlap.*
