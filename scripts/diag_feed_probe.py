@@ -138,6 +138,7 @@ def rss_structure(content: bytes, now: datetime) -> dict:
         "with_stock_id": symbolish,
         "newest_age_h": round((now - newest).total_seconds() / 3600, 1) if newest else None,
         "oldest": min(stamps).date().isoformat() if stamps else None,
+        "span_h": round((newest - min(stamps)).total_seconds() / 3600, 1) if stamps else None,
         "first_link": first_link,
     }
 
@@ -189,6 +190,9 @@ def run_announcements(p, now: datetime | None = None) -> None:
 
 def run(d: date, p: Prober | None = None) -> list[dict]:
     p = p or Prober()
+    # Announcements FIRST (2026-12-17): the first 403 from a host stops that host, and on 2026-12-17 the archive
+    # host answered 403 to the daily index file, so the RSS feeds after it were never tried.
+    run_announcements(p)
     ddmmyyyy, ddmmyy = d.strftime("%d%m%Y"), d.strftime("%d%m%y")
     a, b = (d - timedelta(days=14)).strftime("%d-%m-%Y"), (d + timedelta(days=30)).strftime("%d-%m-%Y")
     ARC = "https://nsearchives.nseindia.com"
@@ -230,7 +234,6 @@ def run(d: date, p: Prober | None = None) -> list[dict]:
     p.get("BSE CA", "DefaultData (corporate actions)", f"{B}/DefaultData/w?Fdate={f0}&Purposecode=&TDate={f1}&ddlcategorys=E&ddlindustrys=&scripcode=&segment=0&strSearch=S", headers=bh, note=_json_note)
     p.get("BSE results", "Corpforthresults (forthcoming results)", f"{B}/Corpforthresults/w", headers=bh, note=_json_note)
     p.get("BSE results", "BoardMeeting", f"{B}/BoardMeeting/w?scripcode=&fromdt={f0}&todt={f1}", headers=bh, note=_json_note)
-    run_announcements(p)
     return p.rows
 
 
