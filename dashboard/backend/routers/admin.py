@@ -489,7 +489,10 @@ def get_desk(admin: User = Depends(require_admin)):
                           "data_missing_days": [d for d in recent if days[d].get("data_missing")],
                           "rows": [{k: x.get(k) for k in ("symbol", "file_date", "label", "kind", "category", "text", "by")}
                                    for d in recent for x in days[d].get("labels") or []
-                                   if x.get("label") in ("RED", "AMBER")]}
+                                   if x.get("label") in ("RED", "AMBER") and x.get("kind") != "not_classified"],
+                          # one count, as in the weekly brief: with the model off most open rows are routine
+                          "not_classified": sum(1 for d in recent for x in days[d].get("labels") or []
+                                                if x.get("kind") == "not_classified")}
     else:
         out["filings"] = {"available": False, "note": NOT_YET}
     br = _get("results/weekly_owner_brief.json") or {}

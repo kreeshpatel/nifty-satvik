@@ -68,6 +68,8 @@ export function DeskTab() {
             </li>)}
           {(d.filings?.rows || []).length === 0 && (d.filings?.data_missing_days || []).length === 0 && (
             <li>No RED or AMBER filing on a held or called name.</li>)}
+          {d.filings?.not_classified > 0 && (
+            <li data-testid="desk-filings-open">{d.filings.not_classified} filing(s) not classified (model off, capped or failed).</li>)}
           {(d.filings?.rows || []).map((x, i) => (
             <li key={i}><StatusChip tone={TONE[x.label]}>{x.label}</StatusChip> {x.symbol} {x.file_date}: {x.kind?.replace(/_/g, ' ')} — {x.category}</li>
           ))}

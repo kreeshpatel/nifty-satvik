@@ -18,7 +18,9 @@ FILINGS = {"days": {"2026-12-17": {"data_missing": False, "labels": [
     {"symbol": "ACE", "file_date": "2026-12-17", "label": "RED", "kind": "auditor_resignation",
      "category": "Resignation of Statutory Auditors", "text": "", "by": "keywords"},
     {"symbol": "ACE", "file_date": "2026-12-17", "label": "OTHER", "kind": "other", "category": "Trading Window",
-     "text": "", "by": "keywords"}]}}}
+     "text": "", "by": "keywords"},
+    {"symbol": "ACE", "file_date": "2026-12-17", "label": "AMBER", "kind": "not_classified", "category": "Updates",
+     "text": "", "by": "none"}]}}}
 BRIEF = {"as_of": "2026-12-12", "sections": [
     {"key": "calls", "title": "New calls", "ok": True, "lines": ["ABB: buy 1-2"], "owner_lines": ["ABB: standalone 10 shares"]},
     {"key": "scorecard", "title": "Scorecard", "ok": True, "lines": ["x"]}]}
@@ -51,6 +53,7 @@ def test_the_owner_gets_every_part_copied_from_its_file(client: TestClient, make
     assert pos["date"] == "2026-12-17" and pos["rows"][0]["exit_stage"]["r_to_level"] == 0.547
     assert pos["rows"][0]["open_r"] == 1.4 and pos["rows"][0]["shares"] == 12
     assert [x["kind"] for x in b["filings"]["rows"]] == ["auditor_resignation"]           # RED / AMBER only
+    assert b["filings"]["not_classified"] == 1                                          # one count, not a row each
     week = b["week"]["sections"]
     assert [s["key"] for s in week] == ["calls"] and "ABB: standalone 10 shares" in week[0]["lines"]
     assert [g["id"] for g in b["journal"]["rows"]] == ["B:1", "A:1"]                      # newest close first
