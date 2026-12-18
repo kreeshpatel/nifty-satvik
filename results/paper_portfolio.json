@@ -1,9 +1,9 @@
 {
-  "cash": 74353.98,
+  "cash": 95216.81,
   "peak_value": 1096351.09,
-  "total_value": 1029989.14,
+  "total_value": 1039856.19,
   "n_positions": 14,
-  "total_trades": 67,
+  "total_trades": 68,
   "positions": {
     "GRANULES": {
       "entry_date": "2026-10-06",
@@ -12,11 +12,11 @@
       "position_size": 96572.26,
       "atr_stop": 721.89,
       "target": 1002.71,
-      "current_price": 849.75,
-      "current_value": 100270.5,
-      "unrealised_pnl": 3698.24,
-      "unrealised_pnl_pct": 3.83,
-      "days_held": 49
+      "current_price": 872.05,
+      "current_value": 102901.9,
+      "unrealised_pnl": 6329.64,
+      "unrealised_pnl_pct": 6.55,
+      "days_held": 50
     },
     "APARINDS": {
       "entry_date": "2026-10-19",
@@ -25,11 +25,11 @@
       "position_size": 64192.08,
       "atr_stop": 13378.32,
       "target": 19662.03,
-      "current_price": 15492.0,
-      "current_value": 61968.0,
-      "unrealised_pnl": -2224.08,
-      "unrealised_pnl_pct": -3.46,
-      "days_held": 40
+      "current_price": 16113.0,
+      "current_value": 64452.0,
+      "unrealised_pnl": 259.92,
+      "unrealised_pnl_pct": 0.4,
+      "days_held": 41
     },
     "KIRLOSENG": {
       "entry_date": "2026-10-23",
@@ -38,24 +38,11 @@
       "position_size": 20463.63,
       "atr_stop": 1489.05,
       "target": 2279.28,
-      "current_price": 1642.1,
-      "current_value": 18063.1,
-      "unrealised_pnl": -2400.53,
-      "unrealised_pnl_pct": -11.73,
-      "days_held": 37
-    },
-    "AEGISLOG": {
-      "entry_date": "2026-11-19",
-      "entry_price": 1177.49,
-      "shares": 66,
-      "position_size": 77714.24,
-      "atr_stop": 916.32,
-      "target": 1442.66,
-      "current_price": 1396.3,
-      "current_value": 92155.8,
-      "unrealised_pnl": 14441.56,
-      "unrealised_pnl_pct": 18.58,
-      "days_held": 19
+      "current_price": 1644.8,
+      "current_value": 18092.8,
+      "unrealised_pnl": -2370.83,
+      "unrealised_pnl_pct": -11.59,
+      "days_held": 38
     },
     "WELSPUNLIV": {
       "entry_date": "2026-11-19",
@@ -64,11 +51,11 @@
       "position_size": 52148.06,
       "atr_stop": 215.16,
       "target": 313.2,
-      "current_price": 292.3,
-      "current_value": 59629.2,
-      "unrealised_pnl": 7481.14,
-      "unrealised_pnl_pct": 14.35,
-      "days_held": 19
+      "current_price": 290.9,
+      "current_value": 59343.6,
+      "unrealised_pnl": 7195.54,
+      "unrealised_pnl_pct": 13.8,
+      "days_held": 20
     },
     "SONACOMS": {
       "entry_date": "2026-11-25",
@@ -77,11 +64,11 @@
       "position_size": 92606.28,
       "atr_stop": 801.05,
       "target": 1090.97,
-      "current_price": 1005.0,
-      "current_value": 104520.0,
-      "unrealised_pnl": 11913.72,
-      "unrealised_pnl_pct": 12.86,
-      "days_held": 16
+      "current_price": 984.2,
+      "current_value": 102356.8,
+      "unrealised_pnl": 9750.52,
+      "unrealised_pnl_pct": 10.53,
+      "days_held": 17
     },
     "SAILIFE": {
       "entry_date": "2026-11-26",
@@ -90,11 +77,11 @@
       "position_size": 83757.26,
       "atr_stop": 1585.79,
       "target": 2230.86,
-      "current_price": 2157.0,
-      "current_value": 99222.0,
-      "unrealised_pnl": 15464.74,
-      "unrealised_pnl_pct": 18.46,
-      "days_held": 15
+      "current_price": 2112.3,
+      "current_value": 97165.8,
+      "unrealised_pnl": 13408.54,
+      "unrealised_pnl_pct": 16.01,
+      "days_held": 16
     },
     "LAURUSLABS": {
       "entry_date": "2026-12-08",
@@ -103,11 +90,11 @@
       "position_size": 84827.39,
       "atr_stop": 2465.18,
       "target": 3352.6,
-      "current_price": 2745.0,
-      "current_value": 85095.0,
-      "unrealised_pnl": 267.61,
-      "unrealised_pnl_pct": 0.32,
-      "days_held": 7
+      "current_price": 2719.7,
+      "current_value": 84310.7,
+      "unrealised_pnl": -516.69,
+      "unrealised_pnl_pct": -0.61,
+      "days_held": 8
     },
     "WELCORP": {
       "entry_date": "2026-12-14",
@@ -116,11 +103,11 @@
       "position_size": 111425.68,
       "atr_stop": 1815.52,
       "target": 2730.37,
-      "current_price": 2228.8,
-      "current_value": 111440.0,
-      "unrealised_pnl": 14.32,
-      "unrealised_pnl_pct": 0.01,
-      "days_held": 3
+      "current_price": 2333.3,
+      "current_value": 116665.0,
+      "unrealised_pnl": 5239.32,
+      "unrealised_pnl_pct": 4.7,
+      "days_held": 4
     },
     "GLAND": {
       "entry_date": "2026-12-14",
@@ -129,11 +116,11 @@
       "position_size": 43785.08,
       "atr_stop": 3009.58,
       "target": 4126.58,
-      "current_price": 3353.1,
-      "current_value": 43590.3,
-      "unrealised_pnl": -194.78,
-      "unrealised_pnl_pct": -0.44,
-      "days_held": 3
+      "current_price": 3349.5,
+      "current_value": 43543.5,
+      "unrealised_pnl": -241.58,
+      "unrealised_pnl_pct": -0.55,
+      "days_held": 4
     },
     "DIVISLAB": {
       "entry_date": "2026-12-15",
@@ -142,11 +129,11 @@
       "position_size": 77738.85,
       "atr_stop": 11913.21,
       "target": 15874.27,
-      "current_price": 12734.0,
-      "current_value": 76404.0,
-      "unrealised_pnl": -1334.85,
-      "unrealised_pnl_pct": -1.72,
-      "days_held": 2
+      "current_price": 12655.0,
+      "current_value": 75930.0,
+      "unrealised_pnl": -1808.85,
+      "unrealised_pnl_pct": -2.33,
+      "days_held": 3
     },
     "HONASA": {
       "entry_date": "2026-12-15",
@@ -155,11 +142,11 @@
       "position_size": 2651.32,
       "atr_stop": 463.83,
       "target": 649.68,
-      "current_price": 558.85,
-      "current_value": 2794.25,
-      "unrealised_pnl": 142.92,
-      "unrealised_pnl_pct": 5.39,
-      "days_held": 2
+      "current_price": 572.3,
+      "current_value": 2861.5,
+      "unrealised_pnl": 210.17,
+      "unrealised_pnl_pct": 7.93,
+      "days_held": 3
     },
     "CHENNPETRO": {
       "entry_date": "2026-12-16",
@@ -168,11 +155,11 @@
       "position_size": 11501.75,
       "atr_stop": 929.12,
       "target": 1409.19,
-      "current_price": 1144.3,
-      "current_value": 11443.0,
-      "unrealised_pnl": -58.75,
-      "unrealised_pnl_pct": -0.51,
-      "days_held": 1
+      "current_price": 1155.2,
+      "current_value": 11552.0,
+      "unrealised_pnl": 50.25,
+      "unrealised_pnl_pct": 0.44,
+      "days_held": 2
     },
     "SYRMA": {
       "entry_date": "2026-12-17",
@@ -181,10 +168,23 @@
       "position_size": 84577.27,
       "atr_stop": 1365.9,
       "target": 1955.17,
-      "current_price": 1680.0,
-      "current_value": 89040.0,
-      "unrealised_pnl": 4462.73,
-      "unrealised_pnl_pct": 5.28,
+      "current_price": 1708.5,
+      "current_value": 90550.5,
+      "unrealised_pnl": 5973.23,
+      "unrealised_pnl_pct": 7.06,
+      "days_held": 1
+    },
+    "HFCL": {
+      "entry_date": "2026-12-18",
+      "entry_price": 178.09,
+      "shares": 416,
+      "position_size": 74085.02,
+      "atr_stop": 140.01,
+      "target": 218.19,
+      "current_price": 180.08,
+      "current_value": 74913.28,
+      "unrealised_pnl": 828.26,
+      "unrealised_pnl_pct": 1.12,
       "days_held": 0
     }
   }

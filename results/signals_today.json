@@ -1,22 +1,22 @@
 {
-  "generated_at": "2026-12-17",
+  "generated_at": "2026-12-18",
   "signals": [
     {
-      "ticker": "HFCL",
-      "entry": 176.75,
-      "stop": 137.66,
-      "target": 216.55,
+      "ticker": "AEGISLOG",
+      "entry": 1469.33,
+      "stop": 1231.73,
+      "target": 1800.22,
       "target_pct": 22.52,
-      "current_price": 176.66,
-      "close": 176.66,
-      "signal_date": "2026-12-17",
+      "current_price": 1468.6,
+      "close": 1468.6,
+      "signal_date": "2026-12-18",
       "hold_days": 63,
       "grade": "B",
       "tier": "signal",
       "status": "FRESH",
       "buy_window": "T+1..T+3 at open",
-      "indicative_close": 176.66,
-      "indicative_entry": 176.75
+      "indicative_close": 1468.6,
+      "indicative_entry": 1469.33
     }
   ],
   "regime": {
@@ -26,11 +26,11 @@
     "breadth": 0
   },
   "n_positions": 14,
-  "cash": 74353.98,
+  "cash": 95216.81,
   "kill_state": {
-    "wr_last20": 60.0,
+    "wr_last20": 65.0,
     "wr_breach": false,
-    "sharpe_30d": 1.528,
+    "sharpe_30d": 1.555,
     "sharpe_30d_breach": false,
     "mode": "observe"
   }
