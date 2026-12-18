@@ -56,7 +56,8 @@ MAX_ROWS_PER_CALL = 60
 # ---- the closed list (keep in step with the METHOD file; the tests read both) ---------------------------------------
 _SEBI = r"(\bsebi\b|securities and exchange board of india)"
 RED_RULES = (
-    ("auditor_resignation", r"resign\w*\b.{0,60}\bstatutory auditor|statutory auditor.{0,40}resign"),
+    ("auditor_resignation", r"resign\w*\b.{0,60}(?<!internal )(?<!cost )(?<!secretarial )\bauditors?\b"
+                            r"|(?<!internal )(?<!cost )(?<!secretarial )\bauditors?\b.{0,40}resign"),
     ("fraud_forensic", r"\bfraud\b|forensic audit|siphon|diversion of funds|misappropriat"),
     ("default_or_d_rating", r"\bdefault(ed)?\b.{0,40}(payment|interest|principal|loan|debenture|ncd|repayment)"
                             r"|(rating|rated).{0,60}\b(d|default)\b(?![a-z])|credit rating.{0,40}\bd\b"),
@@ -65,16 +66,22 @@ RED_RULES = (
     ("regulator_order", _SEBI + r".{0,60}\b(order|penalt|show cause|debar|restrain|impound|adjudicat)"
                         r"|\b(order|penalt|show cause|debar|adjudicat)\w*.{0,60}" + _SEBI),
     ("pledge_invoked", r"(invocation|invoked|invoke)\b.{0,40}pledge|pledge.{0,40}(invocation|invoked)"),
-    ("trading_suspended", r"suspension of trading|trading.{0,20}suspended"),
+    ("trading_suspended", r"suspension of trading|trading.{0,20}suspended|suspends? trading"),
     ("tax_search", r"\b(income tax|it department|gst|dgg?i|enforcement directorate|\bed\b).{0,40}(search|raid|survey)"
                    r"|(search|raid|survey).{0,40}(income tax|tax authorit|enforcement directorate)"),
 )
-# ADDED AFTER FIRST LOOK (lead-quant review of #313, 2026-12-17; listed in the METHOD file): a row whose text denies
-# or nils the event, or describes buying an asset through an insolvency process, never reads RED from keywords; it is
-# left open (model, or AMBER "not classified").
-NEGATION = (r"\bnil\b|\bno default\b|not (been )?(in )?default|\bno (such )?(search|invocation|default|fraud)"
-            r"|not aware|no (adverse|material) (impact|effect)|resolution plan|acquisition of .{0,60}(under|through) "
-            r"(the )?(ibc|insolvency)")
+# ADDED AFTER FIRST LOOK (lead-quant reviews of #313, 2026-12-17/18; listed in the METHOD file): a negation word just
+# before the matched words ("no invocation of pledge", "not aware of any income tax search") leaves the row open
+# (model, or AMBER "not classified"). Only the 40 characters before the match count, so a hedge added later in a real
+# disclosure ("...; no material impact") never hides it.
+NEGATION_NEAR = r"\b(no|not|nil|never|nor|without)\b"
+NEGATION_WINDOW = 40
+
+
+def _negated(s: str, m: re.Match) -> bool:
+    return bool(re.search(NEGATION_NEAR, s[max(0, m.start() - NEGATION_WINDOW):m.start()]))
+
+
 AMBER_RULES = (
     ("key_officer_resignation", r"(resignation|resigned|resigns|cessation).{0,80}\b(ceo|cfo|chief executive|chief financial"
                                 r"|managing director|\bmd\b|whole[- ]time director)"),
@@ -103,14 +110,16 @@ def label_keywords(category: str, text: str = "") -> tuple[str | None, str | Non
     a harmless category reads OTHER without a model call."""
     s = re.sub(NOISE, " ", f"{category} {text}".lower())
     t = re.sub(NOISE, " ", text.lower())
-    negated = re.search(NEGATION, s)
     for k, rx in RED_RULES:
         # a default disclosure category is filed for nil statements too: the text itself must state the default
-        if re.search(rx, t if k == "default_or_d_rating" else s):
-            return (None, None) if negated else ("RED", k)
+        src = t if k == "default_or_d_rating" else s
+        m = re.search(rx, src)
+        if m:
+            return (None, None) if _negated(src, m) else ("RED", k)
     for k, rx in AMBER_RULES:
-        if re.search(rx, s):
-            return (None, None) if negated else ("AMBER", k)
+        m = re.search(rx, s)
+        if m:
+            return (None, None) if _negated(s, m) else ("AMBER", k)
     if re.search(HARMLESS, s):
         return "OTHER", "other"
     return None, None
@@ -200,6 +209,7 @@ def run(today: str, an_rows: list[dict] | None, names: set[str], seen: dict, cos
         entry["ai"]["note"] = "announcements file unreachable: nothing read"
         return entry, seen, new_cost
     rows = [r for r in an_rows if r["symbol"] in names]
+    before = set(seen)                 # ids labelled on an earlier run: a retried open row is not "new"
     fresh = []
     for r in rows:
         rid = row_id(r)
@@ -236,7 +246,8 @@ def run(today: str, an_rows: list[dict] | None, names: set[str], seen: dict, cos
     entry["labels"] = sorted(fresh, key=lambda x: ({"RED": 0, "AMBER": 1, "OTHER": 2}[x["label"]], x["symbol"]))
     entry["counts"] = {lv: sum(1 for x in fresh if x["label"] == lv) for lv in LABELS}
     entry["counts"]["rows_for_held_or_called"] = len(rows)
-    entry["counts"]["new"] = len(fresh)
+    entry["counts"]["new"] = sum(1 for x in fresh if x["id"] not in before)
+    entry["counts"]["retried"] = len(fresh) - entry["counts"]["new"]
     lo = str((pd.Timestamp(today) - pd.Timedelta(days=SEEN_DAYS)).date())
     seen = {k: v for k, v in seen.items() if str(v).split("|")[-1] >= lo}
     return entry, seen, new_cost

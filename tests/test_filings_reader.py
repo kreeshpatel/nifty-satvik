@@ -23,6 +23,12 @@ POS = [  # (category, text, label, kind)
      "The company has defaulted on payment of interest on NCDs due on 15 December", "RED", "default_or_d_rating"),
     ("Updates", "Order received from SEBI imposing a penalty", "RED", "regulator_order"),
     ("Updates", "Adjudication order passed by the Securities and Exchange Board of India", "RED", "regulator_order"),
+    # second review: a hedge later in a real disclosure must not hide it
+    ("Updates", "Income tax search at company premises; no material impact on operations", "RED", "tax_search"),
+    ("Updates", "Forensic audit initiated by lenders; company not aware of any irregularity", "RED", "fraud_forensic"),
+    ("Updates", "NCLT admitted the application; resolution plans to be invited", "RED", "insolvency"),
+    ("Updates", "NSE suspends trading in the shares", "RED", "trading_suspended"),
+    ("Resignation", "Auditor resigned citing preoccupation", "RED", "auditor_resignation"),
     ("Credit Rating", "CARE has revised the rating to D", "RED", "default_or_d_rating"),
     ("Updates", "NCLT admitted the petition and initiated CIRP", "RED", "insolvency"),
     ("Action(s) initiated or orders passed", "SEBI passed an order debarring the promoters", "RED", "regulator_order"),
@@ -167,6 +173,7 @@ def test_open_rows_are_retried_once_the_model_is_on():
     fc = FakeClient({"labels": [{"i": 0, "label": "OTHER", "kind": "other", "reason": "routine"}]})
     e3, seen3, _ = R.run(D, rows, {"AAA"}, seen, [], client=fc, ai_on=True)
     assert fc.calls == 1 and e3["labels"][0]["label"] == "OTHER"
+    assert e3["counts"]["new"] == 0 and e3["counts"]["retried"] == 1
     e4, _, _ = R.run(D, rows, {"AAA"}, seen3, [], client=FakeClient({"labels": []}), ai_on=True)
     assert e4["labels"] == []                                           # labelled now: never asked again
 

@@ -101,11 +101,14 @@ are unchanged.
      "exchange ... suspension" alternative is gone, because exchange suspension is `trading_suspended`.
    - `default_or_d_rating`: a default category with no text, or with "Nil", stays open. The text has to state the
      default.
-   - `auditor_resignation`: statutory auditors only; internal, cost and secretarial auditors do not count.
+   - `auditor_resignation`: internal, cost and secretarial auditors do not count; an auditor not named as one of
+     those counts as statutory.
+   - `trading_suspended` also catches "suspends trading".
    - `insolvency`: only admission or initiation against the company. A bare "IBC" mention does not count, and nor
      does an acquisition through a resolution plan.
-   - **Negation guard**: a row whose text says nil, "no default", "no invocation" or "not aware" stays open, and is
-     never RED or AMBER from keywords.
+   - **Negation guard**: a negation word (no, not, nil, never, nor, without) in the 40 characters before the matched
+     words leaves the row open ("no invocation of pledge", "not aware of any income tax search"). A hedge later in
+     the row ("...; no material impact") does not, so it cannot hide a real event (second review, 2026-12-18).
 3. **Open rows are retried.** A row left "not classified" while the model is off is labelled once the model is
    turned on.
 4. **Price.** The cost log uses Haiku 5.5 at $0.10 / $0.50 per million tokens, from the API reference table cached on

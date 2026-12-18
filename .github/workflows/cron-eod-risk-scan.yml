@@ -81,9 +81,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add results/daily_risk_scan.json results/calendar_failsafe.json
-          for f in results/filings_reader.json results/filings_seen.json results/filings_ai_cost.jsonl; do
-            [ -f "$f" ] && git add "$f"
-          done
+          [ -f results/filings_reader.json ] && git add results/filings_reader.json
+          [ -f results/filings_seen.json ] && git add results/filings_seen.json
+          [ -f results/filings_ai_cost.jsonl ] && git add results/filings_ai_cost.jsonl
           [ -f data/nse_no_bhavcopy_days.csv ] && git add data/nse_no_bhavcopy_days.csv
           if git commit -m "chore(risk): daily end-of-day risk scan $(date -u +%F)"; then
             for i in 1 2 3; do
