@@ -33,8 +33,10 @@ import {
 import { useSignals } from '@/hooks/queries/useSignals';
 import { AuthContext } from '@/context/AuthContext';
 import { fmtRelTime } from '@/lib/format';
+import { DeskTab } from './AdminDesk';
 
 const TABS = [
+  { value: 'desk',      label: 'Desk',            icon: Zap },
   { value: 'users',     label: 'Users',           icon: Shield },
   { value: 'access',    label: 'Access Requests', icon: Inbox },
   { value: 'system',    label: 'System',          icon: Activity },
@@ -46,7 +48,7 @@ const TABS = [
 
 export default function AdminV2() {
   const { user } = useContext(AuthContext);
-  const [tab, setTab] = useState('users');
+  const [tab, setTab] = useState('desk');
 
   // Primary path: GET /api/admin/system-health returns everything in one call.
   // Fallback path: when that endpoint isn't deployed yet (Render lags Vercel)
@@ -124,6 +126,7 @@ export default function AdminV2() {
       {/* TAB STRIP */}
       <TabStrip tabs={TABS} active={tab} onChange={setTab} />
 
+      {tab === 'desk'       && <DeskTab />}
       {tab === 'users'      && <UsersTab />}
       {tab === 'access'     && <AccessRequestsTab />}
       {tab === 'system'     && <SystemTab health={health} />}
