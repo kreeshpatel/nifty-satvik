@@ -121,6 +121,10 @@ results/*
 !results/paper_trades_10l.jsonl
 # Every tranche of every call-record trade (scripts/call_tranches.py), written by the cron, 2026-11-29. Same trap.
 !results/call_tranches.json
+# Filings reader 7a (scripts/filings_reader.py, swing desk step 3, 2026-12-17): labels, dedupe ids, model cost log.
+!results/filings_reader.json
+!results/filings_seen.json
+!results/filings_ai_cost.jsonl
 # Why each call was not taken, append-only (C4, 2026-12-13). Same trap.
 !results/call_decisions.jsonl
 # Append-only lifecycle notes beside the status (pipelines/lifecycle/notes.py), 2026-11-29. Same trap.
