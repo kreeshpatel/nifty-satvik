@@ -9,6 +9,8 @@ that carries no market data (a row count, whether a header names a total-return 
 inside a zip). Nothing is written except the job summary: no commit, no artifact, no cache.
 
     python scripts/diag_feed_probe.py [--date YYYY-MM-DD]   (default: the previous weekday, UTC)
+
+Day-2 run for the announcements marks (swing desk step 1): 2026-12-18, inside 10:00-13:00 UTC.
 """
 from __future__ import annotations
 
