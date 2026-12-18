@@ -457,7 +457,8 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
   API, span_h and title_symbolish (context, not marks). BSE announcements.xml day-1 PASS stands; it holds ~18 items.
 - 2026-12-18 · MEASUREMENT · #311 day-2 probe (push at 11:06 UTC, job 155091230069) [measured: that job's log]. No
   source passes all the written marks on two days. BSE announcements.xml: 9,613 items, all with a scrip code, time,
-  subject and PDF link; newest 0.0 h; but the first item's link returned HTTP 406 to HEAD, so mark 5 fails today.
+  subject and link (9,602 to a PDF); newest 0.0 h; mark 5 not met: the HEAD check on the first link returned HTTP 406
+  (a refused request form, not shown to be a broken link).
   NSE corporate-announcements API (www, after warm-up; one day only, added after first look): 585 items, all with a
   symbol and time; 576 of 585 have a link, so mark 2 fails. NSE RSS feeds fail again: no stock id. Step 3 stays on the
   NSE `an` file (7a); 7b stays blocked.
