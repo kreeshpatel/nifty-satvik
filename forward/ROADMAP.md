@@ -43,6 +43,8 @@ changes without the owner's named go-ahead.
 | 7 | **Weekly owner brief (BUILD 7)**: one plain-English page after the Saturday scan: core instructions, new calls with band/stop/shadow sizes, refusals, CA actions, EOD risk RED/AMBER, scorecard and core vs benchmark, data-health AMBERs; every section fail-open | **MERGED** 2026-12-08 ([#287](https://github.com/kreeshpatel/nifty-satvik/pull/287), cc5e48f): owner page tab via `/api/admin/weekly-brief` (admin-gated) with sizes; one public issue "Weekly brief <date>" without the owner-only sizes (the repository is public), closing the previous one | `scripts/weekly_owner_brief.py`; step in `cron-bhanushali-scanner.yml` after scan health; `results/weekly_owner_brief.json` |
 | 8 | **Laptop independence (BUILD 8)**: every scheduled job on Actions; ops-health line in the weekly brief (RED if a job missed its schedule); laptop-only sources fail open AMBER | **IN REVIEW** ([#290](https://github.com/kreeshpatel/nifty-satvik/pull/290), not merged): inventory found one laptop-only recurring job, the Monday research scout, moved to `cron-research-scout`; dividend top-up (www.nseindia.com) now AMBER on failure | `scripts/scheduler_health.py`; `scripts/weekly_owner_brief.py` ops section; `.github/workflows/cron-research-scout.yml` |
 
+| 9 | **Swing desk (design `forward/owner/swing-desk-design.md`, owner 2026-12-17)**: strategy-agnostic machinery from signal to journal; build order steps 1-4 one PR each, report-only | **IN PROGRESS**: step 1 announcements-feed probe (this PR, `desk/source-probe`); steps 2-4 to follow | `scripts/diag_feed_probe.py` announcements group; pass marks fixed before the first run (PR description) |
+
 ## P0 — now
 
 | item | owner of the action | status | PRs / notes |
