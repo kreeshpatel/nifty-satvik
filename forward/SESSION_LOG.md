@@ -497,3 +497,15 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
   journal; each part fails open to "not available yet") and a Desk tab, made the default admin tab. CORRECTION found
   while planning: the weekly brief's owner-only shadow sizes are in a public committed file (FAULT_REGISTER row 43);
   owner decision pending.
+- 2026-12-21 · MERGED · #317 (fd8220fb), #311 (008d8960), #312 (6682b3d4), #313 (fb5051d7), #314 (791479ed), in
+  that order, on the owner's word; main's CI checked green in a separate command before each merge. #313 and #314
+  had lead-quant "merge" and green CI on their final heads; #314's last change was a merge of main (docs only).
+- 2026-12-21 · DECISION (owner) · #313: the "Pvt. Ltd." false RED is accepted (a false alarm is safer than a miss);
+  "Default…: Nil" reading RED is a follow-up, not fixed in #313. Row 43 (shadow sizes in a public file) accepted for
+  now; moving them to a private store before any paid member stays open.
+- 2026-12-21 · PR · tests never read bot-written files: 31 test files (and the wiring-map generator) read dated copies under
+  `tests/fixtures/frozen_2026-12-21` (taken from main at fd8220fb); a guard in `tests/conftest.py` fails any test
+  that opens a path a workflow commits, in the test process or a child Python; the wiring map is generated from the
+  frozen copy. Census before: 58 test cases in 30 files on fd8220fb, plus 2 in #312's call-journal test after the merge [measured]; after: none, in process or in child Pythons [measured].
+- 2026-12-21 · OPEN · BSE in-window GET check scheduled for 2026-12-22 ~10:35 UTC (#318); pass unblocks step 7b
+  (reading filing documents) as report-only; fail is reported and the work stops.

@@ -10,6 +10,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "pipelines" / "diagnostics"), str(ROOT)]
 import call_journal as J  # noqa: E402
+from frozen import FROZEN, redirect  # noqa: E402  dated copies of bot-written files
 
 
 def _px(start="2026-05-01", end="2026-08-31", base=100.0):
@@ -87,7 +88,7 @@ def test_anchor_check_names_a_differing_call():
 def test_the_journal_never_writes_the_record():
     src = (ROOT / "scripts" / "call_journal.py").read_text()
     assert "ISSUED.write" not in src and "issued_calls.json\").write" not in src
-    assert json.loads((ROOT / "results" / "issued_calls.json").read_text())["rows"]
+    assert json.loads((FROZEN / "results" / "issued_calls.json").read_text())["rows"]
 
 
 def test_the_flagged_manappuram_difference_reproduces_the_corrected_figures():
@@ -102,6 +103,8 @@ def test_the_flagged_manappuram_difference_reproduces_the_corrected_figures():
 
 
 def test_a_failed_anchor_writes_nothing(tmp_path, monkeypatch):
+    import diag_stop_forensics_2026_12 as F
+    redirect(monkeypatch, J, F)                       # the record and the TRI from the dated copy, not the live files
     out = tmp_path / "call_journal.json"
     monkeypatch.setattr(J, "OUT", out)
     monkeypatch.setattr(J, "anchor_check", lambda grades, *a, **k: {"ok": False})
