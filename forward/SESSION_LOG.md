@@ -453,6 +453,29 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
   (`commit-hooks.yml`, no path filter); guard and mirror use `--no-renames --diff-filter=ACMRD`, so deleting or
   renaming out a live-book file needs `prod-fix:`/`prod-override:` (adds refusals only; no bot commit deleted or
   renamed there since June). Required status check NOT applied: owner settings choice, same 422 as 2026-12-02.
+- 2026-12-17 · PR · swing desk step 1 (owner: "build steps 1 to 4 ... one PR each, report-only"): design saved as
+  `forward/owner/swing-desk-design.md`; feed probe gains an announcements group (NSE RSS on the archives host, BSE www
+  xml, Fly #269 marked not testable). Pass marks fixed before the first run. Measurement only, no trial, no data committed.
+- 2026-12-17 · CORRECTION · #311 day-1 review (lead-quant): the first-run 403 was not timing (four hosts refused, three
+  answered 200 four minutes later) — likelier a runner-address block [inferred]; FAULT_REGISTER row 42. Checker tightened,
+  marks unchanged: an id field must hold a value, every item needs a subject, newest age in [0, 6) h, dates without
+  seconds read, www.nseindia.com links checked only after its warm-up. Added after first look: NSE corporate-announcements
+  API, span_h and title_symbolish (context, not marks). BSE announcements.xml day-1 PASS stands; it holds ~18 items.
+- 2026-12-17 · PR · swing desk step 2 [#312](https://github.com/kreeshpatel/nifty-satvik/pull/312), report-only, no live
+  change: exit-stage column in the daily risk scan (read from the Saturday card; distance to the next level in designed
+  R, kept apart from hybrid Open R; card vs tranche fraction cross-check as notes) and a call journal that grades each
+  closed call once with the RP-06 grade unchanged (append-only; clusters n/a in Actions). Dry run on the 12-11 files:
+  23 calls, 21 with a card, 0 check notes. Anchor summary reproduces 4.45 / 1-20-0-1 / 70.3% from the committed rows;
+  the live-price regrade of the 22 runs on the PR.
+- 2026-12-18 · MEASUREMENT · #311 day-2 probe (push at 11:06 UTC, job 155091230069) [measured: that job's log]. No
+  source passes all the written marks on two days. BSE announcements.xml: 9,613 items, all with a scrip code, time,
+  subject and link (9,602 to a PDF); newest 0.0 h; mark 5 not met: the HEAD check on the first link returned HTTP 406
+  (a refused request form, not shown to be a broken link).
+  NSE corporate-announcements API (www, after warm-up; one day only, added after first look): 585 items, all with a
+  symbol and time; 576 of 585 have a link, so mark 2 fails. NSE RSS feeds fail again: no stock id. Step 3 stays on the
+  NSE `an` file (7a); 7b stays blocked.
+- 2026-12-18 · CORRECTION · the day-1 note that BSE's feed "holds only ~18 items (about 12 minutes)" was a reading of
+  one run: day 2 held 9,613 items over 16.5 h. FAULT_REGISTER row 44.
 - 2026-12-17 · PR · swing desk step 3 [#313](https://github.com/kreeshpatel/nifty-satvik/pull/313), filings reader 7a,
   report-only, no live change: labels the exchange `an` lines for held and called names from a closed RED / AMBER list
   (method frozen first: `diagnostics/research/2026-12_filings_reader_METHOD.md`), keywords first; the model call

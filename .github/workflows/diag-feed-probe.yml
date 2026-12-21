@@ -1,8 +1,14 @@
 name: diag-feed-probe
 
-# Feed reachability probe (owner request 2026-12-03, item A3). Dispatch only: no schedule, no commit, no artifact.
+# Feed reachability probe (owner request 2026-12-03, item A3). Dispatch or probe-changing PR only: no schedule,
+# no commit, no artifact.
 # Writes ONLY the job summary: HTTP status, content-type and a structural note per URL, no market data.
 on:
+  # Also on a pull request that changes the probe itself (2026-12-17): a cloud session cannot dispatch workflows
+  # (HTTP 403), and a change to the probe should show its own result on the PR. Same output: job summary only.
+  pull_request:
+    branches: [main]
+    paths: ["scripts/diag_feed_probe.py", ".github/workflows/diag-feed-probe.yml"]
   workflow_dispatch:
     inputs:
       date:

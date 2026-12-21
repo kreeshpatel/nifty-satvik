@@ -121,6 +121,8 @@ results/*
 !results/paper_trades_10l.jsonl
 # Every tranche of every call-record trade (scripts/call_tranches.py), written by the cron, 2026-11-29. Same trap.
 !results/call_tranches.json
+# The call journal (scripts/call_journal.py, swing desk step 2, 2026-12-17): one RP-06 grade per closed call.
+!results/call_journal.json
 # Filings reader 7a (scripts/filings_reader.py, swing desk step 3, 2026-12-17): labels, dedupe ids, model cost log.
 !results/filings_reader.json
 !results/filings_seen.json
