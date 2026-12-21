@@ -209,6 +209,34 @@ def risk_section(results: Path):
     return lines, []
 
 
+def filings_section(results: Path, days: int = 7):
+    """Filings reader 7a (swing desk step 3), report-only: RED and AMBER labels of the last ``days`` scan days."""
+    doc = _load(results, "filings_reader.json")
+    ds = sorted(doc.get("days") or {})
+    if not ds:
+        raise ValueError("no filings day recorded")
+    recent = ds[-days:]
+    lines = []
+    for d in recent:
+        e = doc["days"][d]
+        if e.get("data_missing"):
+            lines.append(f"{d}: {MISSING} (announcements file unreachable)")
+        for x in e.get("labels") or []:
+            if x.get("label") in ("RED", "AMBER") and x.get("kind") != "not_classified":
+                lines.append(f"{x['label']} {x['symbol']} {x['file_date']}: {x['kind'].replace('_', ' ')} - "
+                             f"{x['category']}" + (f" ({x['by']})" if x.get("by") else ""))
+        opn = sum(1 for x in e.get("labels") or [] if x.get("kind") == "not_classified")
+        if opn:     # one count line, not one AMBER line each: with the model off most open rows are routine
+            lines.append(f"{d}: {opn} filing(s) not classified (model off, capped or failed); "
+                         "see results/filings_reader.json")
+    if not lines:
+        lines.append(f"{recent[0]} to {recent[-1]}: no RED or AMBER filing on a held or called name")
+    ai = [doc["days"][d].get("ai") or {} for d in recent]
+    lines.append(f"model calls {sum(a.get('calls', 0) for a in ai)}, cost ${sum(a.get('usd', 0.0) for a in ai):.4f}"
+                 + ("; cap hit" if any(a.get("cap_hit") for a in ai) else ""))
+    return lines, []
+
+
 def scorecard_section(results: Path):
     lines = []
     try:
@@ -296,6 +324,7 @@ def build(results: Path = RESULTS, as_of: str | None = None) -> dict:
         _section("refusals", "Refusals", refusals_section, results),
         _section("ca", "Corporate actions", ca_section, results, as_of),
         _section("risk", "End-of-day risk scan", risk_section, results),
+        _section("filings", "Filings (held and called names, report-only)", filings_section, results),
         _section("scorecard", "Scorecard and core vs benchmark", scorecard_section, results),
         _section("health", "Data health", health_section, results),
         _section("ops", "Ops health (scheduled jobs)", ops_section, results),

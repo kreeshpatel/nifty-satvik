@@ -476,3 +476,19 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
   NSE `an` file (7a); 7b stays blocked.
 - 2026-12-18 · CORRECTION · the day-1 note that BSE's feed "holds only ~18 items (about 12 minutes)" was a reading of
   one run: day 2 held 9,613 items over 16.5 h. FAULT_REGISTER row 44.
+- 2026-12-17 · PR · swing desk step 3 [#313](https://github.com/kreeshpatel/nifty-satvik/pull/313), filings reader 7a,
+  report-only, no live change: labels the exchange `an` lines for held and called names from a closed RED / AMBER list
+  (method frozen first: `diagnostics/research/2026-12_filings_reader_METHOD.md`), keywords first; the model call
+  (cheapest model, one batched call a day, 5 calls / $3 a month caps, cost log) is OFF until the owner sets FILINGS_AI.
+  Own section in the weekly brief; never sets the scan level or the RED issue (phase B needs the owner). Replay marks
+  M1-M4 not yet run (needs the archive-depth probe and the labelled sample). No trial.
+- 2026-12-21 · DECISION (owner) · #310 merge (refusals only, not a live change); hooks check stays NOT required.
+  #311 merge, and a third-day BSE link check by normal download (measurement only). #312 merge, anchor accepted.
+  Row 43 (public paper sizes): accept for now; "move before any paid member" stays open. #313/#314 wait for the
+  negation fix and a lead-quant merge verdict.
+- 2026-12-21 · MERGED · #310 (7d5a8f52). Main's Tests job then failed on two checks pinned to drifted data (J&KBANK
+  now EXITED; wiring map missing `r_now`); they fail on main before #310 too [measured: local run on 6e93dfaf].
+  #311/#312 held until main is green; fix in #317 (test and docs only), awaiting the owner's merge word.
+- 2026-12-21 · FIX · #313 negation guard (owner's check): the window stops at the nearest clause break, and every
+  overlapping match of every rule is tried; a row is RED if any match is not negated. Three owner sentences now
+  RED in tests; the earlier open cases stay open.
