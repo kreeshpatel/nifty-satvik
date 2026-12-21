@@ -40,14 +40,16 @@ class Prober:
         self.rows: list[dict] = []
         self._sleep = sleep
 
-    def get(self, group, name, url, *, method="GET", headers=None, data=None, note=lambda r: "", record=True):
+    def get(self, group, name, url, *, method="GET", headers=None, data=None, note=lambda r: "", record=True,
+            stream=False):
         host = urlparse(url).netloc
         row = {"group": group, "name": name, "host": host, "status": None, "content_type": "", "note": ""}
         if host in self.blocked:
             row["status"] = "skipped (host returned 403 earlier)"
         else:
             try:
-                r = self.s.request(method, url, headers=headers or {}, data=data, timeout=30)
+                kw = {"stream": True} if stream else {}       # stream: the note reads a few bytes, never the body
+                r = self.s.request(method, url, headers=headers or {}, data=data, timeout=30, **kw)
                 row["status"] = r.status_code
                 row["content_type"] = (r.headers.get("Content-Type") or "").split(";")[0]
                 if r.status_code == 403:
@@ -57,6 +59,8 @@ class Prober:
                         row["note"] = note(r)
                     except Exception as exc:  # noqa: BLE001 - a note is a nicety
                         row["note"] = f"unparsed ({type(exc).__name__})"
+                if stream and hasattr(r, "close"):
+                    r.close()
             except Exception as exc:  # noqa: BLE001 - unreachable is the answer, not a crash
                 row["status"] = type(exc).__name__
             self._sleep(GAP)
@@ -123,6 +127,7 @@ def _when(text):
 def items_structure(items: list[dict], now: datetime) -> dict:
     """Structural summary of announcement items given as {lower-case field: text}. Counts only, no content."""
     tags, linked, pdf, timed, has_time_field, ids, titled, symbolish, first_link, stamps = set(), 0, 0, 0, 0, 0, 0, 0, None, []
+    sample_links: list[str] = []
     for kids in items:
         kids = {k: ("" if v is None else str(v).strip()) for k, v in kids.items()}
         tags |= set(kids)
@@ -130,6 +135,8 @@ def items_structure(items: list[dict], now: datetime) -> dict:
         if link.startswith("http"):
             linked += 1
             first_link = first_link or link
+            if len(sample_links) < GET_SAMPLE:
+                sample_links.append(link)
             pdf += link.lower().endswith(".pdf")
         raw = next((kids[k] for k in _TIME_FIELDS if kids.get(k)), "")
         has_time_field += bool(raw)
@@ -149,7 +156,7 @@ def items_structure(items: list[dict], now: datetime) -> dict:
         "newest_age_h": round((now - newest).total_seconds() / 3600, 1) if newest else None,
         "oldest": min(stamps).date().isoformat() if stamps else None,
         "span_h": round((newest - min(stamps)).total_seconds() / 3600, 1) if stamps else None,
-        "first_link": first_link,
+        "first_link": first_link, "sample_links": sample_links,
     }
 
 
@@ -196,12 +203,32 @@ def _note_factory(now, carry, structure):
     def note(r):
         st = structure(r)
         carry["first_link"] = st.pop("first_link")
+        carry["sample_links"] = st.pop("sample_links", [])
         return verdict(st) + " | " + json.dumps(st, separators=(",", ":"))
     return note
 
 
 def _rss_note_factory(now, carry):
     return _note_factory(now, carry, lambda r: rss_structure(r.content, now))
+
+
+# ADDED AFTER FIRST LOOK (owner, 2026-12-21; measurement only): on day 2 BSE's first announcement link answered HTTP
+# 406 to the HEAD check, which shows a refused request form, not a dead link. The BSE announcements feed's first
+# GET_SAMPLE links are therefore also fetched with a normal GET, streamed: only the first 5 bytes are read, to see
+# whether the reply is a PDF ("%PDF"), and the connection is closed. Nothing is saved; no company text is shown.
+GET_SAMPLE = 3
+GET_CHECK_FEEDS = ("announcements xml (candidate)",)
+
+
+def _pdf_magic_note(r):
+    head = r.raw.read(5) if getattr(r, "raw", None) is not None else r.content[:5]
+    return "pdf_magic=yes" if bytes(head).startswith(b"%PDF") else "pdf_magic=no"
+
+
+def _get_links(p, name, links):
+    for i, link in enumerate(links[:GET_SAMPLE], 1):
+        p.get("announcement links (GET, added after first look)", f"{name}: item {i} link (GET, first 5 bytes)", link,
+              stream=True, note=_pdf_magic_note)
 
 
 def _check_links(p, todo):
@@ -223,14 +250,18 @@ def run_announcements(p, now: datetime | None = None) -> list[tuple[str, str]]:
         ("BSE www", "notices xml", "https://www.bseindia.com/data/xml/notices.xml"),
         ("BSE www", "announcements xml (candidate)", "https://www.bseindia.com/data/xml/announcements.xml"),
     ]
-    now_links, later = [], []
+    now_links, later, get_todo = [], [], []
     for group, name, url in feeds:
         carry: dict = {}
         row = p.get(group, name, url, note=_rss_note_factory(now, carry))
         link = carry.get("first_link")
         if row["status"] == 200 and link:
             (later if urlparse(link).netloc == "www.nseindia.com" else now_links).append((name, link))
+        if row["status"] == 200 and name in GET_CHECK_FEEDS:
+            get_todo.append((name, carry.get("sample_links") or []))
     _check_links(p, now_links)
+    for name, links in get_todo:
+        _get_links(p, name, links)
     p.rows.append({"group": "Fly #269", "name": "throwaway-machine fetcher", "host": "-",
                    "status": "not testable", "content_type": "", "note": "no FLY_API_TOKEN (OWN-03); no request sent"})
     return later

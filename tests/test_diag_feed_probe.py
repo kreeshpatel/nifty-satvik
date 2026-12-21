@@ -82,8 +82,9 @@ def test_announcement_note_carries_no_company_text():
     text = P.summary_md(date(2026, 12, 17), p.rows)
     assert "SECRETCO" not in text and "Fraud" not in text and "x.pdf" not in text
     heads = [u for m, u in p.s.calls if m == "HEAD"]
-    assert heads and all(u.endswith(".pdf") for u in heads)        # one HEAD per reachable feed, no GET of a filing
-    assert sum(m == "GET" and u.endswith(".pdf") for m, u in p.s.calls) == 0
+    assert heads and all(u.endswith(".pdf") for u in heads)        # one HEAD per reachable feed
+    # the only GETs of a filing are the BSE announcements sample (added after first look, 2026-12-21)
+    assert sum(m == "GET" and u.endswith(".pdf") for m, u in p.s.calls) <= P.GET_SAMPLE
 
 
 # ---- checker tightened after the day-1 review (lead-quant defects 1-6, 2026-12-17) -------------------------------------
@@ -157,3 +158,37 @@ def test_www_links_wait_for_the_cookie_warm_up():
     first_www = min(i for i, u in enumerate(urls) if u.startswith("https://www.nseindia.com"))
     assert first_www == warm
     assert any(m == "HEAD" and "www.nseindia.com/corporate" in u for m, u in p.s.calls)
+
+
+def test_the_bse_get_check_is_streamed_reads_five_bytes_and_closes():
+    class Raw:
+        def __init__(self):
+            self.asked = []
+
+        def read(self, n):
+            self.asked.append(n)
+            return b"%PDF-1.7 SECRET BODY"[:n]
+
+    class RR(R):
+        def __init__(self):
+            super().__init__(200, "application/pdf", b"")
+            self.raw, self.closed = Raw(), False
+
+        def close(self):
+            self.closed = True
+
+    class GS(S):
+        def request(self, method, url, **kw):
+            self.calls.append((method, url, kw.get("stream")))
+            if url.endswith("announcements.xml"):
+                return R(200, "application/rss+xml", _xml([_bse_item() for _ in range(6)]))
+            self.last = RR() if method == "GET" and url.endswith(".pdf") else R(200, "application/xml", _xml([]))
+            return self.last
+    p = P.Prober(session=GS({}), sleep=lambda s: None)
+    P.run_announcements(p, now=NOW)
+    gets = [c for c in p.s.calls if c[0] == "GET" and c[1].endswith(".pdf")]
+    assert len(gets) == P.GET_SAMPLE and all(c[2] is True for c in gets)
+    assert p.s.last.closed and p.s.last.raw.asked == [5]
+    rows = [r for r in p.rows if r["group"].startswith("announcement links (GET")]
+    assert len(rows) == P.GET_SAMPLE and all(r["note"] == "pdf_magic=yes" for r in rows)
+    assert "SECRET" not in P.summary_md(date(2026, 12, 21), p.rows)
