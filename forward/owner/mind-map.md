@@ -151,7 +151,7 @@ systems:
     status: designed
     parts:
       - {name: pre-trade grade, evidence: [IDEA-27]}
-      - {name: post-trade process vs outcome grade, evidence: [IDEA-27], note: "RP-06 on the closed calls"}
+      - {name: post-trade process vs outcome grade, evidence: [IDEA-27, "#312"], note: "RP-06 on the closed calls; journal on every close in review (#312)"}
 
 strategy_plan:   # proposed 2026-12-02 (brainstorm); nothing adopted; January tests decide
   principle: "3 different return sources, low correlation, weighted by risk inside the p95 DD budget; one shared risk layer. ST-22: at -25% the index core earns ~12% after tax with ~+/-7pp uncertainty; quality/low-vol add ~0.1pp"
@@ -170,7 +170,7 @@ phases:
 
 ideas:            # brainstorm parking lot; status parked unless promoted
   - {id: IDEA-01, name: written predictions and self-grading, note: "each call states expected R + spread; weekly calibration"}
-  - {id: IDEA-02, name: reason-based stops, note: "exit when the thesis dies (e.g. earnings miss, pledge invocation), not only on price; information-triggered, untested by F0117 (price-path only); must NOT become holding past the stop (KILL-12)"}
+  - {id: IDEA-02, name: reason-based stops, note: "exit when the thesis dies (e.g. earnings miss, pledge invocation), not only on price; information-triggered, untested by F0117 (price-path only); must NOT become holding past the stop (KILL-12); data layer: filings reader 7a (#313, report-only, closed RED/AMBER list, method frozen in diagnostics/research/2026-12_filings_reader_METHOD.md)"}
   - {id: IDEA-03, name: meta-labelling, note: "P(success) per candidate -> selection, sizing, state-conditional stop/target/horizon; triple-barrier labels, purged CV, uniqueness weights, monotonic shrunk model, Kalman-updated coefficients, conformal calibration", must_beat: [F0111, F0112, F0004, ST-13]}
   - {id: IDEA-04, name: champion/challenger shadow models}
   - {id: IDEA-05, name: daily analyzer, note: "daily refresh and re-scoring; daily decision limited to entry timing inside the buy window", must_beat: [F0117]}
