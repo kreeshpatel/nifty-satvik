@@ -32,5 +32,6 @@ def test_issued_calls_record_carries_the_card_buy_zone_and_no_chase():
     # The snapshot follows the committed record. The card was written while its window was open
     # (sessions_left 5); the 2026-12-05 scan records it FILLED at the 2026-12-01 open, 156.70, and a filled call
     # has no sessions left. The buy zone and no-chase level are the card's and do not change with the state.
-    assert (r["state"], r["entry_date"], r["fill_price"]) == ("FILLED", "2026-12-01", 156.7)
+    # The call has since moved on (EXITED by 2026-12-21); the fill it records does not change.
+    assert r["state"] in ("FILLED", "EXITED") and (r["entry_date"], r["fill_price"]) == ("2026-12-01", 156.7)
     assert r["sessions_left"] is None and r["window_sessions"] is None
