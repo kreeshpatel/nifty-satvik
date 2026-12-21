@@ -1,55 +1,43 @@
 {
  "mode": "shadow",
- "scan_as_of": "2026-12-11",
+ "scan_as_of": "2026-12-18",
  "reachability": {
   "bhavcopy": "ok",
-  "nse_announcements": "ok, 214 rows",
-  "exchange_bc_file": "ok, 18/19 PR zips, 49 EQ rows"
+  "nse_announcements": "ok, 188 rows",
+  "exchange_bc_file": "ok, 18/19 PR zips, 22 EQ rows"
  },
  "decisions": [
   {
-   "symbol": "TECHM",
-   "date": "2026-11-27",
+   "symbol": "CHOICEIN",
+   "date": "2026-12-04",
    "classification": "VENDOR_ERROR",
    "rule": "VENDOR_ERROR",
-   "factor": 1.0046368684962528,
+   "factor": 1.0029156407930544,
    "ratio": null,
    "cash": null,
    "sources": {
-    "exchange_gap": 1.004637,
+    "exchange_gap": 1.002916,
     "announcement": null,
     "announcement_2": null,
     "announcement_reachable": true,
-    "vendor_close": 906.9500122070312,
-    "exchange_close": 1813.9,
-    "vendor_move": -0.021998,
+    "vendor_close": 385.8999938964844,
+    "exchange_close": 771.8,
+    "vendor_move": 0.00013,
     "sessions": [
-     "2026-11-27"
+     "2026-12-04",
+     "2026-12-07",
+     "2026-12-08",
+     "2026-12-09",
+     "2026-12-10",
+     "2026-12-11",
+     "2026-12-14",
+     "2026-12-15",
+     "2026-12-16",
+     "2026-12-17"
     ],
-    "held": true
+    "held": false
    },
-   "note": "vendor close disagrees with the exchange by -50.0% with no bonus or split announced for this date; 1 session(s) 2026-11-27..2026-11-27",
-   "owner_question": null
-  },
-  {
-   "symbol": "TECHM",
-   "date": "2026-11-30",
-   "classification": "BONUS",
-   "rule": "AUTO_APPLY",
-   "factor": 0.5,
-   "ratio": "1:1",
-   "cash": null,
-   "sources": {
-    "exchange_gap": 0.502233,
-    "announcement": "Bonus 1:1",
-    "announcement_2": "BONUS 1:1",
-    "announcement_reachable": true,
-    "vendor_close": 950.5,
-    "exchange_close": 950.5,
-    "vendor_move": 0.048018,
-    "held": true
-   },
-   "note": "announced ratio consistent with the exchange gap (implied ex-date move +0.4%)",
+   "note": "vendor close disagrees with the exchange by -50.0% with no bonus or split announced for this date; 10 session(s) 2026-12-04..2026-12-17",
    "owner_question": null
   },
   {
@@ -116,17 +104,38 @@
    "owner_question": null
   },
   {
+   "symbol": "CHOICEIN",
+   "date": "2026-12-18",
+   "classification": "BONUS",
+   "rule": "AUTO_APPLY",
+   "factor": 0.5,
+   "ratio": "1:1",
+   "cash": null,
+   "sources": {
+    "exchange_gap": 0.510831,
+    "announcement": "Bonus 1:1",
+    "announcement_2": "BONUS 1:1",
+    "announcement_reachable": true,
+    "vendor_close": 390.75,
+    "exchange_close": 390.75,
+    "vendor_move": 0.010669,
+    "held": false
+   },
+   "note": "announced ratio consistent with the exchange gap (implied ex-date move +2.2%)",
+   "owner_question": null
+  },
+  {
    "symbol": "BOSCHLTD",
    "date": "2026-12-23",
    "classification": "SPLIT",
    "rule": "PENDING",
-   "factor": 0.2,
-   "ratio": "FV 10->2",
+   "factor": 0.05,
+   "ratio": "FV 10->2 + 3:1",
    "cash": null,
    "sources": {
     "exchange_gap": null,
-    "announcement": "Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share",
-    "announcement_2": "FVSPLT FRM RS 10 TO RS 2",
+    "announcement": "Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share + Bonus 3:1",
+    "announcement_2": "FVSPLT FRM RS 10 TO RS 2 + BONUS 3:1",
     "announcement_reachable": true,
     "vendor_close": null,
     "exchange_close": null,

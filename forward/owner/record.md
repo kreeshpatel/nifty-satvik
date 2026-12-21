@@ -13,7 +13,7 @@
 |---|---|---|
 | owner | Filings reader (#313): approve the model spend (repository variable FILINGS_AI=on; caps 5 calls a day, $3 a month) and a one-off replay of up to $2; approve the closed RED/AMBER list; phase B (filings RED sets the scan RED and opens the issue) only after marks M1-M2 pass | Kreesh |
 | open | RP-05 is IN PROGRESS here (SYS-04 L4 shadow clock) while the mind map SYS-04 node still reads missing / parked: reconcile at the next mind-map pass | Claude Code |
-| next | Merge #309 (owner mode) after main CI check; then every task updates this record, the mind map and SESSION_LOG in the same PR | Kreesh |
+| owner | Required checks on main: choose organisation / deploy key / results branch (ROADMAP "Branch-protection settings"); then the commit-hook check can be made required | Kreesh |
 | open | Scan-health issues #293 (TECHM vendor error), #294 / #295 (ABB, APARINDS no recorded stop); RED risk flags #303 | Claude Code |
 | owner | Fly deploy for the backend parts of #305 and #306 (deploy/v4proxy.py) until FLY_API_TOKEN is added | Kreesh |
 | open | #286 v2-final stays SHADOW (hand-check 94%); fault row 36 split-parser prod-fix if the owner agrees; fully blind v2-final replica owed | Claude Code / Kreesh |
@@ -33,6 +33,7 @@
 ## Decision log
 | Date | Decision |
 |---|---|
+| 2026-12-17 | Owner: "Remove travel plan", then "Merge 309": #309 merged 2c2ecc8 after main's CI was checked green in a separate step; main CI green on the merge. Owner: "Start follow-up PR": hook mirror moved to its own workflow so results-only PRs are checked; the live-book guard now refuses unlabelled deletions and renames out of the live paths (adds refusals only). Making the check required is an owner settings choice (organisation / deploy key / results branch, ROADMAP) |
 | 2026-12-17 | Owner mode set up (#309, open): lead-quant subagent plans every owner request and reviews every result; owner documents moved into the repo at `forward/owner/` and maintained by Claude Code from now on; CLAUDE.md "Owner mode" section. Commit hooks found never running in cloud clones (stored non-executable, `core.hooksPath` unset): fixed in #309 (executable, set by the SessionStart hook, CI mirror on every PR). Stale "Running screen count: 19" in the screen ledger corrected to 25 (rows 1-25 exist; counts unchanged) |
 | 2026-12-17 | Swing desk step 3 opened as #313 (report-only, no live change): a filings reader labels the exchange's one-line announcements for held and called names from a closed RED / AMBER list. Keywords first; the AI call is built but OFF until you approve the spend. Its labels stay in their own section and never raise the scan's RED or the GitHub issue |
 | 2026-12-16 | Frontend UX audit (`docs/audits/2026-12-16_frontend_ux_audit.md`), three P0s. Owner: "Fix the P0s", then "Merge all three": #304 903f169 (Record-a-fill dialog styled again + class-coverage test), #305 5ba6e2d (an oversell is never booked as profit; sells default to the last close), #306 a250685 (landing and Track record describe the live rule; weekly count = new calls only); #307 1dee561 log; #308 61285a9 unblocks the Vercel build (stale useMemo deps from #305); #301 784988b registry drafts and scout triage. PROCESS SLIP: #304 merged while main CI was red (stale docs/PRODUCT_WIRING.md after #301 and #302 both merged); no code broken, #304 turned main green. Rule from now on: check main's CI status before every merge command, never in the same command. Backend parts of #305/#306 need a Fly deploy (owner) |
@@ -82,7 +83,8 @@
 | PR | What |
 |---|---|
 | [#313](https://github.com/kreeshpatel/nifty-satvik/pull/313) | Swing desk step 3: filings reader 7a, report-only, model call off (open) |
-| #309 | Owner mode: lead-quant subagent, `forward/owner/` documents, commit hooks run in every clone + CI mirror, screen-ledger line (open) |
+| #310 | Commit-hook mirror on results-only PRs; guard refuses unlabelled deletions/renames on live paths; #309 merge logged (merged 7d5a8f52) |
+| #309 | Owner mode: lead-quant subagent, `forward/owner/` documents, commit hooks run in every clone + CI mirror, screen-ledger line (merged 2c2ecc8) |
 | #308 | Unblock the Vercel production build, stale useMemo deps from #305 (merged 61285a9) |
 | #307 | Session log: 2026-12-16 frontend audit and P0 merges (merged 1dee561) |
 | #306 | Landing and Track record describe the live rule; weekly count is new calls only (merged a250685) |
