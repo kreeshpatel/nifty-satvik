@@ -1,0 +1,32 @@
+name: Commit hooks
+
+# The commit-msg guard (production paths must declare prod-fix:/prod-override:) and the pre-commit map
+# regeneration run locally only if core.hooksPath is set. This workflow runs the same two checks on every commit
+# of a pull request, so a skipped local hook is caught before merge.
+#
+# Its own workflow, with NO path filter, unlike ci.yml (which ignores results/**): a pull request that changes
+# only results/ can still touch a live-book file in the same branch history or need the wiring map regenerated,
+# so it must be checked too. Pull requests only: the scheduled jobs push results straight to main.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  hooks:
+    name: Commit hooks (CI mirror)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: commit-msg and pre-commit checks
+        # gen_depgraph and gen_wiring_map are stdlib-only, as is the guard: no install needed.
+        run: python scripts/check_hooks_ci.py ${{ github.event.pull_request.base.sha }} ${{ github.event.pull_request.head.sha }}
