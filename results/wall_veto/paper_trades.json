@@ -883,5 +883,20 @@
     "net_pct": 10.19,
     "net_pnl": 6023.73,
     "hold_days": 14
+  },
+  {
+    "ticker": "WELSPUNLIV",
+    "entry_date": "2026-11-20",
+    "exit_date": "2026-12-21",
+    "entry": 252.13,
+    "exit": 275.21,
+    "qty": 365,
+    "days_held": 20,
+    "reason": "trailing",
+    "return_pct": 9.16,
+    "pnl": 8176.29,
+    "net_pct": 9.16,
+    "net_pnl": 8176.29,
+    "hold_days": 20
   }
 ]

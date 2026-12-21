@@ -45,28 +45,6 @@ jobs:
         # No --cov (coverage instrumentation segfaulted the old runner).
         run: pytest -v --tb=short
 
-  # ── The commit hooks, mirrored ───────────────────────────────────────────────
-  # The commit-msg guard (production paths need prod-fix:/prod-override:) and the pre-commit map
-  # regeneration run locally only if core.hooksPath is set, which a fresh clone does not do. This
-  # job runs the same two checks on every commit of a pull request, so a skipped hook is caught
-  # before merge. Pull requests only: the scheduled jobs push results straight to main.
-  hooks:
-    name: Commit hooks (CI mirror)
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
-          ref: ${{ github.event.pull_request.head.sha }}
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - name: commit-msg and pre-commit checks
-        # gen_depgraph and gen_wiring_map are stdlib-only, as is the guard: no install needed.
-        run: python scripts/check_hooks_ci.py ${{ github.event.pull_request.base.sha }} ${{ github.event.pull_request.head.sha }}
-
   # ── The product backend ──────────────────────────────────────────────────────
   # A SEPARATE job, not another step, because the two suites cannot share an env: the engine
   # installs `.[dev]` and its pytest run carries `--ignore=dashboard` (pyproject.toml), since the

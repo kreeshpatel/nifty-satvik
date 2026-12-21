@@ -447,6 +447,12 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
 - 2026-12-17 · DECISION (owner) · "Remove travel plan": the six owner documents committed to `forward/owner/` with the
   travel plan removed from two lines; then record.md (#289-#309), research-plan.md (status column) and mind-map.md
   (SYS-10) updated as prepared.
+- 2026-12-17 · MERGE · #309 owner mode · owner "Merge 309"; main CI checked green (61285a9) in a separate step first ·
+  merge commit 2c2ecc8 · main CI green on the merge.
+- 2026-12-17 · PR · #310 guard follow-up (owner "Start follow-up PR"): hook mirror in its own workflow
+  (`commit-hooks.yml`, no path filter); guard and mirror use `--no-renames --diff-filter=ACMRD`, so deleting or
+  renaming out a live-book file needs `prod-fix:`/`prod-override:` (adds refusals only; no bot commit deleted or
+  renamed there since June). Required status check NOT applied: owner settings choice, same 422 as 2026-12-02.
 - 2026-12-17 · PR · swing desk step 1 (owner: "build steps 1 to 4 ... one PR each, report-only"): design saved as
   `forward/owner/swing-desk-design.md`; feed probe gains an announcements group (NSE RSS on the archives host, BSE www
   xml, Fly #269 marked not testable). Pass marks fixed before the first run. Measurement only, no trial, no data committed.
