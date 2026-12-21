@@ -461,6 +461,12 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
   marks unchanged: an id field must hold a value, every item needs a subject, newest age in [0, 6) h, dates without
   seconds read, www.nseindia.com links checked only after its warm-up. Added after first look: NSE corporate-announcements
   API, span_h and title_symbolish (context, not marks). BSE announcements.xml day-1 PASS stands; it holds ~18 items.
+- 2026-12-17 · PR · swing desk step 2 [#312](https://github.com/kreeshpatel/nifty-satvik/pull/312), report-only, no live
+  change: exit-stage column in the daily risk scan (read from the Saturday card; distance to the next level in designed
+  R, kept apart from hybrid Open R; card vs tranche fraction cross-check as notes) and a call journal that grades each
+  closed call once with the RP-06 grade unchanged (append-only; clusters n/a in Actions). Dry run on the 12-11 files:
+  23 calls, 21 with a card, 0 check notes. Anchor summary reproduces 4.45 / 1-20-0-1 / 70.3% from the committed rows;
+  the live-price regrade of the 22 runs on the PR.
 - 2026-12-18 · MEASUREMENT · #311 day-2 probe (push at 11:06 UTC, job 155091230069) [measured: that job's log]. No
   source passes all the written marks on two days. BSE announcements.xml: 9,613 items, all with a scrip code, time,
   subject and link (9,602 to a PDF); newest 0.0 h; mark 5 not met: the HEAD check on the first link returned HTTP 406
