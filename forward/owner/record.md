@@ -85,6 +85,7 @@
 ## PR ledger (merged unless stated)
 | PR | What |
 |---|---|
+| [#314](https://github.com/kreeshpatel/nifty-satvik/pull/314) | Swing desk step 4: Desk page on the owner page, report-only (open) |
 | [#312](https://github.com/kreeshpatel/nifty-satvik/pull/312) | Swing desk step 2: exit-stage column in the daily risk scan and a call journal on every close, report-only (open) |
 | [#313](https://github.com/kreeshpatel/nifty-satvik/pull/313) | Swing desk step 3: filings reader 7a, report-only, model call off (open) |
 | #310 | Commit-hook mirror on results-only PRs; guard refuses unlabelled deletions/renames on live paths; #309 merge logged (merged 7d5a8f52) |

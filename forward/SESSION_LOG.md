@@ -492,3 +492,8 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
 - 2026-12-21 · FIX · #313 negation guard (owner's check): the window stops at the nearest clause break, and every
   overlapping match of every rule is tried; a row is RED if any match is not negated. Three owner sentences now
   RED in tests; the earlier open cases stay open.
+- 2026-12-17 · PR · swing desk step 4 [#314](https://github.com/kreeshpatel/nifty-satvik/pull/314), desk page,
+  report-only: `GET /api/admin/desk` (admin-only, copies from the risk scan, filings reader, weekly brief and call
+  journal; each part fails open to "not available yet") and a Desk tab, made the default admin tab. CORRECTION found
+  while planning: the weekly brief's owner-only shadow sizes are in a public committed file (FAULT_REGISTER row 43);
+  owner decision pending.
