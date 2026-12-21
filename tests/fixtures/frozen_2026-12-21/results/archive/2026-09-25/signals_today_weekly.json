@@ -1,0 +1,1701 @@
+{
+  "generated_at": "2026-09-25",
+  "model": "weekly-swing-0094-rank-P",
+  "signals": [
+    {
+      "ticker": "OBEROIRLTY",
+      "entry": 1858.5,
+      "stop": 1754.3,
+      "stop_week_low": 1754.3,
+      "target": 2066.9,
+      "ext_pct_over_sma44": 10.75,
+      "ext_cap_pct": 20.0,
+      "record_would_skip_as_extended": false,
+      "entry_low": 1754.3,
+      "entry_high": 1882.9,
+      "buy_zone_low": 1858.5,
+      "buy_zone_high": 1882.9,
+      "no_chase_above": 1914.26,
+      "band_width_pct": 6.9,
+      "band_is_wide": false,
+      "body_ratio": 0.727,
+      "signal_conviction": "normal",
+      "entry_week_open": null,
+      "current_price": 1858.5,
+      "close": 1858.5,
+      "signal_date": "2026-09-25",
+      "buy_window_until": "2026-10-02",
+      "hold_days": 65,
+      "crs_rank": 0.1582,
+      "grade": "A",
+      "tier": "signal",
+      "status": "FRESH",
+      "buy_window": "buy Mon\u2013Fri this week, at the open inside the band [low, high] \u2014 fund strongest CRS rank first",
+      "pattern": "44-week SMA pullback",
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 2066.9,
+            "do": "Sell 40% at Rs 2,066.90 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 2119.0,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 2,119.00 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 1678.15,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,678.15)."
+          }
+        ]
+      }
+    },
+    {
+      "ticker": "MANAPPURAM",
+      "entry": 334.0,
+      "stop": 313.15,
+      "stop_week_low": 313.15,
+      "target": 375.7,
+      "ext_pct_over_sma44": 8.95,
+      "ext_cap_pct": 20.0,
+      "record_would_skip_as_extended": false,
+      "entry_low": 313.15,
+      "entry_high": 334.25,
+      "buy_zone_low": 334.0,
+      "buy_zone_high": 334.25,
+      "no_chase_above": 344.02,
+      "band_width_pct": 6.3,
+      "band_is_wide": false,
+      "body_ratio": 0.704,
+      "signal_conviction": "normal",
+      "entry_week_open": null,
+      "current_price": 334.0,
+      "close": 334.0,
+      "signal_date": "2026-09-25",
+      "buy_window_until": "2026-10-02",
+      "hold_days": 65,
+      "crs_rank": 0.1335,
+      "grade": "A",
+      "tier": "signal",
+      "status": "FRESH",
+      "buy_window": "buy Mon\u2013Fri this week, at the open inside the band [low, high] \u2014 fund strongest CRS rank first",
+      "pattern": "44-week SMA pullback",
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 375.7,
+            "do": "Sell 40% at Rs 375.70 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 386.13,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 386.13 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 306.56,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 306.56)."
+          }
+        ]
+      }
+    },
+    {
+      "ticker": "STARHEALTH",
+      "entry": 558.15,
+      "stop": 513.0,
+      "stop_week_low": 513.0,
+      "target": 648.45,
+      "ext_pct_over_sma44": 9.25,
+      "ext_cap_pct": 20.0,
+      "record_would_skip_as_extended": false,
+      "entry_low": 513.0,
+      "entry_high": 569.5,
+      "buy_zone_low": 558.15,
+      "buy_zone_high": 569.5,
+      "no_chase_above": 574.89,
+      "band_width_pct": 10.1,
+      "band_is_wide": true,
+      "body_ratio": 0.252,
+      "signal_conviction": "normal",
+      "entry_week_open": null,
+      "current_price": 558.15,
+      "close": 558.15,
+      "signal_date": "2026-09-25",
+      "buy_window_until": "2026-10-02",
+      "hold_days": 65,
+      "crs_rank": 0.1335,
+      "grade": "A",
+      "tier": "signal",
+      "status": "FRESH",
+      "buy_window": "buy Mon\u2013Fri this week, at the open inside the band [low, high] \u2014 fund strongest CRS rank first",
+      "pattern": "44-week SMA pullback",
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 648.45,
+            "do": "Sell 40% at Rs 648.45 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 671.02,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 671.02 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 510.88,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 510.88)."
+          }
+        ]
+      }
+    },
+    {
+      "ticker": "INDUSINDBK",
+      "entry": 968.0,
+      "stop": 908.1,
+      "target": 1087.8,
+      "current_price": 912.2,
+      "close": 912.2,
+      "signal_date": "2026-07-06",
+      "bought_date": "2026-07-06",
+      "qty": 206.61,
+      "fill_price": 968.0,
+      "nq_position_id": "INDUSINDBK__2026-07-06",
+      "grade": "A",
+      "hold_days": 65,
+      "tier": "signal",
+      "status": "HIT_STOP",
+      "pattern": "44-week SMA pullback",
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 1087.8,
+            "do": "Sell 40% at Rs 1,087.80 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 1117.75,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 1,117.75 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 916.38,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 916.38)."
+          }
+        ]
+      },
+      "exit_stage": {
+        "target_booked": false,
+        "pattern_booked": false,
+        "runner_open": true,
+        "fraction_remaining": 1.0,
+        "fraction_sold": 0.0,
+        "pending_exit": {
+          "kind": "full",
+          "reason": "sma_break",
+          "fraction": 1.0,
+          "fills": "next session's open"
+        }
+      },
+      "actionability": "EXIT_REQUIRED",
+      "why": "Weekly close below the 44-week SMA \u2014 the runner's trend has broken. SELL the remaining position at Monday's open."
+    },
+    {
+      "ticker": "CUB",
+      "entry": 210.03,
+      "stop": 197.35,
+      "target": 235.39,
+      "current_price": 225.57,
+      "close": 225.57,
+      "signal_date": "2026-07-06",
+      "bought_date": "2026-07-06",
+      "qty": 190.45,
+      "fill_price": 210.03,
+      "nq_position_id": "CUB__2026-07-06",
+      "grade": "A",
+      "hold_days": 65,
+      "tier": "signal",
+      "status": "ACTIVE",
+      "pattern": "44-week SMA pullback",
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 235.39,
+            "do": "Sell 40% at Rs 235.39 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 241.74,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 241.74 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 205.12,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 205.12)."
+          }
+        ]
+      },
+      "exit_stage": {
+        "target_booked": true,
+        "pattern_booked": true,
+        "runner_open": true,
+        "fraction_remaining": 0.2,
+        "fraction_sold": 0.8,
+        "pending_exit": null
+      }
+    },
+    {
+      "ticker": "LTF",
+      "entry": 314.75,
+      "stop": 297.5,
+      "target": 349.25,
+      "current_price": 284.0,
+      "close": 284.0,
+      "signal_date": "2026-07-09",
+      "bought_date": "2026-07-09",
+      "qty": 635.42,
+      "fill_price": 314.75,
+      "nq_position_id": "LTF__2026-07-09",
+      "grade": "A",
+      "hold_days": 65,
+      "tier": "signal",
+      "status": "HIT_STOP",
+      "pattern": "44-week SMA pullback",
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 349.25,
+            "do": "Sell 40% at Rs 349.25 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 357.88,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 357.88 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 291.54,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 291.54)."
+          }
+        ]
+      },
+      "exit_stage": {
+        "target_booked": false,
+        "pattern_booked": false,
+        "runner_open": true,
+        "fraction_remaining": 1.0,
+        "fraction_sold": 0.0,
+        "pending_exit": {
+          "kind": "full",
+          "reason": "stop",
+          "fraction": 1.0,
+          "fills": "next session's open"
+        }
+      },
+      "actionability": "EXIT_REQUIRED",
+      "why": "Weekly close below the stop \u2014 SELL the remaining position at Monday's open."
+    },
+    {
+      "ticker": "BAJAJ-AUTO",
+      "entry": 10080.0,
+      "stop": 9785.5,
+      "target": 10669.0,
+      "current_price": 11281.0,
+      "close": 11281.0,
+      "signal_date": "2026-07-13",
+      "bought_date": "2026-07-13",
+      "qty": 3.97,
+      "fill_price": 10080.0,
+      "nq_position_id": "BAJAJ-AUTO__2026-07-13",
+      "grade": "A",
+      "hold_days": 65,
+      "tier": "signal",
+      "status": "ACTIVE",
+      "pattern": "44-week SMA pullback",
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 10669.0,
+            "do": "Sell 40% at Rs 10,669.00 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 10816.25,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 10,816.25 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 10038.96,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 10,038.96)."
+          }
+        ]
+      },
+      "exit_stage": {
+        "target_booked": true,
+        "pattern_booked": true,
+        "runner_open": true,
+        "fraction_remaining": 0.2,
+        "fraction_sold": 0.8,
+        "pending_exit": null
+      }
+    },
+    {
+      "ticker": "SIEMENS",
+      "entry": 3633.15,
+      "stop": 3420.19,
+      "target": 4059.05,
+      "current_price": 3877.0,
+      "close": 3877.0,
+      "signal_date": "2026-07-20",
+      "bought_date": "2026-07-20",
+      "qty": 33.03,
+      "fill_price": 3633.15,
+      "nq_position_id": "SIEMENS__2026-07-20",
+      "grade": "A",
+      "hold_days": 65,
+      "tier": "signal",
+      "status": "ACTIVE",
+      "pattern": "44-week SMA pullback",
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 4059.05,
+            "do": "Sell 40% at Rs 4,059.05 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 4165.53,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 4,165.53 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 3483.07,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 3,483.07)."
+          }
+        ]
+      },
+      "exit_stage": {
+        "target_booked": true,
+        "pattern_booked": false,
+        "runner_open": true,
+        "fraction_remaining": 0.6,
+        "fraction_sold": 0.4,
+        "pending_exit": null
+      }
+    },
+    {
+      "ticker": "HEG",
+      "entry": 242.95,
+      "stop": 218.66,
+      "target": 291.54,
+      "current_price": 244.35,
+      "close": 244.35,
+      "signal_date": "2026-07-27",
+      "bought_date": "2026-07-27",
+      "qty": 307.69,
+      "fill_price": 242.95,
+      "nq_position_id": "HEG__2026-07-27",
+      "grade": "A",
+      "hold_days": 65,
+      "tier": "signal",
+      "status": "ACTIVE",
+      "pattern": "44-week SMA pullback",
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 291.54,
+            "do": "Sell 40% at Rs 291.54 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 303.69,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 303.69 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 217.69,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 217.69)."
+          }
+        ]
+      },
+      "exit_stage": {
+        "target_booked": false,
+        "pattern_booked": false,
+        "runner_open": true,
+        "fraction_remaining": 1.0,
+        "fraction_sold": 0.0,
+        "pending_exit": null
+      },
+      "corporate_actions": [
+        {
+          "kind": "demerger",
+          "ex_date": "2026-09-07",
+          "retained": 0.373773,
+          "prior_close": 728.25,
+          "spin_value_per_share": 456.05,
+          "credit": 140323.02,
+          "r_credited": 0.7539,
+          "shares": 307.6923
+        }
+      ]
+    },
+    {
+      "ticker": "M&MFIN",
+      "entry": 361.0,
+      "stop": 324.9,
+      "target": 433.2,
+      "current_price": 333.1,
+      "close": 333.1,
+      "signal_date": "2026-07-27",
+      "bought_date": "2026-07-27",
+      "qty": 554.02,
+      "fill_price": 361.0,
+      "nq_position_id": "M&MFIN__2026-07-27",
+      "grade": "A",
+      "hold_days": 65,
+      "tier": "signal",
+      "status": "HIT_STOP",
+      "pattern": "44-week SMA pullback",
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 433.2,
+            "do": "Sell 40% at Rs 433.20 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 451.25,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 451.25 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 339.18,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 339.18)."
+          }
+        ]
+      },
+      "exit_stage": {
+        "target_booked": false,
+        "pattern_booked": false,
+        "runner_open": true,
+        "fraction_remaining": 1.0,
+        "fraction_sold": 0.0,
+        "pending_exit": {
+          "kind": "full",
+          "reason": "sma_break",
+          "fraction": 1.0,
+          "fills": "next session's open"
+        }
+      },
+      "actionability": "EXIT_REQUIRED",
+      "why": "Weekly close below the 44-week SMA \u2014 the runner's trend has broken. SELL the remaining position at Monday's open."
+    },
+    {
+      "ticker": "TVSMOTOR",
+      "entry": 3905.0,
+      "stop": 3550.1,
+      "target": 4614.8,
+      "current_price": 4157.3,
+      "close": 4157.3,
+      "signal_date": "2026-07-27",
+      "bought_date": "2026-07-27",
+      "qty": 51.22,
+      "fill_price": 3905.0,
+      "nq_position_id": "TVSMOTOR__2026-07-27",
+      "grade": "A",
+      "hold_days": 65,
+      "tier": "signal",
+      "status": "ACTIVE",
+      "pattern": "44-week SMA pullback",
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 4614.8,
+            "do": "Sell 40% at Rs 4,614.80 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 4792.25,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 4,792.25 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 3736.88,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 3,736.88)."
+          }
+        ]
+      },
+      "exit_stage": {
+        "target_booked": false,
+        "pattern_booked": false,
+        "runner_open": true,
+        "fraction_remaining": 1.0,
+        "fraction_sold": 0.0,
+        "pending_exit": null
+      }
+    },
+    {
+      "ticker": "GVT&D",
+      "entry": 4312.33,
+      "stop": 3952.42,
+      "target": 5032.14,
+      "current_price": 4280.0,
+      "close": 4280.0,
+      "signal_date": "2026-08-03",
+      "bought_date": "2026-08-03",
+      "qty": 46.38,
+      "fill_price": 4312.33,
+      "nq_position_id": "GVT&D__2026-08-03",
+      "grade": "A",
+      "hold_days": 65,
+      "tier": "signal",
+      "status": "ACTIVE",
+      "pattern": "44-week SMA pullback",
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 5032.14,
+            "do": "Sell 40% at Rs 5,032.14 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 5212.1,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 5,212.10 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 3991.25,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 3,991.25)."
+          }
+        ]
+      },
+      "exit_stage": {
+        "target_booked": false,
+        "pattern_booked": false,
+        "runner_open": true,
+        "fraction_remaining": 1.0,
+        "fraction_sold": 0.0,
+        "pending_exit": null
+      }
+    },
+    {
+      "ticker": "ENGINERSIN",
+      "entry": 238.64,
+      "stop": 220.56,
+      "target": 274.78,
+      "current_price": 315.65,
+      "close": 315.65,
+      "signal_date": "2026-08-10",
+      "bought_date": "2026-08-10",
+      "qty": 502.86,
+      "fill_price": 238.64,
+      "nq_position_id": "ENGINERSIN__2026-08-10",
+      "grade": "A",
+      "hold_days": 65,
+      "tier": "signal",
+      "status": "ACTIVE",
+      "pattern": "44-week SMA pullback",
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 274.78,
+            "do": "Sell 40% at Rs 274.78 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 283.81,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 283.81 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 221.64,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 221.64)."
+          }
+        ]
+      },
+      "exit_stage": {
+        "target_booked": true,
+        "pattern_booked": false,
+        "runner_open": true,
+        "fraction_remaining": 0.6,
+        "fraction_sold": 0.4,
+        "pending_exit": null
+      }
+    },
+    {
+      "ticker": "GRAPHITE",
+      "entry": 710.0,
+      "stop": 654.35,
+      "target": 821.3,
+      "current_price": 820.7,
+      "close": 820.7,
+      "signal_date": "2026-08-10",
+      "bought_date": "2026-08-10",
+      "qty": 169.01,
+      "fill_price": 710.0,
+      "nq_position_id": "GRAPHITE__2026-08-10",
+      "grade": "A",
+      "hold_days": 65,
+      "tier": "signal",
+      "status": "ACTIVE",
+      "pattern": "44-week SMA pullback",
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 821.3,
+            "do": "Sell 40% at Rs 821.30 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 849.13,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 849.13 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 662.04,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 662.04)."
+          }
+        ]
+      },
+      "exit_stage": {
+        "target_booked": true,
+        "pattern_booked": false,
+        "runner_open": true,
+        "fraction_remaining": 0.6,
+        "fraction_sold": 0.4,
+        "pending_exit": null
+      }
+    },
+    {
+      "ticker": "UNIONBANK",
+      "entry": 183.69,
+      "stop": 171.4,
+      "target": 208.27,
+      "current_price": 180.2,
+      "close": 180.2,
+      "signal_date": "2026-08-10",
+      "bought_date": "2026-08-10",
+      "qty": 1088.79,
+      "fill_price": 183.69,
+      "nq_position_id": "UNIONBANK__2026-08-10",
+      "grade": "A",
+      "hold_days": 65,
+      "tier": "signal",
+      "status": "ACTIVE",
+      "pattern": "44-week SMA pullback",
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 208.27,
+            "do": "Sell 40% at Rs 208.27 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 214.42,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 214.42 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 169.68,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 169.68)."
+          }
+        ]
+      },
+      "exit_stage": {
+        "target_booked": false,
+        "pattern_booked": false,
+        "runner_open": true,
+        "fraction_remaining": 1.0,
+        "fraction_sold": 0.0,
+        "pending_exit": null
+      }
+    },
+    {
+      "ticker": "PTCIL",
+      "entry": 19299.0,
+      "stop": 17776.0,
+      "target": 22345.0,
+      "current_price": 21810.0,
+      "close": 21810.0,
+      "signal_date": "2026-08-10",
+      "bought_date": "2026-08-10",
+      "qty": 6.22,
+      "fill_price": 19299.0,
+      "nq_position_id": "PTCIL__2026-08-10",
+      "grade": "A",
+      "hold_days": 65,
+      "tier": "signal",
+      "status": "ACTIVE",
+      "pattern": "44-week SMA pullback",
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 22345.0,
+            "do": "Sell 40% at Rs 22,345.00 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 23106.5,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 23,106.50 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 18146.34,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 18,146.34)."
+          }
+        ]
+      },
+      "exit_stage": {
+        "target_booked": true,
+        "pattern_booked": false,
+        "runner_open": true,
+        "fraction_remaining": 0.6,
+        "fraction_sold": 0.4,
+        "pending_exit": null
+      }
+    },
+    {
+      "ticker": "HINDALCO",
+      "entry": 1053.4,
+      "stop": 981.35,
+      "target": 1197.5,
+      "current_price": 977.0,
+      "close": 977.0,
+      "signal_date": "2026-08-11",
+      "bought_date": "2026-08-11",
+      "qty": 189.86,
+      "fill_price": 1053.4,
+      "nq_position_id": "HINDALCO__2026-08-11",
+      "grade": "A",
+      "hold_days": 65,
+      "tier": "signal",
+      "status": "HIT_STOP",
+      "pattern": "44-week SMA pullback",
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 1197.5,
+            "do": "Sell 40% at Rs 1,197.50 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 1233.53,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 1,233.53 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 963.71,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 963.71)."
+          }
+        ]
+      },
+      "exit_stage": {
+        "target_booked": false,
+        "pattern_booked": false,
+        "runner_open": true,
+        "fraction_remaining": 1.0,
+        "fraction_sold": 0.0,
+        "pending_exit": {
+          "kind": "full",
+          "reason": "stop",
+          "fraction": 1.0,
+          "fills": "next session's open"
+        }
+      },
+      "actionability": "EXIT_REQUIRED",
+      "why": "Weekly close below the stop \u2014 SELL the remaining position at Monday's open."
+    },
+    {
+      "ticker": "MCX",
+      "entry": 2905.98,
+      "stop": 2615.38,
+      "target": 3487.18,
+      "current_price": 3324.9,
+      "close": 3324.9,
+      "signal_date": "2026-08-17",
+      "bought_date": "2026-08-17",
+      "qty": 68.82,
+      "fill_price": 2905.98,
+      "nq_position_id": "MCX__2026-08-17",
+      "grade": "A",
+      "hold_days": 65,
+      "tier": "signal",
+      "status": "ACTIVE",
+      "pattern": "44-week SMA pullback",
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 3487.18,
+            "do": "Sell 40% at Rs 3,487.18 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 3632.47,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 3,632.47 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 2678.69,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 2,678.69)."
+          }
+        ]
+      },
+      "exit_stage": {
+        "target_booked": false,
+        "pattern_booked": false,
+        "runner_open": true,
+        "fraction_remaining": 1.0,
+        "fraction_sold": 0.0,
+        "pending_exit": null
+      }
+    },
+    {
+      "ticker": "APLAPOLLO",
+      "entry": 2093.0,
+      "stop": 1951.7,
+      "target": 2375.6,
+      "current_price": 2214.7,
+      "close": 2214.7,
+      "signal_date": "2026-08-17",
+      "bought_date": "2026-08-17",
+      "qty": 95.56,
+      "fill_price": 2093.0,
+      "nq_position_id": "APLAPOLLO__2026-08-17",
+      "grade": "A",
+      "hold_days": 65,
+      "tier": "signal",
+      "status": "ACTIVE",
+      "pattern": "44-week SMA pullback",
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 2375.6,
+            "do": "Sell 40% at Rs 2,375.60 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 2446.25,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 2,446.25 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 1974.34,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,974.34)."
+          }
+        ]
+      },
+      "exit_stage": {
+        "target_booked": false,
+        "pattern_booked": false,
+        "runner_open": true,
+        "fraction_remaining": 1.0,
+        "fraction_sold": 0.0,
+        "pending_exit": null
+      }
+    },
+    {
+      "ticker": "ADANIPORTS",
+      "entry": 1700.0,
+      "stop": 1640.4,
+      "target": 1819.2,
+      "current_price": 1788.0,
+      "close": 1788.0,
+      "signal_date": "2026-08-17",
+      "bought_date": "2026-08-17",
+      "qty": 70.59,
+      "fill_price": 1700.0,
+      "nq_position_id": "ADANIPORTS__2026-08-17",
+      "grade": "A",
+      "hold_days": 65,
+      "tier": "signal",
+      "status": "ACTIVE",
+      "pattern": "44-week SMA pullback",
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 1819.2,
+            "do": "Sell 40% at Rs 1,819.20 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 1849.0,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 1,849.00 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 1614.72,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,614.72)."
+          }
+        ]
+      },
+      "exit_stage": {
+        "target_booked": true,
+        "pattern_booked": false,
+        "runner_open": true,
+        "fraction_remaining": 0.6,
+        "fraction_sold": 0.4,
+        "pending_exit": null
+      }
+    },
+    {
+      "ticker": "IKS",
+      "entry": 1830.2,
+      "stop": 1725.0,
+      "target": 2040.6,
+      "current_price": 1815.8,
+      "close": 1815.8,
+      "signal_date": "2026-08-18",
+      "bought_date": "2026-08-18",
+      "qty": 109.28,
+      "fill_price": 1830.2,
+      "nq_position_id": "IKS__2026-08-18",
+      "grade": "A",
+      "hold_days": 65,
+      "tier": "signal",
+      "status": "ACTIVE",
+      "pattern": "44-week SMA pullback",
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 2040.6,
+            "do": "Sell 40% at Rs 2,040.60 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 2093.2,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 2,093.20 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 1648.63,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,648.63)."
+          }
+        ]
+      },
+      "exit_stage": {
+        "target_booked": false,
+        "pattern_booked": false,
+        "runner_open": true,
+        "fraction_remaining": 1.0,
+        "fraction_sold": 0.0,
+        "pending_exit": null
+      }
+    },
+    {
+      "ticker": "PHOENIXLTD",
+      "entry": 1913.57,
+      "stop": 1876.0,
+      "target": 1988.7,
+      "current_price": 1978.4,
+      "close": 1978.4,
+      "signal_date": "2026-08-24",
+      "bought_date": "2026-08-24",
+      "qty": 62.71,
+      "fill_price": 1913.57,
+      "nq_position_id": "PHOENIXLTD__2026-08-24",
+      "grade": "A",
+      "hold_days": 65,
+      "tier": "signal",
+      "status": "ACTIVE",
+      "pattern": "44-week SMA pullback",
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 1988.7,
+            "do": "Sell 40% at Rs 1,988.70 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 2007.48,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 2,007.48 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 1808.63,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,808.63)."
+          }
+        ]
+      },
+      "exit_stage": {
+        "target_booked": true,
+        "pattern_booked": false,
+        "runner_open": true,
+        "fraction_remaining": 0.6,
+        "fraction_sold": 0.4,
+        "pending_exit": null
+      }
+    },
+    {
+      "ticker": "JSWSTEEL",
+      "entry": 1298.0,
+      "stop": 1250.4,
+      "target": 1393.2,
+      "current_price": 1277.0,
+      "close": 1277.0,
+      "signal_date": "2026-08-24",
+      "bought_date": "2026-08-24",
+      "qty": 154.08,
+      "fill_price": 1298.0,
+      "nq_position_id": "JSWSTEEL__2026-08-24",
+      "grade": "A",
+      "hold_days": 65,
+      "tier": "signal",
+      "status": "ACTIVE",
+      "pattern": "44-week SMA pullback",
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 1393.2,
+            "do": "Sell 40% at Rs 1,393.20 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 1417.0,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 1,417.00 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 1223.52,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,223.52)."
+          }
+        ]
+      },
+      "exit_stage": {
+        "target_booked": false,
+        "pattern_booked": false,
+        "runner_open": true,
+        "fraction_remaining": 1.0,
+        "fraction_sold": 0.0,
+        "pending_exit": null
+      }
+    },
+    {
+      "ticker": "SAIL",
+      "entry": 174.8,
+      "stop": 168.11,
+      "target": 188.18,
+      "current_price": 185.0,
+      "close": 185.0,
+      "signal_date": "2026-08-24",
+      "bought_date": "2026-08-24",
+      "qty": 686.5,
+      "fill_price": 174.8,
+      "nq_position_id": "SAIL__2026-08-24",
+      "grade": "A",
+      "hold_days": 65,
+      "tier": "signal",
+      "status": "ACTIVE",
+      "pattern": "44-week SMA pullback",
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 188.18,
+            "do": "Sell 40% at Rs 188.18 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 191.53,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 191.53 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 166.05,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 166.05)."
+          }
+        ]
+      },
+      "exit_stage": {
+        "target_booked": true,
+        "pattern_booked": false,
+        "runner_open": true,
+        "fraction_remaining": 0.6,
+        "fraction_sold": 0.4,
+        "pending_exit": null
+      }
+    },
+    {
+      "ticker": "USHAMART",
+      "entry": 493.9,
+      "stop": 479.0,
+      "target": 523.7,
+      "current_price": 518.8,
+      "close": 518.8,
+      "signal_date": "2026-08-31",
+      "bought_date": "2026-08-31",
+      "qty": 242.96,
+      "fill_price": 493.9,
+      "nq_position_id": "USHAMART__2026-08-31",
+      "grade": "A",
+      "hold_days": 65,
+      "tier": "signal",
+      "status": "ACTIVE",
+      "pattern": "44-week SMA pullback",
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 523.7,
+            "do": "Sell 40% at Rs 523.70 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 531.15,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 531.15 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 456.09,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 456.09)."
+          }
+        ]
+      },
+      "exit_stage": {
+        "target_booked": true,
+        "pattern_booked": false,
+        "runner_open": true,
+        "fraction_remaining": 0.6,
+        "fraction_sold": 0.4,
+        "pending_exit": null
+      }
+    },
+    {
+      "ticker": "IDFCFIRSTB",
+      "entry": 86.29,
+      "stop": 82.5,
+      "target": 93.87,
+      "current_price": 83.8,
+      "close": 83.8,
+      "signal_date": "2026-09-07",
+      "bought_date": "2026-09-07",
+      "qty": 2317.77,
+      "fill_price": 86.29,
+      "nq_position_id": "IDFCFIRSTB__2026-09-07",
+      "grade": "A",
+      "hold_days": 65,
+      "tier": "signal",
+      "status": "ACTIVE",
+      "pattern": "44-week SMA pullback",
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 93.87,
+            "do": "Sell 40% at Rs 93.87 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 95.77,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 95.77 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 77.64,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 77.64)."
+          }
+        ]
+      },
+      "exit_stage": {
+        "target_booked": false,
+        "pattern_booked": false,
+        "runner_open": true,
+        "fraction_remaining": 1.0,
+        "fraction_sold": 0.0,
+        "pending_exit": null
+      }
+    },
+    {
+      "ticker": "ASTERDM",
+      "entry": 786.0,
+      "stop": 745.05,
+      "target": 867.9,
+      "current_price": 759.4,
+      "close": 759.4,
+      "signal_date": "2026-09-07",
+      "bought_date": "2026-09-07",
+      "qty": 254.45,
+      "fill_price": 786.0,
+      "nq_position_id": "ASTERDM__2026-09-07",
+      "grade": "A",
+      "hold_days": 65,
+      "tier": "signal",
+      "status": "ACTIVE",
+      "pattern": "44-week SMA pullback",
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 867.9,
+            "do": "Sell 40% at Rs 867.90 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 888.38,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 888.38 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 703.74,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 703.74)."
+          }
+        ]
+      },
+      "exit_stage": {
+        "target_booked": false,
+        "pattern_booked": false,
+        "runner_open": true,
+        "fraction_remaining": 1.0,
+        "fraction_sold": 0.0,
+        "pending_exit": null
+      }
+    },
+    {
+      "ticker": "CHOLAFIN",
+      "entry": 1845.9,
+      "stop": 1795.1,
+      "target": 1947.5,
+      "current_price": 1662.7,
+      "close": 1662.7,
+      "signal_date": "2026-09-14",
+      "bought_date": "2026-09-14",
+      "qty": 108.35,
+      "fill_price": 1845.9,
+      "nq_position_id": "CHOLAFIN__2026-09-14",
+      "grade": "A",
+      "hold_days": 65,
+      "tier": "signal",
+      "status": "HIT_STOP",
+      "pattern": "44-week SMA pullback",
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 1947.5,
+            "do": "Sell 40% at Rs 1,947.50 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 1972.9,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 1,972.90 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 1680.8,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,680.80)."
+          }
+        ]
+      },
+      "exit_stage": {
+        "target_booked": false,
+        "pattern_booked": false,
+        "runner_open": true,
+        "fraction_remaining": 1.0,
+        "fraction_sold": 0.0,
+        "pending_exit": {
+          "kind": "full",
+          "reason": "stop",
+          "fraction": 1.0,
+          "fills": "next session's open"
+        }
+      },
+      "actionability": "EXIT_REQUIRED",
+      "why": "Weekly close below the stop \u2014 SELL the remaining position at Monday's open."
+    },
+    {
+      "ticker": "ANGELONE",
+      "entry": 305.0,
+      "stop": 289.05,
+      "target": 336.9,
+      "current_price": 288.0,
+      "close": 288.0,
+      "signal_date": "2026-09-14",
+      "bought_date": "2026-09-14",
+      "qty": 655.74,
+      "fill_price": 305.0,
+      "nq_position_id": "ANGELONE__2026-09-14",
+      "grade": "A",
+      "hold_days": 65,
+      "tier": "signal",
+      "status": "HIT_STOP",
+      "pattern": "44-week SMA pullback",
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 336.9,
+            "do": "Sell 40% at Rs 336.90 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 344.88,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 344.88 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 284.39,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 284.39)."
+          }
+        ]
+      },
+      "exit_stage": {
+        "target_booked": false,
+        "pattern_booked": false,
+        "runner_open": true,
+        "fraction_remaining": 1.0,
+        "fraction_sold": 0.0,
+        "pending_exit": {
+          "kind": "full",
+          "reason": "stop",
+          "fraction": 1.0,
+          "fills": "next session's open"
+        }
+      },
+      "actionability": "EXIT_REQUIRED",
+      "why": "Weekly close below the stop \u2014 SELL the remaining position at Monday's open."
+    },
+    {
+      "ticker": "GESHIP",
+      "entry": 1412.2,
+      "stop": 1352.0,
+      "target": 1532.6,
+      "current_price": 1497.2,
+      "close": 1497.2,
+      "signal_date": "2026-09-14",
+      "bought_date": "2026-09-14",
+      "qty": 141.62,
+      "fill_price": 1412.2,
+      "nq_position_id": "GESHIP__2026-09-14",
+      "grade": "A",
+      "hold_days": 65,
+      "tier": "signal",
+      "status": "ACTIVE",
+      "pattern": "44-week SMA pullback",
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 1532.6,
+            "do": "Sell 40% at Rs 1,532.60 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 1562.7,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 1,562.70 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 1328.11,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,328.11)."
+          }
+        ]
+      },
+      "exit_stage": {
+        "target_booked": false,
+        "pattern_booked": false,
+        "runner_open": true,
+        "fraction_remaining": 1.0,
+        "fraction_sold": 0.0,
+        "pending_exit": null
+      }
+    },
+    {
+      "ticker": "BANDHANBNK",
+      "entry": 176.52,
+      "stop": 161.67,
+      "target": 206.22,
+      "current_price": 187.7,
+      "close": 187.7,
+      "signal_date": "2026-09-14",
+      "bought_date": "2026-09-14",
+      "qty": 1133.02,
+      "fill_price": 176.52,
+      "nq_position_id": "BANDHANBNK__2026-09-14",
+      "grade": "A",
+      "hold_days": 65,
+      "tier": "signal",
+      "status": "ACTIVE",
+      "pattern": "44-week SMA pullback",
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 206.22,
+            "do": "Sell 40% at Rs 206.22 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 213.65,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 213.65 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 172.91,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 172.91)."
+          }
+        ]
+      },
+      "exit_stage": {
+        "target_booked": false,
+        "pattern_booked": false,
+        "runner_open": true,
+        "fraction_remaining": 1.0,
+        "fraction_sold": 0.0,
+        "pending_exit": null
+      }
+    },
+    {
+      "ticker": "POWERINDIA",
+      "entry": 32480.0,
+      "stop": 29645.0,
+      "target": 38150.0,
+      "current_price": 31035.0,
+      "close": 31035.0,
+      "signal_date": "2026-09-21",
+      "bought_date": "2026-09-21",
+      "qty": 6.16,
+      "fill_price": 32480.0,
+      "nq_position_id": "POWERINDIA__2026-09-21",
+      "grade": "A",
+      "hold_days": 65,
+      "tier": "signal",
+      "status": "ACTIVE",
+      "pattern": "44-week SMA pullback",
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 38150.0,
+            "do": "Sell 40% at Rs 38,150.00 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 39567.5,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 39,567.50 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 27997.3,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 27,997.30)."
+          }
+        ]
+      },
+      "exit_stage": {
+        "target_booked": false,
+        "pattern_booked": false,
+        "runner_open": true,
+        "fraction_remaining": 1.0,
+        "fraction_sold": 0.0,
+        "pending_exit": null
+      }
+    },
+    {
+      "ticker": "ABCAPITAL",
+      "entry": 405.1,
+      "stop": 378.0,
+      "target": 459.3,
+      "current_price": 390.0,
+      "close": 390.0,
+      "signal_date": "2026-09-21",
+      "bought_date": "2026-09-21",
+      "qty": 493.71,
+      "fill_price": 405.1,
+      "nq_position_id": "ABCAPITAL__2026-09-21",
+      "grade": "A",
+      "hold_days": 65,
+      "tier": "signal",
+      "status": "ACTIVE",
+      "pattern": "44-week SMA pullback",
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 459.3,
+            "do": "Sell 40% at Rs 459.30 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 472.85,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 472.85 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 363.52,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 363.52)."
+          }
+        ]
+      },
+      "exit_stage": {
+        "target_booked": false,
+        "pattern_booked": false,
+        "runner_open": true,
+        "fraction_remaining": 1.0,
+        "fraction_sold": 0.0,
+        "pending_exit": null
+      }
+    }
+  ],
+  "regime": {
+    "status": "CHOPPY",
+    "strength": 42,
+    "vix": 0,
+    "breadth": -17
+  },
+  "n_positions": 30,
+  "cash": 66182.62,
+  "note": "forward-watch, modeled fills \u2014 0094 weekly swing (0093-N50 signals, CRS-ranked fills; UNDERPOWERED DSR 0.89, not certified)"
+}

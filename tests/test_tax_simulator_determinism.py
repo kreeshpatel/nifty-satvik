@@ -14,6 +14,7 @@ import os
 import subprocess
 import sys
 from pathlib import Path
+from frozen import FROZEN  # noqa: E402  dated copies of bot-written files
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -25,8 +26,9 @@ sys.path[:0] = [str(ROOT), str(ROOT / "scripts"), str(ROOT / "pipelines" / "rese
                 str(ROOT / "pipelines" / "diagnostics"), str(ROOT / "pipelines" / "lifecycle")]
 import pandas as pd
 import explore_india_tax_practices as T
+T.AT.TRI = Path(sys.argv[2]) / T.AT.TRI.relative_to(ROOT)  # the dated copy, not the file the bot rewrites
 cfg = T.load_cfg()
-tri = pd.read_csv(ROOT / "diagnostics/research/benchmarks/tri/nifty_midcap150_momentum_50_tri.csv", parse_dates=["date"])
+tri = pd.read_csv(Path(sys.argv[2]) / "diagnostics/research/benchmarks/tri/nifty_midcap150_momentum_50_tri.csv", parse_dates=["date"])
 idx = pd.DatetimeIndex(tri["date"])
 idx = idx[(idx >= "2019-03-05") & (idx <= "2024-06-28")]
 flat = pd.Series(100.0, index=idx)
@@ -45,7 +47,7 @@ print("\n".join(out))
 
 def _run(seed: int) -> str:
     env = {**os.environ, "PYTHONHASHSEED": str(seed), "OMP_NUM_THREADS": "1"}
-    p = subprocess.run([sys.executable, "-c", CHILD, str(ROOT)], capture_output=True, text=True, env=env, timeout=600)
+    p = subprocess.run([sys.executable, "-c", CHILD, str(ROOT), str(FROZEN)], capture_output=True, text=True, env=env, timeout=600)
     assert p.returncode == 0, p.stderr[-2000:]
     return p.stdout
 

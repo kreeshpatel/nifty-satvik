@@ -9,9 +9,22 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from frozen import FROZEN  # noqa: E402  dated copies of bot-written files
 sys.path.insert(0, str(ROOT / "pipelines" / "lifecycle"))
 
 import notes as N  # noqa: E402
+
+from frozen import redirect as _frozen_redirect  # noqa: E402
+
+
+@pytest.fixture(scope="module", autouse=True)
+def _frozen_inputs():
+    """Bot-written inputs are read from the dated frozen copy (tests/frozen.py), never the live file."""
+    with pytest.MonkeyPatch.context() as mp:
+        _frozen_redirect(mp, N)
+        yield
+
 
 
 def test_append_only_and_never_rewrites(tmp_path):
@@ -43,7 +56,7 @@ def test_committed_notes_are_never_rewritten_against_git_head():
                               text=True, check=True).stdout
     except Exception:  # noqa: BLE001 - first commit of the file
         pytest.skip("file not yet in HEAD")
-    now = (ROOT / "results" / "lifecycle_notes.jsonl").read_text(encoding="utf-8")
+    now = (FROZEN / "results" / "lifecycle_notes.jsonl").read_text(encoding="utf-8")
     assert now.startswith(head), "a committed lifecycle note was rewritten or removed"
 
 

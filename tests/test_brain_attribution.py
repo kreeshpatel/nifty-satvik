@@ -21,18 +21,20 @@ import pandas as pd
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from frozen import FROZEN  # noqa: E402  dated copies of bot-written files
 sys.path.insert(0, str(ROOT))
 
 from nq.brain import attribution as A  # noqa: E402
 from nq.brain import io as brain_io  # noqa: E402
 
-SNAPSHOT = ROOT / "results" / "archive" / "2026-09-04"
+SNAPSHOT = FROZEN / "results" / "archive" / "2026-09-04"
 
 
 def _snapshot_trades() -> list[A.ClosedTrade]:
     trades = A.closed_trades(brain_io.read_json(SNAPSHOT / "signals_history_weekly.json"))
     envelopes = [brain_io.read_json(p) for p in sorted(
-        glob.glob(str(ROOT / "results" / "archive" / "2026-*" / "signals_today_weekly.json")))
+        glob.glob(str(FROZEN / "results" / "archive" / "2026-*" / "signals_today_weekly.json")))
         if Path(p).parent.name <= "2026-09-04"]
     return A.with_recorded_stops(trades, A.recorded_stops(envelopes))
 

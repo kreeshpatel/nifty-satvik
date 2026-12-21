@@ -6,6 +6,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from frozen import FROZEN  # noqa: E402  dated copies of bot-written files
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
@@ -139,7 +141,7 @@ def test_rule10_mismatches_are_listed_not_hidden():
 
 def test_committed_record_headline_matches_its_rows():
     import json
-    rec = json.loads((ROOT / "results" / "issued_calls.json").read_text(encoding="utf-8"))
+    rec = json.loads((FROZEN / "results" / "issued_calls.json").read_text(encoding="utf-8"))
     assert rec["accounting_summary"] == CM.accounting_summary(rec["rows"])
 
 

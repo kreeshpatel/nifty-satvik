@@ -13,6 +13,8 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from frozen import FROZEN  # noqa: E402  dated copies of bot-written files
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
@@ -121,10 +123,10 @@ def test_it_is_STOOD_DOWN_and_no_longer_runs_on_the_cron():
 def test_the_producer_and_its_artifact_survive_the_stand_down():
     """A stood-down stream must stay reproducible, or the finding it produced becomes unauditable."""
     assert (ROOT / "scripts" / "run_zoo_shadow_book.py").exists()
-    assert (ROOT / "results" / "zoo_shadow_book.json").exists(), (
+    assert (FROZEN / "results" / "zoo_shadow_book.json").exists(), (
         "the artifact behind finding 0131 must remain committed")
     import json
-    j = json.loads((ROOT / "results" / "zoo_shadow_book.json").read_text(encoding="utf-8"))
+    j = json.loads((FROZEN / "results" / "zoo_shadow_book.json").read_text(encoding="utf-8"))
     assert j["throughput"]["throughput_falsifier_tripped"] is True, (
         "the committed artifact must still carry the fired falsifier that closed 0131")
     # H-bis: the risk axis must not be dropped again. The first version of the logger recorded

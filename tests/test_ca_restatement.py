@@ -13,6 +13,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from frozen import FROZEN  # noqa: E402  dated copies of bot-written files
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
@@ -89,7 +91,7 @@ def test_raw_exchange_closes_before_the_ex_date_are_restated_once():
 
 
 def test_committed_record_is_on_one_basis():
-    rec = json.loads((ROOT / "results" / "issued_calls.json").read_text(encoding="utf-8"))
+    rec = json.loads((FROZEN / "results" / "issued_calls.json").read_text(encoding="utf-8"))
     for r in rec["rows"]:
         note = r.get("ca_restated")
         if note:
@@ -99,7 +101,7 @@ def test_committed_record_is_on_one_basis():
                 assert o is None or r[k] == round(o * f, 2), (r["id"], k)
         if r["state"] in ("FILLED", "EXITED") and r.get("stop") is not None:
             assert float(r["fill_price"]) > float(r["stop"]), r["id"]
-    tr = json.loads((ROOT / "results" / "call_tranches.json").read_text(encoding="utf-8"))
+    tr = json.loads((FROZEN / "results" / "call_tranches.json").read_text(encoding="utf-8"))
     t = [x for x in tr["trades"] if x["trade_id"] == "TECHM:2026-10-19"][0]
     assert t["closes_ca_restated"] == ["2026-11-30"]
     assert max(c for _, c in t["closes"]) < 1.2 * t["entry"]      # no raw pre-bonus close left

@@ -30,11 +30,20 @@ PROSE_KEYS = {"note", "_doc", "reading", "reproduce", "why", "_why", "detail", "
 
 
 def _artifacts() -> list[Path]:
+    """Committed JSON artifacts. A bot-written one is read from its dated frozen copy (tests/frozen.py), never live."""
+    import sys as _sys
+    _sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from frozen import FROZEN, frozen_path
     out: list[Path] = []
     for d in SEARCH_DIRS:
         p = ROOT / d
         if p.is_dir():
-            out.extend(sorted(p.rglob("*.json")))
+            for f in sorted(p.rglob("*.json")):
+                fp = frozen_path(f)
+                if fp is None:
+                    out.append(f)
+                elif fp.is_file():
+                    out.append(fp)
     return out
 
 

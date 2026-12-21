@@ -9,6 +9,8 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from frozen import FROZEN  # noqa: E402  dated copies of bot-written files
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 import issued_calls as IC  # noqa: E402
 
@@ -36,7 +38,7 @@ def _nulls(rows, declared):
 
 
 def test_the_committed_record_is_complete_or_says_why_not():
-    rows = json.loads((ROOT / "results" / IC.OUT_FILE).read_text(encoding="utf-8"))["rows"]
+    rows = json.loads((FROZEN / "results" / IC.OUT_FILE).read_text(encoding="utf-8"))["rows"]
     fills = IC._read_notes(IC.FILLS_FILE)
     assert fills and IC._read_notes(IC.REASONS_FILE), "the two registers must be committed (data/* is gitignored)"
     assert all(f["value"] != "" or f["basis"].startswith("unrecoverable") for f in fills)
@@ -89,7 +91,7 @@ def test_a_held_name_that_signals_again_is_listed_as_held():
 def test_no_archived_scan_ever_published_a_name_held_from_an_earlier_week():
     """C3's premise checked on the record: GRAPHITE 2026-08-07 was not held when it was published."""
     dup = []
-    for d in sorted((ROOT / "results" / "archive").iterdir()):
+    for d in sorted((FROZEN / "results" / "archive").iterdir()):
         if not (d / "signals_today_weekly.json").exists() or not (d / "signals_history_weekly.json").exists():
             continue
         held = {h["ticker"]: str(h["signal_date"])[:10] for h in json.loads((d / "signals_history_weekly.json").read_text(encoding="utf-8"))
@@ -102,7 +104,7 @@ def test_no_archived_scan_ever_published_a_name_held_from_an_earlier_week():
 
 def test_restated_fills_follow_the_published_card_and_a_lost_outcome_stays_out_of_every_average():
     """HEG and GRAPHITE (owner 2026-12-14, fault row 41)."""
-    rec = json.loads((ROOT / "results" / IC.OUT_FILE).read_text(encoding="utf-8"))
+    rec = json.loads((FROZEN / "results" / IC.OUT_FILE).read_text(encoding="utf-8"))
     rows = {r["id"]: r for r in rec["rows"]}
     g, h = rows["GRAPHITE:2026-08-07"], rows["HEG:2026-07-24"]
     assert (g["entry_date"], g["fill_price"], g["stop0"], g["accounting_basis"]) == ("2026-08-10", 710.0, 654.35, "tranches")

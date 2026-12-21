@@ -17,6 +17,8 @@ import pandas as pd
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from frozen import FROZEN  # noqa: E402  dated copies of bot-written files
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "tests"))
 
@@ -35,7 +37,7 @@ def universe():
 
 def _results_fingerprint() -> dict:
     out = {}
-    for p in sorted((ROOT / "results").rglob("*")):
+    for p in sorted((FROZEN / "results").rglob("*")):
         if p.is_file():
             out[p.relative_to(ROOT).as_posix()] = hashlib.sha256(p.read_bytes()).hexdigest()
     return out
@@ -94,7 +96,7 @@ def test_a_shadow_run_writes_only_into_its_out_dir(tmp_path, monkeypatch, univer
 
 def test_the_out_dir_can_never_be_the_published_results(tmp_path):
     with pytest.raises(S.ShadowError):
-        S.run_shadow(ROOT / "results" / "fr_shadow_tmp", [], live_dir=ROOT / "results")
+        S.run_shadow(FROZEN / "results" / "fr_shadow_tmp", [], live_dir=FROZEN / "results")
     with pytest.raises(S.ShadowError):
         S.run_shadow(tmp_path / "live" / "x", [], live_dir=tmp_path / "live")
     with pytest.raises(S.ShadowError):

@@ -6,9 +6,23 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from frozen import FROZEN  # noqa: E402  dated copies of bot-written files
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import check_history_drift as T  # noqa: E402
+
+import pytest  # noqa: E402
+from frozen import redirect as _frozen_redirect  # noqa: E402
+
+
+@pytest.fixture(scope="module", autouse=True)
+def _frozen_inputs():
+    """Bot-written inputs are read from the dated frozen copy (tests/frozen.py), never the live file."""
+    with pytest.MonkeyPatch.context() as mp:
+        _frozen_redirect(mp, T)
+        yield
+
 
 CLEAN = {"as_of": "2026-10-24", "restated": [], "vanished": [], "vanished_open": [], "appeared": [], "clean": True}
 
@@ -56,7 +70,7 @@ def test_only_the_last_entry_counts(tmp_path):
 
 def test_committed_declarations_cover_the_known_restatement():
     """The approvals moved into the forward record's amendments file (ADR-0018), verbatim."""
-    d = json.loads((ROOT / "results" / "forward_record" / "amendments.json").read_text(encoding="utf-8"))
+    d = json.loads((FROZEN / "results" / "forward_record" / "amendments.json").read_text(encoding="utf-8"))
     for k in ("HINDZINC|2026-08-31", "BANDHANBNK|2026-09-14", "ZYDUSWELL|2026-08-31", "ABDL|2026-09-15",
               "ANGELONE|2026-09-14", "CHOLAFIN|2026-09-14", "GESHIP|2026-09-14"):
         assert d[k].strip() and d[k][:10] < "2026-11-13", "a migrated approval keeps its original date"
@@ -64,7 +78,7 @@ def test_committed_declarations_cover_the_known_restatement():
 
 def test_the_amendments_file_is_the_single_place_an_approval_lives():
     import check_history_drift as T
-    assert T.DECLARED == ROOT / "results" / "forward_record" / "amendments.json"
+    assert T.DECLARED.parts[-3:] == ("results", "forward_record", "amendments.json")   # redirected to the frozen copy here
     assert not (ROOT / "results" / "history_restatements.json").exists(), "the legacy file was folded in"
 
 

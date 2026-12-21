@@ -1,0 +1,87 @@
+{
+  "cash": 51198.73,
+  "peak_value": 1057592.22,
+  "total_value": 923390.74,
+  "n_positions": 6,
+  "total_trades": 41,
+  "positions": {
+    "CUB": {
+      "entry_date": "2026-07-06",
+      "entry_price": 210.03,
+      "shares": 190.45,
+      "position_size": 40000.0,
+      "atr_stop": 197.35,
+      "target": 235.39,
+      "current_price": 205.2,
+      "current_value": 39079.7,
+      "unrealised_pnl": -920.3,
+      "unrealised_pnl_pct": -2.3,
+      "days_held": 115
+    },
+    "MCX": {
+      "entry_date": "2026-08-17",
+      "entry_price": 2905.98,
+      "shares": 13.8,
+      "position_size": 40097.38,
+      "atr_stop": 2615.38,
+      "target": 3487.18,
+      "current_price": 4106.5,
+      "current_value": 56662.43,
+      "unrealised_pnl": 16565.05,
+      "unrealised_pnl_pct": 41.31,
+      "days_held": 85
+    },
+    "TECHM": {
+      "entry_date": "2026-10-19",
+      "entry_price": 872.78,
+      "shares": 218.96,
+      "position_size": 191106.74,
+      "atr_stop": 785.51,
+      "target": 1047.34,
+      "current_price": 955.5,
+      "current_value": 209218.58,
+      "unrealised_pnl": 18111.84,
+      "unrealised_pnl_pct": 9.48,
+      "days_held": 40
+    },
+    "FEDERALBNK": {
+      "entry_date": "2026-10-26",
+      "entry_price": 341.0,
+      "shares": 534.1,
+      "position_size": 182127.45,
+      "atr_stop": 321.35,
+      "target": 380.3,
+      "current_price": 345.9,
+      "current_value": 184744.53,
+      "unrealised_pnl": 2617.08,
+      "unrealised_pnl_pct": 1.44,
+      "days_held": 35
+    },
+    "APOLLOHOSP": {
+      "entry_date": "2026-11-23",
+      "entry_price": 9280.0,
+      "shares": 20.89,
+      "position_size": 193857.36,
+      "atr_stop": 8534.5,
+      "target": 10771.0,
+      "current_price": 9360.0,
+      "current_value": 195528.54,
+      "unrealised_pnl": 1671.18,
+      "unrealised_pnl_pct": 0.86,
+      "days_held": 15
+    },
+    "SOLARINDS": {
+      "entry_date": "2026-11-30",
+      "entry_price": 19472.0,
+      "shares": 9.34,
+      "position_size": 181795.29,
+      "atr_stop": 18050.0,
+      "target": 22316.0,
+      "current_price": 20025.0,
+      "current_value": 186958.23,
+      "unrealised_pnl": 5162.94,
+      "unrealised_pnl_pct": 2.84,
+      "days_held": 10
+    }
+  }
+}

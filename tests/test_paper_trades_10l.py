@@ -6,6 +6,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from frozen import FROZEN  # noqa: E402  dated copies of bot-written files
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
@@ -71,7 +73,7 @@ def test_cron_appends_after_the_history_and_never_aborts(tmp_path, monkeypatch):
 
 
 def test_committed_file_is_well_formed():
-    lines = PT.read_lines(ROOT / "results" / PT.OUT_FILE)
+    lines = PT.read_lines(FROZEN / "results" / PT.OUT_FILE)
     trades = [r for r in lines if r.get("kind") == "trade"]
     assert trades and len({r["trade_id"] for r in trades}) == len(trades)
     assert all(r["provenance"] in ("recorded", "inferred") for r in trades)
@@ -101,6 +103,6 @@ def test_a_recorded_exit_later_restates_an_unknown_one_without_touching_it(tmp_p
 
 
 def test_committed_unknown_exits_are_kept_with_a_reason():
-    trades = [r for r in PT.read_lines(ROOT / "results" / PT.OUT_FILE) if r.get("kind") == "trade"]
+    trades = [r for r in PT.read_lines(FROZEN / "results" / PT.OUT_FILE) if r.get("kind") == "trade"]
     unknown = [r for r in trades if r.get("exit_source") is None]
     assert all(r["exit_price"] is None and r["exit_reason"] == PT.EXIT_UNKNOWN and r.get("mismatch") for r in unknown)

@@ -30,6 +30,19 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import collect_signal_quality_forward as C  # noqa: E402
 
+import pytest  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from frozen import redirect as _frozen_redirect  # noqa: E402
+
+
+@pytest.fixture(scope="module", autouse=True)
+def _frozen_inputs():
+    """Bot-written inputs are read from the dated frozen copy (tests/frozen.py), never the live file."""
+    with pytest.MonkeyPatch.context() as mp:
+        _frozen_redirect(mp, C)
+        yield
+
+
 AXES = list(C.QUALITY_AXES)
 
 

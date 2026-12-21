@@ -72,3 +72,67 @@ def results_dir_is_read_only():
     lines.append("Point the code under test at tmp_path instead — see the `results_dir` fixture in "
                  "tests/test_swing_grading_gate.py. Restore the tree with `git checkout -- results/`.")
     pytest.fail("\n".join(lines), pytrace=False)
+
+
+# ---- No test reads a file a scheduled bot rewrites (owner, 2026-12-21) -------------------------------------------
+# See tests/live_read_guard.py. A bot commit must never be able to turn main red: tests read dated frozen copies
+# under tests/fixtures/, never the live file.
+import sys as _sys  # noqa: E402
+
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+import live_read_guard as _LRG  # noqa: E402
+
+
+import os as _os  # noqa: E402
+import tempfile as _tempfile  # noqa: E402
+
+_CHILD_LOG = Path(_tempfile.mkstemp(prefix="nq_live_reads_", suffix=".log")[1])
+_os.environ["NQ_LIVE_READ_LOG"] = str(_CHILD_LOG)
+_os.environ["PYTHONPATH"] = _os.pathsep.join(
+    [str(Path(__file__).resolve().parent / "_subprocess_guard"), *filter(None, [_os.environ.get("PYTHONPATH")])])
+
+
+def _child_reads() -> set[str]:
+    try:
+        lines = _CHILD_LOG.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return set()
+    _CHILD_LOG.write_text("", encoding="utf-8")
+    return {ln if _os.environ.get("NQ_LIVE_READ_REPORT") else ln.split("  <- ")[0] for ln in lines if ln.strip()}
+
+
+@pytest.fixture(autouse=True)
+def no_live_bot_file_reads(request):
+    _child_reads()                                        # drop anything logged between tests
+    _LRG._state["test"] = request.node.nodeid
+    yield
+    _LRG._state["test"] = "between tests"
+    kids = _child_reads()
+    if kids:
+        _LRG._state["reads"].setdefault(request.node.nodeid, set()).update(kids)
+    paths = _LRG.report_or_fail(request.node.nodeid)
+    if paths:
+        pytest.fail("this test read file(s) a scheduled bot rewrites: " + ", ".join(paths)
+                    + ". Read a dated copy under tests/fixtures/ instead (tests/live_read_guard.py).", pytrace=False)
+
+
+@pytest.fixture(scope="session", autouse=True)
+def frozen_copies_are_never_written():
+    """The dated frozen copies under tests/fixtures are evidence for the tests: a test that writes there fails the run."""
+    from frozen import FROZEN
+
+    def snap():
+        return {str(p): (p.stat().st_size, p.stat().st_mtime_ns) for p in FROZEN.rglob("*") if p.is_file()}
+    before = snap()
+    yield
+    after = snap()
+    changed = sorted(k for k in before.keys() | after.keys() if before.get(k) != after.get(k))
+    assert not changed, f"tests wrote into the frozen copies: {changed[:5]}"
+
+
+def pytest_sessionfinish(session, exitstatus):
+    for where in ("collection", "between tests"):
+        paths = _LRG.report_or_fail(where)
+        if paths:
+            print(f"\nlive_read_guard: reads at {where} of bot-written file(s): {', '.join(paths)}")
+            session.exitstatus = 1

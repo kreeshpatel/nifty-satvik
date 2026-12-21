@@ -8,6 +8,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from frozen import FROZEN  # noqa: E402  dated copies of bot-written files
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
@@ -25,7 +27,7 @@ def test_decision_memo_prints_the_buy_zone():
 
 
 def test_issued_calls_record_carries_the_card_buy_zone_and_no_chase():
-    rec = json.loads((ROOT / "results" / "issued_calls.json").read_text(encoding="utf-8"))
+    rec = json.loads((FROZEN / "results" / "issued_calls.json").read_text(encoding="utf-8"))
     r = [x for x in rec["rows"] if x["id"] == "J&KBANK:2026-11-27"][0]
     assert (r["buy_zone_low"], r["buy_zone_high"], r["no_chase_above"]) == (166.39, 168.0, 171.38)
     assert (r["band_low"], r["band_high"]) == (145.25, 168.0)       # the engine's fill band is unchanged

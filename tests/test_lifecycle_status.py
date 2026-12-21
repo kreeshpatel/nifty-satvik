@@ -12,6 +12,18 @@ sys.path.insert(0, str(ROOT / "pipelines" / "lifecycle"))
 import core as C  # noqa: E402
 import weekly_status as W  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from frozen import redirect as _frozen_redirect  # noqa: E402
+
+
+@pytest.fixture(scope="module", autouse=True)
+def _frozen_inputs():
+    """Bot-written inputs are read from the dated frozen copy (tests/frozen.py), never the live file."""
+    with pytest.MonkeyPatch.context() as mp:
+        _frozen_redirect(mp, W)
+        yield
+
+
 BAND = {"strategy": "live_swing", "worst_backtest_drawdown_pct": -40.0, "drawdown_breaker_pct": -50.0,
         "horizons": {str(h): {"cum_return_pct": {"band": {"p5": -10.0, "p25": 0.0, "p50": 8.0, "p75": 15.0, "p95": 30.0}},
                               "drawdown_depth_pct": {"band": {"p5": 1.0, "p25": 3.0, "p50": 6.0, "p75": 10.0, "p95": 20.0}}}
@@ -85,6 +97,8 @@ def test_no_model_or_record_code_can_see_the_fills():
 
 
 def test_the_published_report_carries_aggregates_only(world, monkeypatch):
+    from frozen import FROZEN
+    monkeypatch.setattr(W, "ROOT", FROZEN)    # weekly_status.py:146,149 read results inline
     monkeypatch.setattr(W, "fills_from_db", lambda: [{"signal_id": "A__2026-11-02", "side": "BUY", "qty": 7, "price": 123.45}])
     out = W.execution()
     blob = json.dumps(out)

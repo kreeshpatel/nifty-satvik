@@ -1,0 +1,152 @@
+{
+ "mode": "shadow",
+ "scan_as_of": "2026-12-18",
+ "reachability": {
+  "bhavcopy": "ok",
+  "nse_announcements": "ok, 188 rows",
+  "exchange_bc_file": "ok, 18/19 PR zips, 22 EQ rows"
+ },
+ "decisions": [
+  {
+   "symbol": "CHOICEIN",
+   "date": "2026-12-04",
+   "classification": "VENDOR_ERROR",
+   "rule": "VENDOR_ERROR",
+   "factor": 1.0029156407930544,
+   "ratio": null,
+   "cash": null,
+   "sources": {
+    "exchange_gap": 1.002916,
+    "announcement": null,
+    "announcement_2": null,
+    "announcement_reachable": true,
+    "vendor_close": 385.8999938964844,
+    "exchange_close": 771.8,
+    "vendor_move": 0.00013,
+    "sessions": [
+     "2026-12-04",
+     "2026-12-07",
+     "2026-12-08",
+     "2026-12-09",
+     "2026-12-10",
+     "2026-12-11",
+     "2026-12-14",
+     "2026-12-15",
+     "2026-12-16",
+     "2026-12-17"
+    ],
+    "held": false
+   },
+   "note": "vendor close disagrees with the exchange by -50.0% with no bonus or split announced for this date; 10 session(s) 2026-12-04..2026-12-17",
+   "owner_question": null
+  },
+  {
+   "symbol": "OLAELEC",
+   "date": "2026-12-04",
+   "classification": "GENUINE_MOVE",
+   "rule": "GENUINE_MOVE",
+   "factor": 1.0124826629680999,
+   "ratio": null,
+   "cash": null,
+   "sources": {
+    "exchange_gap": 1.012483,
+    "announcement": null,
+    "announcement_2": null,
+    "announcement_reachable": true,
+    "vendor_close": 34.11000061035156,
+    "exchange_close": 34.11,
+    "vendor_move": 0.182732,
+    "held": false
+   },
+   "note": "vendor moved +18.3% with the exchange (closes agree within 1%) and no share-count-changing event within 10 sessions: hold released",
+   "owner_question": null
+  },
+  {
+   "symbol": "PATANJALI",
+   "date": "2026-12-11",
+   "classification": "DIVIDEND",
+   "rule": "DIVIDEND",
+   "factor": 0.9996198200481561,
+   "ratio": null,
+   "cash": 1.25,
+   "sources": {
+    "exchange_gap": 0.99962,
+    "announcement": "Interim Dividend - Rs 1.25 Per Share",
+    "announcement_2": "INT DIV - RS 1.25 PER SH",
+    "announcement_reachable": true,
+    "vendor_close": 333.5,
+    "exchange_close": 333.5,
+    "vendor_move": -0.152047,
+    "held": false
+   },
+   "note": "cash dividend: credit per share, no price adjustment",
+   "owner_question": null
+  },
+  {
+   "symbol": "PIIND",
+   "date": "2026-12-11",
+   "classification": "GENUINE_MOVE",
+   "rule": "GENUINE_MOVE",
+   "factor": 0.988686360779384,
+   "ratio": null,
+   "cash": null,
+   "sources": {
+    "exchange_gap": 0.988686,
+    "announcement": null,
+    "announcement_2": null,
+    "announcement_reachable": true,
+    "vendor_close": 1348.0999755859375,
+    "exchange_close": 1348.1,
+    "vendor_move": -0.152671,
+    "held": false
+   },
+   "note": "vendor moved -15.3% with the exchange (closes agree within 1%) and no share-count-changing event within 10 sessions: hold released",
+   "owner_question": null
+  },
+  {
+   "symbol": "CHOICEIN",
+   "date": "2026-12-18",
+   "classification": "BONUS",
+   "rule": "AUTO_APPLY",
+   "factor": 0.5,
+   "ratio": "1:1",
+   "cash": null,
+   "sources": {
+    "exchange_gap": 0.510831,
+    "announcement": "Bonus 1:1",
+    "announcement_2": "BONUS 1:1",
+    "announcement_reachable": true,
+    "vendor_close": 390.75,
+    "exchange_close": 390.75,
+    "vendor_move": 0.010669,
+    "held": false
+   },
+   "note": "announced ratio consistent with the exchange gap (implied ex-date move +2.2%)",
+   "owner_question": null
+  },
+  {
+   "symbol": "BOSCHLTD",
+   "date": "2026-12-23",
+   "classification": "SPLIT",
+   "rule": "PENDING",
+   "factor": 0.05,
+   "ratio": "FV 10->2 + 3:1",
+   "cash": null,
+   "sources": {
+    "exchange_gap": null,
+    "announcement": "Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share + Bonus 3:1",
+    "announcement_2": "FVSPLT FRM RS 10 TO RS 2 + BONUS 3:1",
+    "announcement_reachable": true,
+    "vendor_close": null,
+    "exchange_close": null,
+    "vendor_move": null,
+    "held": false
+   },
+   "note": "announced; no exchange prices for the ex-date yet - decided when the exchange prices it",
+   "owner_question": null
+  }
+ ],
+ "owner_questions": [],
+ "summary": "corporate actions (shadow): 1 would be auto-applied, 0 would be provisional, 0 held (owner), 1 vendor errors would be quarantined, 1 dividends, 1 announced and pending, 2 genuine moves released",
+ "error": null
+}
