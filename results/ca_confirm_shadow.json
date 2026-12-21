@@ -1,18 +1,13 @@
 {
- "as_of": "2026-12-11",
+ "as_of": "2026-12-18",
  "mode": "shadow",
  "rule": "confirm-or-exit v2 (owner 2026-12-06)",
- "held": 6,
+ "held": 5,
  "gaps": 0,
  "exchange_days_missing": [],
  "decisions": [
   {
    "symbol": "APOLLOHOSP",
-   "action": "no_gap",
-   "reason": "no 15% gap in the last 10 sessions"
-  },
-  {
-   "symbol": "CUB",
    "action": "no_gap",
    "reason": "no 15% gap in the last 10 sessions"
   },
