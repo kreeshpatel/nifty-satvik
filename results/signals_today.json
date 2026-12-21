@@ -1,22 +1,39 @@
 {
-  "generated_at": "2026-12-18",
+  "generated_at": "2026-12-21",
   "signals": [
     {
-      "ticker": "AEGISLOG",
-      "entry": 1469.33,
-      "stop": 1231.73,
-      "target": 1800.22,
+      "ticker": "WELSPUNLIV",
+      "entry": 275.49,
+      "stop": 234.71,
+      "target": 337.53,
       "target_pct": 22.52,
-      "current_price": 1468.6,
-      "close": 1468.6,
-      "signal_date": "2026-12-18",
+      "current_price": 275.35,
+      "close": 275.35,
+      "signal_date": "2026-12-21",
       "hold_days": 63,
       "grade": "B",
       "tier": "signal",
       "status": "FRESH",
       "buy_window": "T+1..T+3 at open",
-      "indicative_close": 1468.6,
-      "indicative_entry": 1469.33
+      "indicative_close": 275.35,
+      "indicative_entry": 275.49
+    },
+    {
+      "ticker": "DIVISLAB",
+      "entry": 12606.3,
+      "stop": 11560.84,
+      "target": 15445.24,
+      "target_pct": 22.52,
+      "current_price": 12600.0,
+      "close": 12600.0,
+      "signal_date": "2026-12-21",
+      "hold_days": 63,
+      "grade": "B",
+      "tier": "signal",
+      "status": "FRESH",
+      "buy_window": "T+1..T+3 at open",
+      "indicative_close": 12600.0,
+      "indicative_entry": 12606.3
     }
   ],
   "regime": {
@@ -25,12 +42,12 @@
     "vix": 0,
     "breadth": 0
   },
-  "n_positions": 14,
-  "cash": 95216.81,
+  "n_positions": 13,
+  "cash": 92533.53,
   "kill_state": {
     "wr_last20": 65.0,
     "wr_breach": false,
-    "sharpe_30d": 1.555,
+    "sharpe_30d": 0.484,
     "sharpe_30d_breach": false,
     "mode": "observe"
   }

@@ -1,7 +1,9 @@
 {
-  "cash": 1080.0887947463416,
+  "cash": 101402.0013953085,
   "peak": 1026655.7556091606,
-  "pending": [],
+  "pending": [
+    "WELSPUNLIV"
+  ],
   "positions": {
     "GRANULES": {
       "ticker": "GRANULES",
@@ -13,8 +15,8 @@
       "peak": 872.0499877929688,
       "atr_pct": 3.040402578645517,
       "adv": 1306881966.3125,
-      "days_held": 54,
-      "last_mark": 872.0499877929688,
+      "days_held": 55,
+      "last_mark": 862.75,
       "absent_run": 0
     },
     "BHEL": {
@@ -27,8 +29,8 @@
       "peak": 455.70001220703125,
       "atr_pct": 3.204999406252899,
       "adv": 5156073568.151816,
-      "days_held": 42,
-      "last_mark": 454.75,
+      "days_held": 43,
+      "last_mark": 452.3999938964844,
       "absent_run": 0
     },
     "APARINDS": {
@@ -41,8 +43,8 @@
       "peak": 16113.0,
       "atr_pct": 4.5328872850792905,
       "adv": 1928474141.1499999,
-      "days_held": 41,
-      "last_mark": 16113.0,
+      "days_held": 42,
+      "last_mark": 15635.0,
       "absent_run": 0
     },
     "JINDALSAW": {
@@ -55,8 +57,8 @@
       "peak": 266.98607388305663,
       "atr_pct": 4.907817861516225,
       "adv": 446021582.74664915,
-      "days_held": 39,
-      "last_mark": 229.64999389648438,
+      "days_held": 40,
+      "last_mark": 231.11000061035156,
       "absent_run": 0
     },
     "KIRLOSENG": {
@@ -69,22 +71,8 @@
       "peak": 1911.300048828125,
       "atr_pct": 5.438070617750554,
       "adv": 1220773940.7654905,
-      "days_held": 38,
-      "last_mark": 1644.800048828125,
-      "absent_run": 0
-    },
-    "WELSPUNLIV": {
-      "ticker": "WELSPUNLIV",
-      "entry_date": "2026-11-20 00:00:00",
-      "entry": 252.12599999999998,
-      "qty": 365,
-      "stop": 213.0709236436421,
-      "target": 308.90477519999996,
-      "peak": 292.29998779296875,
-      "atr_pct": 4.220790469385986,
-      "adv": 3210594193.2656236,
-      "days_held": 19,
-      "last_mark": 290.8999938964844,
+      "days_held": 39,
+      "last_mark": 1676.0999755859375,
       "absent_run": 0
     },
     "SONACOMS": {
@@ -97,8 +85,8 @@
       "peak": 1005.0,
       "atr_pct": 2.8314711540859094,
       "adv": 2122084534.375,
-      "days_held": 16,
-      "last_mark": 984.2000122070312,
+      "days_held": 17,
+      "last_mark": 985.0,
       "absent_run": 0
     },
     "LAURUSLABS": {
@@ -111,8 +99,8 @@
       "peak": 2826.5,
       "atr_pct": 2.7004298133292344,
       "adv": 7586115487.500001,
-      "days_held": 8,
-      "last_mark": 2719.699951171875,
+      "days_held": 9,
+      "last_mark": 2690.60009765625,
       "absent_run": 0
     },
     "CHENNPETRO": {
@@ -125,8 +113,8 @@
       "peak": 1241.420448852539,
       "atr_pct": 4.98867295860096,
       "adv": 1054256537.85,
-      "days_held": 8,
-      "last_mark": 1155.199951171875,
+      "days_held": 9,
+      "last_mark": 1204.9000244140625,
       "absent_run": 0
     },
     "AEGISLOG": {
@@ -136,11 +124,11 @@
       "qty": 77,
       "stop": 1149.443553867854,
       "target": 1699.5891699000001,
-      "peak": 1468.5999755859375,
+      "peak": 1479.0,
       "atr_pct": 4.6700006326439,
       "adv": 1127427211.5800414,
-      "days_held": 6,
-      "last_mark": 1468.5999755859375,
+      "days_held": 7,
+      "last_mark": 1479.0,
       "absent_run": 0
     },
     "WELCORP": {
@@ -150,11 +138,11 @@
       "qty": 50,
       "stop": 1815.517190662101,
       "target": 2730.3748655317386,
-      "peak": 2333.300048828125,
+      "peak": 2362.39990234375,
       "atr_pct": 5.049692408109739,
       "adv": 1509506618.1840332,
-      "days_held": 4,
-      "last_mark": 2333.300048828125,
+      "days_held": 5,
+      "last_mark": 2362.39990234375,
       "absent_run": 0
     },
     "GLAND": {
@@ -167,8 +155,8 @@
       "peak": 3368.083102294922,
       "atr_pct": 2.9003373240197217,
       "adv": 837809810.2118164,
-      "days_held": 4,
-      "last_mark": 3349.5,
+      "days_held": 5,
+      "last_mark": 3289.0,
       "absent_run": 0
     },
     "SYRMA": {
@@ -181,8 +169,8 @@
       "peak": 1708.5,
       "atr_pct": 3.9253865226208258,
       "adv": 1992802896.0,
-      "days_held": 1,
-      "last_mark": 1708.5,
+      "days_held": 2,
+      "last_mark": 1663.0,
       "absent_run": 0
     },
     "HFCL": {
@@ -195,8 +183,8 @@
       "peak": 178.089,
       "atr_pct": 5.826170427271558,
       "adv": 2133947571.4979935,
-      "days_held": 0,
-      "last_mark": 178.089,
+      "days_held": 1,
+      "last_mark": 175.77000427246094,
       "absent_run": 0
     },
     "SAILIFE": {
@@ -209,8 +197,8 @@
       "peak": 2172.0854999999997,
       "atr_pct": 3.0603222150079974,
       "adv": 1611184744.6042967,
-      "days_held": 0,
-      "last_mark": 2172.0854999999997,
+      "days_held": 1,
+      "last_mark": 2151.5,
       "absent_run": 0
     }
   },
@@ -922,6 +910,18 @@
       "reason": "trailing",
       "return_pct": 10.19,
       "pnl": 6023.73
+    },
+    {
+      "ticker": "WELSPUNLIV",
+      "entry_date": "2026-11-20",
+      "exit_date": "2026-12-21",
+      "entry": 252.13,
+      "exit": 275.21,
+      "qty": 365,
+      "days_held": 20,
+      "reason": "trailing",
+      "return_pct": 9.16,
+      "pnl": 8176.29
     }
   ],
   "equity_curve": [
@@ -1638,6 +1638,12 @@
       "equity": 1025267.46,
       "cash": 1080.09,
       "n_positions": 15
+    },
+    {
+      "date": "2026-12-21",
+      "equity": 1014311.86,
+      "cash": 101402.0,
+      "n_positions": 14
     }
   ],
   "config": {

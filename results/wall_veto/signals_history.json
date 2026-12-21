@@ -826,18 +826,32 @@
     "exit_reason": "trailing"
   },
   {
+    "ticker": "WELSPUNLIV",
+    "signal_date": "2026-11-20",
+    "status": "HIT_STOP",
+    "entry": 252.13,
+    "close_price": 275.21,
+    "close_date": "2026-12-21",
+    "return_pct": 9.16,
+    "pnl_pct": 9.16,
+    "close_pnl_pct": 9.16,
+    "days_since": 20,
+    "hold_days": 20,
+    "exit_reason": "trailing"
+  },
+  {
     "ticker": "GRANULES",
     "signal_date": "2026-09-29",
     "status": "ACTIVE",
     "entry": 850.42,
     "stop": 755.53,
     "target": 1041.94,
-    "current_price": 872.05,
-    "close_price": 872.05,
-    "pnl_pct": 2.54,
-    "return_pct": 2.54,
-    "days_since": 54,
-    "hold_days": 54
+    "current_price": 862.75,
+    "close_price": 862.75,
+    "pnl_pct": 1.45,
+    "return_pct": 1.45,
+    "days_since": 55,
+    "hold_days": 55
   },
   {
     "ticker": "BHEL",
@@ -846,12 +860,12 @@
     "entry": 436.17,
     "stop": 384.86,
     "target": 534.39,
-    "current_price": 454.75,
-    "close_price": 454.75,
-    "pnl_pct": 4.26,
-    "return_pct": 4.26,
-    "days_since": 42,
-    "hold_days": 42
+    "current_price": 452.4,
+    "close_price": 452.4,
+    "pnl_pct": 3.72,
+    "return_pct": 3.72,
+    "days_since": 43,
+    "hold_days": 43
   },
   {
     "ticker": "APARINDS",
@@ -860,12 +874,12 @@
     "entry": 16048.02,
     "stop": 13378.32,
     "target": 19662.03,
-    "current_price": 16113.0,
-    "close_price": 16113.0,
-    "pnl_pct": 0.4,
-    "return_pct": 0.4,
-    "days_since": 41,
-    "hold_days": 41
+    "current_price": 15635.0,
+    "close_price": 15635.0,
+    "pnl_pct": -2.57,
+    "return_pct": -2.57,
+    "days_since": 42,
+    "hold_days": 42
   },
   {
     "ticker": "JINDALSAW",
@@ -874,12 +888,12 @@
     "entry": 266.99,
     "stop": 218.9,
     "target": 327.11,
-    "current_price": 229.65,
-    "close_price": 229.65,
-    "pnl_pct": -13.98,
-    "return_pct": -13.98,
-    "days_since": 39,
-    "hold_days": 39
+    "current_price": 231.11,
+    "close_price": 231.11,
+    "pnl_pct": -13.44,
+    "return_pct": -13.44,
+    "days_since": 40,
+    "hold_days": 40
   },
   {
     "ticker": "KIRLOSENG",
@@ -888,26 +902,12 @@
     "entry": 1860.33,
     "stop": 1489.05,
     "target": 2279.28,
-    "current_price": 1644.8,
-    "close_price": 1644.8,
-    "pnl_pct": -11.59,
-    "return_pct": -11.59,
-    "days_since": 38,
-    "hold_days": 38
-  },
-  {
-    "ticker": "WELSPUNLIV",
-    "signal_date": "2026-11-20",
-    "status": "ACTIVE",
-    "entry": 252.13,
-    "stop": 213.07,
-    "target": 308.9,
-    "current_price": 290.9,
-    "close_price": 290.9,
-    "pnl_pct": 15.38,
-    "return_pct": 15.38,
-    "days_since": 19,
-    "hold_days": 19
+    "current_price": 1676.1,
+    "close_price": 1676.1,
+    "pnl_pct": -9.9,
+    "return_pct": -9.9,
+    "days_since": 39,
+    "hold_days": 39
   },
   {
     "ticker": "SONACOMS",
@@ -916,12 +916,12 @@
     "entry": 885.44,
     "stop": 793.43,
     "target": 1084.84,
-    "current_price": 984.2,
-    "close_price": 984.2,
-    "pnl_pct": 11.15,
-    "return_pct": 11.15,
-    "days_since": 16,
-    "hold_days": 16
+    "current_price": 985.0,
+    "close_price": 985.0,
+    "pnl_pct": 11.24,
+    "return_pct": 11.24,
+    "days_since": 17,
+    "hold_days": 17
   },
   {
     "ticker": "LAURUSLABS",
@@ -930,12 +930,12 @@
     "entry": 2736.37,
     "stop": 2465.18,
     "target": 3352.6,
-    "current_price": 2719.7,
-    "close_price": 2719.7,
-    "pnl_pct": -0.61,
-    "return_pct": -0.61,
-    "days_since": 8,
-    "hold_days": 8
+    "current_price": 2690.6,
+    "close_price": 2690.6,
+    "pnl_pct": -1.67,
+    "return_pct": -1.67,
+    "days_since": 9,
+    "hold_days": 9
   },
   {
     "ticker": "CHENNPETRO",
@@ -944,12 +944,12 @@
     "entry": 1241.42,
     "stop": 1014.14,
     "target": 1520.99,
-    "current_price": 1155.2,
-    "close_price": 1155.2,
-    "pnl_pct": -6.95,
-    "return_pct": -6.95,
-    "days_since": 8,
-    "hold_days": 8
+    "current_price": 1204.9,
+    "close_price": 1204.9,
+    "pnl_pct": -2.94,
+    "return_pct": -2.94,
+    "days_since": 9,
+    "hold_days": 9
   },
   {
     "ticker": "AEGISLOG",
@@ -958,12 +958,12 @@
     "entry": 1387.19,
     "stop": 1149.44,
     "target": 1699.59,
-    "current_price": 1468.6,
-    "close_price": 1468.6,
-    "pnl_pct": 5.87,
-    "return_pct": 5.87,
-    "days_since": 6,
-    "hold_days": 6
+    "current_price": 1479.0,
+    "close_price": 1479.0,
+    "pnl_pct": 6.62,
+    "return_pct": 6.62,
+    "days_since": 7,
+    "hold_days": 7
   },
   {
     "ticker": "WELCORP",
@@ -972,12 +972,12 @@
     "entry": 2228.51,
     "stop": 1815.52,
     "target": 2730.37,
-    "current_price": 2333.3,
-    "close_price": 2333.3,
-    "pnl_pct": 4.7,
-    "return_pct": 4.7,
-    "days_since": 4,
-    "hold_days": 4
+    "current_price": 2362.4,
+    "close_price": 2362.4,
+    "pnl_pct": 6.01,
+    "return_pct": 6.01,
+    "days_since": 5,
+    "hold_days": 5
   },
   {
     "ticker": "GLAND",
@@ -986,12 +986,12 @@
     "entry": 3368.08,
     "stop": 3009.58,
     "target": 4126.58,
-    "current_price": 3349.5,
-    "close_price": 3349.5,
-    "pnl_pct": -0.55,
-    "return_pct": -0.55,
-    "days_since": 4,
-    "hold_days": 4
+    "current_price": 3289.0,
+    "close_price": 3289.0,
+    "pnl_pct": -2.35,
+    "return_pct": -2.35,
+    "days_since": 5,
+    "hold_days": 5
   },
   {
     "ticker": "SYRMA",
@@ -1000,12 +1000,12 @@
     "entry": 1595.8,
     "stop": 1365.9,
     "target": 1955.17,
-    "current_price": 1708.5,
-    "close_price": 1708.5,
-    "pnl_pct": 7.06,
-    "return_pct": 7.06,
-    "days_since": 1,
-    "hold_days": 1
+    "current_price": 1663.0,
+    "close_price": 1663.0,
+    "pnl_pct": 4.21,
+    "return_pct": 4.21,
+    "days_since": 2,
+    "hold_days": 2
   },
   {
     "ticker": "HFCL",
@@ -1014,12 +1014,12 @@
     "entry": 178.09,
     "stop": 140.01,
     "target": 218.19,
-    "current_price": 178.09,
-    "close_price": 178.09,
-    "pnl_pct": 0.0,
-    "return_pct": 0.0,
-    "days_since": 0,
-    "hold_days": 0
+    "current_price": 175.77,
+    "close_price": 175.77,
+    "pnl_pct": -1.3,
+    "return_pct": -1.3,
+    "days_since": 1,
+    "hold_days": 1
   },
   {
     "ticker": "SAILIFE",
@@ -1028,11 +1028,11 @@
     "entry": 2172.09,
     "stop": 1928.13,
     "target": 2661.24,
-    "current_price": 2172.09,
-    "close_price": 2172.09,
-    "pnl_pct": 0.0,
-    "return_pct": 0.0,
-    "days_since": 0,
-    "hold_days": 0
+    "current_price": 2151.5,
+    "close_price": 2151.5,
+    "pnl_pct": -0.95,
+    "return_pct": -0.95,
+    "days_since": 1,
+    "hold_days": 1
   }
 ]
