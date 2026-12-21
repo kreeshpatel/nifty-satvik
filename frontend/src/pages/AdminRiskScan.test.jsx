@@ -27,7 +27,9 @@ const LATEST = {
       flags: { red: ['open loss -1.62R, beyond 1.5R (gap through the stop)'], amber: [], info: [] } },
     { book: 'call', id: 'ACE:2026-10-16', ticker: 'ACE', level: 'AMBER', last_close: 1335, mark_source: 'vendor', pnl_pct: 13.8,
       pnl_inr: 9000, open_r: 1.5, excess_pct: 9.1, stop_dist_pct: 21.8, stop_dist_atr: 2.7,
-      flags: { red: [], amber: ['results on 2026-12-09 (within 5 sessions)'], info: [] } },
+      flags: { red: [], amber: ['results on 2026-12-09 (within 5 sessions)'], info: [] },
+      exit_stage: { stage: '1 of 3: full position', next: 'sell the target tranche at the +2R resting limit',
+        next_level: 1392.72, r_to_level: 0.55, fraction_remaining: 1.0, checks: [] } },
   ],
 };
 
@@ -42,6 +44,10 @@ test('the latest scan renders its level, book heat and each position', () => {
   expect(screen.getByText(/results on 2026-12-09/)).toBeTruthy();
   expect(screen.getByTestId('risk-data-missing').textContent).toContain('results calendar (2 of 2 rows)');
   expect(screen.getByText(/1335.00 \(vendor\)/)).toBeTruthy();
+  const stage = screen.getByTestId('exit-stage').textContent;       // calls only; the ₹10L row shows a dash
+  expect(stage).toContain('1 of 3: full position');
+  expect(stage).toContain('1392.72');
+  expect(stage).toContain('0.55R away');
 });
 
 test('before the first scan the tab shows the empty state', () => {

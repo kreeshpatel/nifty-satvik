@@ -33,8 +33,10 @@ import {
 import { useSignals } from '@/hooks/queries/useSignals';
 import { AuthContext } from '@/context/AuthContext';
 import { fmtRelTime } from '@/lib/format';
+import { DeskTab } from './AdminDesk';
 
 const TABS = [
+  { value: 'desk',      label: 'Desk',            icon: Zap },
   { value: 'users',     label: 'Users',           icon: Shield },
   { value: 'access',    label: 'Access Requests', icon: Inbox },
   { value: 'system',    label: 'System',          icon: Activity },
@@ -46,7 +48,7 @@ const TABS = [
 
 export default function AdminV2() {
   const { user } = useContext(AuthContext);
-  const [tab, setTab] = useState('users');
+  const [tab, setTab] = useState('desk');
 
   // Primary path: GET /api/admin/system-health returns everything in one call.
   // Fallback path: when that endpoint isn't deployed yet (Render lags Vercel)
@@ -124,6 +126,7 @@ export default function AdminV2() {
       {/* TAB STRIP */}
       <TabStrip tabs={TABS} active={tab} onChange={setTab} />
 
+      {tab === 'desk'       && <DeskTab />}
       {tab === 'users'      && <UsersTab />}
       {tab === 'access'     && <AccessRequestsTab />}
       {tab === 'system'     && <SystemTab health={health} />}
@@ -1199,6 +1202,12 @@ export function RiskScanTab() {
           { key: 'excess_pct', header: 'vs Midcap 150', render: (v) => <span className="t-num-body">{fmtNum(v, 1, '%')}</span> },
           { key: 'stop_dist_pct', header: 'To stop', render: (v, r) => (
             <span className="t-num-body">{fmtNum(v, 1, '%')} · {fmtNum(r.stop_dist_atr, 1)} ATR</span>) },
+          { key: 'exit_stage', header: 'Exit stage', render: (x) => (x ? (
+            <span data-testid="exit-stage" className="t-ui-footnote" style={{ color: 'var(--text-2)' }}>
+              {x.stage}{x.next_level != null ? ` · next ${fmtNum(x.next_level)}` : ''}
+              {x.r_to_level != null ? ` (${fmtNum(x.r_to_level, 2)}R away)` : ''}{x.next ? ` · ${x.next}` : ''}
+              {(x.checks || []).length ? ` · check: ${x.checks.join('; ')}` : ''}
+            </span>) : '—') },
           { key: 'flags', header: 'Flags', render: (f) => (
             <span className="t-ui-footnote" style={{ color: 'var(--text-2)' }}>
               {[...(f?.red || []), ...(f?.amber || [])].join(' · ') || '—'}
@@ -1208,7 +1217,9 @@ export function RiskScanTab() {
       <p className="t-ui-footnote" style={{ color: 'var(--text-3)', margin: 0 }}>
         Report-only. RED: lower circuit locked, surveillance stage up, corporate-action ex-date within 2 sessions,
         open loss beyond 1.5R, or book heat above 8%. AMBER: results within 5 sessions, price band cut, or data
-        missing or stale. A RED scan opens one GitHub issue; the next scan without RED closes it.
+        missing or stale. A RED scan opens one GitHub issue; the next scan without RED closes it. Exit stage is
+        read from the Saturday card (display only); its distance is in designed R (card entry minus card stop),
+        not the hybrid Open R.
       </p>
     </div>
   );
