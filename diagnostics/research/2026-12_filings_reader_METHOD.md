@@ -108,7 +108,9 @@ are unchanged.
      does an acquisition through a resolution plan.
    - **Negation guard**: a negation word (no, not, nil, never, nor, without) in the 40 characters before the matched
      words leaves the row open ("no invocation of pledge", "not aware of any income tax search"). A hedge later in
-     the row ("...; no material impact") does not, so it cannot hide a real event (second review, 2026-12-18).
+     the row ("...; no material impact") does not, so it cannot hide a real event (second review, 2026-12-18). The
+     window stops at the nearest ". ", ";", ":" or newline, and every match of every rule is checked; the row reads
+     RED if any match is not negated (owner's check, 2026-12-21).
 3. **Open rows are retried.** A row left "not classified" while the model is off is labelled once the model is
    turned on.
 4. **Price.** The cost log uses Haiku 5.5 at $0.10 / $0.50 per million tokens, from the API reference table cached on

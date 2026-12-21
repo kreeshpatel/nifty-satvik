@@ -453,3 +453,13 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
   (cheapest model, one batched call a day, 5 calls / $3 a month caps, cost log) is OFF until the owner sets FILINGS_AI.
   Own section in the weekly brief; never sets the scan level or the RED issue (phase B needs the owner). Replay marks
   M1-M4 not yet run (needs the archive-depth probe and the labelled sample). No trial.
+- 2026-12-21 · DECISION (owner) · #310 merge (refusals only, not a live change); hooks check stays NOT required.
+  #311 merge, and a third-day BSE link check by normal download (measurement only). #312 merge, anchor accepted.
+  Row 43 (public paper sizes): accept for now; "move before any paid member" stays open. #313/#314 wait for the
+  negation fix and a lead-quant merge verdict.
+- 2026-12-21 · MERGED · #310 (7d5a8f52). Main's Tests job then failed on two checks pinned to drifted data (J&KBANK
+  now EXITED; wiring map missing `r_now`); they fail on main before #310 too [measured: local run on 6e93dfaf].
+  #311/#312 held until main is green; fix in #317 (test and docs only), awaiting the owner's merge word.
+- 2026-12-21 · FIX · #313 negation guard (owner's check): the window stops at the nearest clause break, and every
+  overlapping match of every rule is tried; a row is RED if any match is not negated. Three owner sentences now
+  RED in tests; the earlier open cases stay open.

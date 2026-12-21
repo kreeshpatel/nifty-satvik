@@ -28,6 +28,10 @@ POS = [  # (category, text, label, kind)
     ("Updates", "Forensic audit initiated by lenders; company not aware of any irregularity", "RED", "fraud_forensic"),
     ("Updates", "NCLT admitted the application; resolution plans to be invited", "RED", "insolvency"),
     ("Updates", "NSE suspends trading in the shares", "RED", "trading_suspended"),
+    # owner's check 2026-12-21: a negation in another sentence, or on an earlier match, must not hide a later event
+    ("Updates", "The company has no further update. Income tax search conducted at premises", "RED", "tax_search"),
+    ("Updates", "No impact on business expected. Pledge invoked by lender on promoter shares", "RED", "pledge_invoked"),
+    ("Updates", "No invocation of pledge in Q1; pledge invoked by lender on 12 Dec", "RED", "pledge_invoked"),
     ("Resignation", "Auditor resigned citing preoccupation", "RED", "auditor_resignation"),
     ("Credit Rating", "CARE has revised the rating to D", "RED", "default_or_d_rating"),
     ("Updates", "NCLT admitted the petition and initiated CIRP", "RED", "insolvency"),

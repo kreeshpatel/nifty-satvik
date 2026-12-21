@@ -70,16 +70,26 @@ RED_RULES = (
     ("tax_search", r"\b(income tax|it department|gst|dgg?i|enforcement directorate|\bed\b).{0,40}(search|raid|survey)"
                    r"|(search|raid|survey).{0,40}(income tax|tax authorit|enforcement directorate)"),
 )
-# ADDED AFTER FIRST LOOK (lead-quant reviews of #313, 2026-12-17/18; listed in the METHOD file): a negation word just
-# before the matched words ("no invocation of pledge", "not aware of any income tax search") leaves the row open
-# (model, or AMBER "not classified"). Only the 40 characters before the match count, so a hedge added later in a real
-# disclosure ("...; no material impact") never hides it.
+# ADDED AFTER FIRST LOOK (lead-quant reviews of #313 and the owner's check, 2026-12-17/21; listed in the METHOD file):
+# a negation word just before the matched words ("no invocation of pledge", "not aware of any income tax search")
+# leaves that match open. The window is the 40 characters before the match, cut at the nearest clause break
+# (". ", ";", ":" or a newline), so a negation in another sentence never reaches it. Every match of every rule is
+# checked: a row reads RED (or AMBER) if ANY match is not negated.
 NEGATION_NEAR = r"\b(no|not|nil|never|nor|without)\b"
 NEGATION_WINDOW = 40
+CLAUSE_BREAK = r"\.\s|;|:|\n"
 
 
-def _negated(s: str, m: re.Match) -> bool:
-    return bool(re.search(NEGATION_NEAR, s[max(0, m.start() - NEGATION_WINDOW):m.start()]))
+def _negated(s: str, start: int) -> bool:
+    w = s[max(0, start - NEGATION_WINDOW):start]
+    cuts = [m.end() for m in re.finditer(CLAUSE_BREAK, w)]
+    return bool(re.search(NEGATION_NEAR, w[cuts[-1]:] if cuts else w))
+
+
+def _live_match(rx: str, s: str) -> bool:
+    """True if any match of rx in s is not negated. Overlapping matches are all tried (a lookahead at every start), so
+    a greedy first match cannot swallow a later one ("no invocation of pledge in Q1; pledge invoked by lender")."""
+    return any(not _negated(s, m.start()) for m in re.finditer(f"(?=(?:{rx}))", s))
 
 
 AMBER_RULES = (
@@ -110,16 +120,19 @@ def label_keywords(category: str, text: str = "") -> tuple[str | None, str | Non
     a harmless category reads OTHER without a model call."""
     s = re.sub(NOISE, " ", f"{category} {text}".lower())
     t = re.sub(NOISE, " ", text.lower())
+    hit = False                       # a rule matched, but every match was negated: the row stays open
     for k, rx in RED_RULES:
         # a default disclosure category is filed for nil statements too: the text itself must state the default
         src = t if k == "default_or_d_rating" else s
-        m = re.search(rx, src)
-        if m:
-            return (None, None) if _negated(src, m) else ("RED", k)
+        if _live_match(rx, src):
+            return "RED", k
+        hit = hit or bool(re.search(rx, src))
     for k, rx in AMBER_RULES:
-        m = re.search(rx, s)
-        if m:
-            return (None, None) if _negated(s, m) else ("AMBER", k)
+        if _live_match(rx, s):
+            return "AMBER", k
+        hit = hit or bool(re.search(rx, s))
+    if hit:
+        return None, None
     if re.search(HARMLESS, s):
         return "OTHER", "other"
     return None, None
