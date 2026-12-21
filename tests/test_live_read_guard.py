@@ -51,3 +51,26 @@ def test_a_child_python_read_is_caught():
     logged = log.read_text(encoding="utf-8")
     log.write_text("", encoding="utf-8")                 # cleared, so the guard does not fail this test
     assert "__live_read_guard_canary__" in logged, "a child Python process read a bot path and was not seen"
+
+
+def test_no_test_reads_a_bot_written_file_through_git_or_a_shell():
+    """The audit hook sees Python opens only. A test that reads a bot-written file through `git show <rev>:<path>`
+    or a shell command (`cat`, `head`) is invisible to it, and on 2026-12-21 one did (lifecycle notes against HEAD),
+    so a bot append would have turned main red. This scans the test sources for that pattern. It was also checked
+    once by hand: every bot-written file overwritten and committed in a scratch clone, full suite run (lead-quant
+    review of #319)."""
+    import re
+    # Exempt: test_agent_harness feeds command STRINGS to the guard hook and never runs them.
+    exempt = {"test_agent_harness.py"}
+    shell = re.compile(r"(?:\b[0-9a-f]{7,40}|HEAD|main|\{(?!FROZEN_FROM_COMMIT\})[A-Z_]+\}):((?:results|forward|data|diagnostics)/[\w./-]+)"
+                       r"|\b(?:cat|head|tail|less)\s+((?:results|forward|data|diagnostics)/[\w./-]+)")
+    bad = []
+    for f in sorted((ROOT / "tests").glob("*.py")):
+        if f.name in exempt:
+            continue
+        for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+            for m in shell.finditer(line):
+                rel = m.group(1) or m.group(2)
+                if G.is_bot_path(ROOT / rel):
+                    bad.append(f"{f.name}:{n} {rel}")
+    assert not bad, "a test reads a bot-written file outside Python's open(): " + "; ".join(bad)

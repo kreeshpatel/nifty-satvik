@@ -8,7 +8,6 @@ the classifier all run for real; only the data download is stood in for.
 """
 from __future__ import annotations
 
-import hashlib
 import json
 import sys
 from pathlib import Path
@@ -36,10 +35,13 @@ def universe():
 
 
 def _results_fingerprint() -> dict:
+    """Size and modification time of every file under the repo's results/: catches a shadow run that writes there
+    without opening (reading) a file the bots rewrite."""
     out = {}
-    for p in sorted((FROZEN / "results").rglob("*")):
+    for p in sorted((ROOT / "results").rglob("*")):
         if p.is_file():
-            out[p.relative_to(ROOT).as_posix()] = hashlib.sha256(p.read_bytes()).hexdigest()
+            st = p.stat()
+            out[p.relative_to(ROOT).as_posix()] = (st.st_size, st.st_mtime_ns)
     return out
 
 

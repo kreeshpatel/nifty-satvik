@@ -50,14 +50,20 @@ def test_committed_file_is_valid_and_carries_the_corrected_nav_trigger():
 
 
 def test_committed_notes_are_never_rewritten_against_git_head():
+    """The frozen copy must extend the notes as committed at the commit it was taken from.
+
+    This used to compare the LIVE file with `git show HEAD:...`, which a bot append could turn red with no code
+    change (`git` is not Python, so the read guard cannot see it). Whether the live notes stay append-only is a
+    property of the record, checked by the non-blocking record audit if the owner approves one (#319)."""
     import subprocess
+    from frozen import FROZEN_FROM_COMMIT
     try:
-        head = subprocess.run(["git", "show", "HEAD:results/lifecycle_notes.jsonl"], cwd=ROOT, capture_output=True,
-                              text=True, check=True).stdout
-    except Exception:  # noqa: BLE001 - first commit of the file
-        pytest.skip("file not yet in HEAD")
+        base = subprocess.run(["git", "show", f"{FROZEN_FROM_COMMIT}:results/lifecycle_notes.jsonl"], cwd=ROOT,
+                              capture_output=True, text=True, check=True).stdout
+    except Exception:  # noqa: BLE001 - a shallow clone without that commit
+        pytest.skip(f"commit {FROZEN_FROM_COMMIT} not in this clone")
     now = (FROZEN / "results" / "lifecycle_notes.jsonl").read_text(encoding="utf-8")
-    assert now.startswith(head), "a committed lifecycle note was rewritten or removed"
+    assert now.startswith(base), "a committed lifecycle note was rewritten or removed"
 
 
 def test_status_display_merges_notes_without_touching_the_status_file():

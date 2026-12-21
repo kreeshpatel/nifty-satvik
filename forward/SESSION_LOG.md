@@ -509,3 +509,9 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
   frozen copy. Census before: 58 test cases in 30 files on fd8220fb, plus 2 in #312's call-journal test after the merge [measured]; after: none, in process or in child Pythons [measured].
 - 2026-12-21 · OPEN · BSE in-window GET check scheduled for 2026-12-22 ~10:35 UTC (#318); pass unblocks step 7b
   (reading filing documents) as report-only; fail is reported and the work stops.
+- 2026-12-21 · FIX · #319 after lead-quant review ("do not merge" on the first head): a bot simulation (every
+  bot-written file overwritten and committed in a scratch clone, full suite run) found one test still reading the
+  live lifecycle notes through `git show HEAD:...`, which the Python guard cannot see. It now compares the frozen copy
+  with the commit it was taken from; a source scan now fails any test that reads a bot-written file through `git
+  show` or a shell command; the shadow-run test checks `results/` by size and time instead of hashing the frozen
+  copy. ROADMAP wording narrowed from "cannot turn main red" to "bot commits no longer reach any test", with limits.
