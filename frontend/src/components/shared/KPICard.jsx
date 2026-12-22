@@ -25,7 +25,7 @@ import { hoverLiftV2, numberTick } from '@/lib/motion';
  * -----
  * label:    string                uppercase micro label
  * value:    string | ReactNode    the big number — caller formats via fmtINR/fmtPrice
- * tone:     'neutral'|'bull'|'bear'|'brand'
+ * tone:     'neutral'|'bull'|'bear'|'brand'|'warn'
  * context:  string | ReactNode    sub-line (delta + context)
  * trailing: ReactNode             optional right-side slot (PriceArc, icon, menu)
  * footer:   ReactNode             optional bottom strip (action buttons, timestamps)
@@ -37,6 +37,7 @@ const TONE_COLOR = {
   bull:    'var(--bull)',
   bear:    'var(--bear)',
   brand:   'var(--brand-hi)',
+  warn:    'var(--warn)',
 };
 
 export function KPICard({

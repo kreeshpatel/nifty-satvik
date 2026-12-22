@@ -62,11 +62,34 @@ jobs:
         run: |
           if [ -n "$SCAN_DATE" ]; then python scripts/eod_risk_scan.py --date "$SCAN_DATE"
           else python scripts/eod_risk_scan.py; fi
+      - name: Call journal (report-only; swing desk step 2)
+        # Grades each newly closed issued call once with the RP-06 post-trade grade and appends it to
+        # results/call_journal.json. Never touches a call, an exit, a stop or a size; a failure leaves the scan alone.
+        continue-on-error: true
+        run: python scripts/call_journal.py
+      - name: Filings reader 7a (report-only; swing desk step 3)
+        # Labels the exchange's one-line announcements for held and called names from a closed list. Keywords only
+        # unless the repository variable FILINGS_AI is "on" (owner approval of the model spend); then one batched
+        # call a day to the cheapest model, capped at 5 calls a day and $3 a month. Never sets the scan's level or
+        # the RED issue. A failure leaves the scan alone.
+        continue-on-error: true
+        timeout-minutes: 5          # never eats the job's time: the scan record commits after this step
+        env:
+          FILINGS_AI: ${{ vars.FILINGS_AI }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SCAN_DATE: ${{ github.event.inputs.date }}
+        run: |
+          if [ -n "$SCAN_DATE" ]; then python scripts/filings_reader.py --date "$SCAN_DATE"
+          else python scripts/filings_reader.py; fi
       - name: Commit the scan record
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add results/daily_risk_scan.json results/calendar_failsafe.json
+          [ -f results/call_journal.json ] && git add results/call_journal.json
+          [ -f results/filings_reader.json ] && git add results/filings_reader.json
+          [ -f results/filings_seen.json ] && git add results/filings_seen.json
+          [ -f results/filings_ai_cost.jsonl ] && git add results/filings_ai_cost.jsonl
           [ -f data/nse_no_bhavcopy_days.csv ] && git add data/nse_no_bhavcopy_days.csv
           if git commit -m "chore(risk): daily end-of-day risk scan $(date -u +%F)"; then
             for i in 1 2 3; do

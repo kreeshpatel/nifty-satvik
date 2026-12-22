@@ -44,6 +44,16 @@ def state(tmp_path):
         "book": {"heat_pct": 6.2, "flags": {"red": [], "amber": []}},
         "positions": [{"ticker": "MCX", "level": "AMBER", "flags": {"red": [], "amber": ["results within 5 sessions"]}}],
         "sources": {"reachable": {"bhavcopy": True, "results_calendar": False}}}}})
+    _write(tmp_path, "filings_reader.json", {"days": {"2026-12-04": {
+        "date": "2026-12-04", "data_missing": False, "ai": {"calls": 1, "usd": 0.0002, "cap_hit": False},
+        "labels": [{"symbol": "MCX", "file_date": "2026-12-04", "category": "Resignation of Statutory Auditors",
+                    "label": "RED", "kind": "auditor_resignation", "by": "keywords"},
+                   {"symbol": "ABB", "file_date": "2026-12-04", "category": "Trading Window", "label": "OTHER",
+                    "kind": "other", "by": "keywords"},
+                   {"symbol": "CDE", "file_date": "2026-12-04", "category": "Updates", "label": "AMBER",
+                    "kind": "not_classified", "by": "none"},
+                   {"symbol": "FGH", "file_date": "2026-12-04", "category": "Updates", "label": "AMBER",
+                    "kind": "not_classified", "by": "none"}]}}})
     _write(tmp_path, "weekly_review_scorecard.json", {"status": "KILL (pre-committed)", "headline": "41/40 closed",
                                                       "forward": {"n_closed": 41, "expectancy_R": -1.28,
                                                                   "win_rate_pct": 4.9, "maxdd_pct": -14.5}})
@@ -70,6 +80,10 @@ def test_renders_every_section_from_a_fixture_state(state):
     ca = " ".join(_sec(b, "ca")["lines"])
     assert "TECHM:2026-10-16: restated for Bonus 1:1" in ca and "PQR 2026-12-02: shadow would exit at 2026-12-04" in ca
     assert any(x.startswith("AMBER MCX: results within 5 sessions") for x in _sec(b, "risk")["lines"])
+    fl = _sec(b, "filings")["lines"]
+    assert fl[0].startswith("RED MCX 2026-12-04: auditor resignation") and not any("ABB" in x for x in fl)
+    assert "model calls 1" in fl[-1]
+    assert any("2 filing(s) not classified" in x for x in fl) and not any("CDE" in x or "FGH" in x for x in fl)
     sc = " ".join(_sec(b, "scorecard")["lines"])
     assert "KILL (pre-committed)" in sc and "after-tax 60/40 100.40" in sc and "Momentum 50 TRI 101.20" in sc
     h = " ".join(_sec(b, "health")["lines"])
@@ -152,7 +166,7 @@ def test_issue_opens_closes_the_previous_and_reruns_idempotently(state):
 def test_main_writes_the_json_and_skips_the_issue(state):
     assert WB.main(["--results", str(state), "--no-issue"]) == 0
     doc = json.loads((state / WB.OUT_NAME).read_text(encoding="utf-8"))
-    assert doc["as_of"] == "2026-12-05" and len(doc["sections"]) == 8
+    assert doc["as_of"] == "2026-12-05" and len(doc["sections"]) == 9
     first = (state / WB.OUT_NAME).read_text(encoding="utf-8")
     WB.main(["--results", str(state), "--no-issue"])
     assert (state / WB.OUT_NAME).read_text(encoding="utf-8") == first              # idempotent re-run

@@ -449,6 +449,73 @@ def get_risk_scan(admin: User = Depends(require_admin)):
                          "red_names": scans[d].get("red_names")} for d in dates[-10:]][::-1]}
 
 
+DESK_WEEK_KEYS = ("core", "calls", "refusals", "ca")      # the week's decisions, from the weekly brief
+DESK_JOURNAL_N = 10
+DESK_FILINGS_DAYS = 7
+NOT_YET = "not available yet"
+
+
+@router.get("/desk")
+def get_desk(admin: User = Depends(require_admin)):
+    """The owner desk (swing desk step 4, design module 10), owner-only and report-only: one screen that SELECTS and
+    COPIES from the committed result files, never computes a number. Every part fails open to "not available yet", so
+    the page works whichever of the exit-stage (#312) or filings (#313) files exist."""
+    from github_data import fetch_github_json
+
+    def _get(path):
+        try:
+            return fetch_github_json(path)
+        except Exception:  # noqa: BLE001 - one missing source never breaks the page
+            return None
+
+    out: dict = {"report_only": True}
+    scan = _get("results/daily_risk_scan.json") or {}
+    scans = scan.get("scans") or {}
+    if scans:
+        e = scans[sorted(scans)[-1]]
+        out["positions"] = {"available": True, "date": e.get("date"), "level": e.get("level"), "counts": e.get("counts"),
+                            "book": {k: (e.get("book") or {}).get(k) for k in ("heat_pct", "as_of", "level", "flags")},
+                            "exit_stage_meta": e.get("exit_stage_meta"),
+                            "rows": [{k: r.get(k) for k in ("book", "id", "ticker", "level", "last_close", "pnl_pct",
+                                                           "open_r", "stop_dist_pct", "shares", "exit_stage", "flags")}
+                                     for r in e.get("positions") or []]}
+    else:
+        out["positions"] = {"available": False, "note": NOT_YET}
+    fr = _get("results/filings_reader.json") or {}
+    days = fr.get("days") or {}
+    if days:
+        recent = sorted(days)[-DESK_FILINGS_DAYS:]
+        out["filings"] = {"available": True, "from": recent[0], "to": recent[-1],
+                          "data_missing_days": [d for d in recent if days[d].get("data_missing")],
+                          "rows": [{k: x.get(k) for k in ("symbol", "file_date", "label", "kind", "category", "text", "by")}
+                                   for d in recent for x in days[d].get("labels") or []
+                                   if x.get("label") in ("RED", "AMBER") and x.get("kind") != "not_classified"],
+                          # one count, as in the weekly brief: with the model off most open rows are routine
+                          "not_classified": sum(1 for d in recent for x in days[d].get("labels") or []
+                                                if x.get("kind") == "not_classified")}
+    else:
+        out["filings"] = {"available": False, "note": NOT_YET}
+    br = _get("results/weekly_owner_brief.json") or {}
+    if br.get("sections"):
+        out["week"] = {"available": True, "as_of": br.get("as_of"),
+                       "sections": [{"key": s.get("key"), "title": s.get("title"), "ok": bool(s.get("ok")),
+                                     "lines": list(s.get("lines") or []) + list(s.get("owner_lines") or [])}
+                                    for s in br["sections"] if s.get("key") in DESK_WEEK_KEYS]}
+    else:
+        out["week"] = {"available": False, "note": NOT_YET}
+    jr = _get("results/call_journal.json") or {}
+    ent = list((jr.get("entries") or {}).values())
+    if ent:
+        ent.sort(key=lambda g: (str(g.get("exit_date")), str(g.get("id"))), reverse=True)
+        out["journal"] = {"available": True, "n_total": len(ent),
+                          "rows": [{k: g.get(k) for k in ("id", "ticker", "exit_date", "exit_reason", "process_score",
+                                                          "R", "R_market", "R_stock", "R_gap", "notes")}
+                                   for g in ent[:DESK_JOURNAL_N]]}
+    else:
+        out["journal"] = {"available": False, "note": NOT_YET}
+    return out
+
+
 @router.get("/core-book")
 def get_core_book(admin: User = Depends(require_admin)):
     """The core allocator PAPER book (scripts/core_paper_book.py, Build track item 3), PROVISIONAL, owner-only.

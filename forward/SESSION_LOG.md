@@ -461,6 +461,12 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
   marks unchanged: an id field must hold a value, every item needs a subject, newest age in [0, 6) h, dates without
   seconds read, www.nseindia.com links checked only after its warm-up. Added after first look: NSE corporate-announcements
   API, span_h and title_symbolish (context, not marks). BSE announcements.xml day-1 PASS stands; it holds ~18 items.
+- 2026-12-17 · PR · swing desk step 2 [#312](https://github.com/kreeshpatel/nifty-satvik/pull/312), report-only, no live
+  change: exit-stage column in the daily risk scan (read from the Saturday card; distance to the next level in designed
+  R, kept apart from hybrid Open R; card vs tranche fraction cross-check as notes) and a call journal that grades each
+  closed call once with the RP-06 grade unchanged (append-only; clusters n/a in Actions). Dry run on the 12-11 files:
+  23 calls, 21 with a card, 0 check notes. Anchor summary reproduces 4.45 / 1-20-0-1 / 70.3% from the committed rows;
+  the live-price regrade of the 22 runs on the PR.
 - 2026-12-18 · MEASUREMENT · #311 day-2 probe (push at 11:06 UTC, job 155091230069) [measured: that job's log]. No
   source passes all the written marks on two days. BSE announcements.xml: 9,613 items, all with a scrip code, time,
   subject and link (9,602 to a PDF); newest 0.0 h; mark 5 not met: the HEAD check on the first link returned HTTP 406
@@ -470,3 +476,24 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
   NSE `an` file (7a); 7b stays blocked.
 - 2026-12-18 · CORRECTION · the day-1 note that BSE's feed "holds only ~18 items (about 12 minutes)" was a reading of
   one run: day 2 held 9,613 items over 16.5 h. FAULT_REGISTER row 44.
+- 2026-12-17 · PR · swing desk step 3 [#313](https://github.com/kreeshpatel/nifty-satvik/pull/313), filings reader 7a,
+  report-only, no live change: labels the exchange `an` lines for held and called names from a closed RED / AMBER list
+  (method frozen first: `diagnostics/research/2026-12_filings_reader_METHOD.md`), keywords first; the model call
+  (cheapest model, one batched call a day, 5 calls / $3 a month caps, cost log) is OFF until the owner sets FILINGS_AI.
+  Own section in the weekly brief; never sets the scan level or the RED issue (phase B needs the owner). Replay marks
+  M1-M4 not yet run (needs the archive-depth probe and the labelled sample). No trial.
+- 2026-12-21 · DECISION (owner) · #310 merge (refusals only, not a live change); hooks check stays NOT required.
+  #311 merge, and a third-day BSE link check by normal download (measurement only). #312 merge, anchor accepted.
+  Row 43 (public paper sizes): accept for now; "move before any paid member" stays open. #313/#314 wait for the
+  negation fix and a lead-quant merge verdict.
+- 2026-12-21 · MERGED · #310 (7d5a8f52). Main's Tests job then failed on two checks pinned to drifted data (J&KBANK
+  now EXITED; wiring map missing `r_now`); they fail on main before #310 too [measured: local run on 6e93dfaf].
+  #311/#312 held until main is green; fix in #317 (test and docs only), awaiting the owner's merge word.
+- 2026-12-21 · FIX · #313 negation guard (owner's check): the window stops at the nearest clause break, and every
+  overlapping match of every rule is tried; a row is RED if any match is not negated. Three owner sentences now
+  RED in tests; the earlier open cases stay open.
+- 2026-12-17 · PR · swing desk step 4 [#314](https://github.com/kreeshpatel/nifty-satvik/pull/314), desk page,
+  report-only: `GET /api/admin/desk` (admin-only, copies from the risk scan, filings reader, weekly brief and call
+  journal; each part fails open to "not available yet") and a Desk tab, made the default admin tab. CORRECTION found
+  while planning: the weekly brief's owner-only shadow sizes are in a public committed file (FAULT_REGISTER row 43);
+  owner decision pending.

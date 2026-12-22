@@ -20,6 +20,7 @@ import {
   adminRefreshKite,
   adminSystemHealth,
   adminRiskScan,
+  adminDesk,
   adminCoreBook,
   adminWeeklyBrief,
   adminListAccessRequests,
@@ -35,6 +36,7 @@ export const ADMIN_KITE_KEY = ['admin', 'kite-status'];
 export const ADMIN_HEALTH_KEY = ['admin', 'system-health'];
 export const ADMIN_ACCESS_KEY = ['admin', 'access-requests'];
 export const ADMIN_RISK_KEY = ['admin', 'risk-scan'];
+export const ADMIN_DESK_KEY = ['admin', 'desk'];
 export const ADMIN_CORE_KEY = ['admin', 'core-book'];
 export const ADMIN_BRIEF_KEY = ['admin', 'weekly-brief'];
 
@@ -76,6 +78,17 @@ export function useAdminRiskScan(opts = {}) {
   return useQuery({
     queryKey: ADMIN_RISK_KEY,
     queryFn: adminRiskScan,
+    staleTime: 5 * 60 * 1000,
+    gcTime: 10 * 60 * 1000,
+    ...opts,
+  });
+}
+
+// Owner desk (swing desk step 4): one report-only screen assembled from the result files.
+export function useAdminDesk(opts = {}) {
+  return useQuery({
+    queryKey: ADMIN_DESK_KEY,
+    queryFn: adminDesk,
     staleTime: 5 * 60 * 1000,
     gcTime: 10 * 60 * 1000,
     ...opts,
