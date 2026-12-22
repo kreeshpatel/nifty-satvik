@@ -214,6 +214,7 @@ def _rss_note_factory(now, carry):
 
 # ADDED AFTER FIRST LOOK (owner, 2026-12-21; measurement only): on day 2 BSE's first announcement link answered HTTP
 # 406 to the HEAD check, which shows a refused request form, not a dead link. The BSE announcements feed's first
+# (In-window run, 10:00-13:00 UTC, triggered 2026-12-22 for the owner's day-3 check.)
 # GET_SAMPLE links are therefore also fetched with a normal GET, streamed: only the first 5 bytes are read, to see
 # whether the reply is a PDF ("%PDF"), and the connection is closed. Nothing is saved; no company text is shown.
 GET_SAMPLE = 3
