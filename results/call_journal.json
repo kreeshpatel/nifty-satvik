@@ -1133,69 +1133,15 @@
   }
  },
  "last_run": {
-  "run_at": "2026-12-22T13:34:53Z",
+  "run_at": "2026-12-22T14:18:59Z",
   "issued_calls_as_of": "2026-12-18",
   "inputs": {
-   "prices": "vendor download (yfinance, as the risk scan)",
+   "prices": "none needed",
    "tri_last": "2026-12-18",
    "clusters": "n/a (file absent)"
   },
-  "anchor": {
-   "ok": true,
-   "matches": "corrected figures",
-   "market_share_ok": true,
-   "n_both": 22,
-   "avg_process_score": 4.5,
-   "two_by_two": {
-    "good_process|good_outcome": 1,
-    "good_process|bad_outcome": 21,
-    "bad_process|good_outcome": 0,
-    "bad_process|bad_outcome": 0
-   },
-   "market_share_of_losses": 0.705009,
-   "anchor": {
-    "n": 22,
-    "avg_process_score": 4.4545,
-    "two_by_two": {
-     "good_process|good_outcome": 1,
-     "good_process|bad_outcome": 20,
-     "bad_process|good_outcome": 0,
-     "bad_process|bad_outcome": 1
-    },
-    "market_share_of_losses": 0.7027
-   },
-   "per_call_differences": [
-    "MANAPPURAM:2026-09-25: process_score anchor 3 vs 4 (known, flagged in advance)",
-    "MANAPPURAM:2026-09-25: p_slippage_band anchor 0 vs 1 (known, flagged in advance)"
-   ]
-  },
-  "added": [
-   "3MINDIA:2026-07-24",
-   "GESHIP:2026-07-24",
-   "M&MFIN:2026-07-24",
-   "GVT&D:2026-07-31",
-   "HINDALCO:2026-08-07",
-   "UNIONBANK:2026-08-07",
-   "APLAPOLLO:2026-08-14",
-   "CCL:2026-08-14",
-   "IKS:2026-08-14",
-   "JSWSTEEL:2026-08-21",
-   "SAIL:2026-08-21",
-   "HINDZINC:2026-08-28",
-   "USHAMART:2026-08-28",
-   "ASTERDM:2026-09-04",
-   "IDFCFIRSTB:2026-09-04",
-   "ANGELONE:2026-09-11",
-   "BANDHANBNK:2026-09-11",
-   "CHOLAFIN:2026-09-11",
-   "ABCAPITAL:2026-09-18",
-   "POWERINDIA:2026-09-18",
-   "MANAPPURAM:2026-09-25",
-   "OBEROIRLTY:2026-09-25",
-   "AARTIIND:2026-10-16",
-   "ADANIENSOL:2026-11-20",
-   "J&KBANK:2026-11-27"
-  ],
+  "anchor": null,
+  "added": [],
   "record_changed_since_graded": [],
   "deferred": []
  },
