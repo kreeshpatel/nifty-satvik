@@ -11,6 +11,7 @@
 ## Open items
 | Due | Item | Owner |
 |---|---|---|
+| next | Step 7b, read filing documents (REPORT-ONLY): BSE download check PASSED in window 2026-12-22 (#318, 3/3 PDFs); lead-quant plan first, then build | Claude Code |
 | open | Record vs engine gaps made visible by the exit-stage column (#312): HEG has no Saturday card; GRAPHITE's issued call (fill 08-10) and the engine's card (lot bought 07-27) are different lots. Pre-existing (fault row 41) | Claude Code |
 | follow-up | Journal price basis: grade dividend-affected calls on unadjusted opens, or keep the note (#312 marks them) | Claude Code |
 | owner | Filings reader (#313): approve the model spend (repository variable FILINGS_AI=on; caps 5 calls a day, $3 a month) and a one-off replay of up to $2; approve the closed RED/AMBER list; phase B (filings RED sets the scan RED and opens the issue) only after marks M1-M2 pass | Kreesh |
