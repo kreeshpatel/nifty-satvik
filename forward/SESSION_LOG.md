@@ -497,3 +497,8 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
   journal; each part fails open to "not available yet") and a Desk tab, made the default admin tab. CORRECTION found
   while planning: the weekly brief's owner-only shadow sizes are in a public committed file (FAULT_REGISTER row 43);
   owner decision pending.
+- 2026-12-22 · FINDING · BSE in-window download check (#318, job 157570975701, 10:36 UTC, inside 10:00-13:00):
+  announcements.xml 5,910 items, PASS (day) on marks 1-4; HEAD 200 application/pdf; GET 3 of 3 200 application/pdf
+  with pdf_magic=yes [measured]. With the 12-21 run (outside the window, also 3/3) the owner's pass condition is met.
+- 2026-12-22 · OPEN · step 7b (reading filing documents) unblocked as REPORT-ONLY on the owner's rule; lead-quant
+  plans it before anything is built. No live change.
