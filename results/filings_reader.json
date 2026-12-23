@@ -605,6 +605,100 @@
     "note": null
    },
    "feed_note": "4/4 PR zips"
+  },
+  "2026-12-23": {
+   "date": "2026-12-23",
+   "source": "nse_archive_pr_an",
+   "labels": [
+    {
+     "id": "68a18e3f6d50453f",
+     "symbol": "GESHIP",
+     "file_date": "2026-12-23",
+     "category": "Press Release",
+     "text": "The Great Eastern Shipping Company Limited has informed the Exchange regarding a press release dated December 23, 2026, titled \"GE Shipping contracts to buy 2 new-building Medium Range Tankers\".",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "45ba84b58be980e3",
+     "symbol": "TORNTPHARM",
+     "file_date": "2026-12-23",
+     "category": "Updates",
+     "text": "Torrent Pharmaceuticals Limited has informed the Exchange regarding 'Redemption of Commercial Papers'.",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "88a2cd6d8842df97",
+     "symbol": "APOLLOHOSP",
+     "file_date": "2026-12-23",
+     "category": "Trading Window-XBRL APOLLO HOSPITALS ENTERPRISE LIMITED has informed the Exchange about Closure of Trading Window",
+     "text": "",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    },
+    {
+     "id": "1708c720a0dd7308",
+     "symbol": "CGCL",
+     "file_date": "2026-12-23",
+     "category": "Updates",
+     "text": "Capri Global Capital Limited has informed the Exchange regarding 'Intimation of Record Date for redemption of Commercial Paper (CP) issued by the Company (BSE Listed)'.",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    },
+    {
+     "id": "b3a5ed851eb2460f",
+     "symbol": "TECHM",
+     "file_date": "2026-12-23",
+     "category": "General Updates Tech Mahindra Limited has informed the Exchange about the Newspaper Advertisements published today.",
+     "text": "",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    },
+    {
+     "id": "8f5534e15e6c41c7",
+     "symbol": "TVSMOTOR",
+     "file_date": "2026-12-23",
+     "category": "Copy of Newspaper Publication",
+     "text": "TVS Motor Company Limited has informed the Exchange about Copy of Newspaper Publication",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    },
+    {
+     "id": "ace24ca50bb0c6e2",
+     "symbol": "ZENTEC",
+     "file_date": "2026-12-23",
+     "category": "ESOP/ESOS/ESPS",
+     "text": "Zen Technologies Limited has informed the Exchange regarding Exercise of 495 Options.",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    }
+   ],
+   "counts": {
+    "RED": 0,
+    "AMBER": 2,
+    "OTHER": 5,
+    "rows_for_held_or_called": 62,
+    "new": 7,
+    "retried": 0
+   },
+   "data_missing": false,
+   "ai": {
+    "enabled": false,
+    "model": null,
+    "calls": 0,
+    "usd": 0.0,
+    "cap_hit": false,
+    "note": "model call off (FILINGS_AI not on, or no key): open rows read AMBER not classified"
+   },
+   "feed_note": "4/4 PR zips"
   }
  }
 }
