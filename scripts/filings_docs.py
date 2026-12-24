@@ -267,7 +267,9 @@ def run(today: str, items: list[dict] | None, id_map: dict[str, dict], names: se
              "counts": {"feed_items": None, "matched": 0, "read": 0, "unread": 0, "skipped_seen": 0,
                         "skipped_link": 0, "left_at_cap": 0, "RED": 0, "AMBER": 0, "OTHER": 0, "OPEN": 0},
              "cross": {"raised": 0, "lowered": 0, "unchanged": 0, "unread": 0},
-             "caps_hit": {"docs": False, "budget": False}}
+             "caps_hit": {"docs": False, "budget": False},
+             # link ids (sha1 of the link, no text) of documents not read this run, so P1 counts each one exactly once
+             "not_read_ids": {"left_at_cap": [], "skipped_link": []}}
     for t in sorted(names - set(id_map)):
         entry["data_missing"].append(f"{t}: no BSE id")
     entry["names"] = {"watched": len(names), "with_bse_id": len(names & set(id_map))}   # reported beside P1
@@ -284,15 +286,17 @@ def run(today: str, items: list[dict] | None, id_map: dict[str, dict], names: se
             entry["caps_hit"]["docs"], stop = True, "docs"
         if stop is None and clock() - t0 > STEP_BUDGET_S:
             entry["caps_hit"]["budget"], stop = True, "budget"
+        lid = link_id(it["link"])
         if not allowed_link(it["link"]):
             entry["counts"]["skipped_link"] += 1
+            entry["not_read_ids"]["skipped_link"].append(lid)
             continue
-        lid = link_id(it["link"])
         if lid in seen:
             entry["counts"]["skipped_seen"] += 1
             continue
         if stop is not None:
             entry["counts"]["left_at_cap"] += 1   # not yet seen: tried again next run (P1 counts a document once)
+            entry["not_read_ids"]["left_at_cap"].append(lid)
             continue
         head, head_kind = FR.label_keywords(it["title"], it["description"])
         doc = {"ticker": ticker, "scripcode": it["scripcode"], "link": it["link"], "time": it["time"],

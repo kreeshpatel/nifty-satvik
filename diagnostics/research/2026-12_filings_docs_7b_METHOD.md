@@ -92,6 +92,8 @@ unchanged, and unread. The owner checks every document RED by hand, and that che
   + left over at a cap). Each document is counted once across all days, by its link. A link already read on an earlier
   day is excluded, and a document left over at a cap is counted on the day it is finally read or found unread. The share
   of watched names that have a BSE id (`names.with_bse_id ÷ names.watched`) is reported beside P1, never folded into it.
+  The link ids (sha1, no text) of documents left at a cap or skipped for a bad link are recorded each day
+  (`not_read_ids`), so the once-per-document count is exact on any day.
 - **P2:** false RED in at most **2%** of the documents read, as judged by the owner's hand-check of every RED. This is
   the same standard as 7a's M2.
 - **P3:** the step's 3-minute limit is never hit.

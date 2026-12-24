@@ -122,7 +122,7 @@ def test_a_link_off_the_exchange_host_is_never_fetched():
     bad = [_item(link="https://evil.example.com/x.pdf"), _item(link="http://www.bseindia.com/x.pdf"),
            _item(link="https://bseindia.com.evil.example/x.pdf")]
     e, _ = _run(bad, fetch=lambda u: called.append(u) or ("fetched", b"%PDF-"))
-    assert called == [] and e["counts"]["skipped_link"] == 3
+    assert called == [] and e["counts"]["skipped_link"] == 3 and len(e["not_read_ids"]["skipped_link"]) == 3
 
 
 def test_a_document_read_before_is_not_read_again():
@@ -136,6 +136,8 @@ def test_at_most_fifteen_documents_a_run_and_the_rest_are_counted_as_left():
     e, seen = _run(items)
     assert len(e["docs"]) == D.MAX_DOCS == 15 and e["caps_hit"]["docs"] and len(seen) == 15
     assert e["counts"]["left_at_cap"] == 5
+    left = e["not_read_ids"]["left_at_cap"]
+    assert len(left) == 5 and all(re.fullmatch(r"[0-9a-f]{16}", x) for x in left) and not set(left) & set(seen)
 
 
 def test_the_budget_counts_from_the_start_of_the_step():
