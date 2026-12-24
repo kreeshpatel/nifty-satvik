@@ -1,0 +1,704 @@
+{
+ "_doc": "Filings reader 7a, report-only (scripts/filings_reader.py; swing desk step 3). Labels the exchange's one-line announcements for held and called names from a closed list. Never drives a trade, the risk scan's level or the RED issue.",
+ "schema_version": 1,
+ "days": {
+  "2026-12-22": {
+   "date": "2026-12-22",
+   "source": "nse_archive_pr_an",
+   "labels": [
+    {
+     "id": "c1bce9d551339421",
+     "symbol": "ABB",
+     "file_date": "2026-12-21",
+     "category": "Press Release",
+     "text": "ABB India Limited has informed the Exchange regarding a press release dated December 21, 2026, titled \"ABB wins &#8377;271 crore order to supply advanced traction technologies for Indian Railways\".",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "4d6070700374067a",
+     "symbol": "ABB",
+     "file_date": "2026-12-22",
+     "category": "Shareholders meeting",
+     "text": "ABB India Limited has informed the Exchange regarding Proceedings of Postal Ballot. Further, the company has submitted the Exchange a copy of Srutinizers report along with voting results.",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "d1aee818718c129b",
+     "symbol": "ADANIPORTS",
+     "file_date": "2026-12-21",
+     "category": "General Updates Disclosure under Regulation 30 of the Securities and Exchange Board of India (Listing Obligations and Disclosure Requirements) Regulations, 2015   Resolution plan of Tuticorin Coal Terminal Private Limited.",
+     "text": "",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "f2c15d3414172eb0",
+     "symbol": "APARINDS",
+     "file_date": "2026-12-17",
+     "category": "Acquisition",
+     "text": "Apar Industries Limited has informed the Exchange about Acquisition",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "d785b48629d7ce21",
+     "symbol": "APARINDS",
+     "file_date": "2026-12-17",
+     "category": "Acquisition (including agreement to acquire)-XBRL APAR INDUSTRIES LIMITED has informed the Exchange regarding Acquisition (including agreement to acquire)",
+     "text": "",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "81fefdd15ad0292f",
+     "symbol": "APARINDS",
+     "file_date": "2026-12-18",
+     "category": "Updates",
+     "text": "Apar Industries Limited has informed the Exchange regarding 'Amalgamation of Promoter Group entities and subsequent Change in name of entity forming part of Promoter Group'.",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "4bbe2716bf88a68e",
+     "symbol": "APOLLOHOSP",
+     "file_date": "2026-12-18",
+     "category": "Reply to Clarification- Financial results",
+     "text": "The Exchange had sought clarification from Apollo Hospitals Enterprise Limited for the quarter ended 30-Sep-2026 with respect to Regulation 33 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015.",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "60371309ffff5c85",
+     "symbol": "CGCL",
+     "file_date": "2026-12-18",
+     "category": "Committee Meeting Updates",
+     "text": "Capri Global Capital Limited has informed the Exchange regarding Outcome of Committee Meeting held on December 17, 2026 - Issue Closure, Price Determination and PD Approval.",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "bb5499cc6150821b",
+     "symbol": "CGCL",
+     "file_date": "2026-12-18",
+     "category": "Disclosure of material issue",
+     "text": "Capri Global Capital Limited has informed regarding Disclosure of material issue - Issue Closure, Price Determination and PD Approval",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "d6424d95b0700848",
+     "symbol": "CGCL",
+     "file_date": "2026-12-18",
+     "category": "Disclosure of material issue",
+     "text": "Capri Global Capital Limited has informed the exchange about Outcome of the QIP Committee Meeting held on December 17, 2026 - Allotment of Equity Shares",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "c87708b056aac023",
+     "symbol": "CGCL",
+     "file_date": "2026-12-18",
+     "category": "Qualified Institutional Placement",
+     "text": "Capri Global Capital Limited has informed the exchange about Outcome of the QIP Committee Meeting held on December 17, 2026 - Allotment of Equity Shares",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "bf9e70af18365d9b",
+     "symbol": "CGCL",
+     "file_date": "2026-12-18",
+     "category": "Committee Meeting Updates",
+     "text": "Capri Global Capital Limited has informed the exchange about Outcome of the QIP Committee Meeting held on December 17, 2026 - Allotment of Equity Shares",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "c0cd485b5a69019e",
+     "symbol": "CGCL",
+     "file_date": "2026-12-18",
+     "category": "Updates",
+     "text": "Capri Global Capital Limited has informed the Exchange regarding 'Redemption of Commercial Paper (BSE Listed)'.",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "772b6ea9d5df46e0",
+     "symbol": "CGCL",
+     "file_date": "2026-12-21",
+     "category": "Press Release",
+     "text": "Capri Global Capital Limited has informed the Exchange regarding a press release dated December 21, 2026, titled \"Capri Global Capital Raises Rs. 3500 Crore through its second Qualified Institutional Placement\".",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "f0476ad92431e294",
+     "symbol": "FEDERALBNK",
+     "file_date": "2026-12-21",
+     "category": "Shareholders meeting",
+     "text": "The Federal Bank Limited has submitted the Exchange a copy Srutinizers report of Postal Ballot. Further, the company has informed the Exchange regarding voting results.",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "2cbfaf6dda9e75a6",
+     "symbol": "FEDERALBNK",
+     "file_date": "2026-12-22",
+     "category": "General Updates",
+     "text": "The Federal Bank Limited has informed the Exchange about Allotment of Equity Shares on exercise of Stock options pursuant to Employee Stock Option Schemes",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "4b9313ebb69cc552",
+     "symbol": "FEDERALBNK",
+     "file_date": "2026-12-22",
+     "category": "Alteration Of Capital and Fund Raising-XBRL The Federal Bank  Limited has informed the Exchange regarding Allotment of Securities",
+     "text": "",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "e881411ff17d3176",
+     "symbol": "GESHIP",
+     "file_date": "2026-12-21",
+     "category": "Press Release",
+     "text": "The Great Eastern Shipping Company Limited has informed the Exchange regarding a press release dated December 18, 2026, titled \"GE Shipping contracts to buy secondhand Medium Range Tanker\".",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "4e18bbf15d53f09f",
+     "symbol": "GESHIP",
+     "file_date": "2026-12-22",
+     "category": "Press Release",
+     "text": "The Great Eastern Shipping Company Limited has informed the Exchange regarding a press release dated December 21, 2026, titled \"GE Shipping contracts to sell its 2007 built Medium Range Tanker Jag Pushpa \".",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "472d9598f05a1456",
+     "symbol": "GESHIP",
+     "file_date": "2026-12-22",
+     "category": "Sale or disposal-XBRL The Great Eastern Shipping Company Limited has informed the Exchange regarding Sale or disposal of unit(s)/division(s)/subsidiary",
+     "text": "",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "43b91a3225a8cffe",
+     "symbol": "GLAXO",
+     "file_date": "2026-12-18",
+     "category": "Shareholders meeting",
+     "text": "GlaxoSmithKline Pharmaceuticals Limited has informed the Exchange regarding Proceedings of Postal Ballot. Further, the company has submitted the Exchange a copy of Srutinizers report along with voting results.",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "22d7dde544b26bd6",
+     "symbol": "NUVAMA",
+     "file_date": "2026-12-22",
+     "category": "Alteration Of Capital and Fund Raising-XBRL Nuvama Wealth Management Limited has informed the Exchange regarding Allotment of Securities",
+     "text": "",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "d6f20b6422f86699",
+     "symbol": "PTCIL",
+     "file_date": "2026-12-21",
+     "category": "Press Release",
+     "text": "PTC Industries Limited has informed the Exchange regarding a press release dated December 21, 2026, titled \"PTC Industries Receives HAL Order for Aerospace-Grade Titanium Alloy Materials\".",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "abe48f5976e998c4",
+     "symbol": "PTCIL",
+     "file_date": "2026-12-21",
+     "category": "Bagging/Receiving of orders/contracts",
+     "text": "PTC Industries Limited has informed the Exchange about Bagging/Receiving of orders/contracts",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "163496fa759047ab",
+     "symbol": "PTCIL",
+     "file_date": "2026-12-21",
+     "category": "Bagging/Receiving of orders/contracts  (Sub-para 4-Para B) PTC INDUSTRIES LIMITED has informed the Exchange about Bagging/Receiving of orders/contracts  (Sub-para 4-Para B)",
+     "text": "",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "c1c4bda519b50971",
+     "symbol": "RBLBANK",
+     "file_date": "2026-12-22",
+     "category": "Shareholders meeting",
+     "text": "RBL Bank Limited has submitted the Exchange a copy Srutinizers report of Postal Ballot. Further, the company has informed the Exchange regarding voting results.",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "de161e5288525ff7",
+     "symbol": "SOLARINDS",
+     "file_date": "2026-12-21",
+     "category": "Credit Rating",
+     "text": "Solar Industries India Limited has informed the Exchange about Credit Rating",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "1554dfd2ec9ab790",
+     "symbol": "TECHM",
+     "file_date": "2026-12-21",
+     "category": "Acquisition (including agreement to acquire)-XBRL TECH MAHINDRA LIMITED has informed the Exchange regarding Acquisition (including agreement to acquire)",
+     "text": "",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "bb848d8545394177",
+     "symbol": "TECHM",
+     "file_date": "2026-12-21",
+     "category": "Acquisition",
+     "text": "Tech Mahindra Limited has informed the Exchange about Acquisition",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "cfacf56ce6746532",
+     "symbol": "TORNTPHARM",
+     "file_date": "2026-12-18",
+     "category": "General Updates",
+     "text": "Torrent Pharmaceuticals Limited has informed the Exchange about General Updates",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "cbb9853ce4ed2915",
+     "symbol": "TVSMOTOR",
+     "file_date": "2026-12-18",
+     "category": "Acquisition",
+     "text": "TVS Motor Company Limited has informed the Exchange about update on Acquisition",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "5fbcf2276b0e9025",
+     "symbol": "TVSMOTOR",
+     "file_date": "2026-12-18",
+     "category": "Update-Acquisition (including agreement to acquire)-XBRL TVS Motor Company Limited has informed the Exchange regarding Update-Acquisition/Scheme/Sale/Disposal-XBRL",
+     "text": "",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "1e1f9999b87614c2",
+     "symbol": "UNIONBANK",
+     "file_date": "2026-12-21",
+     "category": "General Updates",
+     "text": "Union Bank of India has informed the Exchange about Revision of Bank s Marginal Cost of Fund based Lending Rate (MCLR) with effect from 21.12.2026.",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "9129222f598e57c2",
+     "symbol": "ZENTEC",
+     "file_date": "2026-12-21",
+     "category": "Acquisition",
+     "text": "Zen Technologies Limited has informed the Exchange about Acquisition",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "db1953ce9d122736",
+     "symbol": "ZENTEC",
+     "file_date": "2026-12-21",
+     "category": "Acquisition (including agreement to acquire)-XBRL Zen Technologies Limited has informed the Exchange regarding Acquisition (including agreement to acquire)",
+     "text": "",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "db1953ce9d122736",
+     "symbol": "ZENTEC",
+     "file_date": "2026-12-21",
+     "category": "Acquisition (including agreement to acquire)-XBRL Zen Technologies Limited has informed the Exchange regarding Acquisition (including agreement to acquire)",
+     "text": "",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "db1953ce9d122736",
+     "symbol": "ZENTEC",
+     "file_date": "2026-12-21",
+     "category": "Acquisition (including agreement to acquire)-XBRL Zen Technologies Limited has informed the Exchange regarding Acquisition (including agreement to acquire)",
+     "text": "",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "db1953ce9d122736",
+     "symbol": "ZENTEC",
+     "file_date": "2026-12-21",
+     "category": "Acquisition (including agreement to acquire)-XBRL Zen Technologies Limited has informed the Exchange regarding Acquisition (including agreement to acquire)",
+     "text": "",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "db1953ce9d122736",
+     "symbol": "ZENTEC",
+     "file_date": "2026-12-21",
+     "category": "Acquisition (including agreement to acquire)-XBRL Zen Technologies Limited has informed the Exchange regarding Acquisition (including agreement to acquire)",
+     "text": "",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "230eedf851447d40",
+     "symbol": "ZENTEC",
+     "file_date": "2026-12-21",
+     "category": "Press Release",
+     "text": "Zen Technologies Limited has informed the Exchange regarding a press release dated December 19, 2026, titled \"Zen Technologies moves into near space with Dashagriv Aerospace, sharpens its radar edge with Traana Technologies\".",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "d276b979e72701f2",
+     "symbol": "ACE",
+     "file_date": "2026-12-21",
+     "category": "Analyst/Investor Meet Para A-XBRL ACTION CONSTRUCTION EQUIPMENT LIMITED has informed the Exchange about Schedule of Analysts or Institutional Investors Meet",
+     "text": "",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    },
+    {
+     "id": "f079464b6682804e",
+     "symbol": "ACE",
+     "file_date": "2026-12-21",
+     "category": "Analysts/Institutional Investor Meet/Con. Call Updates",
+     "text": "Action Construction Equipment Limited has informed the Exchange about Schedule of meet",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    },
+    {
+     "id": "2ff0026c991ba909",
+     "symbol": "APOLLOHOSP",
+     "file_date": "2026-12-22",
+     "category": "Trading Window",
+     "text": "Apollo Hospitals Enterprise Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    },
+    {
+     "id": "36e581a34b1c89bd",
+     "symbol": "CGCL",
+     "file_date": "2026-12-18",
+     "category": "General Updates",
+     "text": "Capri Global Capital Limited has informed the Exchange about allotment of Equity shares against exercise of vested Employee Stock Options under ESOP Scheme of the Company",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    },
+    {
+     "id": "2b86dadb3a0a24f1",
+     "symbol": "GRAPHITE",
+     "file_date": "2026-12-17",
+     "category": "Analysts/Institutional Investor Meet/Con. Call Updates",
+     "text": "Graphite India Limited has informed the Exchange about Schedule of meet",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    },
+    {
+     "id": "839eee1b047fb24d",
+     "symbol": "GRAPHITE",
+     "file_date": "2026-12-18",
+     "category": "Analyst/Investor Meet Para A-XBRL GRAPHITE INDIA LIMITED has informed the Exchange about Schedule of Analysts or Institutional Investors Meet",
+     "text": "",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    },
+    {
+     "id": "839eee1b047fb24d",
+     "symbol": "GRAPHITE",
+     "file_date": "2026-12-18",
+     "category": "Analyst/Investor Meet Para A-XBRL GRAPHITE INDIA LIMITED has informed the Exchange about Schedule of Analysts or Institutional Investors Meet",
+     "text": "",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    },
+    {
+     "id": "284d785b21a0501d",
+     "symbol": "NUVAMA",
+     "file_date": "2026-12-22",
+     "category": "Allotment of Securities Nuvama Wealth Management Limited has informed the Exchange regarding allotment of 11141 securities pursuant to ESOP/ESPS at its meeting held on December 21, 2026",
+     "text": "",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    },
+    {
+     "id": "287a9e15e7171faa",
+     "symbol": "RBLBANK",
+     "file_date": "2026-12-21",
+     "category": "Analysts/Institutional Investor Meet/Con. Call Updates",
+     "text": "RBL Bank Limited informs the exchange about Analyst Meet.",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    },
+    {
+     "id": "16bd641454bdc6a3",
+     "symbol": "RBLBANK",
+     "file_date": "2026-12-21",
+     "category": "Analyst/Investor Meet Para A-XBRL RBL Bank Limited has informed the Exchange about Schedule of Analysts or Institutional Investors Meet",
+     "text": "",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    },
+    {
+     "id": "177cd3eda1385155",
+     "symbol": "TORNTPHARM",
+     "file_date": "2026-12-21",
+     "category": "Copy of Newspaper Publication",
+     "text": "Torrent Pharmaceuticals Limited has informed the Exchange about Copy of Newspaper Publication",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    },
+    {
+     "id": "eb7ebbf565f0f414",
+     "symbol": "UNIONBANK",
+     "file_date": "2026-12-18",
+     "category": "Analyst/Investor Meet Para A-XBRL Union Bank of India has informed the Exchange about Schedule of Analysts or Institutional Investors Meet",
+     "text": "",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    },
+    {
+     "id": "eb7ebbf565f0f414",
+     "symbol": "UNIONBANK",
+     "file_date": "2026-12-18",
+     "category": "Analyst/Investor Meet Para A-XBRL Union Bank of India has informed the Exchange about Schedule of Analysts or Institutional Investors Meet",
+     "text": "",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    },
+    {
+     "id": "eb7ebbf565f0f414",
+     "symbol": "UNIONBANK",
+     "file_date": "2026-12-18",
+     "category": "Analyst/Investor Meet Para A-XBRL Union Bank of India has informed the Exchange about Schedule of Analysts or Institutional Investors Meet",
+     "text": "",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    },
+    {
+     "id": "fe616aaa6cfcf093",
+     "symbol": "UNIONBANK",
+     "file_date": "2026-12-18",
+     "category": "Analysts/Institutional Investor Meet/Con. Call Updates",
+     "text": "Union Bank of India has informed the Exchange about Schedule of meet",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    },
+    {
+     "id": "fe616aaa6cfcf093",
+     "symbol": "UNIONBANK",
+     "file_date": "2026-12-18",
+     "category": "Analysts/Institutional Investor Meet/Con. Call Updates",
+     "text": "Union Bank of India has informed the Exchange about Schedule of meet",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    },
+    {
+     "id": "ea0492e91a1d4e1b",
+     "symbol": "UNIONBANK",
+     "file_date": "2026-12-22",
+     "category": "Analyst/Investor Meet Para A-XBRL Union Bank of India has informed the Exchange about Schedule of Analysts or Institutional Investors Meet",
+     "text": "",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    },
+    {
+     "id": "ea0492e91a1d4e1b",
+     "symbol": "UNIONBANK",
+     "file_date": "2026-12-22",
+     "category": "Analyst/Investor Meet Para A-XBRL Union Bank of India has informed the Exchange about Schedule of Analysts or Institutional Investors Meet",
+     "text": "",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    }
+   ],
+   "counts": {
+    "RED": 0,
+    "AMBER": 40,
+    "OTHER": 18,
+    "rows_for_held_or_called": 58,
+    "new": 58,
+    "retried": 0
+   },
+   "data_missing": false,
+   "ai": {
+    "enabled": false,
+    "model": null,
+    "calls": 0,
+    "usd": 0.0,
+    "cap_hit": false,
+    "note": null
+   },
+   "feed_note": "4/4 PR zips"
+  },
+  "2026-12-23": {
+   "date": "2026-12-23",
+   "source": "nse_archive_pr_an",
+   "labels": [
+    {
+     "id": "68a18e3f6d50453f",
+     "symbol": "GESHIP",
+     "file_date": "2026-12-23",
+     "category": "Press Release",
+     "text": "The Great Eastern Shipping Company Limited has informed the Exchange regarding a press release dated December 23, 2026, titled \"GE Shipping contracts to buy 2 new-building Medium Range Tankers\".",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "45ba84b58be980e3",
+     "symbol": "TORNTPHARM",
+     "file_date": "2026-12-23",
+     "category": "Updates",
+     "text": "Torrent Pharmaceuticals Limited has informed the Exchange regarding 'Redemption of Commercial Papers'.",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "88a2cd6d8842df97",
+     "symbol": "APOLLOHOSP",
+     "file_date": "2026-12-23",
+     "category": "Trading Window-XBRL APOLLO HOSPITALS ENTERPRISE LIMITED has informed the Exchange about Closure of Trading Window",
+     "text": "",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    },
+    {
+     "id": "1708c720a0dd7308",
+     "symbol": "CGCL",
+     "file_date": "2026-12-23",
+     "category": "Updates",
+     "text": "Capri Global Capital Limited has informed the Exchange regarding 'Intimation of Record Date for redemption of Commercial Paper (CP) issued by the Company (BSE Listed)'.",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    },
+    {
+     "id": "b3a5ed851eb2460f",
+     "symbol": "TECHM",
+     "file_date": "2026-12-23",
+     "category": "General Updates Tech Mahindra Limited has informed the Exchange about the Newspaper Advertisements published today.",
+     "text": "",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    },
+    {
+     "id": "8f5534e15e6c41c7",
+     "symbol": "TVSMOTOR",
+     "file_date": "2026-12-23",
+     "category": "Copy of Newspaper Publication",
+     "text": "TVS Motor Company Limited has informed the Exchange about Copy of Newspaper Publication",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    },
+    {
+     "id": "ace24ca50bb0c6e2",
+     "symbol": "ZENTEC",
+     "file_date": "2026-12-23",
+     "category": "ESOP/ESOS/ESPS",
+     "text": "Zen Technologies Limited has informed the Exchange regarding Exercise of 495 Options.",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    }
+   ],
+   "counts": {
+    "RED": 0,
+    "AMBER": 2,
+    "OTHER": 5,
+    "rows_for_held_or_called": 62,
+    "new": 7,
+    "retried": 0
+   },
+   "data_missing": false,
+   "ai": {
+    "enabled": false,
+    "model": null,
+    "calls": 0,
+    "usd": 0.0,
+    "cap_hit": false,
+    "note": null
+   },
+   "feed_note": "4/4 PR zips"
+  }
+ }
+}

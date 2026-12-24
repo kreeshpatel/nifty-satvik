@@ -22,11 +22,11 @@
  },
  "capital_inr": 1000000.0,
  "start_after": "2026-12-04",
- "run_date": "2026-12-21",
+ "run_date": "2026-12-23",
  "nav_last_date": {
-  "MOM50": "2026-12-18",
-  "MID150": "2026-12-18",
-  "ARB": "2026-12-18"
+  "MOM50": "2026-12-22",
+  "MID150": "2026-12-22",
+  "ARB": "2026-12-22"
  },
  "data_missing": [],
  "status": "GREEN",
@@ -36,30 +36,30 @@
   "tolerance": 0.0001,
   "amfi_reachable": true,
   "window_start": "2026-11-24",
-  "compared": 54,
+  "compared": 60,
   "mismatches": []
  },
  "state": "RUNNING",
  "start": "2026-12-07",
- "as_of": "2026-12-18",
+ "as_of": "2026-12-22",
  "holdings": {
   "MOM50": {
    "units": 10578.6269,
-   "nav": 19.1033,
-   "value": 202086.68,
-   "weight": 0.2016
+   "nav": 18.8231,
+   "value": 199122.55,
+   "weight": 0.1997
   },
   "MID150": {
    "units": 4824.7794,
-   "nav": 41.5358,
-   "value": 200401.07,
-   "weight": 0.1999
+   "nav": 40.7411,
+   "value": 196566.82,
+   "weight": 0.1971
   },
   "ARB": {
    "units": 13661.9189,
-   "nav": 43.9057,
-   "value": 599836.11,
-   "weight": 0.5984
+   "nav": 44.0206,
+   "value": 601405.87,
+   "weight": 0.6032
   }
  },
  "cash": 0.0,
@@ -69,9 +69,9 @@
    "buy_date": "2026-12-07",
    "units": 10578.6269,
    "cost_per_unit": 18.906,
-   "nav": 19.1033,
-   "value": 202086.68,
-   "unrealised_gain": 2084.66,
+   "nav": 18.8231,
+   "value": 199122.55,
+   "unrealised_gain": -879.44,
    "term_if_sold_today": "short"
   },
   {
@@ -79,9 +79,9 @@
    "buy_date": "2026-12-07",
    "units": 4824.7794,
    "cost_per_unit": 41.4527,
-   "nav": 41.5358,
-   "value": 200401.07,
-   "unrealised_gain": 399.07,
+   "nav": 40.7411,
+   "value": 196566.82,
+   "unrealised_gain": -3435.15,
    "term_if_sold_today": "short"
   },
   {
@@ -89,9 +89,9 @@
    "buy_date": "2026-12-07",
    "units": 13661.9189,
    "cost_per_unit": 43.9177,
-   "nav": 43.9057,
-   "value": 599836.11,
-   "unrealised_gain": -169.89,
+   "nav": 44.0206,
+   "value": 601405.87,
+   "unrealised_gain": 1399.85,
    "term_if_sold_today": "short"
   }
  ],
@@ -128,15 +128,15 @@
  "tax_paid": [],
  "realised_by_fy": {},
  "mark": {
-  "date": "2026-12-18",
-  "value": 1002323.87,
-  "equity_share": 0.4016,
-  "unrealised_gain": 2313.85,
+  "date": "2026-12-22",
+  "value": 997095.24,
+  "equity_share": 0.3968,
+  "unrealised_gain": -2914.73,
   "realised_gain_this_fy": 0.0,
-  "tax_if_sold_today": 481.28,
-  "tax_if_sold_today_debt_branch": 516.62,
-  "after_tax_value": 1001842.59,
-  "after_tax_value_debt_branch": 1001807.25
+  "tax_if_sold_today": 0.0,
+  "tax_if_sold_today_debt_branch": 436.75,
+  "after_tax_value": 997095.24,
+  "after_tax_value_debt_branch": 996658.48
  },
  "curve": [
   {
@@ -248,12 +248,34 @@
    "tax_if_sold_today_debt_branch": 516.62,
    "after_tax_value": 1001842.59,
    "after_tax_value_debt_branch": 1001807.25
+  },
+  {
+   "date": "2026-12-21",
+   "value": 998674.5,
+   "equity_share": 0.3981,
+   "unrealised_gain": -1335.49,
+   "realised_gain_this_fy": 0.0,
+   "tax_if_sold_today": 0.0,
+   "tax_if_sold_today_debt_branch": 335.73,
+   "after_tax_value": 998674.5,
+   "after_tax_value_debt_branch": 998338.76
+  },
+  {
+   "date": "2026-12-22",
+   "value": 997095.24,
+   "equity_share": 0.3968,
+   "unrealised_gain": -2914.73,
+   "realised_gain_this_fy": 0.0,
+   "tax_if_sold_today": 0.0,
+   "tax_if_sold_today_debt_branch": 436.75,
+   "after_tax_value": 997095.24,
+   "after_tax_value_debt_branch": 996658.48
   }
  ],
  "instructions": {
   "action": "none",
-  "text": "No action. Equity share 40.2% (band 35-45%); next rebalance at the anniversary.",
-  "equity_share": 0.4016
+  "text": "No action. Equity share 39.7% (band 35-45%); next rebalance at the anniversary.",
+  "equity_share": 0.3968
  },
  "comparators": {
   "after_tax_60_40_st01": {
@@ -297,6 +319,14 @@
     },
     {
      "date": "2026-12-18",
+     "index": 101.048
+    },
+    {
+     "date": "2026-12-21",
+     "index": 101.048
+    },
+    {
+     "date": "2026-12-22",
      "index": 101.048
     }
    ]
@@ -343,6 +373,14 @@
     {
      "date": "2026-12-18",
      "index": 101.062
+    },
+    {
+     "date": "2026-12-21",
+     "index": 101.062
+    },
+    {
+     "date": "2026-12-22",
+     "index": 101.062
     }
    ]
   },
@@ -388,6 +426,14 @@
     {
      "date": "2026-12-18",
      "index": 100.189
+    },
+    {
+     "date": "2026-12-21",
+     "index": 99.872
+    },
+    {
+     "date": "2026-12-22",
+     "index": 99.715
     }
    ]
   }
