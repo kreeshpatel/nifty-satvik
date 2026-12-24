@@ -23,8 +23,9 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import bhanushali_review_scorecard as S  # noqa: E402
+from frozen import FROZEN  # noqa: E402  dated copies of bot-written files
 
-SCORECARD = ROOT / "results" / "weekly_review_scorecard.json"
+SCORECARD = FROZEN / "results" / "weekly_review_scorecard.json"
 
 
 @pytest.fixture(scope="module")

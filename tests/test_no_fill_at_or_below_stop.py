@@ -20,6 +20,8 @@ import pandas as pd
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from frozen import FROZEN  # noqa: E402  dated copies of bot-written files
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
@@ -141,7 +143,7 @@ def test_every_historical_live_fill_is_above_its_card_stop():
     """The committed live record: no fill has ever been at or below its card stop (measured 0 of 39 on
     2026-11-27, diagnostics/research/2026-12_fill_vs_stop). So the guard refuses none of them, and the rebuilt
     record is unchanged."""
-    rows = json.loads((ROOT / "results" / "issued_calls.json").read_text(encoding="utf-8"))["rows"]
+    rows = json.loads((FROZEN / "results" / "issued_calls.json").read_text(encoding="utf-8"))["rows"]
     filled = [r for r in rows if r["state"] in ("FILLED", "EXITED")]
     assert filled
     bad = [r["id"] for r in filled if r.get("stop") is not None and float(r["fill_price"]) <= float(r["stop"])]

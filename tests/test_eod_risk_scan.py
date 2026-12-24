@@ -18,6 +18,18 @@ sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 import eod_risk_scan as S  # noqa: E402
 from nq.data import trading_calendar as TC  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from frozen import redirect as _frozen_redirect  # noqa: E402
+
+
+@pytest.fixture(scope="module", autouse=True)
+def _frozen_inputs():
+    """Bot-written inputs are read from the dated frozen copy (tests/frozen.py), never the live file."""
+    with pytest.MonkeyPatch.context() as mp:
+        _frozen_redirect(mp, S)
+        yield
+
+
 TODAY = "2026-12-03"
 CAL = lambda a, b: TC.sessions_between(a, b)  # noqa: E731
 

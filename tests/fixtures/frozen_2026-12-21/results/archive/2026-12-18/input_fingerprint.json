@@ -1,0 +1,29 @@
+{
+  "engine": "run_bhanushali_weekly_rank (R94)",
+  "inception_default": "2026-07-04",
+  "live_discipline": {
+    "ext_cap": 0.2,
+    "max_notional_pct": 0.2,
+    "max_risk_pct": 0.1
+  },
+  "live_exit": {
+    "scaled_exit": {
+      "pattern_arm_r": 2.5,
+      "pattern_frac": 0.4,
+      "runner_sma_buffer": 0.0,
+      "tp1_frac": 0.4,
+      "tp1_r": 2.0,
+      "tp2_frac": 0.0,
+      "tp2_r": 3.0
+    }
+  },
+  "live_staleness": {
+    "stale_absent_days": 10
+  },
+  "membership_csv_sha256": "3073449858d98586a27c4d761856915c37b3ecab5b4d0784190a0c4c253f3b70",
+  "nifty50_csv_sha256": "d22d402af48767ad66cd5b959c9e53351cfd93e248451bfe36cd25b5d8b50754",
+  "ohlcv_cache_sha256": "50769bbd764f64cab6ce67d5feb59f6a2f2cf85438d1c1b52f7223a206893662",
+  "ohlcv_last_bar": "2026-12-18",
+  "ohlcv_n_names": 541,
+  "ohlcv_n_rows": 439012
+}

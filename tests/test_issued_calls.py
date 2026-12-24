@@ -12,10 +12,23 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from frozen import FROZEN  # noqa: E402  dated copies of bot-written files
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import issued_calls as IC  # noqa: E402
+
+from frozen import redirect as _frozen_redirect  # noqa: E402
+
+
+@pytest.fixture(scope="module", autouse=True)
+def _frozen_inputs():
+    """Bot-written inputs are read from the dated frozen copy (tests/frozen.py), never the live file."""
+    with pytest.MonkeyPatch.context() as mp:
+        _frozen_redirect(mp, IC, IC.CM)
+        yield
+
 
 
 def _card(t, sd, until, lo, hi, entry, ext=10.0, **kw):
@@ -170,7 +183,7 @@ def test_cron_writes_the_record_after_history_and_never_aborts(tmp_path, monkeyp
 
 
 def test_committed_record_is_consistent():
-    rec = json.loads((ROOT / "results" / IC.OUT_FILE).read_text(encoding="utf-8"))
+    rec = json.loads((FROZEN / "results" / IC.OUT_FILE).read_text(encoding="utf-8"))
     rows = rec["rows"]
     assert len({r["id"] for r in rows}) == len(rows)
     assert all(r["state"] in IC.STATES for r in rows)
@@ -263,7 +276,7 @@ def test_annotation_is_append_only_and_never_changes_a_trade(tmp_path):
 
 def test_committed_graphite_annotation_is_present():
     import paper_trades_10l as PT
-    notes = PT.annotations_from_lines(PT.read_lines(ROOT / "results" / "paper_trades_10l.jsonl"))
+    notes = PT.annotations_from_lines(PT.read_lines(FROZEN / "results" / "paper_trades_10l.jsonl"))
     g = [a for a in notes if a["trade_id"] == "GRAPHITE:2026-11-20"]
     assert len(g) == 1 and "halved price" in g[0]["note"]
     assert g[0]["evidence"]["ticket_pre_error"] > g[0]["evidence"]["cash"] >= g[0]["evidence"]["ticket_vendor"]

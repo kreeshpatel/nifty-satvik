@@ -19,10 +19,24 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from frozen import FROZEN  # noqa: E402  dated copies of bot-written files
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import diag_trade_forensics as F  # noqa: E402
+
+from frozen import redirect as _frozen_redirect  # noqa: E402
+
+
+@pytest.fixture(scope="module", autouse=True)
+def _frozen_inputs():
+    """Bot-written inputs are read from the dated frozen copy (tests/frozen.py), never the live file."""
+    with pytest.MonkeyPatch.context() as mp:
+        _frozen_redirect(mp, F)
+        mp.setattr(F, "ROOT", FROZEN)      # diag_trade_forensics reads results inline from ROOT (lines 47-135)
+        yield
+
 
 
 @dataclass
@@ -132,11 +146,11 @@ def test_the_ledger_crosscheck_leaves_nothing_unexplained():
     from nq.brain import attribution as A
     from nq.brain import io as brain_io
     as_of = "2026-09-04"
-    snap = ROOT / "results" / "archive" / as_of
+    snap = FROZEN / "results" / "archive" / as_of
     if not (snap / "signals_history_weekly.json").is_file():
         pytest.skip("archived snapshot absent")
     env = [brain_io.read_json(p) for p in sorted(glob.glob(
-        str(ROOT / "results" / "archive" / "2026-*" / "signals_today_weekly.json")))
+        str(FROZEN / "results" / "archive" / "2026-*" / "signals_today_weekly.json")))
         if Path(p).parent.name <= as_of]
     trades = A.with_recorded_stops(
         A.closed_trades(brain_io.read_json(snap / "signals_history_weekly.json")),

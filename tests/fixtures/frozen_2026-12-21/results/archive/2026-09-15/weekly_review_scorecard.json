@@ -1,0 +1,80 @@
+{
+  "generated_utc": "2026-09-15T21:44:22.383464+00:00",
+  "generated_ist": "2026-09-16 03:14",
+  "book": "weekly-swing-0094-rank",
+  "inception": "2026-07-04",
+  "days_live": 73,
+  "next_review": "2026-10-01",
+  "days_to_review": 16,
+  "next_review_verified": true,
+  "holidays_covered_through": "2026-12-31",
+  "review_cadence": "first trading day of Jan/Apr/Jul/Oct (forward/prereg.md \u00a78)",
+  "forward": {
+    "n_closed": 11,
+    "expectancy_R": -1.57,
+    "win_rate_pct": 0.0,
+    "sharpe": -0.5519058682303621,
+    "maxdd_pct": -6.4,
+    "nav": 1003699.23
+  },
+  "gates": {
+    "readiness": {
+      "rule": ">=40 closed OR 4 quarters (\u00a710.2)",
+      "n_closed": 11,
+      "quarters_elapsed": 0,
+      "ready": false
+    },
+    "promote": {
+      "rule": "expectancy > +0.10R AND MaxDD shallower than -25% (\u00a710.2)",
+      "expectancy_R": -1.57,
+      "maxdd_pct": -6.4,
+      "pass": false,
+      "_units": "expectancy_R is GROSS (raw-price R); maxdd_pct and sharpe are NET (off the NAV curve). The two limbs of this gate are not in the same unit \u2014 see forward/prereg.md \u00a710.2 and DEFINITIONS_REGISTER \u00a78."
+    },
+    "kill": {
+      "rule": "net Sharpe < 0 (\u00a710.2)",
+      "sharpe": -0.5519058682303621,
+      "triggered": true
+    },
+    "halt": {
+      "rule": "live MaxDD <= -50% (\u00a74, mechanical)",
+      "maxdd_pct": -6.4,
+      "triggered": false
+    }
+  },
+  "swing_grading": {
+    "rule": "keep A-only if forward MaxDD shallower AND Calmar >= base - 0.05; revert if MaxDD not shallower OR Calmar > 0.10 below base; < 20 closed per book -> insufficient evidence, DEFAULT TO BASE-SWING and carry A-only (forward/prereg_swing.md \u00a74)",
+    "authority": "forward/prereg_swing.md \u00a74 (frozen 2026-07-13, tighten-only)",
+    "decided_at": "2027-07-01 primary; 2026-10-01 is a first read only",
+    "a_only_closed": 11,
+    "floor_per_book": 20,
+    "not_implemented": "\u00a74's CI-overlap limb of the insufficient-evidence clause. A KEEP or REVERT verdict from this panel is provisional until block-bootstrap CIs on forward MaxDD and Calmar are computed and checked for overlap.",
+    "base_swing_closed": 1,
+    "common_window": {
+      "from": "2026-07-06",
+      "to": "2026-09-15"
+    },
+    "a_only": {
+      "cagr_pct": -10.173,
+      "maxdd_pct": -6.352,
+      "calmar": -1.6015,
+      "from": "2026-07-06",
+      "to": "2026-09-15",
+      "n_points": 51
+    },
+    "base_swing": {
+      "cagr_pct": -10.173,
+      "maxdd_pct": -6.352,
+      "calmar": -1.6015,
+      "from": "2026-07-06",
+      "to": "2026-09-15",
+      "n_points": 51
+    },
+    "verdict": "INSUFFICIENT EVIDENCE -> default base-swing, carry A-only",
+    "reason": "1 closed trades in the thinner book, below the \u00a74 floor of 20 per book"
+  },
+  "status": "ACCRUING",
+  "headline": "11/40 closed, 0/4 quarters -> not yet evaluable; 16 days to the 2026-10-01 review",
+  "spec_note": "The \u00a710.2 registered proposal names practitioner Engine B + 4xATR; the live forward book is weekly-swing-0094-rank. The Oct-1 review must reconcile which spec is judged (forward/prereg.md \u00a710.2). Gates are surfaced, never applied between review dates; the only mechanical action is the \u00a74 halt. The `swing_grading` block encodes the OTHER doc \u2014 forward/prereg_swing.md \u00a74 \u2014 so both candidate specs are now computed rather than argued at the review.",
+  "authority": "forward/prereg.md (the doc is the authority; this scorecard only reads it)"
+}

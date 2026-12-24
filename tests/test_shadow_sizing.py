@@ -13,6 +13,8 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from frozen import FROZEN  # noqa: E402  dated copies of bot-written files
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
@@ -20,7 +22,7 @@ import shadow_sizing as SS  # noqa: E402
 
 
 def _rows():
-    return json.loads((ROOT / "results" / "issued_calls.json").read_text(encoding="utf-8"))["rows"]
+    return json.loads((FROZEN / "results" / "issued_calls.json").read_text(encoding="utf-8"))["rows"]
 
 
 def _synth_ohlcv(tickers, price=100.0, vol=1e6):

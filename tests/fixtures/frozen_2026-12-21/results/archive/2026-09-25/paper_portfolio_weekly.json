@@ -1,0 +1,99 @@
+{
+  "cash": 66182.62,
+  "peak_value": 1071782.09,
+  "total_value": 993530.65,
+  "n_positions": 6,
+  "total_trades": 13,
+  "positions": {
+    "INDUSINDBK": {
+      "entry_date": "2026-07-06",
+      "entry_price": 968.0,
+      "shares": 206.61,
+      "position_size": 200000.0,
+      "atr_stop": 908.1,
+      "target": 1087.8,
+      "current_price": 912.2,
+      "current_value": 188471.08,
+      "unrealised_pnl": -11528.92,
+      "unrealised_pnl_pct": -5.76,
+      "days_held": 60
+    },
+    "CUB": {
+      "entry_date": "2026-07-06",
+      "entry_price": 210.03,
+      "shares": 190.45,
+      "position_size": 40000.0,
+      "atr_stop": 197.35,
+      "target": 235.39,
+      "current_price": 225.57,
+      "current_value": 42959.11,
+      "unrealised_pnl": 2959.11,
+      "unrealised_pnl_pct": 7.4,
+      "days_held": 60
+    },
+    "HEG": {
+      "entry_date": "2026-07-28",
+      "entry_price": 244.07,
+      "shares": 305.93,
+      "position_size": 74670.57,
+      "atr_stop": 219.67,
+      "target": 292.89,
+      "current_price": 244.35,
+      "current_value": 74755.08,
+      "unrealised_pnl": 84.51,
+      "unrealised_pnl_pct": 0.11,
+      "days_held": 45,
+      "corporate_actions": [
+        {
+          "kind": "demerger",
+          "ex_date": "2026-09-07",
+          "retained": 0.373773,
+          "prior_close": 728.25,
+          "spin_value_per_share": 456.05,
+          "credit": 139521.35,
+          "r_credited": 0.7216,
+          "shares": 305.9344
+        }
+      ]
+    },
+    "MCX": {
+      "entry_date": "2026-08-17",
+      "entry_price": 2905.98,
+      "shares": 70.14,
+      "position_size": 203838.24,
+      "atr_stop": 2615.38,
+      "target": 3487.18,
+      "current_price": 3324.9,
+      "current_value": 233223.14,
+      "unrealised_pnl": 29384.9,
+      "unrealised_pnl_pct": 14.42,
+      "days_held": 30
+    },
+    "CHOLAFIN": {
+      "entry_date": "2026-09-14",
+      "entry_price": 1845.9,
+      "shares": 111.34,
+      "position_size": 205518.7,
+      "atr_stop": 1795.1,
+      "target": 1947.5,
+      "current_price": 1662.7,
+      "current_value": 185121.58,
+      "unrealised_pnl": -20397.12,
+      "unrealised_pnl_pct": -9.92,
+      "days_held": 10
+    },
+    "APLAPOLLO": {
+      "entry_date": "2026-09-21",
+      "entry_price": 2224.2,
+      "shares": 91.58,
+      "position_size": 203688.03,
+      "atr_stop": 2041.3,
+      "target": 2590.0,
+      "current_price": 2214.7,
+      "current_value": 202818.04,
+      "unrealised_pnl": -869.99,
+      "unrealised_pnl_pct": -0.43,
+      "days_held": 5
+    }
+  }
+}
