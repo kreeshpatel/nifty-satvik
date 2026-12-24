@@ -515,3 +515,9 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
   with the commit it was taken from; a source scan now fails any test that reads a bot-written file through `git
   show` or a shell command; the shadow-run test checks `results/` by size and time instead of hashing the frozen
   copy. ROADMAP wording narrowed from "cannot turn main red" to "bot commits no longer reach any test", with limits.
+- 2026-12-24 · DECISION (owner) · #319 merge approved. Row 43's "move private before any paid member" item now also
+  covers the frozen test copies (`tests/fixtures/frozen_2026-12-21`, which include `issued_calls.json`). Record-audit
+  job approved if it is report-only, runs in GitHub Actions and writes no live or results file. Step 7b approved: a
+  12:30 UTC weekday job; pypdf only in that job's step, not in the engine's base dependencies; links and labels only.
+  Added to the 7b marks before the first run: under 60 documents after 20 trading days extends the window; the marks
+  are never loosened.

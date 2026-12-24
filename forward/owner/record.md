@@ -12,7 +12,7 @@
 | Due | Item | Owner |
 |---|---|---|
 | follow-up | Filings reader: "Default…: Nil" reads RED (the negation sits after the colon, which ends the window). Fix in its own PR | Claude Code |
-| before any paid member | Move the weekly brief's shadow sizes (`owner_lines`) out of the public repo into a private store (fault row 43, accepted for now 2026-12-21) | Claude Code / Kreesh |
+| before any paid member | Move the weekly brief's shadow sizes (`owner_lines`) out of the public repo into a private store (fault row 43, accepted for now 2026-12-21). Same PR (owner 2026-12-24): `tests/fixtures/frozen_2026-12-21` holds full copies of results files, `issued_calls.json` included, so scrub or regenerate those copies too, or the sizes stay public in a second place | Claude Code / Kreesh |
 | 2026-12-22 | BSE in-window GET check (#318). Pass: plan step 7b (read filing documents) as report-only. Fail: report and stop | Claude Code |
 | when needed | Refresh the frozen test copies (`tests/fixtures/frozen_<date>`) in a reviewed PR; until then tests and the wiring map see the 2026-12-21 snapshot | Claude Code |
 | open | Record vs engine gaps made visible by the exit-stage column (#312): HEG has no Saturday card; GRAPHITE's issued call (fill 08-10) and the engine's card (lot bought 07-27) are different lots. Pre-existing (fault row 41) | Claude Code |
