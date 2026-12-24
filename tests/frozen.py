@@ -6,16 +6,23 @@ taken from main at fd8220fb on 2026-12-21. The sealed judge log is never copied.
 To refresh: re-copy the files a test needs from a named commit, into a NEW dated folder, and point FROZEN at it in
 the same PR. Never edit a frozen file in place.
 """
+import os
 from pathlib import Path
 
 FROZEN_TAKEN = "2026-12-21"
 FROZEN_FROM_COMMIT = "fd8220fb"
 FROZEN = Path(__file__).resolve().parent / "fixtures" / f"frozen_{FROZEN_TAKEN}"
 
+# Record audit (owner, 2026-12-24): with NQ_RECORD_AUDIT=1 the same tests read the LIVE files instead of the dated copy,
+# so `.github/workflows/record-audit.yml` can report whether the live record is still consistent. It reports only: it
+# runs with read-only permissions, commits nothing, and its job never fails.
+RECORD_AUDIT = bool(os.environ.get("NQ_RECORD_AUDIT"))
+if RECORD_AUDIT:
+    FROZEN = Path(__file__).resolve().parents[1]
+
 
 # ---- point a module's path constants at the frozen copy (explicit, per test file) ---------------------------------
 import inspect  # noqa: E402
-import os  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 

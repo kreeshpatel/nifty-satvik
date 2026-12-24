@@ -521,3 +521,8 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
   12:30 UTC weekday job; pypdf only in that job's step, not in the engine's base dependencies; links and labels only.
   Added to the 7b marks before the first run: under 60 documents after 20 trading days extends the window; the marks
   are never loosened.
+- 2026-12-24 · PR · record audit (report-only, the owner's condition): `.github/workflows/record-audit.yml` runs after
+  each bot workflow and daily. It runs the 32 test files that read the frozen copies against the LIVE files
+  (`NQ_RECORD_AUDIT=1`), writes the result to the job summary, has read-only permission and no commit step, and
+  always exits 0. The sealed judge log is refused before any open in both modes. First local run: the live record
+  passes all 377 checks (2 skipped) [measured].
