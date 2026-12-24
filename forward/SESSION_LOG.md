@@ -521,3 +521,9 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
   12:30 UTC weekday job; pypdf only in that job's step, not in the engine's base dependencies; links and labels only.
   Added to the 7b marks before the first run: under 60 documents after 20 trading days extends the window; the marks
   are never loosened.
+- 2026-12-24 · MERGED · #319 (c14853b5) on the owner's word; main's CI was checked green in a separate command first.
+- 2026-12-24 · PR · step 7b, the filings reader that opens the filing PDF (report-only). The method and pass marks
+  were committed before any code (d905a352). It is a new 12:30 UTC weekday job. pypdf is installed in that job's
+  step only. Names are matched by ISIN to the BSE scrip code. It stores links and labels only. No model call. It
+  never touches a call, a stop, a size or the risk scan. Tests: 27 pass locally, including real extraction of
+  synthetic PDFs [measured].

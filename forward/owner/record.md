@@ -11,6 +11,7 @@
 ## Open items
 | Due | Item | Owner |
 |---|---|---|
+| owner | Step 7b (read filing documents, report-only): PR open; merge word after lead-quant review and green CI. Verdict after 20 trading days of runs (under 60 documents extends the window) | Kreesh |
 | follow-up | Filings reader: "Default…: Nil" reads RED (the negation sits after the colon, which ends the window). Fix in its own PR | Claude Code |
 | before any paid member | Move the weekly brief's shadow sizes (`owner_lines`) out of the public repo into a private store (fault row 43, accepted for now 2026-12-21). Same PR (owner 2026-12-24): `tests/fixtures/frozen_2026-12-21` holds full copies of results files, `issued_calls.json` included, so scrub or regenerate those copies too, or the sizes stay public in a second place | Claude Code / Kreesh |
 | 2026-12-22 | BSE in-window GET check (#318). Pass: plan step 7b (read filing documents) as report-only. Fail: report and stop | Claude Code |
@@ -89,7 +90,8 @@
 ## PR ledger (merged unless stated)
 | PR | What |
 |---|---|
-| [#319](https://github.com/kreeshpatel/nifty-satvik/pull/319) | Tests read dated frozen copies of bot-written files; a guard fails any test that opens a live bot-written path (open) |
+| (this PR) | Swing desk step 7b: filings reader opens the filing PDF, report-only, links and labels only (open) |
+| [#319](https://github.com/kreeshpatel/nifty-satvik/pull/319) | Tests read dated frozen copies of bot-written files; a guard fails any test that opens a live bot-written path (merged c14853b5) |
 | [#314](https://github.com/kreeshpatel/nifty-satvik/pull/314) | Swing desk step 4: Desk page on the owner page, report-only (merged 791479ed) |
 | [#312](https://github.com/kreeshpatel/nifty-satvik/pull/312) | Swing desk step 2: exit-stage column in the daily risk scan and a call journal on every close, report-only (merged 6682b3d4) |
 | [#313](https://github.com/kreeshpatel/nifty-satvik/pull/313) | Swing desk step 3: filings reader 7a, report-only, model call off (merged fb5051d7) |

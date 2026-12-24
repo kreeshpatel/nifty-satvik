@@ -80,7 +80,8 @@ after the market closes and before the 19:45 IST risk scan. A run that fails wri
 ## Measurement against 7a
 
 For each document read, the record compares the **headline label** with the **document label**. The order is
-OTHER < AMBER < RED; a headline the rules leave open counts as below OTHER. The counts are: raised, lowered,
+OTHER < AMBER < RED; a headline the rules leave open counts as below OTHER, and so does a document the rules leave open
+(recorded as OPEN; added before the first run, while writing the code). The counts are: raised, lowered,
 unchanged, and unread. The owner checks every document RED by hand, and that check is logged.
 
 ## Pass marks (fixed now; verdict after 20 trading days of runs)

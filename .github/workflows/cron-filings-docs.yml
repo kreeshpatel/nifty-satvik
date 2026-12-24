@@ -1,0 +1,73 @@
+name: cron-filings-docs
+
+# Filings reader 7b, REPORT-ONLY (swing desk step 7b; owner approval 2026-12-24). It opens the BSE filing PDFs for
+# held and called names (identifier match only) and labels them with 7a's closed RED/AMBER list. It writes
+# results/filings_docs.json and results/filings_docs_seen.json: links and labels only, no company text. It never
+# changes a call, an exit, a stop or a size, the risk scan's level or the RED issue. No model call.
+# Method and pass marks, frozen before the first run: diagnostics/research/2026-12_filings_docs_7b_METHOD.md.
+#
+# Slot: 12:30 UTC = 18:00 IST on weekdays. That is inside the 10:00-13:00 UTC window where BSE's download check passed
+# (#318), after the close and before the 19:45 IST risk scan.
+#
+# pypdf is installed in THIS job only (owner, 2026-12-24): it is not in pyproject.toml, so the engine's base install,
+# the golden masters and the main CI test job do not change.
+on:
+  schedule:
+    - cron: "30 12 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "run date YYYY-MM-DD (default: today IST)"
+        required: false
+
+concurrency:
+  group: cron-filings-docs
+  cancel-in-progress: false
+
+permissions:
+  contents: write               # commits the two 7b result files only
+
+jobs:
+  filings-docs:
+    name: Filings reader 7b (report-only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install (engine base, then pypdf for this job only)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+          pip install "pypdf==7.4.2"
+      - name: 7b's own tests, with pypdf present
+        run: python -m pytest -q -p no:cacheprovider tests/test_filings_docs.py
+      - name: Read and label the filing documents
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          RUN_DATE: ${{ github.event.inputs.date }}
+        run: |
+          if [ -n "$RUN_DATE" ]; then python scripts/filings_docs.py --date "$RUN_DATE"
+          else python scripts/filings_docs.py; fi
+      - name: Commit the 7b record
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -f results/filings_docs.json ] && git add results/filings_docs.json
+          [ -f results/filings_docs_seen.json ] && git add results/filings_docs_seen.json
+          if git commit -m "chore(filings): filings reader 7b $(date -u +%F)"; then
+            for i in 1 2 3; do
+              git pull --rebase --autostash origin main && git push origin HEAD:main && { echo "pushed 7b record"; exit 0; }
+              echo "push attempt $i failed; retrying in 5s..."; sleep 5
+            done
+            echo "::error::7b record committed but could NOT be pushed after 3 tries"; exit 1
+          else
+            echo "no change"
+          fi
