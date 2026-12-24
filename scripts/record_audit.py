@@ -23,6 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EXTRA = ("tests/test_wiring_map.py",)
+PYTEST_TIMEOUT_S = 840          # under the step's 15-minute limit: a hang is reported, never a red run
 sys.path.insert(0, str(ROOT / "scripts"))
 import guard_protected_paths as GP  # noqa: E402
 SEALED = ROOT / GP.JUDGE_LOG
@@ -41,8 +42,14 @@ def summarise(stdout: str, rc: int, dirty: str, files: list[str]) -> str:
     failed = re.findall(r"^FAILED (\S+)", stdout, re.M)
     errors = re.findall(r"^ERROR (\S+)", stdout, re.M)
     tail = next((ln for ln in reversed(stdout.splitlines()) if re.search(r"\d+ (passed|failed)", ln)), "no summary line")
-    head = ("GREEN: the live record passes every consistency check" if rc == 0 and not dirty
-            else "AMBER: the live record fails some consistency checks (report only; main is not affected)")
+    if rc == 0 and not dirty:
+        head = "GREEN: the live record passes every consistency check"
+    elif rc in (0, 1):
+        head = "AMBER: the live record fails some consistency checks (report only; main is not affected)"
+    elif rc == -1:
+        head = f"COULD NOT RUN: the tests did not finish in {PYTEST_TIMEOUT_S} s (report only; main is not affected)"
+    else:
+        head = f"COULD NOT RUN: pytest exit code {rc} (report only; main is not affected)"
     lines = [f"## Record audit: {head}", "", f"- test files run: {len(files)}", f"- result: `{tail.strip()}`"]
     if failed or errors:
         lines += ["", "Failing checks (each one is a live-record question, not a broken build):"]
@@ -69,13 +76,17 @@ def main() -> int:
     files = audit_files()
     env = {**os.environ, "NQ_RECORD_AUDIT": "1", "PYTHONDONTWRITEBYTECODE": "1"}   # no stray .pyc in the checkout
     before = _status()
-    p = subprocess.run([sys.executable, "-m", "pytest", "-q", "-rfE", "-p", "no:cacheprovider", *files], cwd=ROOT,
-                       env=env, capture_output=True, text=True)
+    try:
+        p = subprocess.run([sys.executable, "-m", "pytest", "-q", "-rfE", "-p", "no:cacheprovider", *files], cwd=ROOT,
+                           env=env, capture_output=True, text=True, timeout=PYTEST_TIMEOUT_S)
+        out, rc = p.stdout, p.returncode
+    except subprocess.TimeoutExpired as exc:
+        out, rc = (exc.stdout or b"").decode("utf-8", "replace") if isinstance(exc.stdout, bytes) else (exc.stdout or ""), -1
     after = _status()
     dirty = "\n".join(sorted(after - before | before - after))       # what the audit itself changed
-    report = summarise(p.stdout, p.returncode, dirty, files)
+    report = summarise(out, rc, dirty, files)
     print(report)
-    print(p.stdout[-20000:])
+    print(out[-20000:])
     step = os.environ.get("GITHUB_STEP_SUMMARY")
     if step:
         with open(step, "a", encoding="utf-8") as fh:

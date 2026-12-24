@@ -89,7 +89,7 @@
 ## PR ledger (merged unless stated)
 | PR | What |
 |---|---|
-| (this PR) | Record audit: the record-consistency tests run against the live files after each bot commit; report only, read-only, never red (open) |
+| [#321](https://github.com/kreeshpatel/nifty-satvik/pull/321) | Record audit: the record-consistency tests run against the live files after each bot commit; report only, read-only, every step continue-on-error (open) |
 | [#319](https://github.com/kreeshpatel/nifty-satvik/pull/319) | Tests read dated frozen copies of bot-written files; a guard fails any test that opens a live bot-written path (merged c14853b5) |
 | [#314](https://github.com/kreeshpatel/nifty-satvik/pull/314) | Swing desk step 4: Desk page on the owner page, report-only (merged 791479ed) |
 | [#312](https://github.com/kreeshpatel/nifty-satvik/pull/312) | Swing desk step 2: exit-stage column in the daily risk scan and a call journal on every close, report-only (merged 6682b3d4) |

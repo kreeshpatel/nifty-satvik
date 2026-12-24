@@ -33,6 +33,9 @@ def test_it_follows_every_workflow_that_commits_to_main():
         if "git commit -m" in text and re.search(r"git push(?: origin (?:HEAD:)?main)?(?=\s*(?:&&|\n|$))", text):
             committing.add(re.search(r"^name:\s*(\S+)", text, re.M).group(1))
     assert committing - listed == set(), f"bot workflows the audit does not follow: {committing - listed}"
+    names = {re.search(r"^name:\s*(\S+)", f.read_text(encoding="utf-8"), re.M).group(1)
+             for f in (ROOT / ".github" / "workflows").glob("*.yml")}
+    assert listed <= names, f"the audit follows workflows that do not exist: {listed - names}"
 
 
 def test_it_runs_every_test_that_reads_the_frozen_copy():
@@ -47,6 +50,15 @@ def test_the_summary_is_green_only_when_everything_passed_and_nothing_changed():
     bad = A.summarise("FAILED tests/test_x.py::t - x\n1 failed, 9 passed in 1s\n", 1, "", ["a"])
     dirty = A.summarise("10 passed in 1s\n", 0, " M results/x.json", ["a"])
     assert "GREEN" in ok and "AMBER" in bad and "`tests/test_x.py::t`" in bad and "must not" in dirty
+    assert "COULD NOT RUN" in A.summarise("", 4, "", ["a"]) and "COULD NOT RUN" in A.summarise("", -1, "", ["a"])
+
+
+def test_every_step_is_continue_on_error_and_the_audit_has_a_time_limit():
+    wf = WF.read_text(encoding="utf-8")
+    steps = re.split(r"\n      - ", wf.split("steps:", 1)[1])[1:]
+    assert steps and all("continue-on-error: true" in st for st in steps)
+    assert re.search(r"timeout-minutes: (\d+)\n\s+run: python scripts/record_audit.py", wf)
+    assert A.PYTEST_TIMEOUT_S < 15 * 60
 
 
 def test_audit_mode_points_the_frozen_copy_at_the_live_tree():
