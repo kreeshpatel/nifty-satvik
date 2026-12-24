@@ -1,39 +1,22 @@
 {
-  "generated_at": "2026-12-23",
+  "generated_at": "2026-12-24",
   "signals": [
     {
-      "ticker": "SAILIFE",
-      "entry": 2219.01,
-      "stop": 1971.08,
-      "target": 2718.73,
-      "target_pct": 22.52,
-      "current_price": 2217.9,
-      "close": 2217.9,
-      "signal_date": "2026-12-23",
-      "hold_days": 63,
-      "grade": "B",
-      "tier": "signal",
-      "status": "FRESH",
-      "buy_window": "T+1..T+3 at open",
-      "indicative_close": 2217.9,
-      "indicative_entry": 2219.01
-    },
-    {
       "ticker": "DIVISLAB",
-      "entry": 12893.44,
-      "stop": 11841.85,
-      "target": 15797.04,
+      "entry": 12935.46,
+      "stop": 11893.79,
+      "target": 15848.53,
       "target_pct": 22.52,
-      "current_price": 12887.0,
-      "close": 12887.0,
+      "current_price": 12929.0,
+      "close": 12929.0,
       "signal_date": "2026-12-21",
       "hold_days": 63,
       "grade": "B",
       "tier": "signal",
       "status": "ACTIVE",
       "buy_window": "T+1..T+3 at open",
-      "indicative_close": 12887.0,
-      "indicative_entry": 12893.44
+      "indicative_close": 12929.0,
+      "indicative_entry": 12935.46
     }
   ],
   "regime": {
@@ -42,12 +25,12 @@
     "vix": 0,
     "breadth": 0
   },
-  "n_positions": 13,
-  "cash": 65883.7,
+  "n_positions": 14,
+  "cash": 1503.99,
   "kill_state": {
     "wr_last20": 70.0,
     "wr_breach": false,
-    "sharpe_30d": 1.523,
+    "sharpe_30d": 1.013,
     "sharpe_30d_breach": false,
     "mode": "observe"
   }
