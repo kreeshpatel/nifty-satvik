@@ -1,0 +1,74 @@
+{
+  "cash": 118379.43,
+  "peak_value": 1057592.22,
+  "total_value": 973685.12,
+  "n_positions": 5,
+  "total_trades": 19,
+  "positions": {
+    "CUB": {
+      "entry_date": "2026-07-06",
+      "entry_price": 210.03,
+      "shares": 190.45,
+      "position_size": 40000.0,
+      "atr_stop": 197.35,
+      "target": 235.39,
+      "current_price": 230.04,
+      "current_value": 43810.4,
+      "unrealised_pnl": 3810.4,
+      "unrealised_pnl_pct": 9.53,
+      "days_held": 65
+    },
+    "MCX": {
+      "entry_date": "2026-08-17",
+      "entry_price": 2905.98,
+      "shares": 68.99,
+      "position_size": 200486.89,
+      "atr_stop": 2615.38,
+      "target": 3487.18,
+      "current_price": 3204.0,
+      "current_value": 221047.65,
+      "unrealised_pnl": 20560.76,
+      "unrealised_pnl_pct": 10.26,
+      "days_held": 35
+    },
+    "APLAPOLLO": {
+      "entry_date": "2026-08-17",
+      "entry_price": 2084.97,
+      "shares": 96.16,
+      "position_size": 200486.89,
+      "atr_stop": 1944.21,
+      "target": 2366.48,
+      "current_price": 2115.7,
+      "current_value": 203442.0,
+      "unrealised_pnl": 2955.1,
+      "unrealised_pnl_pct": 1.47,
+      "days_held": 35
+    },
+    "POWERINDIA": {
+      "entry_date": "2026-09-21",
+      "entry_price": 32480.0,
+      "shares": 6.32,
+      "position_size": 205225.01,
+      "atr_stop": 29645.0,
+      "target": 38150.0,
+      "current_price": 31290.0,
+      "current_value": 197705.99,
+      "unrealised_pnl": -7519.02,
+      "unrealised_pnl_pct": -3.66,
+      "days_held": 10
+    },
+    "OBEROIRLTY": {
+      "entry_date": "2026-09-28",
+      "entry_price": 1854.9,
+      "shares": 107.89,
+      "position_size": 200120.78,
+      "atr_stop": 1754.3,
+      "target": 2056.1,
+      "current_price": 1754.6,
+      "current_value": 189299.64,
+      "unrealised_pnl": -10821.14,
+      "unrealised_pnl_pct": -5.41,
+      "days_held": 5
+    }
+  }
+}

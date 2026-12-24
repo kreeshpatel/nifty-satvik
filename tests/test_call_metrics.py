@@ -6,6 +6,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from frozen import FROZEN  # noqa: E402  dated copies of bot-written files
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
@@ -90,7 +92,7 @@ def test_equity_curve_steps_at_exits_and_marks_open_calls():
 
 
 def test_committed_record_headline_matches_its_rows():
-    rec = json.loads((ROOT / "results" / "issued_calls.json").read_text(encoding="utf-8"))
+    rec = json.loads((FROZEN / "results" / "issued_calls.json").read_text(encoding="utf-8"))
     assert rec["risk_summary"] == CM.risk_summary(rec["rows"])
 
 

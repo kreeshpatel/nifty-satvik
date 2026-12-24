@@ -19,11 +19,26 @@ import pandas as pd
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from frozen import FROZEN  # noqa: E402  dated copies of bot-written files
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import collect_attribution_ledger as C  # noqa: E402
 from nq.brain import ledger as L  # noqa: E402
+
+from frozen import redirect as _frozen_redirect  # noqa: E402
+from frozen import FROZEN as _FROZEN_ROOT  # noqa: E402
+
+
+@pytest.fixture(scope="module", autouse=True)
+def _frozen_inputs():
+    """Bot-written inputs are read from the dated frozen copy (tests/frozen.py), never the live file."""
+    with pytest.MonkeyPatch.context() as mp:
+        _frozen_redirect(mp, C, L)
+        mp.setattr(C, "ROOT", _FROZEN_ROOT)          # inline ROOT / results / archive (collect_attribution_ledger.py:266)
+        yield
+
 
 
 # --------------------------------------------------------------------------- pure functions
@@ -131,7 +146,7 @@ def test_the_schema_does_not_depend_on_how_deep_the_price_cache_is(built):
 
 def test_the_live_closed_trades_reproduce_their_outcome(built):
     import json
-    hist = json.loads((ROOT / "results" / "signals_history_weekly.json").read_text(encoding="utf-8"))
+    hist = json.loads((FROZEN / "results" / "signals_history_weekly.json").read_text(encoding="utf-8"))
     closed = {h["ticker"]: h for h in hist if h.get("exit_reason")}
     rows = built[built["exit_reason"].notna()]
     assert len(rows) == len(closed), f"ledger has {len(rows)} closed trades, history has {len(closed)}"

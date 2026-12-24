@@ -1,0 +1,1659 @@
+{
+  "cash": 101402.0013953085,
+  "peak": 1026655.7556091606,
+  "pending": [
+    "WELSPUNLIV"
+  ],
+  "positions": {
+    "GRANULES": {
+      "ticker": "GRANULES",
+      "entry_date": "2026-09-29 00:00:00",
+      "entry": 850.425,
+      "qty": 122,
+      "stop": 755.5322188799325,
+      "target": 1041.94071,
+      "peak": 872.0499877929688,
+      "atr_pct": 3.040402578645517,
+      "adv": 1306881966.3125,
+      "days_held": 55,
+      "last_mark": 862.75,
+      "absent_run": 0
+    },
+    "BHEL": {
+      "ticker": "BHEL",
+      "entry_date": "2026-10-16 00:00:00",
+      "entry": 436.1679872131347,
+      "qty": 2,
+      "stop": 384.8643914734972,
+      "target": 534.3930179335327,
+      "peak": 455.70001220703125,
+      "atr_pct": 3.204999406252899,
+      "adv": 5156073568.151816,
+      "days_held": 43,
+      "last_mark": 452.3999938964844,
+      "absent_run": 0
+    },
+    "APARINDS": {
+      "ticker": "APARINDS",
+      "entry_date": "2026-10-19 00:00:00",
+      "entry": 16048.019999999999,
+      "qty": 5,
+      "stop": 13378.320124820775,
+      "target": 19662.034104,
+      "peak": 16113.0,
+      "atr_pct": 4.5328872850792905,
+      "adv": 1928474141.1499999,
+      "days_held": 42,
+      "last_mark": 15635.0,
+      "absent_run": 0
+    },
+    "JINDALSAW": {
+      "ticker": "JINDALSAW",
+      "entry_date": "2026-10-22 00:00:00",
+      "entry": 266.98607388305663,
+      "qty": 313,
+      "stop": 218.8973657690743,
+      "target": 327.111337721521,
+      "peak": 266.98607388305663,
+      "atr_pct": 4.907817861516225,
+      "adv": 446021582.74664915,
+      "days_held": 40,
+      "last_mark": 231.11000061035156,
+      "absent_run": 0
+    },
+    "KIRLOSENG": {
+      "ticker": "KIRLOSENG",
+      "entry_date": "2026-10-23 00:00:00",
+      "entry": 1860.3297244262694,
+      "qty": 26,
+      "stop": 1489.050342442361,
+      "target": 2279.2759783670654,
+      "peak": 1911.300048828125,
+      "atr_pct": 5.438070617750554,
+      "adv": 1220773940.7654905,
+      "days_held": 39,
+      "last_mark": 1676.0999755859375,
+      "absent_run": 0
+    },
+    "SONACOMS": {
+      "ticker": "SONACOMS",
+      "entry_date": "2026-11-26 00:00:00",
+      "entry": 885.4425,
+      "qty": 33,
+      "stop": 793.4317502671921,
+      "target": 1084.844151,
+      "peak": 1005.0,
+      "atr_pct": 2.8314711540859094,
+      "adv": 2122084534.375,
+      "days_held": 17,
+      "last_mark": 985.0,
+      "absent_run": 0
+    },
+    "LAURUSLABS": {
+      "ticker": "LAURUSLABS",
+      "entry_date": "2026-12-08 00:00:00",
+      "entry": 2736.3675,
+      "qty": 13,
+      "stop": 2465.1776805558357,
+      "target": 3352.597461,
+      "peak": 2826.5,
+      "atr_pct": 2.7004298133292344,
+      "adv": 7586115487.500001,
+      "days_held": 9,
+      "last_mark": 2690.60009765625,
+      "absent_run": 0
+    },
+    "CHENNPETRO": {
+      "ticker": "CHENNPETRO",
+      "entry_date": "2026-12-08 00:00:00",
+      "entry": 1241.420448852539,
+      "qty": 2,
+      "stop": 1014.1358579721102,
+      "target": 1520.9883339341309,
+      "peak": 1241.420448852539,
+      "atr_pct": 4.98867295860096,
+      "adv": 1054256537.85,
+      "days_held": 9,
+      "last_mark": 1204.9000244140625,
+      "absent_run": 0
+    },
+    "AEGISLOG": {
+      "ticker": "AEGISLOG",
+      "entry_date": "2026-12-10 00:00:00",
+      "entry": 1387.19325,
+      "qty": 77,
+      "stop": 1149.443553867854,
+      "target": 1699.5891699000001,
+      "peak": 1479.0,
+      "atr_pct": 4.6700006326439,
+      "adv": 1127427211.5800414,
+      "days_held": 7,
+      "last_mark": 1479.0,
+      "absent_run": 0
+    },
+    "WELCORP": {
+      "ticker": "WELCORP",
+      "entry_date": "2026-12-14 00:00:00",
+      "entry": 2228.513602294922,
+      "qty": 50,
+      "stop": 1815.517190662101,
+      "target": 2730.3748655317386,
+      "peak": 2362.39990234375,
+      "atr_pct": 5.049692408109739,
+      "adv": 1509506618.1840332,
+      "days_held": 5,
+      "last_mark": 2362.39990234375,
+      "absent_run": 0
+    },
+    "GLAND": {
+      "ticker": "GLAND",
+      "entry_date": "2026-12-14 00:00:00",
+      "entry": 3368.083102294922,
+      "qty": 14,
+      "stop": 3009.576321551032,
+      "target": 4126.575416931739,
+      "peak": 3368.083102294922,
+      "atr_pct": 2.9003373240197217,
+      "adv": 837809810.2118164,
+      "days_held": 5,
+      "last_mark": 3289.0,
+      "absent_run": 0
+    },
+    "SYRMA": {
+      "ticker": "SYRMA",
+      "entry_date": "2026-12-17 00:00:00",
+      "entry": 1595.7975,
+      "qty": 56,
+      "stop": 1365.9042226245153,
+      "target": 1955.171097,
+      "peak": 1708.5,
+      "atr_pct": 3.9253865226208258,
+      "adv": 1992802896.0,
+      "days_held": 2,
+      "last_mark": 1663.0,
+      "absent_run": 0
+    },
+    "HFCL": {
+      "ticker": "HFCL",
+      "entry_date": "2026-12-18 00:00:00",
+      "entry": 178.089,
+      "qty": 609,
+      "stop": 140.0099290463392,
+      "target": 218.1946428,
+      "peak": 178.089,
+      "atr_pct": 5.826170427271558,
+      "adv": 2133947571.4979935,
+      "days_held": 1,
+      "last_mark": 175.77000427246094,
+      "absent_run": 0
+    },
+    "SAILIFE": {
+      "ticker": "SAILIFE",
+      "entry_date": "2026-12-18 00:00:00",
+      "entry": 2172.0854999999997,
+      "qty": 30,
+      "stop": 1928.130268636334,
+      "target": 2661.2391546,
+      "peak": 2172.0854999999997,
+      "atr_pct": 3.0603222150079974,
+      "adv": 1611184744.6042967,
+      "days_held": 1,
+      "last_mark": 2151.5,
+      "absent_run": 0
+    }
+  },
+  "trades": [
+    {
+      "ticker": "NATIONALUM",
+      "entry_date": "2026-07-01",
+      "exit_date": "2026-07-17",
+      "entry": 338.12,
+      "exit": 339.73,
+      "qty": 443,
+      "days_held": 12,
+      "reason": "trailing",
+      "return_pct": 0.48,
+      "pnl": 323.32
+    },
+    {
+      "ticker": "KIRLOSENG",
+      "entry_date": "2026-07-01",
+      "exit_date": "2026-07-17",
+      "entry": 2371.97,
+      "exit": 2249.82,
+      "qty": 63,
+      "days_held": 12,
+      "reason": "trailing",
+      "return_pct": -5.15,
+      "pnl": -8074.45
+    },
+    {
+      "ticker": "HFCL",
+      "entry_date": "2026-07-02",
+      "exit_date": "2026-07-17",
+      "entry": 209.6,
+      "exit": 213.06,
+      "qty": 1,
+      "days_held": 11,
+      "reason": "trailing",
+      "return_pct": 1.65,
+      "pnl": 2.91
+    },
+    {
+      "ticker": "GVT&D",
+      "entry_date": "2026-07-01",
+      "exit_date": "2026-07-29",
+      "entry": 4979.49,
+      "exit": 4099.55,
+      "qty": 29,
+      "days_held": 20,
+      "reason": "stop",
+      "return_pct": -17.67,
+      "pnl": -25860.52
+    },
+    {
+      "ticker": "HFCL",
+      "entry_date": "2026-07-20",
+      "exit_date": "2026-08-03",
+      "entry": 208.35,
+      "exit": 202.42,
+      "qty": 688,
+      "days_held": 10,
+      "reason": "trailing",
+      "return_pct": -2.85,
+      "pnl": -4450.94
+    },
+    {
+      "ticker": "NATIONALUM",
+      "entry_date": "2026-07-20",
+      "exit_date": "2026-08-12",
+      "entry": 340.77,
+      "exit": 417.3,
+      "qty": 19,
+      "days_held": 17,
+      "reason": "target",
+      "return_pct": 22.46,
+      "pnl": 1435.4
+    },
+    {
+      "ticker": "GVT&D",
+      "entry_date": "2026-07-30",
+      "exit_date": "2026-08-18",
+      "entry": 4102.05,
+      "exit": 4182.55,
+      "qty": 28,
+      "days_held": 13,
+      "reason": "trailing",
+      "return_pct": 1.96,
+      "pnl": 1952.43
+    },
+    {
+      "ticker": "BHEL",
+      "entry_date": "2026-07-30",
+      "exit_date": "2026-08-24",
+      "entry": 406.2,
+      "exit": 411.19,
+      "qty": 3,
+      "days_held": 17,
+      "reason": "trailing",
+      "return_pct": 1.23,
+      "pnl": 11.79
+    },
+    {
+      "ticker": "HINDCOPPER",
+      "entry_date": "2026-07-01",
+      "exit_date": "2026-08-25",
+      "entry": 501.35,
+      "exit": 532.38,
+      "qty": 297,
+      "days_held": 39,
+      "reason": "trailing",
+      "return_pct": 6.19,
+      "pnl": 8817.72
+    },
+    {
+      "ticker": "WELCORP",
+      "entry_date": "2026-08-13",
+      "exit_date": "2026-08-27",
+      "entry": 1870.53,
+      "exit": 2290.63,
+      "qty": 4,
+      "days_held": 10,
+      "reason": "target",
+      "return_pct": 22.46,
+      "pnl": 1658.76
+    },
+    {
+      "ticker": "HFCL",
+      "entry_date": "2026-08-04",
+      "exit_date": "2026-08-28",
+      "entry": 202.5,
+      "exit": 247.98,
+      "qty": 686,
+      "days_held": 18,
+      "reason": "target",
+      "return_pct": 22.46,
+      "pnl": 30797.0
+    },
+    {
+      "ticker": "RRKABEL",
+      "entry_date": "2026-07-30",
+      "exit_date": "2026-09-02",
+      "entry": 2560.18,
+      "exit": 2629.08,
+      "qty": 1,
+      "days_held": 24,
+      "reason": "trailing",
+      "return_pct": 2.69,
+      "pnl": 62.16
+    },
+    {
+      "ticker": "MCX",
+      "entry_date": "2026-07-01",
+      "exit_date": "2026-09-03",
+      "entry": 2859.93,
+      "exit": 3168.61,
+      "qty": 38,
+      "days_held": 46,
+      "reason": "trailing",
+      "return_pct": 10.79,
+      "pnl": 11432.24
+    },
+    {
+      "ticker": "BHEL",
+      "entry_date": "2026-08-25",
+      "exit_date": "2026-09-08",
+      "entry": 411.01,
+      "exit": 421.94,
+      "qty": 4,
+      "days_held": 10,
+      "reason": "trailing",
+      "return_pct": 2.66,
+      "pnl": 39.4
+    },
+    {
+      "ticker": "NATIONALUM",
+      "entry_date": "2026-08-13",
+      "exit_date": "2026-09-11",
+      "entry": 410.71,
+      "exit": 360.82,
+      "qty": 1,
+      "days_held": 21,
+      "reason": "stop",
+      "return_pct": -12.15,
+      "pnl": -50.89
+    },
+    {
+      "ticker": "SYRMA",
+      "entry_date": "2026-08-19",
+      "exit_date": "2026-09-15",
+      "entry": 1508.65,
+      "exit": 1506.95,
+      "qty": 77,
+      "days_held": 18,
+      "reason": "trailing",
+      "return_pct": -0.11,
+      "pnl": -433.37
+    },
+    {
+      "ticker": "APARINDS",
+      "entry_date": "2026-08-26",
+      "exit_date": "2026-09-15",
+      "entry": 17129.56,
+      "exit": 16541.73,
+      "qty": 8,
+      "days_held": 13,
+      "reason": "trailing",
+      "return_pct": -3.43,
+      "pnl": -5052.87
+    },
+    {
+      "ticker": "WELCORP",
+      "entry_date": "2026-08-28",
+      "exit_date": "2026-09-15",
+      "entry": 2431.21,
+      "exit": 2412.09,
+      "qty": 3,
+      "days_held": 11,
+      "reason": "trailing",
+      "return_pct": -0.79,
+      "pnl": -76.25
+    },
+    {
+      "ticker": "CHENNPETRO",
+      "entry_date": "2026-08-31",
+      "exit_date": "2026-09-15",
+      "entry": 1347.67,
+      "exit": 1471.06,
+      "qty": 40,
+      "days_held": 10,
+      "reason": "trailing",
+      "return_pct": 9.16,
+      "pnl": 4789.05
+    },
+    {
+      "ticker": "HFCL",
+      "entry_date": "2026-08-31",
+      "exit_date": "2026-09-16",
+      "entry": 254.33,
+      "exit": 212.8,
+      "qty": 454,
+      "days_held": 11,
+      "reason": "stop",
+      "return_pct": -16.33,
+      "pnl": -19127.39
+    },
+    {
+      "ticker": "AEGISLOG",
+      "entry_date": "2026-08-28",
+      "exit_date": "2026-09-23",
+      "entry": 1304.65,
+      "exit": 1403.8,
+      "qty": 1,
+      "days_held": 17,
+      "reason": "trailing",
+      "return_pct": 7.6,
+      "pnl": 95.62
+    },
+    {
+      "ticker": "BHEL",
+      "entry_date": "2026-09-09",
+      "exit_date": "2026-09-24",
+      "entry": 422.36,
+      "exit": 415.14,
+      "qty": 20,
+      "days_held": 10,
+      "reason": "trailing",
+      "return_pct": -1.71,
+      "pnl": -166.15
+    },
+    {
+      "ticker": "ADANIPOWER",
+      "entry_date": "2026-07-01",
+      "exit_date": "2026-09-28",
+      "entry": 223.88,
+      "exit": 196.04,
+      "qty": 661,
+      "days_held": 62,
+      "reason": "stop",
+      "return_pct": -12.44,
+      "pnl": -18763.05
+    },
+    {
+      "ticker": "VEDL",
+      "entry_date": "2026-07-01",
+      "exit_date": "2026-09-29",
+      "entry": 280.89,
+      "exit": 259.87,
+      "qty": 531,
+      "days_held": 63,
+      "reason": "time",
+      "return_pct": -7.48,
+      "pnl": -11535.11
+    },
+    {
+      "ticker": "APARINDS",
+      "entry_date": "2026-09-16",
+      "exit_date": "2026-09-30",
+      "entry": 16618.31,
+      "exit": 17375.31,
+      "qty": 5,
+      "days_held": 10,
+      "reason": "trailing",
+      "return_pct": 4.56,
+      "pnl": 3564.06
+    },
+    {
+      "ticker": "KIRLOSENG",
+      "entry_date": "2026-07-20",
+      "exit_date": "2026-10-01",
+      "entry": 2252.07,
+      "exit": 2241.58,
+      "qty": 63,
+      "days_held": 52,
+      "reason": "trailing",
+      "return_pct": -0.47,
+      "pnl": -1028.75
+    },
+    {
+      "ticker": "BHARATFORG",
+      "entry_date": "2026-08-26",
+      "exit_date": "2026-10-05",
+      "entry": 2053.53,
+      "exit": 1832.08,
+      "qty": 10,
+      "days_held": 26,
+      "reason": "stop",
+      "return_pct": -10.78,
+      "pnl": -2264.94
+    },
+    {
+      "ticker": "SYRMA",
+      "entry_date": "2026-09-16",
+      "exit_date": "2026-10-05",
+      "entry": 1509.65,
+      "exit": 1699.55,
+      "qty": 63,
+      "days_held": 12,
+      "reason": "trailing",
+      "return_pct": 12.58,
+      "pnl": 11700.57
+    },
+    {
+      "ticker": "SONACOMS",
+      "entry_date": "2026-09-16",
+      "exit_date": "2026-10-05",
+      "entry": 780.99,
+      "exit": 796.6,
+      "qty": 123,
+      "days_held": 12,
+      "reason": "trailing",
+      "return_pct": 2.0,
+      "pnl": 1667.92
+    },
+    {
+      "ticker": "SAILIFE",
+      "entry_date": "2026-09-17",
+      "exit_date": "2026-10-05",
+      "entry": 1538.67,
+      "exit": 1510.54,
+      "qty": 62,
+      "days_held": 11,
+      "reason": "trailing",
+      "return_pct": -1.83,
+      "pnl": -1989.49
+    },
+    {
+      "ticker": "CHENNPETRO",
+      "entry_date": "2026-09-16",
+      "exit_date": "2026-10-08",
+      "entry": 1473.44,
+      "exit": 1530.23,
+      "qty": 27,
+      "days_held": 15,
+      "reason": "trailing",
+      "return_pct": 3.85,
+      "pnl": 1428.12
+    },
+    {
+      "ticker": "RRKABEL",
+      "entry_date": "2026-09-03",
+      "exit_date": "2026-10-13",
+      "entry": 2651.32,
+      "exit": 2612.89,
+      "qty": 1,
+      "days_held": 26,
+      "reason": "trailing",
+      "return_pct": -1.45,
+      "pnl": -45.28
+    },
+    {
+      "ticker": "AEGISLOG",
+      "entry_date": "2026-09-24",
+      "exit_date": "2026-10-15",
+      "entry": 1406.5,
+      "exit": 1409.89,
+      "qty": 1,
+      "days_held": 14,
+      "reason": "trailing",
+      "return_pct": 0.24,
+      "pnl": -0.27
+    },
+    {
+      "ticker": "BHEL",
+      "entry_date": "2026-09-25",
+      "exit_date": "2026-10-15",
+      "entry": 417.96,
+      "exit": 434.03,
+      "qty": 22,
+      "days_held": 13,
+      "reason": "trailing",
+      "return_pct": 3.85,
+      "pnl": 329.26
+    },
+    {
+      "ticker": "APARINDS",
+      "entry_date": "2026-10-01",
+      "exit_date": "2026-10-16",
+      "entry": 17392.69,
+      "exit": 16024.98,
+      "qty": 5,
+      "days_held": 10,
+      "reason": "trailing",
+      "return_pct": -7.86,
+      "pnl": -7055.76
+    },
+    {
+      "ticker": "HSCL",
+      "entry_date": "2026-09-30",
+      "exit_date": "2026-10-21",
+      "entry": 667.43,
+      "exit": 538.98,
+      "qty": 154,
+      "days_held": 13,
+      "reason": "stop",
+      "return_pct": -19.25,
+      "pnl": -20023.31
+    },
+    {
+      "ticker": "MCX",
+      "entry_date": "2026-10-06",
+      "exit_date": "2026-10-21",
+      "entry": 3196.6,
+      "exit": 3085.46,
+      "qty": 32,
+      "days_held": 10,
+      "reason": "trailing",
+      "return_pct": -3.48,
+      "pnl": -3817.85
+    },
+    {
+      "ticker": "HFCL",
+      "entry_date": "2026-10-05",
+      "exit_date": "2026-10-22",
+      "entry": 238.11,
+      "exit": 251.42,
+      "qty": 426,
+      "days_held": 12,
+      "reason": "trailing",
+      "return_pct": 5.59,
+      "pnl": 5401.18
+    },
+    {
+      "ticker": "KIRLOSENG",
+      "entry_date": "2026-10-06",
+      "exit_date": "2026-10-22",
+      "entry": 2259.93,
+      "exit": 1868.07,
+      "qty": 45,
+      "days_held": 11,
+      "reason": "stop",
+      "return_pct": -17.34,
+      "pnl": -17875.37
+    },
+    {
+      "ticker": "RRKABEL",
+      "entry_date": "2026-10-14",
+      "exit_date": "2026-10-22",
+      "entry": 2635.32,
+      "exit": 2261.97,
+      "qty": 1,
+      "days_held": 5,
+      "reason": "stop",
+      "return_pct": -14.17,
+      "pnl": -379.71
+    },
+    {
+      "ticker": "LAURUSLABS",
+      "entry_date": "2026-09-04",
+      "exit_date": "2026-10-23",
+      "entry": 1855.93,
+      "exit": 1969.02,
+      "qty": 61,
+      "days_held": 32,
+      "reason": "trailing",
+      "return_pct": 6.09,
+      "pnl": 6595.02
+    },
+    {
+      "ticker": "AEGISLOG",
+      "entry_date": "2026-10-16",
+      "exit_date": "2026-10-30",
+      "entry": 1425.61,
+      "exit": 1096.15,
+      "qty": 7,
+      "days_held": 9,
+      "reason": "stop",
+      "return_pct": -23.11,
+      "pnl": -2329.17
+    },
+    {
+      "ticker": "HFCL",
+      "entry_date": "2026-10-23",
+      "exit_date": "2026-11-06",
+      "entry": 240.12,
+      "exit": 210.55,
+      "qty": 338,
+      "days_held": 10,
+      "reason": "trailing",
+      "return_pct": -12.31,
+      "pnl": -10191.11
+    },
+    {
+      "ticker": "SAILIFE",
+      "entry_date": "2026-10-06",
+      "exit_date": "2026-11-09",
+      "entry": 1520.76,
+      "exit": 1862.3,
+      "qty": 68,
+      "days_held": 23,
+      "reason": "target",
+      "return_pct": 22.46,
+      "pnl": 22925.9
+    },
+    {
+      "ticker": "LAURUSLABS",
+      "entry_date": "2026-10-26",
+      "exit_date": "2026-11-09",
+      "entry": 1960.98,
+      "exit": 2401.39,
+      "qty": 41,
+      "days_held": 10,
+      "reason": "target",
+      "return_pct": 22.46,
+      "pnl": 17824.35
+    },
+    {
+      "ticker": "RRKABEL",
+      "entry_date": "2026-10-23",
+      "exit_date": "2026-11-17",
+      "entry": 2261.13,
+      "exit": 1857.07,
+      "qty": 35,
+      "days_held": 16,
+      "reason": "stop",
+      "return_pct": -17.87,
+      "pnl": -14329.44
+    },
+    {
+      "ticker": "GLAND",
+      "entry_date": "2026-10-22",
+      "exit_date": "2026-11-18",
+      "entry": 2907.55,
+      "exit": 3228.88,
+      "qty": 28,
+      "days_held": 18,
+      "reason": "trailing",
+      "return_pct": 11.05,
+      "pnl": 8773.92
+    },
+    {
+      "ticker": "AEGISLOG",
+      "entry_date": "2026-11-02",
+      "exit_date": "2026-11-18",
+      "entry": 1104.45,
+      "exit": 1176.01,
+      "qty": 43,
+      "days_held": 11,
+      "reason": "trailing",
+      "return_pct": 6.48,
+      "pnl": 2949.59
+    },
+    {
+      "ticker": "SONACOMS",
+      "entry_date": "2026-10-06",
+      "exit_date": "2026-11-23",
+      "entry": 800.1,
+      "exit": 885.56,
+      "qty": 129,
+      "days_held": 32,
+      "reason": "trailing",
+      "return_pct": 10.68,
+      "pnl": 10741.29
+    },
+    {
+      "ticker": "FEDERALBNK",
+      "entry_date": "2026-09-16",
+      "exit_date": "2026-11-25",
+      "entry": 341.97,
+      "exit": 356.02,
+      "qty": 1,
+      "days_held": 46,
+      "reason": "trailing",
+      "return_pct": 4.11,
+      "pnl": 13.14
+    },
+    {
+      "ticker": "HFCL",
+      "entry_date": "2026-11-11",
+      "exit_date": "2026-11-26",
+      "entry": 209.1,
+      "exit": 164.19,
+      "qty": 369,
+      "days_held": 10,
+      "reason": "stop",
+      "return_pct": -21.48,
+      "pnl": -16753.31
+    },
+    {
+      "ticker": "HONASA",
+      "entry_date": "2026-08-28",
+      "exit_date": "2026-11-27",
+      "entry": 484.04,
+      "exit": 512.29,
+      "qty": 2,
+      "days_held": 60,
+      "reason": "trailing",
+      "return_pct": 5.84,
+      "pnl": 53.91
+    },
+    {
+      "ticker": "CHENNPETRO",
+      "entry_date": "2026-10-09",
+      "exit_date": "2026-12-07",
+      "entry": 1531.77,
+      "exit": 1240.18,
+      "qty": 30,
+      "days_held": 38,
+      "reason": "stop",
+      "return_pct": -19.04,
+      "pnl": -8855.68
+    },
+    {
+      "ticker": "AEGISLOG",
+      "entry_date": "2026-11-25",
+      "exit_date": "2026-12-09",
+      "entry": 1160.58,
+      "exit": 1421.23,
+      "qty": 78,
+      "days_held": 10,
+      "reason": "target",
+      "return_pct": 22.46,
+      "pnl": 20069.03
+    },
+    {
+      "ticker": "WELCORP",
+      "entry_date": "2026-11-09",
+      "exit_date": "2026-12-11",
+      "entry": 2246.92,
+      "exit": 2201.5,
+      "qty": 31,
+      "days_held": 22,
+      "reason": "trailing",
+      "return_pct": -2.02,
+      "pnl": -1587.42
+    },
+    {
+      "ticker": "GLAND",
+      "entry_date": "2026-11-19",
+      "exit_date": "2026-12-11",
+      "entry": 3232.12,
+      "exit": 3318.84,
+      "qty": 27,
+      "days_held": 15,
+      "reason": "trailing",
+      "return_pct": 2.68,
+      "pnl": 2111.62
+    },
+    {
+      "ticker": "SYRMA",
+      "entry_date": "2026-11-11",
+      "exit_date": "2026-12-16",
+      "entry": 1481.74,
+      "exit": 1594.2,
+      "qty": 55,
+      "days_held": 24,
+      "reason": "trailing",
+      "return_pct": 7.59,
+      "pnl": 5965.48
+    },
+    {
+      "ticker": "SAILIFE",
+      "entry_date": "2026-11-18",
+      "exit_date": "2026-12-17",
+      "entry": 1752.38,
+      "exit": 2145.94,
+      "qty": 50,
+      "days_held": 20,
+      "reason": "target",
+      "return_pct": 22.46,
+      "pnl": 19424.69
+    },
+    {
+      "ticker": "HFCL",
+      "entry_date": "2026-11-27",
+      "exit_date": "2026-12-17",
+      "entry": 160.24,
+      "exit": 176.57,
+      "qty": 379,
+      "days_held": 14,
+      "reason": "trailing",
+      "return_pct": 10.19,
+      "pnl": 6023.73
+    },
+    {
+      "ticker": "WELSPUNLIV",
+      "entry_date": "2026-11-20",
+      "exit_date": "2026-12-21",
+      "entry": 252.13,
+      "exit": 275.21,
+      "qty": 365,
+      "days_held": 20,
+      "reason": "trailing",
+      "return_pct": 9.16,
+      "pnl": 8176.29
+    }
+  ],
+  "equity_curve": [
+    {
+      "date": "2026-06-30",
+      "equity": 1000000.0,
+      "cash": 1000000.0,
+      "n_positions": 0
+    },
+    {
+      "date": "2026-07-01",
+      "equity": 992297.93,
+      "cash": 358.83,
+      "n_positions": 7
+    },
+    {
+      "date": "2026-07-02",
+      "equity": 986459.53,
+      "cash": 148.95,
+      "n_positions": 8
+    },
+    {
+      "date": "2026-07-03",
+      "equity": 972927.61,
+      "cash": 148.95,
+      "n_positions": 8
+    },
+    {
+      "date": "2026-07-06",
+      "equity": 975838.07,
+      "cash": 148.95,
+      "n_positions": 8
+    },
+    {
+      "date": "2026-07-07",
+      "equity": 961395.89,
+      "cash": 148.95,
+      "n_positions": 8
+    },
+    {
+      "date": "2026-07-08",
+      "equity": 964579.42,
+      "cash": 148.95,
+      "n_positions": 8
+    },
+    {
+      "date": "2026-07-09",
+      "equity": 979686.06,
+      "cash": 148.95,
+      "n_positions": 8
+    },
+    {
+      "date": "2026-07-10",
+      "equity": 992364.26,
+      "cash": 148.95,
+      "n_positions": 8
+    },
+    {
+      "date": "2026-07-13",
+      "equity": 981330.54,
+      "cash": 148.95,
+      "n_positions": 8
+    },
+    {
+      "date": "2026-07-14",
+      "equity": 988519.26,
+      "cash": 148.95,
+      "n_positions": 8
+    },
+    {
+      "date": "2026-07-15",
+      "equity": 987367.4,
+      "cash": 148.95,
+      "n_positions": 8
+    },
+    {
+      "date": "2026-07-16",
+      "equity": 971908.03,
+      "cash": 148.95,
+      "n_positions": 8
+    },
+    {
+      "date": "2026-07-17",
+      "equity": 944367.76,
+      "cash": 292220.61,
+      "n_positions": 5
+    },
+    {
+      "date": "2026-07-20",
+      "equity": 953047.95,
+      "cash": 138.96,
+      "n_positions": 8
+    },
+    {
+      "date": "2026-07-21",
+      "equity": 965424.07,
+      "cash": 138.96,
+      "n_positions": 8
+    },
+    {
+      "date": "2026-07-22",
+      "equity": 958610.83,
+      "cash": 138.96,
+      "n_positions": 8
+    },
+    {
+      "date": "2026-07-23",
+      "equity": 943099.73,
+      "cash": 138.96,
+      "n_positions": 8
+    },
+    {
+      "date": "2026-07-24",
+      "equity": 928871.82,
+      "cash": 138.96,
+      "n_positions": 8
+    },
+    {
+      "date": "2026-07-27",
+      "equity": 934375.97,
+      "cash": 138.96,
+      "n_positions": 8
+    },
+    {
+      "date": "2026-07-28",
+      "equity": 912523.78,
+      "cash": 138.96,
+      "n_positions": 8
+    },
+    {
+      "date": "2026-07-29",
+      "equity": 921488.6,
+      "cash": 118871.33,
+      "n_positions": 7
+    },
+    {
+      "date": "2026-07-30",
+      "equity": 913809.7,
+      "cash": 80.92,
+      "n_positions": 10
+    },
+    {
+      "date": "2026-07-31",
+      "equity": 931283.88,
+      "cash": 80.92,
+      "n_positions": 10
+    },
+    {
+      "date": "2026-08-03",
+      "equity": 943149.96,
+      "cash": 139163.97,
+      "n_positions": 9
+    },
+    {
+      "date": "2026-08-04",
+      "equity": 944483.79,
+      "cash": 67.56,
+      "n_positions": 10
+    },
+    {
+      "date": "2026-08-05",
+      "equity": 964129.52,
+      "cash": 67.56,
+      "n_positions": 10
+    },
+    {
+      "date": "2026-08-06",
+      "equity": 961020.8,
+      "cash": 67.56,
+      "n_positions": 10
+    },
+    {
+      "date": "2026-08-07",
+      "equity": 956199.08,
+      "cash": 67.56,
+      "n_positions": 10
+    },
+    {
+      "date": "2026-08-10",
+      "equity": 963933.22,
+      "cash": 67.56,
+      "n_positions": 10
+    },
+    {
+      "date": "2026-08-11",
+      "equity": 967158.6,
+      "cash": 67.56,
+      "n_positions": 10
+    },
+    {
+      "date": "2026-08-12",
+      "equity": 975545.42,
+      "cash": 7986.01,
+      "n_positions": 9
+    },
+    {
+      "date": "2026-08-13",
+      "equity": 973135.33,
+      "cash": 82.9,
+      "n_positions": 11
+    },
+    {
+      "date": "2026-08-14",
+      "equity": 964640.17,
+      "cash": 82.9,
+      "n_positions": 11
+    },
+    {
+      "date": "2026-08-17",
+      "equity": 974851.65,
+      "cash": 82.9,
+      "n_positions": 11
+    },
+    {
+      "date": "2026-08-18",
+      "equity": 980676.35,
+      "cash": 117042.05,
+      "n_positions": 10
+    },
+    {
+      "date": "2026-08-19",
+      "equity": 966760.18,
+      "cash": 724.68,
+      "n_positions": 11
+    },
+    {
+      "date": "2026-08-20",
+      "equity": 975772.07,
+      "cash": 724.68,
+      "n_positions": 11
+    },
+    {
+      "date": "2026-08-21",
+      "equity": 992328.7,
+      "cash": 724.68,
+      "n_positions": 11
+    },
+    {
+      "date": "2026-08-24",
+      "equity": 997273.7,
+      "cash": 1956.66,
+      "n_positions": 10
+    },
+    {
+      "date": "2026-08-25",
+      "equity": 982610.85,
+      "cash": 158222.91,
+      "n_positions": 10
+    },
+    {
+      "date": "2026-08-26",
+      "equity": 990810.6,
+      "cash": 446.32,
+      "n_positions": 12
+    },
+    {
+      "date": "2026-08-27",
+      "equity": 1009606.47,
+      "cash": 9596.94,
+      "n_positions": 11
+    },
+    {
+      "date": "2026-08-28",
+      "equity": 1014430.48,
+      "cash": 169911.53,
+      "n_positions": 13
+    },
+    {
+      "date": "2026-08-31",
+      "equity": 995961.07,
+      "cash": 319.91,
+      "n_positions": 15
+    },
+    {
+      "date": "2026-09-01",
+      "equity": 990022.73,
+      "cash": 319.91,
+      "n_positions": 15
+    },
+    {
+      "date": "2026-09-02",
+      "equity": 981340.46,
+      "cash": 2945.58,
+      "n_positions": 14
+    },
+    {
+      "date": "2026-09-03",
+      "equity": 990578.91,
+      "cash": 120541.64,
+      "n_positions": 14
+    },
+    {
+      "date": "2026-09-04",
+      "equity": 988425.45,
+      "cash": 7182.89,
+      "n_positions": 15
+    },
+    {
+      "date": "2026-09-07",
+      "equity": 1005362.02,
+      "cash": 7182.89,
+      "n_positions": 15
+    },
+    {
+      "date": "2026-09-08",
+      "equity": 1025330.83,
+      "cash": 8868.45,
+      "n_positions": 14
+    },
+    {
+      "date": "2026-09-09",
+      "equity": 1026655.76,
+      "cash": 410.25,
+      "n_positions": 15
+    },
+    {
+      "date": "2026-09-10",
+      "equity": 1016577.13,
+      "cash": 410.25,
+      "n_positions": 15
+    },
+    {
+      "date": "2026-09-11",
+      "equity": 1008522.75,
+      "cash": 770.6,
+      "n_positions": 14
+    },
+    {
+      "date": "2026-09-15",
+      "equity": 963400.85,
+      "cash": 314809.31,
+      "n_positions": 10
+    },
+    {
+      "date": "2026-09-16",
+      "equity": 957448.85,
+      "cash": 96501.51,
+      "n_positions": 14
+    },
+    {
+      "date": "2026-09-17",
+      "equity": 979615.14,
+      "cash": 980.02,
+      "n_positions": 15
+    },
+    {
+      "date": "2026-09-18",
+      "equity": 1008569.48,
+      "cash": 980.02,
+      "n_positions": 15
+    },
+    {
+      "date": "2026-09-21",
+      "equity": 1004090.82,
+      "cash": 980.02,
+      "n_positions": 15
+    },
+    {
+      "date": "2026-09-22",
+      "equity": 1007222.79,
+      "cash": 980.02,
+      "n_positions": 15
+    },
+    {
+      "date": "2026-09-23",
+      "equity": 1015286.69,
+      "cash": 2381.99,
+      "n_positions": 14
+    },
+    {
+      "date": "2026-09-24",
+      "equity": 1000673.48,
+      "cash": 9265.71,
+      "n_positions": 14
+    },
+    {
+      "date": "2026-09-25",
+      "equity": 1002348.96,
+      "cash": 58.66,
+      "n_positions": 15
+    },
+    {
+      "date": "2026-09-28",
+      "equity": 990070.22,
+      "cash": 129473.92,
+      "n_positions": 14
+    },
+    {
+      "date": "2026-09-29",
+      "equity": 1006211.33,
+      "cash": 163398.77,
+      "n_positions": 14
+    },
+    {
+      "date": "2026-09-30",
+      "equity": 1002040.49,
+      "cash": 147243.99,
+      "n_positions": 14
+    },
+    {
+      "date": "2026-10-01",
+      "equity": 985409.15,
+      "cash": 201203.35,
+      "n_positions": 14
+    },
+    {
+      "date": "2026-10-05",
+      "equity": 987438.99,
+      "cash": 416253.12,
+      "n_positions": 11
+    },
+    {
+      "date": "2026-10-06",
+      "equity": 1010164.0,
+      "cash": 5106.82,
+      "n_positions": 15
+    },
+    {
+      "date": "2026-10-07",
+      "equity": 1021323.43,
+      "cash": 5106.82,
+      "n_positions": 15
+    },
+    {
+      "date": "2026-10-08",
+      "equity": 989423.1,
+      "cash": 46369.44,
+      "n_positions": 14
+    },
+    {
+      "date": "2026-10-09",
+      "equity": 993937.92,
+      "cash": 356.73,
+      "n_positions": 15
+    },
+    {
+      "date": "2026-10-12",
+      "equity": 999312.42,
+      "cash": 356.73,
+      "n_positions": 15
+    },
+    {
+      "date": "2026-10-13",
+      "equity": 994428.58,
+      "cash": 2966.23,
+      "n_positions": 14
+    },
+    {
+      "date": "2026-10-14",
+      "equity": 988632.38,
+      "cash": 327.49,
+      "n_positions": 15
+    },
+    {
+      "date": "2026-10-15",
+      "equity": 965206.08,
+      "cash": 11271.86,
+      "n_positions": 13
+    },
+    {
+      "date": "2026-10-16",
+      "equity": 963873.55,
+      "cash": 80426.88,
+      "n_positions": 14
+    },
+    {
+      "date": "2026-10-19",
+      "equity": 955942.48,
+      "cash": 82.47,
+      "n_positions": 15
+    },
+    {
+      "date": "2026-10-21",
+      "equity": 927530.78,
+      "cash": 181583.8,
+      "n_positions": 13
+    },
+    {
+      "date": "2026-10-22",
+      "equity": 911262.28,
+      "cash": 209571.37,
+      "n_positions": 12
+    },
+    {
+      "date": "2026-10-23",
+      "equity": 890674.85,
+      "cash": 120585.19,
+      "n_positions": 14
+    },
+    {
+      "date": "2026-10-26",
+      "equity": 912995.44,
+      "cash": 40080.49,
+      "n_positions": 15
+    },
+    {
+      "date": "2026-10-27",
+      "equity": 943570.77,
+      "cash": 40080.49,
+      "n_positions": 15
+    },
+    {
+      "date": "2026-10-28",
+      "equity": 949571.27,
+      "cash": 40080.49,
+      "n_positions": 15
+    },
+    {
+      "date": "2026-10-29",
+      "equity": 949718.72,
+      "cash": 40080.49,
+      "n_positions": 15
+    },
+    {
+      "date": "2026-10-30",
+      "equity": 950226.14,
+      "cash": 47743.58,
+      "n_positions": 14
+    },
+    {
+      "date": "2026-11-02",
+      "equity": 942230.24,
+      "cash": 190.41,
+      "n_positions": 15
+    },
+    {
+      "date": "2026-11-03",
+      "equity": 945178.89,
+      "cash": 190.41,
+      "n_positions": 15
+    },
+    {
+      "date": "2026-11-04",
+      "equity": 956899.55,
+      "cash": 190.41,
+      "n_positions": 15
+    },
+    {
+      "date": "2026-11-05",
+      "equity": 949542.19,
+      "cash": 190.41,
+      "n_positions": 15
+    },
+    {
+      "date": "2026-11-06",
+      "equity": 942891.17,
+      "cash": 71265.37,
+      "n_positions": 14
+    },
+    {
+      "date": "2026-11-09",
+      "equity": 963502.24,
+      "cash": 226321.27,
+      "n_positions": 13
+    },
+    {
+      "date": "2026-11-11",
+      "equity": 964182.4,
+      "cash": 67459.73,
+      "n_positions": 15
+    },
+    {
+      "date": "2026-11-12",
+      "equity": 969052.87,
+      "cash": 67459.73,
+      "n_positions": 15
+    },
+    {
+      "date": "2026-11-13",
+      "equity": 972586.07,
+      "cash": 67459.73,
+      "n_positions": 15
+    },
+    {
+      "date": "2026-11-16",
+      "equity": 959212.01,
+      "cash": 67459.73,
+      "n_positions": 15
+    },
+    {
+      "date": "2026-11-17",
+      "equity": 948586.6,
+      "cash": 132372.72,
+      "n_positions": 14
+    },
+    {
+      "date": "2026-11-18",
+      "equity": 946742.57,
+      "cash": 185434.03,
+      "n_positions": 13
+    },
+    {
+      "date": "2026-11-19",
+      "equity": 954911.02,
+      "cash": 98053.47,
+      "n_positions": 14
+    },
+    {
+      "date": "2026-11-20",
+      "equity": 958229.9,
+      "cash": 5907.85,
+      "n_positions": 15
+    },
+    {
+      "date": "2026-11-23",
+      "equity": 951643.46,
+      "cash": 119996.19,
+      "n_positions": 14
+    },
+    {
+      "date": "2026-11-25",
+      "equity": 948386.44,
+      "cash": 29708.83,
+      "n_positions": 14
+    },
+    {
+      "date": "2026-11-26",
+      "equity": 954810.51,
+      "cash": 60957.81,
+      "n_positions": 14
+    },
+    {
+      "date": "2026-11-27",
+      "equity": 963075.92,
+      "cash": 1171.12,
+      "n_positions": 14
+    },
+    {
+      "date": "2026-11-30",
+      "equity": 980010.42,
+      "cash": 1171.12,
+      "n_positions": 14
+    },
+    {
+      "date": "2026-12-01",
+      "equity": 984444.37,
+      "cash": 1171.12,
+      "n_positions": 14
+    },
+    {
+      "date": "2026-12-02",
+      "equity": 994360.77,
+      "cash": 1171.12,
+      "n_positions": 14
+    },
+    {
+      "date": "2026-12-03",
+      "equity": 1003454.25,
+      "cash": 1171.12,
+      "n_positions": 14
+    },
+    {
+      "date": "2026-12-04",
+      "equity": 996808.98,
+      "cash": 1171.12,
+      "n_positions": 14
+    },
+    {
+      "date": "2026-12-07",
+      "equity": 1006926.9,
+      "cash": 38328.14,
+      "n_positions": 13
+    },
+    {
+      "date": "2026-12-08",
+      "equity": 1008943.62,
+      "cash": 223.05,
+      "n_positions": 15
+    },
+    {
+      "date": "2026-12-09",
+      "equity": 1017644.44,
+      "cash": 110935.01,
+      "n_positions": 14
+    },
+    {
+      "date": "2026-12-10",
+      "equity": 1006937.24,
+      "cash": 3982.27,
+      "n_positions": 15
+    },
+    {
+      "date": "2026-12-11",
+      "equity": 994695.92,
+      "cash": 161632.19,
+      "n_positions": 13
+    },
+    {
+      "date": "2026-12-14",
+      "equity": 989227.27,
+      "cash": 2847.2,
+      "n_positions": 15
+    },
+    {
+      "date": "2026-12-15",
+      "equity": 1003240.22,
+      "cash": 2847.2,
+      "n_positions": 15
+    },
+    {
+      "date": "2026-12-16",
+      "equity": 992777.39,
+      "cash": 90414.35,
+      "n_positions": 14
+    },
+    {
+      "date": "2026-12-17",
+      "equity": 1010117.09,
+      "cash": 174924.56,
+      "n_positions": 13
+    },
+    {
+      "date": "2026-12-18",
+      "equity": 1025267.46,
+      "cash": 1080.09,
+      "n_positions": 15
+    },
+    {
+      "date": "2026-12-21",
+      "equity": 1014311.86,
+      "cash": 101402.0,
+      "n_positions": 14
+    }
+  ],
+  "config": {
+    "initial_capital": 1000000.0,
+    "vol_target": {
+      "_note": "Applied by long_horizon_cron to the paper-book sizing equity. NOT part of the frozen `cfg` block (load_frozen_cfg returns `cfg` only), so the research backtest baselines + golden master are unaffected. The backtest VALIDATED the vol-target via pre-reg 0068 (arm V2, the best-Calmar arm); the live scanner applies the IDENTICAL shared formula (portfolio.vol_target_scalar) to the trailing paper-portfolio equity (results/portfolio_history.csv). Shipped 2026-06-26 to the paper path; remove this block or set vol_target_annual=0 to disable.",
+      "vol_target_annual": 0.15,
+      "vol_window": 42,
+      "vol_floor": 0.4,
+      "provenance": "pre-reg 0068 V2 (target_vol 0.15 / floor 0.40); CAGR-neutral DD reduction (~-45 -> -39 in-backtest); 0070 confirmed sizing/market-state overlays plateau ~-38 (a dependable -30 needs the deferred tail hedge)."
+    }
+  }
+}

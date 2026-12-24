@@ -6,10 +6,31 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from frozen import FROZEN  # noqa: E402  dated copies of bot-written files
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import scan_health as H  # noqa: E402
+
+import pytest  # noqa: E402
+from frozen import redirect as _frozen_redirect  # noqa: E402
+from frozen import FROZEN as _FROZEN_ROOT  # noqa: E402
+
+
+def _frozen_scan_as_of():
+    import json as _json
+    return _json.loads((_FROZEN_ROOT / "results" / "signals_today_weekly.json").read_text(encoding="utf-8")).get("generated_at")
+
+
+@pytest.fixture(scope="module", autouse=True)
+def _frozen_inputs():
+    """Bot-written inputs are read from the dated frozen copy (tests/frozen.py), never the live file."""
+    with pytest.MonkeyPatch.context() as mp:
+        _frozen_redirect(mp, H)
+        mp.setattr(H, "scan_as_of", _frozen_scan_as_of)   # scan_health.py:558 reads the live envelope inline
+        yield
+
 
 WORKFLOW = ROOT / ".github" / "workflows" / "cron-bhanushali-scanner.yml"
 

@@ -36,6 +36,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "PRODUCT_WIRING.md"
 
+# The published artifacts are READ from the newest dated frozen copy under tests/fixtures, not from
+# results/. Scheduled bots rewrite results/ on main without running CI; when the map read them, a bot
+# commit that added a field made the committed map stale and turned main red with no code change
+# (2026-12-21, fixed by #317). Reading a dated copy makes the map a function of code plus a dated
+# snapshot: it moves only when someone refreshes the snapshot, in a reviewed PR. The cost: a field a
+# bot starts publishing shows up here at the next refresh, not on the day it appears.
+DATA_ROOT = sorted((ROOT / "tests" / "fixtures").glob("frozen_*"))[-1]
+
 # Producers: the committed artifacts the live weekly book writes.
 PRODUCERS: dict[str, str] = {
     "results/signals_today_weekly.json": "weekly scanner (Saturday)",
@@ -146,7 +154,7 @@ def envelope_fields() -> dict[str, dict[str, set[str]]]:
     """{producer: {field: {card shapes it appears on}}} from the committed artifacts."""
     out: dict[str, dict[str, set[str]]] = {}
     for rel in PRODUCERS:
-        path = ROOT / rel
+        path = DATA_ROOT / rel
         if not path.exists():
             continue
         try:
@@ -188,7 +196,7 @@ def _archived(rel: str) -> list[dict]:
     and diffed, so a stable byte-for-byte output is the whole contract.
     """
     out: list[dict] = []
-    for snap in sorted((ROOT / "results" / "archive").glob(f"*/{Path(rel).name}")):
+    for snap in sorted((DATA_ROOT / "results" / "archive").glob(f"*/{Path(rel).name}")):
         try:
             out.append(json.loads(snap.read_text(encoding="utf-8")))
         except (ValueError, OSError):

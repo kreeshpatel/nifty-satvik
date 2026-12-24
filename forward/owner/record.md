@@ -11,6 +11,10 @@
 ## Open items
 | Due | Item | Owner |
 |---|---|---|
+| follow-up | Filings reader: "Default…: Nil" reads RED (the negation sits after the colon, which ends the window). Fix in its own PR | Claude Code |
+| before any paid member | Move the weekly brief's shadow sizes (`owner_lines`) out of the public repo into a private store (fault row 43, accepted for now 2026-12-21). Same PR (owner 2026-12-24): `tests/fixtures/frozen_2026-12-21` holds full copies of results files, `issued_calls.json` included, so scrub or regenerate those copies too, or the sizes stay public in a second place | Claude Code / Kreesh |
+| 2026-12-22 | BSE in-window GET check (#318). Pass: plan step 7b (read filing documents) as report-only. Fail: report and stop | Claude Code |
+| when needed | Refresh the frozen test copies (`tests/fixtures/frozen_<date>`) in a reviewed PR; until then tests and the wiring map see the 2026-12-21 snapshot | Claude Code |
 | open | Record vs engine gaps made visible by the exit-stage column (#312): HEG has no Saturday card; GRAPHITE's issued call (fill 08-10) and the engine's card (lot bought 07-27) are different lots. Pre-existing (fault row 41) | Claude Code |
 | follow-up | Journal price basis: grade dividend-affected calls on unadjusted opens, or keep the note (#312 marks them) | Claude Code |
 | owner | Filings reader (#313): approve the model spend (repository variable FILINGS_AI=on; caps 5 calls a day, $3 a month) and a one-off replay of up to $2; approve the closed RED/AMBER list; phase B (filings RED sets the scan RED and opens the issue) only after marks M1-M2 pass | Kreesh |
@@ -85,9 +89,10 @@
 ## PR ledger (merged unless stated)
 | PR | What |
 |---|---|
-| [#314](https://github.com/kreeshpatel/nifty-satvik/pull/314) | Swing desk step 4: Desk page on the owner page, report-only (open) |
-| [#312](https://github.com/kreeshpatel/nifty-satvik/pull/312) | Swing desk step 2: exit-stage column in the daily risk scan and a call journal on every close, report-only (open) |
-| [#313](https://github.com/kreeshpatel/nifty-satvik/pull/313) | Swing desk step 3: filings reader 7a, report-only, model call off (open) |
+| [#319](https://github.com/kreeshpatel/nifty-satvik/pull/319) | Tests read dated frozen copies of bot-written files; a guard fails any test that opens a live bot-written path (open) |
+| [#314](https://github.com/kreeshpatel/nifty-satvik/pull/314) | Swing desk step 4: Desk page on the owner page, report-only (merged 791479ed) |
+| [#312](https://github.com/kreeshpatel/nifty-satvik/pull/312) | Swing desk step 2: exit-stage column in the daily risk scan and a call journal on every close, report-only (merged 6682b3d4) |
+| [#313](https://github.com/kreeshpatel/nifty-satvik/pull/313) | Swing desk step 3: filings reader 7a, report-only, model call off (merged fb5051d7) |
 | #310 | Commit-hook mirror on results-only PRs; guard refuses unlabelled deletions/renames on live paths; #309 merge logged (merged 7d5a8f52) |
 | #309 | Owner mode: lead-quant subagent, `forward/owner/` documents, commit hooks run in every clone + CI mirror, screen-ledger line (merged 2c2ecc8) |
 | #308 | Unblock the Vercel production build, stale useMemo deps from #305 (merged 61285a9) |

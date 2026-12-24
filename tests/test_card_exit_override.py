@@ -11,6 +11,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from frozen import FROZEN  # noqa: E402  dated copies of bot-written files
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
@@ -61,6 +63,6 @@ def test_tranche_input_is_not_modified():
 
 def test_committed_record_books_aplapollo_at_the_12_07_open():
     assert IC.load_exit_overrides()["APLAPOLLO:2026-08-14"]["exit_price"] == 1596.4
-    rows = json.loads((ROOT / "results" / "issued_calls.json").read_text(encoding="utf-8"))["rows"]
+    rows = json.loads((FROZEN / "results" / "issued_calls.json").read_text(encoding="utf-8"))["rows"]
     r = [x for x in rows if x["id"] == "APLAPOLLO:2026-08-14"][0]
     assert (r["exit_date"], r["exit_price"], r["card_exit"]["hold_week_ps"]) == ("2026-12-07", 1596.4, 41.5)

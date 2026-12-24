@@ -18,6 +18,8 @@ import pandas as pd
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from frozen import FROZEN  # noqa: E402  dated copies of bot-written files
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
@@ -139,7 +141,7 @@ def test_owner_only_stripping():
 
 # ── wiring ────────────────────────────────────────────────────────────────────────────────────────────
 def _rows():
-    return json.loads((ROOT / "results" / "issued_calls.json").read_text(encoding="utf-8"))["rows"]
+    return json.loads((FROZEN / "results" / "issued_calls.json").read_text(encoding="utf-8"))["rows"]
 
 
 def _inputs(table=None):
@@ -206,10 +208,10 @@ def test_grade_table_is_the_frozen_fit():
 def test_build_record_grades_only_after_every_live_field_is_set(monkeypatch):
     """build_record with and without the grade step: the record differs only in the grade keys."""
     import issued_calls as IC
-    snaps = IC.load_snapshots(ROOT / "results" / "archive")
-    ledger = json.loads((ROOT / "results" / "signals_history_weekly.json").read_text(encoding="utf-8"))
+    snaps = IC.load_snapshots(FROZEN / "results" / "archive")
+    ledger = json.loads((FROZEN / "results" / "signals_history_weekly.json").read_text(encoding="utf-8"))
     prior = _rows()
-    as_of = json.loads((ROOT / "results" / "issued_calls.json").read_text(encoding="utf-8"))["as_of"]
+    as_of = json.loads((FROZEN / "results" / "issued_calls.json").read_text(encoding="utf-8"))["as_of"]
     a = IC.build_record(snaps, ledger, as_of, copy.deepcopy(prior))
     monkeypatch.setattr(IC.PGL, "apply_shadow_grade", lambda rows, *x, **k: [r.setdefault(f, None) for r in rows
                                                                               for f in PG.FIELDS])
