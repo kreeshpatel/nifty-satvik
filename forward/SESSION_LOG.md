@@ -527,3 +527,11 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
   step only. Names are matched by ISIN to the BSE scrip code. It stores links and labels only. No model call. It
   never touches a call, a stop, a size or the risk scan. Tests: 27 pass locally, including real extraction of
   synthetic PDFs [measured].
+- 2026-12-24 · FIX · #320 after lead-quant review ("do not merge" on the first head). The fixes:
+  - Redirects are followed by hand, and every hop must be https on bseindia.com.
+  - The 3-minute budget is counted from the start of the step; the identifier files may use at most 60 s of it.
+  - P1's formula is written into the method file before any run: read ÷ (read + unread + skipped link + left at a
+    cap), each document counted once, with name coverage reported beside it.
+  - UTF-16 feeds are refused, the child's text is capped, the counts are rebuilt on a same-day re-run, a BOM is
+    accepted on the BSE bhavcopy, and the bhavcopy parsers are tested.
+  - The owner decision row for 7b is in the record, and the closed 12-22 open item is removed.

@@ -131,16 +131,57 @@ def test_a_document_read_before_is_not_read_again():
     assert len(e1["docs"]) == 1 and e2["docs"] == [] and e2["counts"]["skipped_seen"] == 1
 
 
-def test_at_most_fifteen_documents_a_run():
+def test_at_most_fifteen_documents_a_run_and_the_rest_are_counted_as_left():
     items = [_item(link=f"https://www.bseindia.com/a{i}.pdf") for i in range(20)]
     e, seen = _run(items)
     assert len(e["docs"]) == D.MAX_DOCS == 15 and e["caps_hit"]["docs"] and len(seen) == 15
+    assert e["counts"]["left_at_cap"] == 5
+
+
+def test_the_budget_counts_from_the_start_of_the_step():
+    """main() passes the step's start: time spent on the identifier files and the feed counts against 3 minutes."""
+    e, _ = D.run("2026-12-24", [_item()], ID, {"ACME"}, {}, fetch=lambda u: ("fetched", b"%PDF-"),
+                 extract=_fake_extract("x y z"), clock=lambda: 1000.0, t0=1000.0 - D.STEP_BUDGET_S - 1)
+    assert e["caps_hit"]["budget"] and e["docs"] == [] and e["counts"]["left_at_cap"] == 1
+
+
+def test_the_identifier_files_stop_at_their_deadline():
+    sess = _Sess(_Resp(404, []))
+    nse, bse, note = D.fetch_id_files(sess, "2026-12-24", deadline=0.0, clock=lambda: 1.0)
+    assert (nse, bse) == (None, None) and sess.urls == [] and "budget used" in note
 
 
 def test_the_step_budget_stops_the_run():
     t = iter(range(0, 10_000, 100))
     e, _ = _run([_item(link=f"https://www.bseindia.com/a{i}.pdf") for i in range(5)], clock=lambda: next(t))
     assert e["caps_hit"]["budget"] and len(e["docs"]) < 5
+
+
+def test_name_coverage_is_reported_beside_p1():
+    e, _ = _run([_item()], names={"ACME", "NOID"})
+    assert e["names"] == {"watched": 2, "with_bse_id": 1}
+
+
+def test_the_bhavcopy_parsers_read_the_udiff_columns():
+    nse = b"TradDt,TckrSymb,SctySrs,ISIN\n2026-12-23,ACME,EQ,INE000A01011\n2026-12-23,ACMEX,N1,INE000A08888\n"
+    bse = b"\xef\xbb\xbfTradDt,FinInstrmId,TckrSymb,ISIN\n2026-12-23,500001,ACME,INE000A01011\n"
+    assert D.nse_isins(nse) == {"ACME": "INE000A01011"}
+    assert D.bse_codes(bse.removeprefix(b"\xef\xbb\xbf")) == {"INE000A01011": "500001"}
+
+
+def test_a_bom_on_the_bse_bhavcopy_is_accepted():
+    body = b"\xef\xbb\xbfTradDt,FinInstrmId,TckrSymb,ISIN\n2026-12-23,500001,ACME,INE000A01011\n"
+    class R:
+        def __init__(self, url):
+            self.status_code, self.content = (200, body) if "bseindia" in url else (404, b"")
+    sess = _Sess(R)
+    _nse, bse, _ = D.fetch_id_files(sess, "2026-12-24", lookback=1)
+    assert bse is not None and bse.startswith(b"TradDt")
+
+
+def test_a_utf16_feed_is_refused():
+    with pytest.raises(ValueError):
+        D.parse_feed('<?xml version="1.0" encoding="UTF-16"?><!DOCTYPE x [<!ENTITY a "b">]><rss/>'.encode("utf-16"))
 
 
 def test_an_unreachable_feed_writes_one_data_missing_line():
@@ -158,8 +199,11 @@ def test_the_feed_parser_refuses_entities_and_reads_items():
 
 
 class _Resp:
-    def __init__(self, status, chunks):
-        self.status_code, self._c = status, chunks
+    def __init__(self, status, chunks, headers=None):
+        self.status_code, self._c, self.headers = status, chunks, headers or {}
+
+    def close(self):
+        pass
 
     def __enter__(self):
         return self
@@ -173,19 +217,42 @@ class _Resp:
 
 class _Sess:
     def __init__(self, resp):
-        self.resp, self.kw = resp, None
+        self.resp, self.kw, self.urls = resp, None, []
 
     def get(self, url, **kw):
         self.kw = kw
-        return self.resp
+        self.urls.append(url)
+        return self.resp(url) if callable(self.resp) else self.resp
 
 
 def test_the_download_is_streamed_capped_and_checked_for_a_pdf_signature():
     big = _Sess(_Resp(200, [b"%PDF-" + b"0" * (1 << 20)] * 6))
-    assert D.fetch_pdf(big, "u") == ("unread_too_large", None) and big.kw["stream"] is True
-    assert D.fetch_pdf(_Sess(_Resp(200, [b"<html>"])), "u") == ("unread_not_pdf", None)
-    assert D.fetch_pdf(_Sess(_Resp(406, [])), "u") == ("unread_http_406", None)
-    assert D.fetch_pdf(_Sess(_Resp(200, [b"%PDF-1.4 ok"])), "u") == ("fetched", b"%PDF-1.4 ok")
+    u = "https://www.bseindia.com/a.pdf"
+    assert D.fetch_pdf(big, u) == ("unread_too_large", None) and big.kw["stream"] is True
+    assert big.kw["allow_redirects"] is False
+    assert D.fetch_pdf(_Sess(_Resp(200, [b"<html>"])), u) == ("unread_not_pdf", None)
+    assert D.fetch_pdf(_Sess(_Resp(406, [])), u) == ("unread_http_406", None)
+    assert D.fetch_pdf(_Sess(_Resp(200, [b"%PDF-1.4 ok"])), u) == ("fetched", b"%PDF-1.4 ok")
+
+
+@pytest.mark.parametrize("target", ["https://evil.example.com/x.pdf", "http://www.bseindia.com/x.pdf",
+                                    "https://169.254.169.254/latest"])
+def test_a_redirect_off_the_exchange_host_is_never_followed(target):
+    sess = _Sess(lambda url: _Resp(302, [], {"Location": target}) if "bseindia" in url and url.startswith("https")
+                 else _Resp(200, [b"%PDF-1.4 secret"]))
+    assert D.fetch_pdf(sess, "https://www.bseindia.com/a.pdf") == ("unread_offhost_redirect", None)
+    assert sess.urls == ["https://www.bseindia.com/a.pdf"]          # the off-host address was never requested
+
+
+def test_a_redirect_within_the_exchange_host_is_followed():
+    sess = _Sess(lambda url: _Resp(302, [], {"Location": "/b.pdf"}) if url.endswith("/a.pdf")
+                 else _Resp(200, [b"%PDF-1.4 ok"]))
+    assert D.fetch_pdf(sess, "https://www.bseindia.com/a.pdf") == ("fetched", b"%PDF-1.4 ok")
+
+
+def test_a_redirect_loop_stops():
+    sess = _Sess(lambda url: _Resp(302, [], {"Location": url}))
+    assert D.fetch_pdf(sess, "https://www.bseindia.com/a.pdf") == ("unread_too_many_redirects", None)
 
 
 # ---- storage: links and labels only ---------------------------------------------------------------------------------
@@ -211,7 +278,9 @@ def test_a_second_run_the_same_day_adds_documents(tmp_path):
     D.write(e1, s1, ID, "", out=out, seen_path=sp)
     e2, s2 = _run([_item(link="https://www.bseindia.com/b.pdf")], seen=s1)
     D.write(e2, s2, ID, "", out=out, seen_path=sp)
-    assert len(json.loads(out.read_text())["days"]["2026-12-24"]["docs"]) == 2
+    day = json.loads(out.read_text())["days"]["2026-12-24"]
+    assert len(day["docs"]) == 2
+    assert day["counts"]["read"] == 2 and sum(day["cross"].values()) == 2          # counts rebuilt from the day's docs
 
 
 # ---- isolation from the engine (owner, 2026-12-24) ------------------------------------------------------------------

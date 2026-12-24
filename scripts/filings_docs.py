@@ -58,6 +58,8 @@ STEP_BUDGET_S = 180
 MAX_PAGES = 10
 EXTRACT_TIMEOUT_S = 30
 MAX_FEED_BYTES = 10 * 1024 * 1024
+MAX_TEXT_CHARS = 500_000          # text handed to the rules, per document (10 pages is far less)
+ID_BUDGET_S = 60                  # the identifier files may use at most this much of the step budget
 ALLOWED_HOST = "bseindia.com"
 
 ORDER = {None: 0, "OTHER": 1, "AMBER": 2, "RED": 3}      # a label the rules leave open (None) sits below OTHER
@@ -68,6 +70,9 @@ def parse_feed(content: bytes) -> list[dict]:
     """[{scripcode, title, description, link, time}] from the feed. Raises ValueError on an unsafe or unreadable feed."""
     if len(content) > MAX_FEED_BYTES:
         raise ValueError("feed larger than the cap")
+    if content[:2] in (b"\xff\xfe", b"\xfe\xff") or content[:4] in (b"<\x00?\x00", b"\x00<\x00?"):
+        raise ValueError("feed is not ASCII-compatible (UTF-16); not parsed")   # the DTD check below reads bytes
+    content = content.removeprefix(b"\xef\xbb\xbf")
     if b"<!DOCTYPE" in content[:4096].upper() or b"<!ENTITY" in content.upper():
         raise ValueError("feed declares a DTD or entities; not parsed")
     root = ET.fromstring(content)
@@ -120,12 +125,17 @@ def build_id_map(names: set[str], isin: dict[str, str], codes: dict[str, str]) -
     return out
 
 
-def fetch_id_files(session, today: str, lookback: int = 6) -> tuple[bytes | None, bytes | None, str]:
-    """The newest NSE and BSE UDiFF bhavcopies on or before `today` (each tried back `lookback` days)."""
+def fetch_id_files(session, today: str, lookback: int = 6, *, deadline: float | None = None,
+                   clock=time.monotonic) -> tuple[bytes | None, bytes | None, str]:
+    """The newest NSE and BSE UDiFF bhavcopies on or before `today` (each tried back `lookback` days), giving up at
+    `deadline` (a clock() value) so the identifier files cannot eat the step's budget."""
     d0 = date.fromisoformat(today)
     nse = bse = None
     note = []
     for k in range(lookback):
+        if deadline is not None and clock() > deadline:
+            note.append("identifier files: budget used, stored map kept")
+            break
         ymd = (d0 - timedelta(days=k)).strftime("%Y%m%d")
         if nse is None:
             try:
@@ -140,8 +150,9 @@ def fetch_id_files(session, today: str, lookback: int = 6) -> tuple[bytes | None
             try:
                 r = session.get(BSE_UDIFF.format(ymd=ymd), timeout=30,
                                 headers={"Referer": "https://www.bseindia.com/"})
-                if r.status_code == 200 and r.content[:12].lstrip().startswith(b"TradDt"):
-                    bse = r.content
+                body = r.content.removeprefix(b"\xef\xbb\xbf")
+                if r.status_code == 200 and body[:12].lstrip().startswith(b"TradDt"):
+                    bse = body
                     note.append(f"bse {ymd}")
             except Exception as exc:  # noqa: BLE001
                 note.append(f"bse {ymd} {type(exc).__name__}")
@@ -151,15 +162,32 @@ def fetch_id_files(session, today: str, lookback: int = 6) -> tuple[bytes | None
 
 
 # ---- document download and text ----------------------------------------------------------------------------------------
+MAX_REDIRECTS = 3
+
+
 def fetch_pdf(session, url: str) -> tuple[str, bytes | None]:
-    """(status, bytes). Streamed; stops at MAX_PDF_BYTES. Accepted only if the reply starts with %PDF."""
+    """(status, bytes). Redirects are followed by hand and every hop must pass allowed_link (https on bseindia.com),
+    so a link can never lead the job off the exchange's host. Streamed; stops at MAX_PDF_BYTES. Accepted only if the
+    reply starts with %PDF."""
+    t0 = time.monotonic()
     try:
-        with session.get(url, stream=True, timeout=DOWNLOAD_TIMEOUT_S,
-                         headers={"Referer": "https://www.bseindia.com/"}) as r:
+        for _hop in range(MAX_REDIRECTS + 1):
+            if not allowed_link(url):
+                return "unread_offhost_redirect", None
+            r = session.get(url, stream=True, timeout=DOWNLOAD_TIMEOUT_S, allow_redirects=False,
+                            headers={"Referer": "https://www.bseindia.com/"})
+            if r.status_code in (301, 302, 303, 307, 308) and r.headers.get("Location"):
+                from urllib.parse import urljoin
+                url = urljoin(url, r.headers["Location"])
+                r.close()
+                continue
+            break
+        else:
+            return "unread_too_many_redirects", None
+        with r:
             if r.status_code != 200:
                 return f"unread_http_{r.status_code}", None
             buf = bytearray()
-            t0 = time.monotonic()
             for chunk in r.iter_content(64 * 1024):
                 buf += chunk
                 if len(buf) > MAX_PDF_BYTES:
@@ -194,7 +222,7 @@ try:
             parts.append(p.extract_text() or "")
         except Exception:
             parts.append("")
-    print(json.dumps({"pages": pages, "text": "\n".join(parts)}))
+    print(json.dumps({"pages": pages, "text": "\n".join(parts)[:int(sys.argv[2])]}))
 except Exception as exc:
     print(json.dumps({"error": "parse_" + type(exc).__name__}))
 """
@@ -204,7 +232,7 @@ def extract_text(pdf: bytes) -> dict:
     """{pages, text} or {error}. Runs pypdf in an isolated child (python -I) with a time and memory limit, so an
     untrusted file cannot hang or crash the reader. The text is returned in memory and never stored."""
     try:
-        p = subprocess.run([sys.executable, "-I", "-c", _CHILD, str(MAX_PAGES)], input=pdf, capture_output=True,
+        p = subprocess.run([sys.executable, "-I", "-c", _CHILD, str(MAX_PAGES), str(MAX_TEXT_CHARS)], input=pdf, capture_output=True,
                            timeout=EXTRACT_TIMEOUT_S)
         return json.loads(p.stdout.decode("utf-8", "replace") or "{}") or {"error": "parse_empty"}
     except subprocess.TimeoutExpired:
@@ -231,15 +259,18 @@ def compare(head: str | None, doc: str | None, doc_kind: str | None) -> str:
 
 # ---- one run (pure apart from the injected fetch / extract) -------------------------------------------------------------
 def run(today: str, items: list[dict] | None, id_map: dict[str, dict], names: set[str], seen: dict, *,
-        fetch=None, extract=extract_text, clock=time.monotonic) -> tuple[dict, dict]:
-    t0 = clock()
+        fetch=None, extract=extract_text, clock=time.monotonic, t0: float | None = None) -> tuple[dict, dict]:
+    """t0 is when the whole step started (main passes it), so the 3-minute budget covers the identifier files and
+    the feed too, not only the downloads."""
+    t0 = clock() if t0 is None else t0
     entry = {"date": today, "source": "bse_announcements_xml", "docs": [], "data_missing": [],
              "counts": {"feed_items": None, "matched": 0, "read": 0, "unread": 0, "skipped_seen": 0,
-                        "skipped_link": 0, "RED": 0, "AMBER": 0, "OTHER": 0, "OPEN": 0},
+                        "skipped_link": 0, "left_at_cap": 0, "RED": 0, "AMBER": 0, "OTHER": 0, "OPEN": 0},
              "cross": {"raised": 0, "lowered": 0, "unchanged": 0, "unread": 0},
              "caps_hit": {"docs": False, "budget": False}}
     for t in sorted(names - set(id_map)):
         entry["data_missing"].append(f"{t}: no BSE id")
+    entry["names"] = {"watched": len(names), "with_bse_id": len(names & set(id_map))}   # reported beside P1
     if items is None:
         entry["data_missing"].append("announcements feed unreachable: nothing read")
         return entry, seen
@@ -247,7 +278,12 @@ def run(today: str, items: list[dict] | None, id_map: dict[str, dict], names: se
     by_code = {v["scripcode"]: t for t, v in id_map.items() if t in names}
     matched = [(by_code[it["scripcode"]], it) for it in items if it.get("scripcode") in by_code]
     entry["counts"]["matched"] = len(matched)
+    stop = None                                   # set when a cap stops the run; the rest are left for the next run
     for ticker, it in matched:
+        if stop is None and len(entry["docs"]) >= MAX_DOCS:
+            entry["caps_hit"]["docs"], stop = True, "docs"
+        if stop is None and clock() - t0 > STEP_BUDGET_S:
+            entry["caps_hit"]["budget"], stop = True, "budget"
         if not allowed_link(it["link"]):
             entry["counts"]["skipped_link"] += 1
             continue
@@ -255,12 +291,9 @@ def run(today: str, items: list[dict] | None, id_map: dict[str, dict], names: se
         if lid in seen:
             entry["counts"]["skipped_seen"] += 1
             continue
-        if sum(1 for d in entry["docs"]) >= MAX_DOCS:
-            entry["caps_hit"]["docs"] = True
-            break
-        if clock() - t0 > STEP_BUDGET_S:
-            entry["caps_hit"]["budget"] = True
-            break
+        if stop is not None:
+            entry["counts"]["left_at_cap"] += 1   # not yet seen: tried again next run (P1 counts a document once)
+            continue
         head, head_kind = FR.label_keywords(it["title"], it["description"])
         doc = {"ticker": ticker, "scripcode": it["scripcode"], "link": it["link"], "time": it["time"],
                "headline_label": head, "headline_kind": head_kind, "sha256": None, "pages": None, "chars": None}
@@ -307,6 +340,14 @@ def write(entry: dict, seen: dict, id_map: dict, id_note: str, out: Path = OUT, 
         have = {d["link"] for d in entry["docs"]}
         entry["docs"] = [d for d in prev.get("docs", []) if d["link"] not in have] + entry["docs"]
         entry["docs"].sort(key=lambda d: (-ORDER[d["doc_label"]], d["ticker"], d["time"]))
+        c = entry["counts"]
+        for k in ("read", "unread", "RED", "AMBER", "OTHER", "OPEN"):
+            c[k] = 0
+        entry["cross"] = {k: 0 for k in entry["cross"]}
+        for d in entry["docs"]:              # counts describe the day's documents, so they are rebuilt from them
+            c["read" if d["status"] == "read" else "unread"] += 1
+            c[d["doc_label"] or "OPEN"] += 1
+            entry["cross"][compare(d["headline_label"], d["doc_label"], d["doc_kind"])] += 1
     days[entry["date"]] = entry
     keep = sorted(days)[-KEEP_DAYS:]
     doc.update({"_doc": "Filings reader 7b, report-only (scripts/filings_docs.py; method "
@@ -330,6 +371,7 @@ def stored_id_map(path: Path = OUT) -> dict:
 
 def main(argv=None) -> int:
     import requests
+    t0 = time.monotonic()                     # the step budget starts here, before any download
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", default=None)
     ap.add_argument("--no-write", action="store_true")
@@ -339,7 +381,7 @@ def main(argv=None) -> int:
     s.headers.update({"User-Agent": UA, "Accept": "*/*"})
     names = FR.watched_names()
 
-    nse, bse, id_note = fetch_id_files(s, today)
+    nse, bse, id_note = fetch_id_files(s, today, deadline=t0 + ID_BUDGET_S)
     id_map = dict(stored_id_map())
     if nse is not None and bse is not None:
         try:
@@ -360,8 +402,9 @@ def main(argv=None) -> int:
         seen = json.loads(SEEN.read_text(encoding="utf-8")).get("seen") or {}
     except Exception:  # noqa: BLE001
         seen = {}
-    entry, seen = run(today, items, id_map, names, seen, fetch=lambda u: fetch_pdf(s, u))
+    entry, seen = run(today, items, id_map, names, seen, fetch=lambda u: fetch_pdf(s, u), t0=t0)
     entry["feed_note"], entry["id_note"] = feed_note, id_note
+    entry["step_elapsed_s"] = round(time.monotonic() - t0, 1)      # the whole step, identifier files and feed included
     print(json.dumps({"date": today, "counts": entry["counts"], "cross": entry["cross"], "caps_hit": entry["caps_hit"],
                       "data_missing": entry["data_missing"], "feed": feed_note, "ids": id_note,
                       "red": [(d["ticker"], d["doc_kind"]) for d in entry["docs"] if d["doc_label"] == "RED"]},

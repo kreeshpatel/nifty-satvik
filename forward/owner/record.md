@@ -14,7 +14,6 @@
 | owner | Step 7b (read filing documents, report-only): PR open; merge word after lead-quant review and green CI. Verdict after 20 trading days of runs (under 60 documents extends the window) | Kreesh |
 | follow-up | Filings reader: "Default…: Nil" reads RED (the negation sits after the colon, which ends the window). Fix in its own PR | Claude Code |
 | before any paid member | Move the weekly brief's shadow sizes (`owner_lines`) out of the public repo into a private store (fault row 43, accepted for now 2026-12-21). Same PR (owner 2026-12-24): `tests/fixtures/frozen_2026-12-21` holds full copies of results files, `issued_calls.json` included, so scrub or regenerate those copies too, or the sizes stay public in a second place | Claude Code / Kreesh |
-| 2026-12-22 | BSE in-window GET check (#318). Pass: plan step 7b (read filing documents) as report-only. Fail: report and stop | Claude Code |
 | when needed | Refresh the frozen test copies (`tests/fixtures/frozen_<date>`) in a reviewed PR; until then tests and the wiring map see the 2026-12-21 snapshot | Claude Code |
 | open | Record vs engine gaps made visible by the exit-stage column (#312): HEG has no Saturday card; GRAPHITE's issued call (fill 08-10) and the engine's card (lot bought 07-27) are different lots. Pre-existing (fault row 41) | Claude Code |
 | follow-up | Journal price basis: grade dividend-affected calls on unadjusted opens, or keep the note (#312 marks them) | Claude Code |
@@ -40,6 +39,7 @@
 ## Decision log
 | Date | Decision |
 |---|---|
+| 2026-12-24 | Step 7b approved, report-only: a new 12:30 UTC weekday job; pypdf only in that job's step, not in the engine's base install, goldens unchanged; links and labels only, no company text. Under 60 documents after 20 trading days extends the window; the marks are never loosened. #319 merged; record audit approved if report-only, in Actions, and writing no live or results file |
 | 2026-12-17 | Owner: "Remove travel plan", then "Merge 309": #309 merged 2c2ecc8 after main's CI was checked green in a separate step; main CI green on the merge. Owner: "Start follow-up PR": hook mirror moved to its own workflow so results-only PRs are checked; the live-book guard now refuses unlabelled deletions and renames out of the live paths (adds refusals only). Making the check required is an owner settings choice (organisation / deploy key / results branch, ROADMAP) |
 | 2026-12-17 | Owner mode set up (#309, open): lead-quant subagent plans every owner request and reviews every result; owner documents moved into the repo at `forward/owner/` and maintained by Claude Code from now on; CLAUDE.md "Owner mode" section. Commit hooks found never running in cloud clones (stored non-executable, `core.hooksPath` unset): fixed in #309 (executable, set by the SessionStart hook, CI mirror on every PR). Stale "Running screen count: 19" in the screen ledger corrected to 25 (rows 1-25 exist; counts unchanged) |
 | 2026-12-17 | Swing desk step 2 opened as #312 (report-only, no live change): the daily risk scan shows each call's exit stage, read from the Saturday card, with the distance to the next level in designed R; a call journal grades every closed call once with the RP-06 grade. Peer clusters are not available in Actions, so the cluster share reads n/a. The full regrade of the 22 anchor calls runs from Actions on the PR |
@@ -90,7 +90,7 @@
 ## PR ledger (merged unless stated)
 | PR | What |
 |---|---|
-| (this PR) | Swing desk step 7b: filings reader opens the filing PDF, report-only, links and labels only (open) |
+| [#320](https://github.com/kreeshpatel/nifty-satvik/pull/320) | Swing desk step 7b: filings reader opens the filing PDF, report-only, links and labels only (open) |
 | [#319](https://github.com/kreeshpatel/nifty-satvik/pull/319) | Tests read dated frozen copies of bot-written files; a guard fails any test that opens a live bot-written path (merged c14853b5) |
 | [#314](https://github.com/kreeshpatel/nifty-satvik/pull/314) | Swing desk step 4: Desk page on the owner page, report-only (merged 791479ed) |
 | [#312](https://github.com/kreeshpatel/nifty-satvik/pull/312) | Swing desk step 2: exit-stage column in the daily risk scan and a call journal on every close, report-only (merged 6682b3d4) |

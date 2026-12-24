@@ -32,6 +32,7 @@ writes `results/filings_docs.json` and `results/filings_docs_seen.json`, and not
   `results/filings_docs.json` with the date it was built. A name with no BSE scrip code is listed as
   "data-missing: no BSE id" and is not read.
 - **Links.** Only an `https` link on a `bseindia.com` host is fetched. Any other link is skipped and counted.
+  Redirects are followed by hand, at most 3 hops, and every hop must pass the same check (added before the first run).
 
 ## Caps (fixed)
 
@@ -40,7 +41,7 @@ writes `results/filings_docs.json` and `results/filings_docs_seen.json`, and not
 | PDFs downloaded per run | 15 |
 | bytes per PDF | 5 MB. The download is streamed and stopped at the cap, and the document is marked unread |
 | time per download | 20 s |
-| time for the whole step | 3 min. The workflow step also has a hard 5-minute limit |
+| time for the whole step | 3 min, counted from the start of the step, identifier files and feed included (the identifier files may use at most 60 s of it). The workflow step also has a hard 5-minute limit |
 | pages read per PDF | first 10 |
 | time per text extraction | 30 s, in a separate isolated process (`python -I`) |
 
@@ -87,6 +88,10 @@ unchanged, and unread. The owner checks every document RED by hand, and that che
 ## Pass marks (fixed now; verdict after 20 trading days of runs)
 
 - **P1:** at least **90%** of matched documents are fetched and parsed.
+  *Formula (added before the first run, after lead-quant's review of #320):* P1 = read ÷ (read + unread + skipped_link
+  + left over at a cap). Each document is counted once across all days, by its link. A link already read on an earlier
+  day is excluded, and a document left over at a cap is counted on the day it is finally read or found unread. The share
+  of watched names that have a BSE id (`names.with_bse_id ÷ names.watched`) is reported beside P1, never folded into it.
 - **P2:** false RED in at most **2%** of the documents read, as judged by the owner's hand-check of every RED. This is
   the same standard as 7a's M2.
 - **P3:** the step's 3-minute limit is never hit.
