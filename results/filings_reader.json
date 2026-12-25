@@ -699,6 +699,163 @@
     "note": null
    },
    "feed_note": "4/4 PR zips"
+  },
+  "2026-12-24": {
+   "date": "2026-12-24",
+   "source": "nse_archive_pr_an",
+   "labels": [
+    {
+     "id": "e3e45854206a23f0",
+     "symbol": "GLAXO",
+     "file_date": "2026-12-24",
+     "category": "Action(s) initiated or orders passed",
+     "text": "GlaxoSmithKline Pharmaceuticals Limited has informed the Exchange about Action(s) initiated or orders passed",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "400eaa6542966512",
+     "symbol": "GLAXO",
+     "file_date": "2026-12-24",
+     "category": "Actions initiated/taken or orders passed-XBRL GLAXOSMITHKLINE PHARMACEUTICALS LIMITED has informed the Exchange about Action(s) taken or orders passed (sub-para 20)",
+     "text": "",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "bda36597af0ff97b",
+     "symbol": "TVSMOTOR",
+     "file_date": "2026-12-24",
+     "category": "Press Release",
+     "text": "TVS Motor Company Limited has informed the Exchange regarding a press release dated December 23, 2026, titled \"Press Release relating to The Norton Motorcycle Co Ltd, UK, a subsidiary of the Company, regarding NORTON MOTORCYCLES APPOINTS JASON CHINNOCK AS CEO TO LEAD NEXT PHASE OF RESURGENCE\"\".",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "c9d3712c984c46b3",
+     "symbol": "GLAXO",
+     "file_date": "2026-12-24",
+     "category": "Copy of Newspaper Publication",
+     "text": "GlaxoSmithKline Pharmaceuticals Limited has informed the Exchange about Copy of Newspaper Publication",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    },
+    {
+     "id": "c9d3712c984c46b3",
+     "symbol": "GLAXO",
+     "file_date": "2026-12-24",
+     "category": "Copy of Newspaper Publication",
+     "text": "GlaxoSmithKline Pharmaceuticals Limited has informed the Exchange about Copy of Newspaper Publication",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    },
+    {
+     "id": "89ef06ba5a279956",
+     "symbol": "GRANULES",
+     "file_date": "2026-12-24",
+     "category": "Trading Window",
+     "text": "Granules India Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    },
+    {
+     "id": "c275c808fc6fb9b3",
+     "symbol": "GRANULES",
+     "file_date": "2026-12-24",
+     "category": "Trading Window-XBRL GRANULES INDIA LIMITED has informed the Exchange about Closure of Trading Window",
+     "text": "",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    },
+    {
+     "id": "31aeb50400db375c",
+     "symbol": "RBLBANK",
+     "file_date": "2026-12-24",
+     "category": "Trading Window",
+     "text": "RBL Bank Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    },
+    {
+     "id": "11ffb207cc8ea9d7",
+     "symbol": "RBLBANK",
+     "file_date": "2026-12-24",
+     "category": "Trading Window-XBRL RBL Bank Limited has informed the Exchange about Closure of Trading Window",
+     "text": "",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    },
+    {
+     "id": "08dbf8d2c6797a48",
+     "symbol": "UNIONBANK",
+     "file_date": "2026-12-24",
+     "category": "Trading Window-XBRL Union Bank of India has informed the Exchange about Closure of Trading Window",
+     "text": "",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    },
+    {
+     "id": "ac0db4b3396daf91",
+     "symbol": "UNIONBANK",
+     "file_date": "2026-12-24",
+     "category": "Trading Window",
+     "text": "Union Bank of India has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    }
+   ],
+   "counts": {
+    "RED": 0,
+    "AMBER": 3,
+    "OTHER": 8,
+    "rows_for_held_or_called": 53,
+    "new": 11,
+    "retried": 0
+   },
+   "data_missing": false,
+   "ai": {
+    "enabled": false,
+    "model": null,
+    "calls": 0,
+    "usd": 0.0,
+    "cap_hit": false,
+    "note": null
+   },
+   "feed_note": "4/4 PR zips"
+  },
+  "2026-12-25": {
+   "date": "2026-12-25",
+   "source": "nse_archive_pr_an",
+   "labels": [],
+   "counts": {
+    "RED": 0,
+    "AMBER": 0,
+    "OTHER": 0,
+    "rows_for_held_or_called": 53,
+    "new": 0,
+    "retried": 0
+   },
+   "data_missing": false,
+   "ai": {
+    "enabled": false,
+    "model": null,
+    "calls": 0,
+    "usd": 0.0,
+    "cap_hit": false,
+    "note": null
+   },
+   "feed_note": "4/5 PR zips"
   }
  }
 }

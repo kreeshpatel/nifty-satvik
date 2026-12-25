@@ -1,33 +1,61 @@
 {
  "mode": "shadow",
- "scan_as_of": "2026-12-18",
+ "scan_as_of": "2026-12-24",
  "reachability": {
   "bhavcopy": "ok",
-  "nse_announcements": "ok, 188 rows",
-  "exchange_bc_file": "ok, 18/19 PR zips, 22 EQ rows"
+  "nse_announcements": "ok, 130 rows",
+  "exchange_bc_file": "ok, 19/19 PR zips, 21 EQ rows"
  },
  "decisions": [
   {
-   "symbol": "CHOICEIN",
-   "date": "2026-12-04",
+   "symbol": "BOSCHLTD",
+   "date": "2026-12-10",
    "classification": "VENDOR_ERROR",
    "rule": "VENDOR_ERROR",
-   "factor": 1.0029156407930544,
+   "factor": 1.0,
    "ratio": null,
    "cash": null,
    "sources": {
-    "exchange_gap": 1.002916,
+    "exchange_gap": 1.0,
     "announcement": null,
     "announcement_2": null,
     "announcement_reachable": true,
-    "vendor_close": 385.8999938964844,
-    "exchange_close": 771.8,
-    "vendor_move": 0.00013,
+    "vendor_close": 2841.0,
+    "exchange_close": 56820.0,
+    "vendor_move": -0.001406,
     "sessions": [
-     "2026-12-04",
-     "2026-12-07",
-     "2026-12-08",
-     "2026-12-09",
+     "2026-12-10",
+     "2026-12-11",
+     "2026-12-14",
+     "2026-12-15",
+     "2026-12-16",
+     "2026-12-17",
+     "2026-12-18",
+     "2026-12-21",
+     "2026-12-22"
+    ],
+    "held": false
+   },
+   "note": "vendor close disagrees with the exchange by -95.0% with no bonus or split announced for this date; 9 session(s) 2026-12-10..2026-12-22",
+   "owner_question": null
+  },
+  {
+   "symbol": "CHOICEIN",
+   "date": "2026-12-10",
+   "classification": "VENDOR_ERROR",
+   "rule": "VENDOR_ERROR",
+   "factor": 1.0028111924686194,
+   "ratio": null,
+   "cash": null,
+   "sources": {
+    "exchange_gap": 1.002811,
+    "announcement": null,
+    "announcement_2": null,
+    "announcement_reachable": true,
+    "vendor_close": 383.125,
+    "exchange_close": 766.25,
+    "vendor_move": 0.001896,
+    "sessions": [
      "2026-12-10",
      "2026-12-11",
      "2026-12-14",
@@ -37,28 +65,7 @@
     ],
     "held": false
    },
-   "note": "vendor close disagrees with the exchange by -50.0% with no bonus or split announced for this date; 10 session(s) 2026-12-04..2026-12-17",
-   "owner_question": null
-  },
-  {
-   "symbol": "OLAELEC",
-   "date": "2026-12-04",
-   "classification": "GENUINE_MOVE",
-   "rule": "GENUINE_MOVE",
-   "factor": 1.0124826629680999,
-   "ratio": null,
-   "cash": null,
-   "sources": {
-    "exchange_gap": 1.012483,
-    "announcement": null,
-    "announcement_2": null,
-    "announcement_reachable": true,
-    "vendor_close": 34.11000061035156,
-    "exchange_close": 34.11,
-    "vendor_move": 0.182732,
-    "held": false
-   },
-   "note": "vendor moved +18.3% with the exchange (closes agree within 1%) and no share-count-changing event within 10 sessions: hold released",
+   "note": "vendor close disagrees with the exchange by -50.0% with no bonus or split announced for this date; 6 session(s) 2026-12-10..2026-12-17",
    "owner_question": null
   },
   {
@@ -125,28 +132,175 @@
    "owner_question": null
   },
   {
-   "symbol": "BOSCHLTD",
-   "date": "2026-12-23",
-   "classification": "SPLIT",
-   "rule": "PENDING",
-   "factor": 0.05,
-   "ratio": "FV 10->2 + 3:1",
+   "symbol": "BELRISE",
+   "date": "2026-12-21",
+   "classification": "GENUINE_MOVE",
+   "rule": "GENUINE_MOVE",
+   "factor": 1.0651859802666888,
+   "ratio": null,
    "cash": null,
    "sources": {
-    "exchange_gap": null,
-    "announcement": "Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share + Bonus 3:1",
-    "announcement_2": "FVSPLT FRM RS 10 TO RS 2 + BONUS 3:1",
+    "exchange_gap": 1.065186,
+    "announcement": null,
+    "announcement_2": null,
     "announcement_reachable": true,
-    "vendor_close": null,
-    "exchange_close": null,
-    "vendor_move": null,
+    "vendor_close": 279.6700134277344,
+    "exchange_close": 279.67,
+    "vendor_move": 0.154564,
     "held": false
    },
-   "note": "announced; no exchange prices for the ex-date yet - decided when the exchange prices it",
+   "note": "vendor moved +15.5% with the exchange (closes agree within 1%) and no share-count-changing event within 10 sessions: hold released",
+   "owner_question": null
+  },
+  {
+   "symbol": "JSWHL",
+   "date": "2026-12-21",
+   "classification": "GENUINE_MOVE",
+   "rule": "GENUINE_MOVE",
+   "factor": 1.008342022940563,
+   "ratio": null,
+   "cash": null,
+   "sources": {
+    "exchange_gap": 1.008342,
+    "announcement": null,
+    "announcement_2": null,
+    "announcement_reachable": true,
+    "vendor_close": 12622.0,
+    "exchange_close": 12622.0,
+    "vendor_move": 0.196512,
+    "held": false
+   },
+   "note": "vendor moved +19.7% with the exchange (closes agree within 1%) and no share-count-changing event within 10 sessions: hold released",
+   "owner_question": null
+  },
+  {
+   "symbol": "CGCL",
+   "date": "2026-12-22",
+   "classification": "GENUINE_MOVE",
+   "rule": "GENUINE_MOVE",
+   "factor": 0.9864473629001803,
+   "ratio": null,
+   "cash": null,
+   "sources": {
+    "exchange_gap": 0.986447,
+    "announcement": null,
+    "announcement_2": null,
+    "announcement_reachable": true,
+    "vendor_close": 199.0399932861328,
+    "exchange_close": 199.04,
+    "vendor_move": -0.164855,
+    "held": false
+   },
+   "note": "vendor moved -16.5% with the exchange (closes agree within 1%) and no share-count-changing event within 10 sessions: hold released",
+   "owner_question": null
+  },
+  {
+   "symbol": "GAIL",
+   "date": "2026-12-22",
+   "classification": "DIVIDEND",
+   "rule": "DIVIDEND",
+   "factor": 0.9705093833780161,
+   "ratio": null,
+   "cash": 5.0,
+   "sources": {
+    "exchange_gap": 0.970509,
+    "announcement": "Interim Dividend - Rs 5 Per Share",
+    "announcement_2": "INTDIV - RS 5 PER SH",
+    "announcement_reachable": true,
+    "vendor_close": 182.6199951171875,
+    "exchange_close": 182.62,
+    "vendor_move": 0.006171,
+    "held": false
+   },
+   "note": "cash dividend: credit per share, no price adjustment",
+   "owner_question": null
+  },
+  {
+   "symbol": "JSWHL",
+   "date": "2026-12-22",
+   "classification": "GENUINE_MOVE",
+   "rule": "GENUINE_MOVE",
+   "factor": 1.0101410236095707,
+   "ratio": null,
+   "cash": null,
+   "sources": {
+    "exchange_gap": 1.010141,
+    "announcement": null,
+    "announcement_2": null,
+    "announcement_reachable": true,
+    "vendor_close": 14743.0,
+    "exchange_close": 14743.0,
+    "vendor_move": 0.16804,
+    "held": false
+   },
+   "note": "vendor moved +16.8% with the exchange (closes agree within 1%) and no share-count-changing event within 10 sessions: hold released",
+   "owner_question": null
+  },
+  {
+   "symbol": "SJVN",
+   "date": "2026-12-22",
+   "classification": "GENUINE_MOVE",
+   "rule": "GENUINE_MOVE",
+   "factor": 0.9966159052453468,
+   "ratio": null,
+   "cash": null,
+   "sources": {
+    "exchange_gap": 0.996616,
+    "announcement": null,
+    "announcement_2": null,
+    "announcement_reachable": true,
+    "vendor_close": 63.81999969482422,
+    "exchange_close": 63.82,
+    "vendor_move": 0.19985,
+    "held": false
+   },
+   "note": "vendor moved +20.0% with the exchange (closes agree within 1%) and no share-count-changing event within 10 sessions: hold released",
+   "owner_question": null
+  },
+  {
+   "symbol": "BOSCHLTD",
+   "date": "2026-12-23",
+   "classification": "BONUS",
+   "rule": "AUTO_APPLY",
+   "factor": 0.05,
+   "ratio": "3:1 + FV 10->2",
+   "cash": null,
+   "sources": {
+    "exchange_gap": 0.05143,
+    "announcement": "Bonus 3:1 + Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share",
+    "announcement_2": "FVSPLT FRM RS 10 TO RS 2 + BONUS 3:1",
+    "announcement_reachable": true,
+    "vendor_close": 3270.0,
+    "exchange_close": 3270.0,
+    "vendor_move": 0.194848,
+    "held": false
+   },
+   "note": "announced ratio consistent with the exchange gap (implied ex-date move +2.9%)",
+   "owner_question": null
+  },
+  {
+   "symbol": "JBMA",
+   "date": "2026-12-23",
+   "classification": "GENUINE_MOVE",
+   "rule": "GENUINE_MOVE",
+   "factor": 0.996588693957115,
+   "ratio": null,
+   "cash": null,
+   "sources": {
+    "exchange_gap": 0.996589,
+    "announcement": null,
+    "announcement_2": null,
+    "announcement_reachable": true,
+    "vendor_close": 492.45001220703125,
+    "exchange_close": 492.45,
+    "vendor_move": 0.199927,
+    "held": false
+   },
+   "note": "vendor moved +20.0% with the exchange (closes agree within 1%) and no share-count-changing event within 10 sessions: hold released",
    "owner_question": null
   }
  ],
  "owner_questions": [],
- "summary": "corporate actions (shadow): 1 would be auto-applied, 0 would be provisional, 0 held (owner), 1 vendor errors would be quarantined, 1 dividends, 1 announced and pending, 2 genuine moves released",
+ "summary": "corporate actions (shadow): 2 would be auto-applied, 0 would be provisional, 0 held (owner), 2 vendor errors would be quarantined, 2 dividends, 0 announced and pending, 7 genuine moves released",
  "error": null
 }

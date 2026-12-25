@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
- "as_of": "2026-12-18",
- "title": "Weekly brief 2026-12-18",
+ "as_of": "2026-12-24",
+ "title": "Weekly brief 2026-12-24",
  "mode": "report-only",
  "sections": [
   {
@@ -9,7 +9,7 @@
    "title": "Core book",
    "ok": true,
    "lines": [
-    "No action. No action. Equity share 40.0% (band 35-45%); next rebalance at the anniversary."
+    "No action. No action. Equity share 39.8% (band 35-45%); next rebalance at the anniversary."
    ],
    "owner_lines": []
   },
@@ -18,11 +18,9 @@
    "title": "New calls",
    "ok": true,
    "lines": [
-    "GRANULES: buy 869.62-898.21 (no chase above 898.21), stop 820.15, buy window until 2026-12-25"
+    "No new calls in the 2026-12-24 scan."
    ],
-   "owner_lines": [
-    "GRANULES: standalone 174 shares (Rs 151,737, risk Rs 9,948, cap risk_budget); book-aware: no fill in the Rs 10L book yet"
-   ]
+   "owner_lines": []
   },
   {
    "key": "refusals",
@@ -38,7 +36,7 @@
    "title": "Corporate actions",
    "ok": true,
    "lines": [
-    "No corporate-action restatement with an ex-date since 2026-12-04 (1 earlier).",
+    "No corporate-action restatement with an ex-date since 2026-12-10 (1 earlier).",
     "Confirm-or-exit shadow: no pending exit (5 held, 0 gap(s))."
    ],
    "owner_lines": []
@@ -48,17 +46,31 @@
    "title": "End-of-day risk scan",
    "ok": true,
    "lines": [
-    "2026-12-18: RED - RED 1, AMBER 7, GREEN 21; book heat 7.33%",
-    "AMBER TECHM: event: acquisition merger (announced 2026-12-11): Acquisition of 'to be incorporated companies'-XBRL TECH MAHINDRA LIMITED has informed the Exchange regarding Acquisition of to be incorporated companies",
-    "AMBER FEDERALBNK: event: fund raising (announced 2026-12-09): Alteration Of Capital and Fund Raising-XBRL The Federal Bank  Limited has informed the Exchange regarding Allotment of Securities; event: fund raising (announced 2026-12-16): Alteration Of Capital and Fund Raising-XBRL The Federal Bank  Limited has informed the Exchange regarding Allotment of Securities",
-    "RED HEG: open loss -4.29R, beyond 1.5R (gap through the stop)",
-    "AMBER TVSMOTOR: event: acquisition merger (announced 2026-12-09): Update-Sale or disposal of unit(s)/division(s)/subsidiary-XBRL TVS MOTOR COMPANY LIMITED has informed the Exchange regarding Update-Acquisition/Scheme/Sale/Disposal-XBRL; event: acquisition merger (announced 2026-12-11): Acquisition: TVS Motor Company Limited has informed the Exchange about Acquisition; event: acquisition merger (announced 2026-12-11): Acquisition (including agreement to acquire)-XBRL TVS MOTOR COMPANY LIMITED has informed the Exchange regarding Acquisition (including agreement to acquire); event: acquisition merger (announced 2026-12-15): Acquisition: TVS Motor Company Limited has informed the Exchange about Acquisition; event: acquisition merger (announced 2026-12-16): Acquisition (including agreement to acquire)-XBRL TVS Motor Company Limited has informed the Exchange regarding Acquisition (including agreement to acquire); event: acquisition merger (announced 2026-12-18): Acquisition: TVS Motor Company Limited has informed the Exchange about update on Acquisition; event: acquisition merger (announced 2026-12-18): Update-Acquisition (including agreement to acquire)-XBRL TVS Motor Company Limited has informed the Exchange regarding Update-Acquisition/Scheme/Sale/Disposal-XBRL",
-    "AMBER NUVAMA: event: fund raising (announced 2026-12-08): Alteration Of Capital and Fund Raising-XBRL Nuvama Wealth Management Limited has informed the Exchange regarding Allotment of Securities",
-    "AMBER TECHM: event: acquisition merger (announced 2026-12-11): Acquisition of 'to be incorporated companies'-XBRL TECH MAHINDRA LIMITED has informed the Exchange regarding Acquisition of to be incorporated companies",
+    "2026-12-24: RED - RED 1, AMBER 9, GREEN 19; book heat 6.98%",
+    "AMBER TECHM: event: acquisition merger (announced 2026-12-21): Acquisition (including agreement to acquire)-XBRL TECH MAHINDRA LIMITED has informed the Exchange regarding Acquisition (including agreement to acquire); event: acquisition merger (announced 2026-12-21): Acquisition: Tech Mahindra Limited has informed the Exchange about Acquisition",
+    "AMBER FEDERALBNK: event: fund raising (announced 2026-12-16): Alteration Of Capital and Fund Raising-XBRL The Federal Bank  Limited has informed the Exchange regarding Allotment of Securities; event: fund raising (announced 2026-12-22): Alteration Of Capital and Fund Raising-XBRL The Federal Bank  Limited has informed the Exchange regarding Allotment of Securities",
+    "RED HEG: open loss -4.53R, beyond 1.5R (gap through the stop)",
+    "AMBER TVSMOTOR: event: acquisition merger (announced 2026-12-15): Acquisition: TVS Motor Company Limited has informed the Exchange about Acquisition; event: acquisition merger (announced 2026-12-16): Acquisition (including agreement to acquire)-XBRL TVS Motor Company Limited has informed the Exchange regarding Acquisition (including agreement to acquire); event: acquisition merger (announced 2026-12-18): Acquisition: TVS Motor Company Limited has informed the Exchange about update on Acquisition; event: acquisition merger (announced 2026-12-18): Update-Acquisition (including agreement to acquire)-XBRL TVS Motor Company Limited has informed the Exchange regarding Update-Acquisition/Scheme/Sale/Disposal-XBRL",
+    "AMBER NUVAMA: event: fund raising (announced 2026-12-22): Alteration Of Capital and Fund Raising-XBRL Nuvama Wealth Management Limited has informed the Exchange regarding Allotment of Securities",
+    "AMBER TECHM: event: acquisition merger (announced 2026-12-21): Acquisition (including agreement to acquire)-XBRL TECH MAHINDRA LIMITED has informed the Exchange regarding Acquisition (including agreement to acquire); event: acquisition merger (announced 2026-12-21): Acquisition: Tech Mahindra Limited has informed the Exchange about Acquisition",
     "AMBER RBLBANK: event: fund raising (announced 2026-12-14): Alteration Of Capital and Fund Raising-XBRL RBL Bank Limited has informed the Exchange regarding Allotment of Securities",
+    "AMBER ZENTEC: event: acquisition merger (announced 2026-12-21): Acquisition: Zen Technologies Limited has informed the Exchange about Acquisition; event: acquisition merger (announced 2026-12-21): Acquisition (including agreement to acquire)-XBRL Zen Technologies Limited has informed the Exchange regarding Acquisition (including agreement to acquire)",
     "AMBER APARINDS: event: acquisition merger (announced 2026-12-17): Acquisition: Apar Industries Limited has informed the Exchange about Acquisition; event: acquisition merger (announced 2026-12-17): Acquisition (including agreement to acquire)-XBRL APAR INDUSTRIES LIMITED has informed the Exchange regarding Acquisition (including agreement to acquire); event: acquisition merger (announced 2026-12-18): Updates: Apar Industries Limited has informed the Exchange regarding 'Amalgamation of Promoter Group entities and subsequent Change in name of entity forming part of Promoter Group'.",
+    "AMBER CGCL: event: fund raising (announced 2026-12-15): Committee Meeting Updates: Capri Global Capital Limited has informed the exchange about Qualified Institutional Placement - Outcome of QIP Committee Meeting.; event: fund raising (announced 2026-12-15): Qualified Institutional Placement: Capri Global Capital Limited has informed the Exchange about Issuance of Qualified Institutional Placement.; event: fund raising (announced 2026-12-15): General Updates: Capri Global Capital Limited has informed the exchange about general updates - Qualified Institutional Placement; event: fund raising (announced 2026-12-18): Disclosure of material issue: Capri Global Capital Limited has informed the exchange about Outcome of the QIP Committee Meeting held on December 17, 2026 - Allotment of Equity Shares; event: fund raising (announced 2026-12-18): Qualified Institutional Placement: Capri Global Capital Limited has informed the exchange about Outcome of the QIP Committee Meeting held on December 17, 2026 - Allotment of Equity Shares; event: fund raising (announced 2026-12-18): Committee Meeting Updates: Capri Global Capital Limited has informed the exchange about Outcome of the QIP Committee Meeting held on December 17, 2026 - Allotment of Equity Shares; event: fund raising (announced 2026-12-21): Press Release: Capri Global Capital Limited has informed the Exchange regarding a press release dated December 21, 2026, titled \"Capri Global Capital Raises Rs. 3500 Crore through its second Qualified Institutional Placement\".",
     "AMBER book: data missing: bhavcopy row for the name (1 of 29 rows)",
     "AMBER book: data missing: marks stale (1 of 29 rows)"
+   ],
+   "owner_lines": []
+  },
+  {
+   "key": "filings",
+   "title": "Filings (held and called names, report-only)",
+   "ok": true,
+   "lines": [
+    "2026-12-22: 40 filing(s) not classified (model off, capped or failed); see results/filings_reader.json",
+    "2026-12-23: 2 filing(s) not classified (model off, capped or failed); see results/filings_reader.json",
+    "2026-12-24: 3 filing(s) not classified (model off, capped or failed); see results/filings_reader.json",
+    "model calls 0, cost $0.0000"
    ],
    "owner_lines": []
   },
@@ -67,9 +79,9 @@
    "title": "Scorecard and core vs benchmark",
    "ok": true,
    "lines": [
-    "Swing scorecard: KILL (pre-committed) - 44/40 closed, 1/4 quarters -> evaluable; 13 days to the 2027-01-01 review [UNVERIFIED DATE - calendar coverage ends 2026-12-31]",
-    "Swing forward: 44 closed, expectancy -1.21R, win rate 6.8%, max drawdown -14.5%",
-    "Core vs benchmark since 2026-12-07 (=100): after-tax 60/40 100.57, Midcap150 Momentum 50 TRI 99.88; core value Rs 999,974"
+    "Swing scorecard: KILL (pre-committed) - 44/40 closed, 1/4 quarters -> evaluable; 7 days to the 2027-01-01 review [UNVERIFIED DATE - calendar coverage ends 2026-12-31]",
+    "Swing forward: 44 closed, expectancy -1.21R, win rate 6.8%, max drawdown -14.8%",
+    "Core vs benchmark since 2026-12-07 (=100): after-tax 60/40 101.05, Midcap150 Momentum 50 TRI 101.06; core value Rs 999,449"
    ],
    "owner_lines": []
   },
@@ -78,8 +90,8 @@
    "title": "Data health",
    "ok": true,
    "lines": [
-    "AMBER ca-engine: CHOICEIN 2026-12-04: VENDOR_ERROR (shadow) - vendor close disagrees with the exchange by -50.0% with no bonus or split announced for this date; 10 session(s) 2026-12-04..2026-12-17",
-    "AMBER calendar-coverage: NSE holiday calendar ends 2026-12-31 (12 days). Run `python scripts/build_nse_holidays.py --emit` once the next year is published and update config.py; until then holiday-shortened weeks cannot be detected."
+    "AMBER ca-engine: BOSCHLTD 2026-12-10: VENDOR_ERROR (shadow) - vendor close disagrees with the exchange by -95.0% with no bonus or split announced for this date; 9 session(s) 2026-12-10..2026-12-22; CHOICEIN 2026-12-10: VENDOR_ERROR (shadow) - vendor close disagrees with the exchange by -50.0% with no bonus or split announced for this date; 6 session(s) 2026-12-10..2026-12-17",
+    "AMBER calendar-coverage: NSE holiday calendar ends 2026-12-31 (6 days). Run `python scripts/build_nse_holidays.py --emit` once the next year is published and update config.py; until then holiday-shortened weeks cannot be detected."
    ],
    "owner_lines": []
   },
@@ -88,18 +100,18 @@
    "title": "Ops health (scheduled jobs)",
    "ok": true,
    "lines": [
-    "RED ops health: weekly-scanner OVERDUE, review-scorecard OVERDUE, d2-archive OVERDUE, research-scout MISSING (source: actions-run-log)",
-    "OVERDUE weekly-scanner (weekly (Sat)): last success 2026-11-28 12:34 UTC, 21.0 d ago",
-    "OK forward-accumulators (weekday): last success 2026-12-18 10:46 UTC, 1.1 d ago",
-    "OVERDUE review-scorecard (weekly (Sat)): last success 2026-11-28 12:34 UTC, 21.0 d ago",
-    "OVERDUE d2-archive (weekly (Sat)): last success 2026-11-28 12:34 UTC, 21.0 d ago",
-    "OK intraday-scan (weekday): last success 2026-12-18 11:08 UTC, 1.1 d ago",
-    "OK forward-wall-log (weekday): last success 2026-12-18 13:02 UTC, 1.0 d ago",
-    "OK eod-risk-scan (weekday): last success 2026-12-18 14:18 UTC, 0.9 d ago",
-    "OK core-book (weekday): last success 2026-12-18 14:18 UTC, 0.9 d ago",
-    "OK surveillance (weekday): last success 2026-12-18 13:33 UTC, 1.0 d ago",
-    "OK kite-refresh (weekday): last success 2026-12-18 00:50 UTC, 1.5 d ago",
-    "OK scan-watchdog (Sun-Fri): last success 2026-12-18 03:35 UTC, 1.4 d ago",
+    "RED ops health: research-scout MISSING (source: actions-run-log)",
+    "OK weekly-scanner (weekly (Sat)): last success 2026-12-19 12:32 UTC, 5.6 d ago",
+    "OK forward-accumulators (weekday): last success 2026-12-24 10:46 UTC, 0.7 d ago",
+    "OK review-scorecard (weekly (Sat)): last success 2026-12-19 12:32 UTC, 5.6 d ago",
+    "OK d2-archive (weekly (Sat)): last success 2026-12-19 12:32 UTC, 5.6 d ago",
+    "OK intraday-scan (weekday): last success 2026-12-24 11:08 UTC, 0.7 d ago",
+    "OK forward-wall-log (weekday): last success 2026-12-24 13:02 UTC, 0.6 d ago",
+    "OK eod-risk-scan (weekday): last success 2026-12-24 14:18 UTC, 0.6 d ago",
+    "OK core-book (weekday): last success 2026-12-24 14:18 UTC, 0.6 d ago",
+    "OK surveillance (weekday): last success 2026-12-24 13:33 UTC, 0.6 d ago",
+    "OK kite-refresh (weekday): last success 2026-12-25 00:52 UTC, 0.1 d ago",
+    "OK scan-watchdog (Sun-Fri): last success 2026-12-25 03:35 UTC, 0.0 d ago",
     "MISSING research-scout (weekly (Mon)): last success never UTC"
    ],
    "owner_lines": []

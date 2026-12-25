@@ -1,72 +1,12 @@
 [
   {
-    "id": "GRANULES__2026-12-18",
-    "ticker": "GRANULES",
-    "date": "2026-12-18",
-    "setup": {
-      "direction": "LONG",
-      "pattern": "44-week SMA pullback",
-      "trend_alignment": "CHOPPY",
-      "timeframe": "weekly (44w SMA)"
-    },
-    "strength": {
-      "confidence": "****.",
-      "grade": "A",
-      "crs_rank": 0.0269
-    },
-    "risk": {
-      "rating": "MODERATE",
-      "stop_width_pct": 6.3,
-      "rr_ratio": 2.0,
-      "max_loss_within_plan": true
-    },
-    "plan": {
-      "entry_band": [
-        869.62,
-        898.21
-      ],
-      "signal_week_range": [
-        820.15,
-        904.0
-      ],
-      "entry_ref": 872.05,
-      "stop": 820.15,
-      "target": 975.85,
-      "exit_plan": {
-        "entry_pattern": "44-week SMA pullback",
-        "tranches": [
-          {
-            "pct": 40,
-            "type": "target",
-            "level": 975.85,
-            "do": "Sell 40% at Rs 975.85 (the +2R target) \u2014 a resting limit order."
-          },
-          {
-            "pct": 40,
-            "type": "pattern",
-            "arm": 1001.8,
-            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 1,001.80 (+2.5R). The Saturday scan flags it."
-          },
-          {
-            "pct": 20,
-            "type": "runner",
-            "level": 772.41,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 772.41)."
-          }
-        ]
-      }
-    },
-    "status": "APPROVED",
-    "do": "Execute \u2014 buy in the band [869.62, 898.21]; fund strongest CRS rank first."
-  },
-  {
     "id": "TVSMOTOR__2026-07-27",
     "ticker": "TVSMOTOR",
     "date": "2026-07-27",
     "setup": {
       "direction": "LONG",
       "pattern": "44-week SMA pullback",
-      "trend_alignment": "CHOPPY",
+      "trend_alignment": "BEAR",
       "timeframe": "weekly (44w SMA)"
     },
     "strength": {
@@ -110,8 +50,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 3903.78,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 3,903.78)."
+            "level": 3913.72,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 3,913.72)."
           }
         ]
       }
@@ -126,7 +66,7 @@
     "setup": {
       "direction": "LONG",
       "pattern": "44-week SMA pullback",
-      "trend_alignment": "CHOPPY",
+      "trend_alignment": "BEAR",
       "timeframe": "weekly (44w SMA)"
     },
     "strength": {
@@ -170,8 +110,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 713.53,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 713.53)."
+            "level": 715.81,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 715.81)."
           }
         ]
       }
@@ -186,7 +126,7 @@
     "setup": {
       "direction": "LONG",
       "pattern": "44-week SMA pullback",
-      "trend_alignment": "CHOPPY",
+      "trend_alignment": "BEAR",
       "timeframe": "weekly (44w SMA)"
     },
     "strength": {
@@ -230,8 +170,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 248.49,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 248.49)."
+            "level": 251.29,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 251.29)."
           }
         ]
       }
@@ -246,7 +186,7 @@
     "setup": {
       "direction": "LONG",
       "pattern": "44-week SMA pullback",
-      "trend_alignment": "CHOPPY",
+      "trend_alignment": "BEAR",
       "timeframe": "weekly (44w SMA)"
     },
     "strength": {
@@ -290,8 +230,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 19951.64,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 19,951.64)."
+            "level": 20125.66,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 20,125.66)."
           }
         ]
       }
@@ -306,7 +246,7 @@
     "setup": {
       "direction": "LONG",
       "pattern": "44-week SMA pullback",
-      "trend_alignment": "CHOPPY",
+      "trend_alignment": "BEAR",
       "timeframe": "weekly (44w SMA)"
     },
     "strength": {
@@ -350,8 +290,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 3047.55,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 3,047.55)."
+            "level": 3082.77,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 3,082.77)."
           }
         ]
       }
@@ -366,7 +306,7 @@
     "setup": {
       "direction": "LONG",
       "pattern": "44-week SMA pullback",
-      "trend_alignment": "CHOPPY",
+      "trend_alignment": "BEAR",
       "timeframe": "weekly (44w SMA)"
     },
     "strength": {
@@ -410,8 +350,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 1715.87,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,715.87)."
+            "level": 1722.51,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,722.51)."
           }
         ]
       }
@@ -426,7 +366,7 @@
     "setup": {
       "direction": "LONG",
       "pattern": "44-week SMA pullback",
-      "trend_alignment": "CHOPPY",
+      "trend_alignment": "BEAR",
       "timeframe": "weekly (44w SMA)"
     },
     "strength": {
@@ -470,8 +410,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 1432.16,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,432.16)."
+            "level": 1439.06,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,439.06)."
           }
         ]
       }
@@ -486,7 +426,7 @@
     "setup": {
       "direction": "LONG",
       "pattern": "44-week SMA pullback",
-      "trend_alignment": "CHOPPY",
+      "trend_alignment": "BEAR",
       "timeframe": "weekly (44w SMA)"
     },
     "strength": {
@@ -530,8 +470,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 540.33,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 540.33)."
+            "level": 544.57,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 544.57)."
           }
         ]
       }
@@ -546,7 +486,7 @@
     "setup": {
       "direction": "LONG",
       "pattern": "44-week SMA pullback",
-      "trend_alignment": "CHOPPY",
+      "trend_alignment": "BEAR",
       "timeframe": "weekly (44w SMA)"
     },
     "strength": {
@@ -590,8 +530,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 1614.1,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,614.10)."
+            "level": 1624.81,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,624.81)."
           }
         ]
       }
@@ -606,7 +546,7 @@
     "setup": {
       "direction": "LONG",
       "pattern": "44-week SMA pullback",
-      "trend_alignment": "CHOPPY",
+      "trend_alignment": "BEAR",
       "timeframe": "weekly (44w SMA)"
     },
     "strength": {
@@ -650,8 +590,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 321.06,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 321.06)."
+            "level": 322.18,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 322.18)."
           }
         ]
       }
@@ -666,7 +606,7 @@
     "setup": {
       "direction": "LONG",
       "pattern": "44-week SMA pullback",
-      "trend_alignment": "CHOPPY",
+      "trend_alignment": "BEAR",
       "timeframe": "weekly (44w SMA)"
     },
     "strength": {
@@ -710,8 +650,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 766.72,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 766.72)."
+            "level": 770.96,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 770.96)."
           }
         ]
       }
@@ -726,7 +666,7 @@
     "setup": {
       "direction": "LONG",
       "pattern": "44-week SMA pullback",
-      "trend_alignment": "CHOPPY",
+      "trend_alignment": "BEAR",
       "timeframe": "weekly (44w SMA)"
     },
     "strength": {
@@ -770,8 +710,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 7883.54,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 7,883.54)."
+            "level": 8008.38,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 8,008.38)."
           }
         ]
       }
@@ -786,7 +726,7 @@
     "setup": {
       "direction": "LONG",
       "pattern": "44-week SMA pullback",
-      "trend_alignment": "CHOPPY",
+      "trend_alignment": "BEAR",
       "timeframe": "weekly (44w SMA)"
     },
     "strength": {
@@ -830,8 +770,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 1079.73,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,079.73)."
+            "level": 1089.06,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,089.06)."
           }
         ]
       }
@@ -846,7 +786,7 @@
     "setup": {
       "direction": "LONG",
       "pattern": "44-week SMA pullback",
-      "trend_alignment": "CHOPPY",
+      "trend_alignment": "BEAR",
       "timeframe": "weekly (44w SMA)"
     },
     "strength": {
@@ -890,8 +830,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 1891.22,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,891.22)."
+            "level": 1904.08,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,904.08)."
           }
         ]
       }
@@ -906,7 +846,7 @@
     "setup": {
       "direction": "LONG",
       "pattern": "44-week SMA pullback",
-      "trend_alignment": "CHOPPY",
+      "trend_alignment": "BEAR",
       "timeframe": "weekly (44w SMA)"
     },
     "strength": {
@@ -950,8 +890,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 1035.22,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,035.22)."
+            "level": 1045.69,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,045.69)."
           }
         ]
       }
@@ -966,7 +906,7 @@
     "setup": {
       "direction": "LONG",
       "pattern": "44-week SMA pullback",
-      "trend_alignment": "CHOPPY",
+      "trend_alignment": "BEAR",
       "timeframe": "weekly (44w SMA)"
     },
     "strength": {
@@ -1010,8 +950,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 584.75,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 584.75)."
+            "level": 589.14,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 589.14)."
           }
         ]
       }
@@ -1026,7 +966,7 @@
     "setup": {
       "direction": "LONG",
       "pattern": "44-week SMA pullback",
-      "trend_alignment": "CHOPPY",
+      "trend_alignment": "BEAR",
       "timeframe": "weekly (44w SMA)"
     },
     "strength": {
@@ -1070,8 +1010,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 179.08,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 179.08)."
+            "level": 179.26,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 179.26)."
           }
         ]
       }
@@ -1086,7 +1026,7 @@
     "setup": {
       "direction": "LONG",
       "pattern": "44-week SMA pullback",
-      "trend_alignment": "CHOPPY",
+      "trend_alignment": "BEAR",
       "timeframe": "weekly (44w SMA)"
     },
     "strength": {
@@ -1130,8 +1070,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 363.38,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 363.38)."
+            "level": 365.37,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 365.37)."
           }
         ]
       }
@@ -1146,7 +1086,7 @@
     "setup": {
       "direction": "LONG",
       "pattern": "44-week SMA pullback",
-      "trend_alignment": "CHOPPY",
+      "trend_alignment": "BEAR",
       "timeframe": "weekly (44w SMA)"
     },
     "strength": {
@@ -1190,8 +1130,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 8380.13,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 8,380.13)."
+            "level": 8422.19,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 8,422.19)."
           }
         ]
       }
@@ -1206,7 +1146,7 @@
     "setup": {
       "direction": "LONG",
       "pattern": "44-week SMA pullback",
-      "trend_alignment": "CHOPPY",
+      "trend_alignment": "BEAR",
       "timeframe": "weekly (44w SMA)"
     },
     "strength": {
@@ -1250,8 +1190,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 2535.24,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 2,535.24)."
+            "level": 2540.17,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 2,540.17)."
           }
         ]
       }
@@ -1266,7 +1206,7 @@
     "setup": {
       "direction": "LONG",
       "pattern": "44-week SMA pullback",
-      "trend_alignment": "CHOPPY",
+      "trend_alignment": "BEAR",
       "timeframe": "weekly (44w SMA)"
     },
     "strength": {
@@ -1310,8 +1250,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 17744.5,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 17,744.50)."
+            "level": 17884.32,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 17,884.32)."
           }
         ]
       }
@@ -1326,7 +1266,7 @@
     "setup": {
       "direction": "LONG",
       "pattern": "44-week SMA pullback",
-      "trend_alignment": "CHOPPY",
+      "trend_alignment": "BEAR",
       "timeframe": "weekly (44w SMA)"
     },
     "strength": {
@@ -1370,8 +1310,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 4621.24,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 4,621.24)."
+            "level": 4641.28,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 4,641.28)."
           }
         ]
       }
@@ -1386,7 +1326,7 @@
     "setup": {
       "direction": "LONG",
       "pattern": "44-week SMA pullback",
-      "trend_alignment": "CHOPPY",
+      "trend_alignment": "BEAR",
       "timeframe": "weekly (44w SMA)"
     },
     "strength": {
@@ -1430,8 +1370,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 1670.12,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,670.12)."
+            "level": 1683.17,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,683.17)."
           }
         ]
       }
@@ -1446,7 +1386,7 @@
     "setup": {
       "direction": "LONG",
       "pattern": "44-week SMA pullback",
-      "trend_alignment": "CHOPPY",
+      "trend_alignment": "BEAR",
       "timeframe": "weekly (44w SMA)"
     },
     "strength": {
@@ -1490,8 +1430,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 14194.36,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 14,194.36)."
+            "level": 14296.12,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 14,296.12)."
           }
         ]
       }
@@ -1506,7 +1446,7 @@
     "setup": {
       "direction": "LONG",
       "pattern": "44-week SMA pullback",
-      "trend_alignment": "CHOPPY",
+      "trend_alignment": "BEAR",
       "timeframe": "weekly (44w SMA)"
     },
     "strength": {
@@ -1550,8 +1490,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 6889.95,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 6,889.95)."
+            "level": 6928.06,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 6,928.06)."
           }
         ]
       }
@@ -1566,7 +1506,7 @@
     "setup": {
       "direction": "LONG",
       "pattern": "44-week SMA pullback",
-      "trend_alignment": "CHOPPY",
+      "trend_alignment": "BEAR",
       "timeframe": "weekly (44w SMA)"
     },
     "strength": {
@@ -1610,8 +1550,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 4099.64,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 4,099.64)."
+            "level": 4150.72,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 4,150.72)."
           }
         ]
       }
@@ -1626,7 +1566,7 @@
     "setup": {
       "direction": "LONG",
       "pattern": "44-week SMA pullback",
-      "trend_alignment": "CHOPPY",
+      "trend_alignment": "BEAR",
       "timeframe": "weekly (44w SMA)"
     },
     "strength": {
@@ -1670,13 +1610,73 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 218.5,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 218.50)."
+            "level": 219.48,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 219.48)."
+          }
+        ]
+      }
+    },
+    "status": "WATCHLIST",
+    "do": "Monitor \u2014 below the A-grade / actionable bar; do not fund yet."
+  },
+  {
+    "id": "GRANULES__2026-12-21",
+    "ticker": "GRANULES",
+    "date": "2026-12-21",
+    "setup": {
+      "direction": "LONG",
+      "pattern": "44-week SMA pullback",
+      "trend_alignment": "BEAR",
+      "timeframe": "weekly (44w SMA)"
+    },
+    "strength": {
+      "confidence": "****.",
+      "grade": "A",
+      "crs_rank": null
+    },
+    "risk": {
+      "rating": "MODERATE",
+      "stop_width_pct": 7.0,
+      "rr_ratio": 2.0,
+      "max_loss_within_plan": true
+    },
+    "plan": {
+      "entry_band": [
+        877.6,
+        null
+      ],
+      "signal_week_range": [
+        null,
+        null
+      ],
+      "entry_ref": 877.6,
+      "stop": 820.15,
+      "target": 992.5,
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 992.5,
+            "do": "Sell 40% at Rs 992.50 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 1021.22,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 1,021.22 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 778.02,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 778.02)."
           }
         ]
       }
     },
     "status": "APPROVED",
-    "do": "Execute \u2014 buy in the band [247.8, None]; fund strongest CRS rank first."
+    "do": "Execute \u2014 buy in the band [877.6, None]; fund strongest CRS rank first."
   }
 ]

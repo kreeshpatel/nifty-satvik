@@ -1,10 +1,10 @@
 {
  "schema_version": 1,
- "as_of": "2026-12-18",
+ "as_of": "2026-12-24",
  "book": "uncapped signal ledger (the call record)",
  "cost_model": "scripts/run_bhanushali_sixstep.py:_cost_leg (brokerage + STT + ADV-tiered slippage, per leg)",
  "close_source_counts": {
-  "bhavcopy": 71,
+  "bhavcopy": 72,
   "panel": 0
  },
  "bhavcopy_unavailable": null,
@@ -3141,8 +3141,8 @@
    "gross_realised": 13542.48,
    "engine_net_realised": 13230.1,
    "remaining_shares": 177.567331,
-   "last_close": 868.35,
-   "unrealised_gross": 34190.59,
+   "last_close": 783.55,
+   "unrealised_gross": 19132.88,
    "ledger_net_pnl": null,
    "ledger_r": null,
    "closes": [
@@ -3545,6 +3545,22 @@
     [
      "2026-12-18",
      868.35
+    ],
+    [
+     "2026-12-21",
+     822.5
+    ],
+    [
+     "2026-12-22",
+     797.95
+    ],
+    [
+     "2026-12-23",
+     793.95
+    ],
+    [
+     "2026-12-24",
+     783.55
     ]
    ],
    "close_source": "bhavcopy"
@@ -3795,8 +3811,8 @@
    "gross_realised": 14541.38,
    "engine_net_realised": 14227.21,
    "remaining_shares": 30.729834,
-   "last_close": 4350.3,
-   "unrealised_gross": 13683.99,
+   "last_close": 4240.0,
+   "unrealised_gross": 10294.49,
    "ledger_net_pnl": null,
    "ledger_r": null,
    "closes": [
@@ -4199,6 +4215,22 @@
     [
      "2026-12-18",
      4350.3
+    ],
+    [
+     "2026-12-21",
+     4258.0
+    ],
+    [
+     "2026-12-22",
+     4255.0
+    ],
+    [
+     "2026-12-23",
+     4282.5
+    ],
+    [
+     "2026-12-24",
+     4240.0
     ]
    ],
    "close_source": "bhavcopy"
@@ -4485,8 +4517,8 @@
    "gross_realised": 12116.38,
    "engine_net_realised": 11513.97,
    "remaining_shares": 505.378476,
-   "last_close": 303.4,
-   "unrealised_gross": 33331.83,
+   "last_close": 333.65,
+   "unrealised_gross": 48619.53,
    "ledger_net_pnl": null,
    "ledger_r": null,
    "closes": [
@@ -4849,6 +4881,22 @@
     [
      "2026-12-18",
      303.4
+    ],
+    [
+     "2026-12-21",
+     325.65
+    ],
+    [
+     "2026-12-22",
+     327.7
+    ],
+    [
+     "2026-12-23",
+     324.7
+    ],
+    [
+     "2026-12-24",
+     333.65
     ]
    ],
    "close_source": "bhavcopy"
@@ -4880,8 +4928,8 @@
    "gross_realised": 12540.84,
    "engine_net_realised": 12230.27,
    "remaining_shares": 169.014085,
-   "last_close": 868.35,
-   "unrealised_gross": 26763.38,
+   "last_close": 783.55,
+   "unrealised_gross": 12430.99,
    "ledger_net_pnl": null,
    "ledger_r": null,
    "closes": [
@@ -5244,6 +5292,22 @@
     [
      "2026-12-18",
      868.35
+    ],
+    [
+     "2026-12-21",
+     822.5
+    ],
+    [
+     "2026-12-22",
+     797.95
+    ],
+    [
+     "2026-12-23",
+     793.95
+    ],
+    [
+     "2026-12-24",
+     783.55
     ]
    ],
    "close_source": "bhavcopy",
@@ -5253,7 +5317,7 @@
     "signal_date": "2026-08-10",
     "status": "ACTIVE",
     "entry": 710.0,
-    "current_price": 868.35
+    "current_price": 783.55
    }
   },
   {
@@ -5292,8 +5356,8 @@
    "gross_realised": 34932.44,
    "engine_net_realised": 33690.18,
    "remaining_shares": 2.072646,
-   "last_close": 26570.0,
-   "unrealised_gross": 15070.21,
+   "last_close": 25465.0,
+   "unrealised_gross": 12779.94,
    "ledger_net_pnl": null,
    "ledger_r": null,
    "closes": [
@@ -5656,6 +5720,22 @@
     [
      "2026-12-18",
      26570.0
+    ],
+    [
+     "2026-12-21",
+     26315.0
+    ],
+    [
+     "2026-12-22",
+     27240.0
+    ],
+    [
+     "2026-12-23",
+     26420.0
+    ],
+    [
+     "2026-12-24",
+     25465.0
     ]
    ],
    "close_source": "bhavcopy"
@@ -6066,8 +6146,8 @@
    "gross_realised": 15265.89,
    "engine_net_realised": 14662.41,
    "remaining_shares": 23.529412,
-   "last_close": 1825.4,
-   "unrealised_gross": 2950.59,
+   "last_close": 1797.3,
+   "unrealised_gross": 2289.41,
    "ledger_net_pnl": null,
    "ledger_r": null,
    "closes": [
@@ -6410,6 +6490,22 @@
     [
      "2026-12-18",
      1825.4
+    ],
+    [
+     "2026-12-21",
+     1816.2
+    ],
+    [
+     "2026-12-22",
+     1817.9
+    ],
+    [
+     "2026-12-23",
+     1823.9
+    ],
+    [
+     "2026-12-24",
+     1797.3
     ]
    ],
    "close_source": "bhavcopy"
@@ -6836,8 +6932,8 @@
    "gross_realised": 33316.59,
    "engine_net_realised": 32680.62,
    "remaining_shares": 13.764721,
-   "last_close": 4140.5,
-   "unrealised_gross": 16992.83,
+   "last_close": 3940.0,
+   "unrealised_gross": 14233.0,
    "ledger_net_pnl": null,
    "ledger_r": null,
    "closes": [
@@ -7180,6 +7276,22 @@
     [
      "2026-12-18",
      4140.5
+    ],
+    [
+     "2026-12-21",
+     4054.2
+    ],
+    [
+     "2026-12-22",
+     4000.0
+    ],
+    [
+     "2026-12-23",
+     3995.0
+    ],
+    [
+     "2026-12-24",
+     3940.0
     ]
    ],
    "close_source": "bhavcopy"
@@ -8756,8 +8868,8 @@
    "gross_realised": 18719.15,
    "engine_net_realised": 18109.46,
    "remaining_shares": 28.552202,
-   "last_close": 1545.0,
-   "unrealised_gross": 4113.15,
+   "last_close": 1555.9,
+   "unrealised_gross": 4424.37,
    "ledger_net_pnl": null,
    "ledger_r": null,
    "closes": [
@@ -9020,6 +9132,22 @@
     [
      "2026-12-18",
      1545.0
+    ],
+    [
+     "2026-12-21",
+     1579.2
+    ],
+    [
+     "2026-12-22",
+     1584.3
+    ],
+    [
+     "2026-12-23",
+     1604.2
+    ],
+    [
+     "2026-12-24",
+     1555.9
     ]
    ],
    "close_source": "bhavcopy"
@@ -9387,8 +9515,8 @@
    "gross_realised": 10980.39,
    "engine_net_realised": 10672.63,
    "remaining_shares": 217.864929,
-   "last_close": 628.4,
-   "unrealised_gross": 16906.32,
+   "last_close": 639.75,
+   "unrealised_gross": 19379.09,
    "ledger_net_pnl": null,
    "ledger_r": null,
    "closes": [
@@ -9615,6 +9743,22 @@
     [
      "2026-12-18",
      628.4
+    ],
+    [
+     "2026-12-21",
+     632.2
+    ],
+    [
+     "2026-12-22",
+     636.65
+    ],
+    [
+     "2026-12-23",
+     635.9
+    ],
+    [
+     "2026-12-24",
+     639.75
     ]
    ],
    "close_source": "bhavcopy"
@@ -9646,8 +9790,8 @@
    "gross_realised": 9762.48,
    "engine_net_realised": 9456.91,
    "remaining_shares": 70.200069,
-   "last_close": 1781.2,
-   "unrealised_gross": 5040.36,
+   "last_close": 1748.6,
+   "unrealised_gross": 2751.84,
    "ledger_net_pnl": null,
    "ledger_r": null,
    "closes": [
@@ -9858,6 +10002,22 @@
     [
      "2026-12-18",
      1781.2
+    ],
+    [
+     "2026-12-21",
+     1766.7
+    ],
+    [
+     "2026-12-22",
+     1750.4
+    ],
+    [
+     "2026-12-23",
+     1758.9
+    ],
+    [
+     "2026-12-24",
+     1748.6
     ]
    ],
    "close_source": "bhavcopy"
@@ -9898,8 +10058,8 @@
    "gross_realised": 14654.55,
    "engine_net_realised": 14052.17,
    "remaining_shares": 121.212121,
-   "last_close": 343.0,
-   "unrealised_gross": 1575.76,
+   "last_close": 341.1,
+   "unrealised_gross": 1345.45,
    "ledger_net_pnl": null,
    "ledger_r": null,
    "closes": [
@@ -10090,6 +10250,22 @@
     [
      "2026-12-18",
      343.0
+    ],
+    [
+     "2026-12-21",
+     336.8
+    ],
+    [
+     "2026-12-22",
+     338.0
+    ],
+    [
+     "2026-12-23",
+     341.5
+    ],
+    [
+     "2026-12-24",
+     341.1
     ]
    ],
    "close_source": "bhavcopy"
@@ -10337,8 +10513,8 @@
    "gross_realised": 0,
    "engine_net_realised": 0.0,
    "remaining_shares": 229.151947,
-   "last_close": 960.8,
-   "unrealised_gross": 20169.2,
+   "last_close": 890.7,
+   "unrealised_gross": 4105.65,
    "ledger_net_pnl": null,
    "ledger_r": null,
    "closes": [
@@ -10509,6 +10685,22 @@
     [
      "2026-12-18",
      960.8
+    ],
+    [
+     "2026-12-21",
+     952.5
+    ],
+    [
+     "2026-12-22",
+     950.75
+    ],
+    [
+     "2026-12-23",
+     924.1
+    ],
+    [
+     "2026-12-24",
+     890.7
     ]
    ],
    "close_source": "bhavcopy",
@@ -10761,8 +10953,8 @@
    "gross_realised": 15999.99,
    "engine_net_realised": 15683.19,
    "remaining_shares": 13.966207,
-   "last_close": 12090.0,
-   "unrealised_gross": 48851.45,
+   "last_close": 12005.0,
+   "unrealised_gross": 47664.32,
    "ledger_net_pnl": null,
    "ledger_r": null,
    "closes": [
@@ -10897,6 +11089,22 @@
     [
      "2026-12-18",
      12090.0
+    ],
+    [
+     "2026-12-21",
+     11736.0
+    ],
+    [
+     "2026-12-22",
+     11636.0
+    ],
+    [
+     "2026-12-23",
+     11778.0
+    ],
+    [
+     "2026-12-24",
+     12005.0
     ]
    ],
    "close_source": "bhavcopy"
@@ -10918,8 +11126,8 @@
    "gross_realised": 0,
    "engine_net_realised": -0.0,
    "remaining_shares": 166.666667,
-   "last_close": 1339.3,
-   "unrealised_gross": 23216.67,
+   "last_close": 1310.2,
+   "unrealised_gross": 18366.67,
    "ledger_net_pnl": null,
    "ledger_r": null,
    "closes": [
@@ -11042,6 +11250,22 @@
     [
      "2026-12-18",
      1339.3
+    ],
+    [
+     "2026-12-21",
+     1330.0
+    ],
+    [
+     "2026-12-22",
+     1333.8
+    ],
+    [
+     "2026-12-23",
+     1331.5
+    ],
+    [
+     "2026-12-24",
+     1310.2
     ]
    ],
    "close_source": "bhavcopy"
@@ -11073,8 +11297,8 @@
    "gross_realised": 16000.01,
    "engine_net_realised": 15384.01,
    "remaining_shares": 103.394798,
-   "last_close": 1380.9,
-   "unrealised_gross": 22777.87,
+   "last_close": 1323.2,
+   "unrealised_gross": 16811.99,
    "ledger_net_pnl": null,
    "ledger_r": null,
    "closes": [
@@ -11189,6 +11413,22 @@
     [
      "2026-12-18",
      1380.9
+    ],
+    [
+     "2026-12-21",
+     1318.2
+    ],
+    [
+     "2026-12-22",
+     1319.9
+    ],
+    [
+     "2026-12-23",
+     1327.3
+    ],
+    [
+     "2026-12-24",
+     1323.2
     ]
    ],
    "close_source": "bhavcopy"
@@ -11220,8 +11460,8 @@
    "gross_realised": 15999.98,
    "engine_net_realised": 15683.18,
    "remaining_shares": 56.2799,
-   "last_close": 2201.4,
-   "unrealised_gross": 3894.57,
+   "last_close": 2296.9,
+   "unrealised_gross": 9269.3,
    "ledger_net_pnl": null,
    "ledger_r": null,
    "closes": [
@@ -11336,6 +11576,22 @@
     [
      "2026-12-18",
      2201.4
+    ],
+    [
+     "2026-12-21",
+     2237.0
+    ],
+    [
+     "2026-12-22",
+     2227.0
+    ],
+    [
+     "2026-12-23",
+     2300.0
+    ],
+    [
+     "2026-12-24",
+     2296.9
     ]
    ],
    "close_source": "bhavcopy"
@@ -11357,8 +11613,8 @@
    "gross_realised": 0,
    "engine_net_realised": 0.0,
    "remaining_shares": 303.490137,
-   "last_close": 650.35,
-   "unrealised_gross": -2625.19,
+   "last_close": 646.9,
+   "unrealised_gross": -3672.23,
    "ledger_net_pnl": null,
    "ledger_r": null,
    "closes": [
@@ -11469,6 +11725,22 @@
     [
      "2026-12-18",
      650.35
+    ],
+    [
+     "2026-12-21",
+     641.9
+    ],
+    [
+     "2026-12-22",
+     634.45
+    ],
+    [
+     "2026-12-23",
+     642.3
+    ],
+    [
+     "2026-12-24",
+     646.9
     ]
    ],
    "close_source": "bhavcopy"
@@ -11500,8 +11772,8 @@
    "gross_realised": 5033.68,
    "engine_net_realised": 4736.62,
    "remaining_shares": 310.719824,
-   "last_close": 418.25,
-   "unrealised_gross": 9958.57,
+   "last_close": 415.5,
+   "unrealised_gross": 9104.09,
    "ledger_net_pnl": null,
    "ledger_r": null,
    "closes": [
@@ -11600,6 +11872,22 @@
     [
      "2026-12-18",
      418.25
+    ],
+    [
+     "2026-12-21",
+     408.45
+    ],
+    [
+     "2026-12-22",
+     405.0
+    ],
+    [
+     "2026-12-23",
+     409.4
+    ],
+    [
+     "2026-12-24",
+     415.5
     ]
    ],
    "close_source": "bhavcopy"
@@ -11621,8 +11909,8 @@
    "gross_realised": 0,
    "engine_net_realised": -0.0,
    "remaining_shares": 984.300397,
-   "last_close": 206.5,
-   "unrealised_gross": 3258.03,
+   "last_close": 196.44,
+   "unrealised_gross": -6644.03,
    "ledger_net_pnl": null,
    "ledger_r": null,
    "closes": [
@@ -11721,6 +12009,22 @@
     [
      "2026-12-18",
      206.5
+    ],
+    [
+     "2026-12-21",
+     195.11
+    ],
+    [
+     "2026-12-22",
+     193.7
+    ],
+    [
+     "2026-12-23",
+     196.76
+    ],
+    [
+     "2026-12-24",
+     196.44
     ]
    ],
    "close_source": "bhavcopy"
@@ -11801,8 +12105,8 @@
    "gross_realised": 0,
    "engine_net_realised": 0.0,
    "remaining_shares": 21.551724,
-   "last_close": 9628.0,
-   "unrealised_gross": 7500.0,
+   "last_close": 9457.5,
+   "unrealised_gross": 3825.43,
    "ledger_net_pnl": null,
    "ledger_r": null,
    "closes": [
@@ -11881,6 +12185,22 @@
     [
      "2026-12-18",
      9628.0
+    ],
+    [
+     "2026-12-21",
+     9596.0
+    ],
+    [
+     "2026-12-22",
+     9611.5
+    ],
+    [
+     "2026-12-23",
+     9484.5
+    ],
+    [
+     "2026-12-24",
+     9457.5
     ]
    ],
    "close_source": "bhavcopy"
@@ -11902,8 +12222,8 @@
    "gross_realised": 0,
    "engine_net_realised": 0.0,
    "remaining_shares": 72.992701,
-   "last_close": 2799.5,
-   "unrealised_gross": 4343.07,
+   "last_close": 2749.3,
+   "unrealised_gross": 678.83,
    "ledger_net_pnl": null,
    "ledger_r": null,
    "closes": [
@@ -11982,6 +12302,22 @@
     [
      "2026-12-18",
      2799.5
+    ],
+    [
+     "2026-12-21",
+     2771.7
+    ],
+    [
+     "2026-12-22",
+     2752.4
+    ],
+    [
+     "2026-12-23",
+     2734.3
+    ],
+    [
+     "2026-12-24",
+     2749.3
     ]
    ],
    "close_source": "bhavcopy"
@@ -12003,8 +12339,8 @@
    "gross_realised": 0,
    "engine_net_realised": -0.0,
    "remaining_shares": 10.271159,
-   "last_close": 19990.0,
-   "unrealised_gross": 5320.46,
+   "last_close": 19440.0,
+   "unrealised_gross": -328.68,
    "ledger_net_pnl": null,
    "ledger_r": null,
    "closes": [
@@ -12067,6 +12403,22 @@
     [
      "2026-12-18",
      19990.0
+    ],
+    [
+     "2026-12-21",
+     19910.0
+    ],
+    [
+     "2026-12-22",
+     19770.0
+    ],
+    [
+     "2026-12-23",
+     19580.0
+    ],
+    [
+     "2026-12-24",
+     19440.0
     ]
    ],
    "close_source": "bhavcopy"
@@ -12088,8 +12440,8 @@
    "gross_realised": 0,
    "engine_net_realised": 0.0,
    "remaining_shares": 39.761431,
-   "last_close": 5264.0,
-   "unrealised_gross": 9304.17,
+   "last_close": 5115.0,
+   "unrealised_gross": 3379.72,
    "ledger_net_pnl": null,
    "ledger_r": null,
    "closes": [
@@ -12152,6 +12504,22 @@
     [
      "2026-12-18",
      5264.0
+    ],
+    [
+     "2026-12-21",
+     5124.5
+    ],
+    [
+     "2026-12-22",
+     5105.0
+    ],
+    [
+     "2026-12-23",
+     5142.5
+    ],
+    [
+     "2026-12-24",
+     5115.0
     ]
    ],
    "close_source": "bhavcopy"
@@ -12183,8 +12551,8 @@
    "gross_realised": 11917.55,
    "engine_net_realised": 11608.1,
    "remaining_shares": 66.5041,
-   "last_close": 1860.1,
-   "unrealised_gross": 3704.28,
+   "last_close": 1895.8,
+   "unrealised_gross": 6078.47,
    "ledger_net_pnl": null,
    "ledger_r": null,
    "closes": [
@@ -12247,6 +12615,22 @@
     [
      "2026-12-18",
      1860.1
+    ],
+    [
+     "2026-12-21",
+     1916.7
+    ],
+    [
+     "2026-12-22",
+     1947.9
+    ],
+    [
+     "2026-12-23",
+     1975.1
+    ],
+    [
+     "2026-12-24",
+     1895.8
     ]
    ],
    "close_source": "bhavcopy"
@@ -12347,8 +12731,8 @@
    "gross_realised": 0,
    "engine_net_realised": -0.0,
    "remaining_shares": 26.96508,
-   "last_close": 7507.5,
-   "unrealised_gross": 2440.34,
+   "last_close": 7570.0,
+   "unrealised_gross": 4125.66,
    "ledger_net_pnl": null,
    "ledger_r": null,
    "closes": [
@@ -12391,6 +12775,22 @@
     [
      "2026-12-18",
      7507.5
+    ],
+    [
+     "2026-12-21",
+     7535.0
+    ],
+    [
+     "2026-12-22",
+     7509.5
+    ],
+    [
+     "2026-12-23",
+     7573.0
+    ],
+    [
+     "2026-12-24",
+     7570.0
     ]
    ],
    "close_source": "bhavcopy"
@@ -12412,8 +12812,8 @@
    "gross_realised": 0,
    "engine_net_realised": -0.0,
    "remaining_shares": 12.856776,
-   "last_close": 16113.0,
-   "unrealised_gross": 7161.22,
+   "last_close": 14960.0,
+   "unrealised_gross": -7662.64,
    "ledger_net_pnl": null,
    "ledger_r": null,
    "closes": [
@@ -12456,6 +12856,22 @@
     [
      "2026-12-18",
      16113.0
+    ],
+    [
+     "2026-12-21",
+     15635.0
+    ],
+    [
+     "2026-12-22",
+     15200.0
+    ],
+    [
+     "2026-12-23",
+     15202.0
+    ],
+    [
+     "2026-12-24",
+     14960.0
     ]
    ],
    "close_source": "bhavcopy"
@@ -12477,8 +12893,8 @@
    "gross_realised": 0,
    "engine_net_realised": -0.0,
    "remaining_shares": 807.102492,
-   "last_close": 257.74,
-   "unrealised_gross": 8022.6,
+   "last_close": 216.1,
+   "unrealised_gross": -25585.15,
    "ledger_net_pnl": null,
    "ledger_r": null,
    "closes": [
@@ -12501,6 +12917,22 @@
     [
      "2026-12-18",
      257.74
+    ],
+    [
+     "2026-12-21",
+     238.33
+    ],
+    [
+     "2026-12-22",
+     199.04
+    ],
+    [
+     "2026-12-23",
+     225.76
+    ],
+    [
+     "2026-12-24",
+     216.1
     ]
    ],
    "close_source": "bhavcopy"
@@ -12522,8 +12954,8 @@
    "gross_realised": 0,
    "engine_net_realised": 0.0,
    "remaining_shares": 42.462845,
-   "last_close": 5095.0,
-   "unrealised_gross": 16348.2,
+   "last_close": 5225.6,
+   "unrealised_gross": 21893.84,
    "ledger_net_pnl": null,
    "ledger_r": null,
    "closes": [
@@ -12546,6 +12978,63 @@
     [
      "2026-12-18",
      5095.0
+    ],
+    [
+     "2026-12-21",
+     5190.7
+    ],
+    [
+     "2026-12-22",
+     5270.0
+    ],
+    [
+     "2026-12-23",
+     5217.6
+    ],
+    [
+     "2026-12-24",
+     5225.6
+    ]
+   ],
+   "close_source": "bhavcopy"
+  },
+  {
+   "trade_id": "GRANULES:2026-12-21",
+   "ticker": "GRANULES",
+   "entry_date": "2026-12-21",
+   "entry": 877.6,
+   "stop0": 820.15,
+   "sh0": 227.8943,
+   "risk0_inr": 13092.53,
+   "engine_risk0_inr": 13092.52,
+   "exact_prices": true,
+   "adv20": 1068449042.3,
+   "status": "OPEN",
+   "tranches": [],
+   "engine_cost_entry": 360.0,
+   "gross_realised": 0,
+   "engine_net_realised": -0.0,
+   "remaining_shares": 227.894263,
+   "last_close": 844.6,
+   "unrealised_gross": -7520.51,
+   "ledger_net_pnl": null,
+   "ledger_r": null,
+   "closes": [
+    [
+     "2026-12-21",
+     862.75
+    ],
+    [
+     "2026-12-22",
+     855.3
+    ],
+    [
+     "2026-12-23",
+     862.3
+    ],
+    [
+     "2026-12-24",
+     844.6
     ]
    ],
    "close_source": "bhavcopy"
