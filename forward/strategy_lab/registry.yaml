@@ -117,9 +117,9 @@ entries:
     origin: F10
     name: ATR-floor stop
     family: risk control
-    reason: Not an edge claim. Stops inside one week's normal range are hit by noise; constant rupee risk is what differs from KILL-06.
+    reason: Not an edge claim. Stops inside one week's normal range are hit by noise; a floor that binds only on stops inside one ATR, at constant rupee risk, is what differs from KILL-06.
     rules: The live swing rule with stop = min(signal-week low, entry - 1.0 x weekly ATR13) and size cut so the rupee risk is unchanged.
-    prior: KILL-06 (wider stop, size not cut)
+    prior: KILL-06 (every stop widened 20%, size cut; F0106) - corrected 2026-12-25, it said "size not cut"; 0152 withdrawn (8% floor, stop x target interaction, notional cap binding). Draft pre-reg 0155 (unsigned)
     must_report: effect on the top tenth of winners
     data_missing: []
     enabled: true

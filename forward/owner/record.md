@@ -11,7 +11,7 @@
 ## Open items
 | Due | Item | Owner |
 |---|---|---|
-| owner | Step 7b (read filing documents, report-only): PR open; merge word after lead-quant review and green CI. Verdict after 20 trading days of runs (under 60 documents extends the window) | Kreesh |
+| owner | Step 7b (read filing documents, report-only): merged #320. Verdict after 20 trading days of runs (under 60 documents extends the window); first-run BSE report due Monday 2026-12-28 | Kreesh |
 | follow-up | Filings reader: "Default…: Nil" reads RED (the negation sits after the colon, which ends the window). Fix in its own PR | Claude Code |
 | before any paid member | Move the weekly brief's shadow sizes (`owner_lines`) out of the public repo into a private store (fault row 43, accepted for now 2026-12-21). Same PR (owner 2026-12-24): `tests/fixtures/frozen_2026-12-21` holds full copies of results files, `issued_calls.json` included, so scrub or regenerate those copies too, or the sizes stay public in a second place | Claude Code / Kreesh |
 | when needed | Refresh the frozen test copies (`tests/fixtures/frozen_<date>`) in a reviewed PR; until then tests and the wiring map see the 2026-12-21 snapshot | Claude Code |
@@ -36,10 +36,13 @@
 | owner | SEBI lawyer · CA questions (incl. RP-40) · FLY_API_TOKEN secret | Kreesh |
 | 2027-01 | January review (decisions.md in repo; research plan RP-20..RP-26) | Kreesh |
 
+| January 2027 | RP-37 / SL-10: sign or reject draft pre-registration 0155 (unsigned). Before signing: the 10% cap rule (skip or cap), the arm count (3 or 3 plus control), whether a sealed open is spent, and the fixes listed in the draft's status note | Kreesh |
+
 ## Decision log
 | Date | Decision |
 |---|---|
 | 2026-12-25 | #321 merged. Yes to lead-quant's follow-up: an audit that did not finish shows RED/AMBER in ops health, never as a healthy run (report-only, lead-quant review, merge when CI is green). The owner deletes proof/record-audit-issue. After the first 7b run, report in 3 lines whether the BSE price file answered and how many held names got a BSE id. Then the trade-review task (stop floor, RP-37) |
+| 2026-12-25 | Merge #327 and #326 (the latter once lead-quant says merge and CI is green). RP-37 trade review as lead-quant measurement plus an unsigned January pre-registration, under the research freeze, with the owner's definitions written into the method before any run |
 | 2026-12-25 | #320 (7b) merged. #321 before merge: one "Record audit failures <date>" issue opened on a failed check and closed by a passing audit (issues: write, contents: read, cannot turn main red), shown in the weekly brief and on the Desk, 7b's job added to its triggers, proved with a deliberately failing check on a test branch. #318 merged only if record and docs only, else closed with a pointer to #311. After the first 7b run, report whether the BSE price file answered from GitHub |
 | 2026-12-24 | Step 7b approved, report-only: a new 12:30 UTC weekday job; pypdf only in that job's step, not in the engine's base install, goldens unchanged; links and labels only, no company text. Under 60 documents after 20 trading days extends the window; the marks are never loosened. #319 merged; record audit approved if report-only, in Actions, and writing no live or results file |
 | 2026-12-17 | Owner: "Remove travel plan", then "Merge 309": #309 merged 2c2ecc8 after main's CI was checked green in a separate step; main CI green on the merge. Owner: "Start follow-up PR": hook mirror moved to its own workflow so results-only PRs are checked; the live-book guard now refuses unlabelled deletions and renames out of the live paths (adds refusals only). Making the check required is an owner settings choice (organisation / deploy key / results branch, ROADMAP) |
@@ -95,7 +98,7 @@
 | [#318](https://github.com/kreeshpatel/nifty-satvik/pull/318) | BSE download check inside the window: 3 of 3 PDFs (closed, not merged: it also changed the probe script; result kept in SESSION_LOG; see #311) |
 | [#320](https://github.com/kreeshpatel/nifty-satvik/pull/320) | Swing desk step 7b: filings reader opens the filing PDF, report-only, links and labels only (merged e7142aea, 2026-12-25) |
 | [#321](https://github.com/kreeshpatel/nifty-satvik/pull/321) | Record audit: the record-consistency tests run against the live files after each bot commit; report only, writes no file, every step continue-on-error; one "Record audit failures" issue, shown in the weekly brief and on the Desk (merged 56f39c65, 2026-12-25) |
-| [#326](https://github.com/kreeshpatel/nifty-satvik/pull/326) | Record audit: an audit that did not finish reads UNFINISHED in ops health, never OK (open) |
+| [#326](https://github.com/kreeshpatel/nifty-satvik/pull/326) | Record audit: an audit that did not finish reads UNFINISHED in ops health, never OK (merged 8653e6ca, 2026-12-25) |
 | [#319](https://github.com/kreeshpatel/nifty-satvik/pull/319) | Tests read dated frozen copies of bot-written files; a guard fails any test that opens a live bot-written path (merged c14853b5) |
 | [#314](https://github.com/kreeshpatel/nifty-satvik/pull/314) | Swing desk step 4: Desk page on the owner page, report-only (merged 791479ed) |
 | [#312](https://github.com/kreeshpatel/nifty-satvik/pull/312) | Swing desk step 2: exit-stage column in the daily risk scan and a call journal on every close, report-only (merged 6682b3d4) |
@@ -205,3 +208,5 @@
 
 *Note (2026-12-17): this record was last updated in the brainstorm/prompting chats on 2026-12-08. Work from 2026-12-08 to 2026-12-17 (#289–#309) is in `forward/SESSION_LOG.md`; from now on Claude Code maintains this file.*
 *2026-12-17: #289–#309 added above by Claude Code from `forward/SESSION_LOG.md` and the GitHub PR list (#293–#296 and #303 are issues, not PRs); the open/merged state of #282, #284–#288 brought up to date. Older open items above are left as written; the five newest rows supersede them where they overlap.*
+| [#327](https://github.com/kreeshpatel/nifty-satvik/pull/327) | RP-37 stop-floor row and change-log line in the owner research plan (merged 2b5d3339, 2026-12-25) |
+| (this PR) | RP-37 trade review: measurement and unsigned draft pre-registration 0155; registry SL-10 prior corrected (fault row 46). Open; merging needs the owner's word |
