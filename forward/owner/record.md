@@ -95,7 +95,7 @@
 | [#318](https://github.com/kreeshpatel/nifty-satvik/pull/318) | BSE download check inside the window: 3 of 3 PDFs (closed, not merged: it also changed the probe script; result kept in SESSION_LOG; see #311) |
 | [#320](https://github.com/kreeshpatel/nifty-satvik/pull/320) | Swing desk step 7b: filings reader opens the filing PDF, report-only, links and labels only (merged e7142aea, 2026-12-25) |
 | [#321](https://github.com/kreeshpatel/nifty-satvik/pull/321) | Record audit: the record-consistency tests run against the live files after each bot commit; report only, writes no file, every step continue-on-error; one "Record audit failures" issue, shown in the weekly brief and on the Desk (merged 56f39c65, 2026-12-25) |
-| (this PR) | Record audit: an audit that did not finish reads UNFINISHED in ops health, never OK (open) |
+| [#326](https://github.com/kreeshpatel/nifty-satvik/pull/326) | Record audit: an audit that did not finish reads UNFINISHED in ops health, never OK (open) |
 | [#319](https://github.com/kreeshpatel/nifty-satvik/pull/319) | Tests read dated frozen copies of bot-written files; a guard fails any test that opens a live bot-written path (merged c14853b5) |
 | [#314](https://github.com/kreeshpatel/nifty-satvik/pull/314) | Swing desk step 4: Desk page on the owner page, report-only (merged 791479ed) |
 | [#312](https://github.com/kreeshpatel/nifty-satvik/pull/312) | Swing desk step 2: exit-stage column in the daily risk scan and a call journal on every close, report-only (merged 6682b3d4) |
