@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-24T10:47:06.587452+00:00",
-  "generated_ist": "2026-12-24 16:17",
+  "generated_utc": "2026-12-25T10:47:15.950165+00:00",
+  "generated_ist": "2026-12-25 16:17",
   "as_of": "2026-12-24",
   "model": "weekly-swing-0094-rank-P",
   "source": "signals_today_weekly.json",
@@ -10,33 +10,10 @@
   "n_actionable": 9,
   "monitors": [
     {
-      "ticker": "GRANULES",
-      "kind": "buy",
-      "current_price": 844.6,
-      "frozen_price": 872.05,
-      "sma20": 842.36,
-      "as_of": "2026-12-24",
-      "entry_low": 869.62,
-      "entry_high": 898.21,
-      "buy_window_until": "2026-12-25",
-      "buy_window_open": true,
-      "window_basis": {
-        "compared_against": "2026-12-24",
-        "data_as_of": "2026-12-24",
-        "feed_behind": false
-      },
-      "filled_today": false,
-      "expired": false,
-      "today_open": 862.0,
-      "window_filled": true,
-      "filled_on": "2026-12-21",
-      "filled_price": 877.6
-    },
-    {
       "ticker": "TVSMOTOR",
       "kind": "hold",
       "current_price": 4240.0,
-      "frozen_price": 4350.3,
+      "frozen_price": 4240.0,
       "sma20": 4379.49,
       "as_of": "2026-12-24",
       "entry": 3905.0,
@@ -73,25 +50,25 @@
         {
           "type": "runner",
           "pct": 20,
-          "level": 3903.78,
+          "level": 3913.72,
           "actionable": false,
-          "status": "+8.6% vs the 44w-SMA 3903.78; hold the last 20% runner",
+          "status": "+8.3% vs the 44w-SMA 3913.72; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 8.61
+          "dist_pct": 8.34
         }
       ],
       "plan_tags": [
         "Sell 40% at Rs 4614.8 (+2R) \u2014 resting limit",
         "Sell 40% on a blow-off/exhaustion WEEKLY close (Sat decides)",
-        "Hold 20% runner to the 44w-SMA 3903.78"
+        "Hold 20% runner to the 44w-SMA 3913.72"
       ]
     },
     {
       "ticker": "GRAPHITE",
       "kind": "hold",
       "current_price": 783.55,
-      "frozen_price": 868.35,
+      "frozen_price": 783.55,
       "sma20": 810.83,
       "as_of": "2026-12-24",
       "entry": 675.8,
@@ -128,25 +105,25 @@
         {
           "type": "runner",
           "pct": 20,
-          "level": 713.53,
+          "level": 715.81,
           "actionable": false,
-          "status": "+9.8% vs the 44w-SMA 713.53; hold the last 20% runner",
+          "status": "+9.5% vs the 44w-SMA 715.81; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 9.81
+          "dist_pct": 9.46
         }
       ],
       "plan_tags": [
         "Sell 40% at Rs 790.2 (+2R) \u2014 resting limit (REACHED)",
         "Sell 40% on a blow-off/exhaustion WEEKLY close (Sat decides)",
-        "Hold 20% runner to the 44w-SMA 713.53"
+        "Hold 20% runner to the 44w-SMA 715.81"
       ]
     },
     {
       "ticker": "ENGINERSIN",
       "kind": "hold",
       "current_price": 333.65,
-      "frozen_price": 303.4,
+      "frozen_price": 333.65,
       "sma20": 309.47,
       "as_of": "2026-12-24",
       "entry": 237.45,
@@ -183,25 +160,25 @@
         {
           "type": "runner",
           "pct": 20,
-          "level": 248.49,
+          "level": 251.29,
           "actionable": false,
-          "status": "+34.3% vs the 44w-SMA 248.49; hold the last 20% runner",
+          "status": "+32.8% vs the 44w-SMA 251.29; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 34.27
+          "dist_pct": 32.77
         }
       ],
       "plan_tags": [
         "Sell 40% at Rs 273.41 (+2R) \u2014 resting limit (REACHED)",
         "Sell 40% on a blow-off/exhaustion WEEKLY close (Sat decides)",
-        "Hold 20% runner to the 44w-SMA 248.49"
+        "Hold 20% runner to the 44w-SMA 251.29"
       ]
     },
     {
       "ticker": "PTCIL",
       "kind": "hold",
       "current_price": 25465.0,
-      "frozen_price": 26570.0,
+      "frozen_price": 25465.0,
       "sma20": 25784.25,
       "as_of": "2026-12-24",
       "entry": 19299.0,
@@ -238,25 +215,25 @@
         {
           "type": "runner",
           "pct": 20,
-          "level": 19951.64,
+          "level": 20125.66,
           "actionable": false,
-          "status": "+27.6% vs the 44w-SMA 19951.64; hold the last 20% runner",
+          "status": "+26.5% vs the 44w-SMA 20125.66; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 27.63
+          "dist_pct": 26.53
         }
       ],
       "plan_tags": [
         "Sell 40% at Rs 22345.0 (+2R) \u2014 resting limit (REACHED)",
         "Sell 40% on a blow-off/exhaustion WEEKLY close (Sat decides)",
-        "Hold 20% runner to the 44w-SMA 19951.64"
+        "Hold 20% runner to the 44w-SMA 20125.66"
       ]
     },
     {
       "ticker": "MCX",
       "kind": "hold",
       "current_price": 3940.0,
-      "frozen_price": 4140.5,
+      "frozen_price": 3940.0,
       "sma20": 4043.6,
       "as_of": "2026-12-24",
       "entry": 2905.98,
@@ -293,25 +270,25 @@
         {
           "type": "runner",
           "pct": 20,
-          "level": 3047.55,
+          "level": 3082.77,
           "actionable": false,
-          "status": "+29.3% vs the 44w-SMA 3047.55; hold the last 20% runner",
+          "status": "+27.8% vs the 44w-SMA 3082.77; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 29.28
+          "dist_pct": 27.81
         }
       ],
       "plan_tags": [
         "Sell 40% at Rs 3487.18 (+2R) \u2014 resting limit (REACHED)",
         "Sell 40% on a blow-off/exhaustion WEEKLY close (Sat decides)",
-        "Hold 20% runner to the 44w-SMA 3047.55"
+        "Hold 20% runner to the 44w-SMA 3082.77"
       ]
     },
     {
       "ticker": "ADANIPORTS",
       "kind": "hold",
       "current_price": 1797.3,
-      "frozen_price": 1825.4,
+      "frozen_price": 1797.3,
       "sma20": 1864.45,
       "as_of": "2026-12-24",
       "entry": 1700.0,
@@ -348,25 +325,25 @@
         {
           "type": "runner",
           "pct": 20,
-          "level": 1715.87,
+          "level": 1722.51,
           "actionable": false,
-          "status": "+4.8% vs the 44w-SMA 1715.87; hold the last 20% runner",
+          "status": "+4.3% vs the 44w-SMA 1722.51; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 4.75
+          "dist_pct": 4.34
         }
       ],
       "plan_tags": [
         "Sell 40% at Rs 1819.2 (+2R) \u2014 resting limit (REACHED)",
         "Sell 40% on a blow-off/exhaustion WEEKLY close (Sat decides)",
-        "Hold 20% runner to the 44w-SMA 1715.87"
+        "Hold 20% runner to the 44w-SMA 1722.51"
       ]
     },
     {
       "ticker": "GESHIP",
       "kind": "hold",
       "current_price": 1555.9,
-      "frozen_price": 1545.0,
+      "frozen_price": 1555.9,
       "sma20": 1609.22,
       "as_of": "2026-12-24",
       "entry": 1400.94,
@@ -403,25 +380,25 @@
         {
           "type": "runner",
           "pct": 20,
-          "level": 1432.16,
+          "level": 1439.06,
           "actionable": false,
-          "status": "+8.6% vs the 44w-SMA 1432.16; hold the last 20% runner",
+          "status": "+8.1% vs the 44w-SMA 1439.06; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 8.64
+          "dist_pct": 8.12
         }
       ],
       "plan_tags": [
         "Sell 40% at Rs 1525.69 (+2R) \u2014 resting limit (REACHED)",
         "Sell 40% on a blow-off/exhaustion WEEKLY close (Sat decides)",
-        "Hold 20% runner to the 44w-SMA 1432.16"
+        "Hold 20% runner to the 44w-SMA 1439.06"
       ]
     },
     {
       "ticker": "STARHEALTH",
       "kind": "hold",
       "current_price": 639.75,
-      "frozen_price": 628.4,
+      "frozen_price": 639.75,
       "sma20": 608.4,
       "as_of": "2026-12-24",
       "entry": 550.8,
@@ -458,25 +435,25 @@
         {
           "type": "runner",
           "pct": 20,
-          "level": 540.33,
+          "level": 544.57,
           "actionable": false,
-          "status": "+18.4% vs the 44w-SMA 540.33; hold the last 20% runner",
+          "status": "+17.5% vs the 44w-SMA 544.57; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 18.4
+          "dist_pct": 17.48
         }
       ],
       "plan_tags": [
         "Sell 40% at Rs 626.4 (+2R) \u2014 resting limit (REACHED)",
         "Sell 40% on a blow-off/exhaustion WEEKLY close (Sat decides)",
-        "Hold 20% runner to the 44w-SMA 540.33"
+        "Hold 20% runner to the 44w-SMA 544.57"
       ]
     },
     {
       "ticker": "NUVAMA",
       "kind": "hold",
       "current_price": 1748.6,
-      "frozen_price": 1781.2,
+      "frozen_price": 1748.6,
       "sma20": 1784.65,
       "as_of": "2026-12-24",
       "entry": 1709.4,
@@ -513,25 +490,25 @@
         {
           "type": "runner",
           "pct": 20,
-          "level": 1614.1,
+          "level": 1624.81,
           "actionable": false,
-          "status": "+8.3% vs the 44w-SMA 1614.1; hold the last 20% runner",
+          "status": "+7.6% vs the 44w-SMA 1624.81; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 8.33
+          "dist_pct": 7.62
         }
       ],
       "plan_tags": [
         "Sell 40% at Rs 1918.0 (+2R) \u2014 resting limit",
         "Sell 40% on a blow-off/exhaustion WEEKLY close (Sat decides)",
-        "Hold 20% runner to the 44w-SMA 1614.1"
+        "Hold 20% runner to the 44w-SMA 1624.81"
       ]
     },
     {
       "ticker": "FEDERALBNK",
       "kind": "hold",
       "current_price": 341.1,
-      "frozen_price": 343.0,
+      "frozen_price": 341.1,
       "sma20": 351.15,
       "as_of": "2026-12-24",
       "entry": 330.0,
@@ -568,25 +545,25 @@
         {
           "type": "runner",
           "pct": 20,
-          "level": 321.06,
+          "level": 322.18,
           "actionable": false,
-          "status": "+6.2% vs the 44w-SMA 321.06; hold the last 20% runner",
+          "status": "+5.9% vs the 44w-SMA 322.18; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 6.24
+          "dist_pct": 5.87
         }
       ],
       "plan_tags": [
         "Sell 40% at Rs 355.9 (+2R) \u2014 resting limit",
         "Sell 40% on a blow-off/exhaustion WEEKLY close (Sat decides)",
-        "Hold 20% runner to the 44w-SMA 321.06"
+        "Hold 20% runner to the 44w-SMA 322.18"
       ]
     },
     {
       "ticker": "TECHM",
       "kind": "hold",
       "current_price": 890.7,
-      "frozen_price": 960.8,
+      "frozen_price": 890.7,
       "sma20": 937.4,
       "as_of": "2026-12-24",
       "entry": 872.78,
@@ -623,25 +600,25 @@
         {
           "type": "runner",
           "pct": 20,
-          "level": 766.72,
+          "level": 770.96,
           "actionable": false,
-          "status": "+16.2% vs the 44w-SMA 766.72; hold the last 20% runner",
+          "status": "+15.5% vs the 44w-SMA 770.96; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 16.17
+          "dist_pct": 15.53
         }
       ],
       "plan_tags": [
         "Sell 40% at Rs 1047.34 (+2R) \u2014 resting limit",
         "Sell 40% on a blow-off/exhaustion WEEKLY close (Sat decides)",
-        "Hold 20% runner to the 44w-SMA 766.72"
+        "Hold 20% runner to the 44w-SMA 770.96"
       ]
     },
     {
       "ticker": "NAVINFLUOR",
       "kind": "hold",
       "current_price": 12005.0,
-      "frozen_price": 12090.0,
+      "frozen_price": 12005.0,
       "sma20": 11353.4,
       "as_of": "2026-12-24",
       "entry": 8592.17,
@@ -678,25 +655,25 @@
         {
           "type": "runner",
           "pct": 20,
-          "level": 7883.54,
+          "level": 8008.38,
           "actionable": false,
-          "status": "+52.3% vs the 44w-SMA 7883.54; hold the last 20% runner",
+          "status": "+49.9% vs the 44w-SMA 8008.38; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 52.28
+          "dist_pct": 49.91
         }
       ],
       "plan_tags": [
         "Sell 40% at Rs 10310.6 (+2R) \u2014 resting limit (REACHED)",
         "Sell 40% on a blow-off/exhaustion WEEKLY close (Sat decides)",
-        "Hold 20% runner to the 44w-SMA 7883.54"
+        "Hold 20% runner to the 44w-SMA 8008.38"
       ]
     },
     {
       "ticker": "ZYDUSLIFE",
       "kind": "hold",
       "current_price": 1310.2,
-      "frozen_price": 1339.3,
+      "frozen_price": 1310.2,
       "sma20": 1250.85,
       "as_of": "2026-12-24",
       "entry": 1200.0,
@@ -733,25 +710,25 @@
         {
           "type": "runner",
           "pct": 20,
-          "level": 1079.73,
+          "level": 1089.06,
           "actionable": false,
-          "status": "+21.4% vs the 44w-SMA 1079.73; hold the last 20% runner",
+          "status": "+20.3% vs the 44w-SMA 1089.06; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 21.35
+          "dist_pct": 20.31
         }
       ],
       "plan_tags": [
         "Sell 40% at Rs 1413.0 (+2R) \u2014 resting limit",
         "Sell 40% on a blow-off/exhaustion WEEKLY close (Sat decides)",
-        "Hold 20% runner to the 44w-SMA 1079.73"
+        "Hold 20% runner to the 44w-SMA 1089.06"
       ]
     },
     {
       "ticker": "PHOENIXLTD",
       "kind": "hold",
       "current_price": 2296.9,
-      "frozen_price": 2201.4,
+      "frozen_price": 2296.9,
       "sma20": 2266.53,
       "as_of": "2026-12-24",
       "entry": 2132.2,
@@ -788,25 +765,25 @@
         {
           "type": "runner",
           "pct": 20,
-          "level": 1891.22,
+          "level": 1904.08,
           "actionable": false,
-          "status": "+21.4% vs the 44w-SMA 1891.22; hold the last 20% runner",
+          "status": "+20.6% vs the 44w-SMA 1904.08; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 21.45
+          "dist_pct": 20.63
         }
       ],
       "plan_tags": [
         "Sell 40% at Rs 2558.64 (+2R) \u2014 resting limit",
         "Sell 40% on a blow-off/exhaustion WEEKLY close (Sat decides)",
-        "Hold 20% runner to the 44w-SMA 1891.22"
+        "Hold 20% runner to the 44w-SMA 1904.08"
       ]
     },
     {
       "ticker": "ACE",
       "kind": "hold",
       "current_price": 1323.2,
-      "frozen_price": 1380.9,
+      "frozen_price": 1323.2,
       "sma20": 1333.91,
       "as_of": "2026-12-24",
       "entry": 1160.6,
@@ -843,25 +820,25 @@
         {
           "type": "runner",
           "pct": 20,
-          "level": 1035.22,
+          "level": 1045.69,
           "actionable": false,
-          "status": "+27.8% vs the 44w-SMA 1035.22; hold the last 20% runner",
+          "status": "+26.5% vs the 44w-SMA 1045.69; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 27.82
+          "dist_pct": 26.54
         }
       ],
       "plan_tags": [
         "Sell 40% at Rs 1392.72 (+2R) \u2014 resting limit",
         "Sell 40% on a blow-off/exhaustion WEEKLY close (Sat decides)",
-        "Hold 20% runner to the 44w-SMA 1035.22"
+        "Hold 20% runner to the 44w-SMA 1045.69"
       ]
     },
     {
       "ticker": "BALRAMCHIN",
       "kind": "hold",
       "current_price": 646.9,
-      "frozen_price": 650.35,
+      "frozen_price": 646.9,
       "sma20": 670.97,
       "as_of": "2026-12-24",
       "entry": 659.0,
@@ -898,25 +875,25 @@
         {
           "type": "runner",
           "pct": 20,
-          "level": 584.75,
+          "level": 589.14,
           "actionable": false,
-          "status": "+10.6% vs the 44w-SMA 584.75; hold the last 20% runner",
+          "status": "+9.8% vs the 44w-SMA 589.14; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 10.63
+          "dist_pct": 9.8
         }
       ],
       "plan_tags": [
         "Sell 40% at Rs 790.8 (+2R) \u2014 resting limit",
         "Sell 40% on a blow-off/exhaustion WEEKLY close (Sat decides)",
-        "Hold 20% runner to the 44w-SMA 584.75"
+        "Hold 20% runner to the 44w-SMA 589.14"
       ]
     },
     {
       "ticker": "UNIONBANK",
       "kind": "hold",
       "current_price": 196.44,
-      "frozen_price": 206.5,
+      "frozen_price": 196.44,
       "sma20": 206.16,
       "as_of": "2026-12-24",
       "entry": 203.19,
@@ -953,25 +930,25 @@
         {
           "type": "runner",
           "pct": 20,
-          "level": 179.08,
+          "level": 179.26,
           "actionable": false,
-          "status": "+9.7% vs the 44w-SMA 179.08; hold the last 20% runner",
+          "status": "+9.6% vs the 44w-SMA 179.26; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 9.69
+          "dist_pct": 9.58
         }
       ],
       "plan_tags": [
         "Sell 40% at Rs 235.97 (+2R) \u2014 resting limit",
         "Sell 40% on a blow-off/exhaustion WEEKLY close (Sat decides)",
-        "Hold 20% runner to the 44w-SMA 179.08"
+        "Hold 20% runner to the 44w-SMA 179.26"
       ]
     },
     {
       "ticker": "RBLBANK",
       "kind": "hold",
       "current_price": 415.5,
-      "frozen_price": 418.25,
+      "frozen_price": 415.5,
       "sma20": 407.67,
       "as_of": "2026-12-24",
       "entry": 386.2,
@@ -1008,25 +985,25 @@
         {
           "type": "runner",
           "pct": 20,
-          "level": 363.38,
+          "level": 365.37,
           "actionable": false,
-          "status": "+14.3% vs the 44w-SMA 363.38; hold the last 20% runner",
+          "status": "+13.7% vs the 44w-SMA 365.37; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 14.34
+          "dist_pct": 13.72
         }
       ],
       "plan_tags": [
         "Sell 40% at Rs 410.5 (+2R) \u2014 resting limit (REACHED)",
         "Sell 40% on a blow-off/exhaustion WEEKLY close (Sat decides)",
-        "Hold 20% runner to the 44w-SMA 363.38"
+        "Hold 20% runner to the 44w-SMA 365.37"
       ]
     },
     {
       "ticker": "APOLLOHOSP",
       "kind": "hold",
       "current_price": 9457.5,
-      "frozen_price": 9628.0,
+      "frozen_price": 9457.5,
       "sma20": 9386.67,
       "as_of": "2026-12-24",
       "entry": 9280.0,
@@ -1063,25 +1040,25 @@
         {
           "type": "runner",
           "pct": 20,
-          "level": 8380.13,
+          "level": 8422.19,
           "actionable": false,
-          "status": "+12.9% vs the 44w-SMA 8380.13; hold the last 20% runner",
+          "status": "+12.3% vs the 44w-SMA 8422.19; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 12.86
+          "dist_pct": 12.29
         }
       ],
       "plan_tags": [
         "Sell 40% at Rs 10771.0 (+2R) \u2014 resting limit",
         "Sell 40% on a blow-off/exhaustion WEEKLY close (Sat decides)",
-        "Hold 20% runner to the 44w-SMA 8380.13"
+        "Hold 20% runner to the 44w-SMA 8422.19"
       ]
     },
     {
       "ticker": "GLAXO",
       "kind": "hold",
       "current_price": 2749.3,
-      "frozen_price": 2799.5,
+      "frozen_price": 2749.3,
       "sma20": 2849.91,
       "as_of": "2026-12-24",
       "entry": 2740.0,
@@ -1118,25 +1095,25 @@
         {
           "type": "runner",
           "pct": 20,
-          "level": 2535.24,
+          "level": 2540.17,
           "actionable": false,
-          "status": "+8.4% vs the 44w-SMA 2535.24; hold the last 20% runner",
+          "status": "+8.2% vs the 44w-SMA 2540.17; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 8.44
+          "dist_pct": 8.23
         }
       ],
       "plan_tags": [
         "Sell 40% at Rs 3028.2 (+2R) \u2014 resting limit",
         "Sell 40% on a blow-off/exhaustion WEEKLY close (Sat decides)",
-        "Hold 20% runner to the 44w-SMA 2535.24"
+        "Hold 20% runner to the 44w-SMA 2540.17"
       ]
     },
     {
       "ticker": "SOLARINDS",
       "kind": "hold",
       "current_price": 19440.0,
-      "frozen_price": 19990.0,
+      "frozen_price": 19440.0,
       "sma20": 19985.0,
       "as_of": "2026-12-24",
       "entry": 19472.0,
@@ -1173,25 +1150,25 @@
         {
           "type": "runner",
           "pct": 20,
-          "level": 17744.5,
+          "level": 17884.32,
           "actionable": false,
-          "status": "+9.6% vs the 44w-SMA 17744.5; hold the last 20% runner",
+          "status": "+8.7% vs the 44w-SMA 17884.32; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 9.56
+          "dist_pct": 8.7
         }
       ],
       "plan_tags": [
         "Sell 40% at Rs 22316.0 (+2R) \u2014 resting limit",
         "Sell 40% on a blow-off/exhaustion WEEKLY close (Sat decides)",
-        "Hold 20% runner to the 44w-SMA 17744.5"
+        "Hold 20% runner to the 44w-SMA 17884.32"
       ]
     },
     {
       "ticker": "TORNTPHARM",
       "kind": "hold",
       "current_price": 5115.0,
-      "frozen_price": 5264.0,
+      "frozen_price": 5115.0,
       "sma20": 5082.16,
       "as_of": "2026-12-24",
       "entry": 5030.0,
@@ -1228,25 +1205,25 @@
         {
           "type": "runner",
           "pct": 20,
-          "level": 4621.24,
+          "level": 4641.28,
           "actionable": false,
-          "status": "+10.7% vs the 44w-SMA 4621.24; hold the last 20% runner",
+          "status": "+10.2% vs the 44w-SMA 4641.28; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 10.68
+          "dist_pct": 10.21
         }
       ],
       "plan_tags": [
         "Sell 40% at Rs 5692.4 (+2R) \u2014 resting limit",
         "Sell 40% on a blow-off/exhaustion WEEKLY close (Sat decides)",
-        "Hold 20% runner to the 44w-SMA 4621.24"
+        "Hold 20% runner to the 44w-SMA 4641.28"
       ]
     },
     {
       "ticker": "ZENTEC",
       "kind": "hold",
       "current_price": 1895.8,
-      "frozen_price": 1860.1,
+      "frozen_price": 1895.8,
       "sma20": 1915.55,
       "as_of": "2026-12-24",
       "entry": 1804.4,
@@ -1283,25 +1260,25 @@
         {
           "type": "runner",
           "pct": 20,
-          "level": 1670.12,
+          "level": 1683.17,
           "actionable": false,
-          "status": "+13.5% vs the 44w-SMA 1670.12; hold the last 20% runner",
+          "status": "+12.6% vs the 44w-SMA 1683.17; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 13.51
+          "dist_pct": 12.63
         }
       ],
       "plan_tags": [
         "Sell 40% at Rs 2073.2 (+2R) \u2014 resting limit",
         "Sell 40% on a blow-off/exhaustion WEEKLY close (Sat decides)",
-        "Hold 20% runner to the 44w-SMA 1670.12"
+        "Hold 20% runner to the 44w-SMA 1683.17"
       ]
     },
     {
       "ticker": "APARINDS",
       "kind": "hold",
       "current_price": 14960.0,
-      "frozen_price": 16113.0,
+      "frozen_price": 14960.0,
       "sma20": 15154.45,
       "as_of": "2026-12-24",
       "entry": 15556.0,
@@ -1338,25 +1315,25 @@
         {
           "type": "runner",
           "pct": 20,
-          "level": 14194.36,
+          "level": 14296.12,
           "actionable": false,
-          "status": "+5.4% vs the 44w-SMA 14194.36; hold the last 20% runner",
+          "status": "+4.6% vs the 44w-SMA 14296.12; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 5.39
+          "dist_pct": 4.64
         }
       ],
       "plan_tags": [
         "Sell 40% at Rs 18667.2 (+2R) \u2014 resting limit",
         "Sell 40% on a blow-off/exhaustion WEEKLY close (Sat decides)",
-        "Hold 20% runner to the 44w-SMA 14194.36"
+        "Hold 20% runner to the 44w-SMA 14296.12"
       ]
     },
     {
       "ticker": "ABB",
       "kind": "hold",
       "current_price": 7570.0,
-      "frozen_price": 7507.5,
+      "frozen_price": 7570.0,
       "sma20": 7429.0,
       "as_of": "2026-12-24",
       "entry": 7417.0,
@@ -1393,25 +1370,25 @@
         {
           "type": "runner",
           "pct": 20,
-          "level": 6889.95,
+          "level": 6928.06,
           "actionable": false,
-          "status": "+9.9% vs the 44w-SMA 6889.95; hold the last 20% runner",
+          "status": "+9.3% vs the 44w-SMA 6928.06; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 9.87
+          "dist_pct": 9.27
         }
       ],
       "plan_tags": [
         "Sell 40% at Rs 8147.0 (+2R) \u2014 resting limit",
         "Sell 40% on a blow-off/exhaustion WEEKLY close (Sat decides)",
-        "Hold 20% runner to the 44w-SMA 6889.95"
+        "Hold 20% runner to the 44w-SMA 6928.06"
       ]
     },
     {
       "ticker": "DATAPATTNS",
       "kind": "hold",
       "current_price": 5225.6,
-      "frozen_price": 5095.0,
+      "frozen_price": 5225.6,
       "sma20": 4738.49,
       "as_of": "2026-12-24",
       "entry": 4710.0,
@@ -1448,25 +1425,25 @@
         {
           "type": "runner",
           "pct": 20,
-          "level": 4099.64,
+          "level": 4150.72,
           "actionable": false,
-          "status": "+27.5% vs the 44w-SMA 4099.64; hold the last 20% runner",
+          "status": "+25.9% vs the 44w-SMA 4150.72; hold the last 20% runner",
           "hit": false,
           "below_sma": false,
-          "dist_pct": 27.46
+          "dist_pct": 25.9
         }
       ],
       "plan_tags": [
         "Sell 40% at Rs 5562.0 (+2R) \u2014 resting limit",
         "Sell 40% on a blow-off/exhaustion WEEKLY close (Sat decides)",
-        "Hold 20% runner to the 44w-SMA 4099.64"
+        "Hold 20% runner to the 44w-SMA 4150.72"
       ]
     },
     {
       "ticker": "CGCL",
       "kind": "hold",
       "current_price": 216.1,
-      "frozen_price": 257.74,
+      "frozen_price": 216.1,
       "sma20": 230.49,
       "as_of": "2026-12-24",
       "entry": 247.8,
@@ -1503,18 +1480,73 @@
         {
           "type": "runner",
           "pct": 20,
-          "level": 218.5,
+          "level": 219.48,
           "actionable": false,
-          "status": "below the 44w-SMA 218.5 intra-week (-1.1%) \u2014 only a Friday weekly close confirms the runner exit (Sat decides)",
+          "status": "below the 44w-SMA 219.48 intra-week (-1.5%) \u2014 only a Friday weekly close confirms the runner exit (Sat decides)",
           "hit": false,
           "below_sma": true,
-          "dist_pct": -1.1
+          "dist_pct": -1.54
         }
       ],
       "plan_tags": [
         "Sell 40% at Rs 297.36 (+2R) \u2014 resting limit",
         "Sell 40% on a blow-off/exhaustion WEEKLY close (Sat decides)",
-        "Hold 20% runner to the 44w-SMA 218.5"
+        "Hold 20% runner to the 44w-SMA 219.48"
+      ]
+    },
+    {
+      "ticker": "GRANULES",
+      "kind": "hold",
+      "current_price": 844.6,
+      "frozen_price": 844.6,
+      "sma20": 842.36,
+      "as_of": "2026-12-24",
+      "entry": 877.6,
+      "stop": 820.15,
+      "target": 992.5,
+      "pnl_pct": -3.76,
+      "dist_to_stop_pct": 2.98,
+      "dist_to_target_pct": 17.51,
+      "r_multiple": -0.57,
+      "stop_breached": false,
+      "target_reached": false,
+      "implied_trail_sma20": 808.67,
+      "tranches": [
+        {
+          "type": "target",
+          "pct": 40,
+          "level": 992.5,
+          "actionable": false,
+          "status": "17.5% away",
+          "hit": false,
+          "dist_pct": 17.51
+        },
+        {
+          "type": "pattern",
+          "pct": 40,
+          "level": null,
+          "actionable": false,
+          "status": "watching \u2014 sells 40% on a blow-off weekly close (Sat decides)",
+          "hit": false,
+          "armed": false,
+          "r_multiple": -0.57,
+          "weak_close_today": true
+        },
+        {
+          "type": "runner",
+          "pct": 20,
+          "level": 778.02,
+          "actionable": false,
+          "status": "+8.6% vs the 44w-SMA 778.02; hold the last 20% runner",
+          "hit": false,
+          "below_sma": false,
+          "dist_pct": 8.56
+        }
+      ],
+      "plan_tags": [
+        "Sell 40% at Rs 992.5 (+2R) \u2014 resting limit",
+        "Sell 40% on a blow-off/exhaustion WEEKLY close (Sat decides)",
+        "Hold 20% runner to the 44w-SMA 778.02"
       ]
     }
   ],
@@ -1577,7 +1609,7 @@
       "ticker": "CGCL",
       "event": "RUNNER_BELOW_SMA",
       "severity": "warn",
-      "message": "CGCL: closed 216.10 below its 44w-SMA runner line 218.5 intra-week. NOT actionable \u2014 only a FRIDAY WEEKLY close confirms the runner exit; the Saturday recompute decides."
+      "message": "CGCL: closed 216.10 below its 44w-SMA runner line 219.48 intra-week. NOT actionable \u2014 only a FRIDAY WEEKLY close confirms the runner exit; the Saturday recompute decides."
     },
     {
       "ticker": "CGCL",
@@ -2432,7 +2464,7 @@
   "n_missed_unpriceable": 0,
   "missed_unpriceable": [],
   "scheduler_health": {
-    "checked_utc": "2026-12-24T10:47:06.589442+00:00",
+    "checked_utc": "2026-12-25T10:47:15.951946+00:00",
     "overall": "MISSING",
     "source_of_truth": "actions-run-log",
     "jobs": [
@@ -2444,9 +2476,9 @@
         "source": "run-log",
         "run_id": 50487769014,
         "last_fired_utc": "2026-12-19T12:32:15+00:00",
-        "artifact_last_utc": "2026-12-18T00:00:00+00:00",
-        "artifact_corroborates": true,
-        "age_days": 4.93,
+        "artifact_last_utc": "2026-12-24T00:00:00+00:00",
+        "artifact_corroborates": false,
+        "age_days": 5.93,
         "overdue_after_days": 9,
         "status": "OK"
       },
@@ -2456,9 +2488,9 @@
         "cadence": "weekday",
         "proof": "forward_accum_health.json",
         "source": "run-log",
-        "run_id": 51312965161,
-        "last_fired_utc": "2026-12-23T10:46:16+00:00",
-        "artifact_last_utc": "2026-12-23T10:47:04+00:00",
+        "run_id": 51568638596,
+        "last_fired_utc": "2026-12-24T10:46:17+00:00",
+        "artifact_last_utc": "2026-12-24T10:47:11+00:00",
         "artifact_corroborates": true,
         "age_days": 1.0,
         "overdue_after_days": 5,
@@ -2472,9 +2504,9 @@
         "source": "run-log",
         "run_id": 50487769014,
         "last_fired_utc": "2026-12-19T12:32:15+00:00",
-        "artifact_last_utc": "2026-12-24T10:46:31.166421+00:00",
+        "artifact_last_utc": "2026-12-25T10:46:47.003153+00:00",
         "artifact_corroborates": false,
-        "age_days": 4.93,
+        "age_days": 5.93,
         "overdue_after_days": 9,
         "status": "OK"
       },
@@ -2486,9 +2518,9 @@
         "source": "run-log",
         "run_id": 50487769014,
         "last_fired_utc": "2026-12-19T12:32:15+00:00",
-        "artifact_last_utc": "2026-12-24T10:46:31.148286+00:00",
+        "artifact_last_utc": "2026-12-25T10:46:46.984685+00:00",
         "artifact_corroborates": false,
-        "age_days": 4.93,
+        "age_days": 5.93,
         "overdue_after_days": 9,
         "status": "OK"
       },
@@ -2498,11 +2530,11 @@
         "cadence": "weekday",
         "proof": "intraday_scan",
         "source": "run-log",
-        "run_id": 51317275306,
-        "last_fired_utc": "2026-12-23T11:08:53+00:00",
-        "artifact_last_utc": "2026-12-24T10:46:31.157888+00:00",
+        "run_id": 51572285457,
+        "last_fired_utc": "2026-12-24T11:08:47+00:00",
+        "artifact_last_utc": "2026-12-25T10:46:46.995153+00:00",
         "artifact_corroborates": false,
-        "age_days": 0.98,
+        "age_days": 0.99,
         "overdue_after_days": 5,
         "status": "OK"
       },
@@ -2512,9 +2544,9 @@
         "cadence": "weekday",
         "proof": "paper_portfolio.json",
         "source": "run-log",
-        "run_id": 51338752376,
-        "last_fired_utc": "2026-12-23T13:02:16+00:00",
-        "artifact_last_utc": "2026-12-24T10:46:31.161888+00:00",
+        "run_id": 51590523619,
+        "last_fired_utc": "2026-12-24T13:02:21+00:00",
+        "artifact_last_utc": "2026-12-25T10:46:46.999153+00:00",
         "artifact_corroborates": false,
         "age_days": 0.91,
         "overdue_after_days": 5,
@@ -2526,9 +2558,9 @@
         "cadence": "weekday",
         "proof": "daily_risk_scan.json",
         "source": "run-log",
-        "run_id": 51354120708,
-        "last_fired_utc": "2026-12-23T14:18:35+00:00",
-        "artifact_last_utc": "2026-12-24T10:46:31.154888+00:00",
+        "run_id": 51603027974,
+        "last_fired_utc": "2026-12-24T14:18:07+00:00",
+        "artifact_last_utc": "2026-12-25T10:46:46.992153+00:00",
         "artifact_corroborates": false,
         "age_days": 0.85,
         "overdue_after_days": 5,
@@ -2540,9 +2572,9 @@
         "cadence": "weekday",
         "proof": "core_paper_book.json",
         "source": "run-log",
-        "run_id": 51354120708,
-        "last_fired_utc": "2026-12-23T14:18:35+00:00",
-        "artifact_last_utc": "2026-12-24T10:46:31.153888+00:00",
+        "run_id": 51603027974,
+        "last_fired_utc": "2026-12-24T14:18:07+00:00",
+        "artifact_last_utc": "2026-12-25T10:46:46.991153+00:00",
         "artifact_corroborates": false,
         "age_days": 0.85,
         "overdue_after_days": 5,
@@ -2554,9 +2586,9 @@
         "cadence": "weekday",
         "proof": "surveillance_record.json",
         "source": "run-log",
-        "run_id": 51344877104,
-        "last_fired_utc": "2026-12-23T13:33:09+00:00",
-        "artifact_last_utc": "2026-12-24T10:46:31.164888+00:00",
+        "run_id": 51595599811,
+        "last_fired_utc": "2026-12-24T13:33:12+00:00",
+        "artifact_last_utc": "2026-12-25T10:46:47.002153+00:00",
         "artifact_corroborates": false,
         "age_days": 0.88,
         "overdue_after_days": 5,
@@ -2568,8 +2600,8 @@
         "cadence": "weekday",
         "proof": "",
         "source": "run-log",
-        "run_id": 51476933502,
-        "last_fired_utc": "2026-12-24T00:51:36+00:00",
+        "run_id": 51697229958,
+        "last_fired_utc": "2026-12-25T00:52:27+00:00",
         "artifact_last_utc": null,
         "artifact_corroborates": null,
         "age_days": 0.41,
@@ -2582,8 +2614,8 @@
         "cadence": "Sun-Fri",
         "proof": "",
         "source": "run-log",
-        "run_id": 51501690717,
-        "last_fired_utc": "2026-12-24T03:35:22+00:00",
+        "run_id": 51718035887,
+        "last_fired_utc": "2026-12-25T03:35:22+00:00",
         "artifact_last_utc": null,
         "artifact_corroborates": null,
         "age_days": 0.3,
@@ -2609,11 +2641,11 @@
     "note": "Dead-man reconstruction produced by the daily monitor (the proven weekday heartbeat). Firing truth is the Actions run log; committed artifacts corroborate only. If THIS block's checked_utc is itself stale, the monitor has stopped and every downstream freshness claim is suspect.",
     "output_contracts": {
       "overall": "RED",
-      "checked_at": "2026-12-24T10:47:11.205295+00:00",
+      "checked_at": "2026-12-25T10:47:19.142194+00:00",
       "history": {
         "adequate": true,
         "shallow": false,
-        "n_commits": 1816,
+        "n_commits": 1824,
         "oldest_commit": "2026-06-29T03:34:14+05:30",
         "reaches_back_past_cadence": false
       },
@@ -2623,7 +2655,7 @@
           "status": "OK",
           "last_commit": "0a46dc36",
           "committed_at": "2026-12-19T12:39:05Z",
-          "age_days": 4.92,
+          "age_days": 5.92,
           "missing_required": [],
           "missing_conditional": [],
           "n_paths_in_commit": 1
@@ -2631,32 +2663,31 @@
         {
           "job": "weekly-scanner",
           "status": "OK_WITH_WARN",
-          "last_commit": "879b0037",
-          "committed_at": "2026-12-19T12:37:36Z",
-          "age_days": 4.92,
+          "last_commit": "f6d57fc1",
+          "committed_at": "2026-12-25T03:42:22Z",
+          "age_days": 0.3,
           "missing_required": [],
           "missing_conditional": [
+            "results/paper_trades_10l.jsonl",
             "results/sentiment_forward.jsonl"
           ],
-          "n_paths_in_commit": 59
+          "n_paths_in_commit": 57
         },
         {
           "job": "forward-accumulators",
-          "status": "OK_WITH_WARN",
-          "last_commit": "4c885970",
-          "committed_at": "2026-12-23T10:47:08Z",
+          "status": "OK",
+          "last_commit": "f4844cfb",
+          "committed_at": "2026-12-24T10:47:16Z",
           "age_days": 1.0,
           "missing_required": [],
-          "missing_conditional": [
-            "results/ratings_forward.csv"
-          ],
-          "n_paths_in_commit": 3
+          "missing_conditional": [],
+          "n_paths_in_commit": 4
         },
         {
           "job": "intraday-scan",
           "status": "OK",
-          "last_commit": "cc64ae93",
-          "committed_at": "2026-12-23T11:10:19Z",
+          "last_commit": "85f7ccde",
+          "committed_at": "2026-12-24T11:10:00Z",
           "age_days": 0.98,
           "missing_required": [],
           "missing_conditional": [],
@@ -2665,8 +2696,8 @@
         {
           "job": "forward-wall-log",
           "status": "CONTRACT_BREACH",
-          "last_commit": "b1402c6f",
-          "committed_at": "2026-12-23T13:04:24Z",
+          "last_commit": "a16fd5a4",
+          "committed_at": "2026-12-24T13:04:37Z",
           "age_days": 0.9,
           "missing_required": [],
           "missing_conditional": [
@@ -2679,7 +2710,7 @@
           "status": "OK_WITH_WARN",
           "last_commit": "08d17706",
           "committed_at": "2026-11-30T14:03:53-05:00",
-          "age_days": 23.66,
+          "age_days": 24.66,
           "missing_required": [],
           "missing_conditional": [
             "results/forward_record/amendments.json"
@@ -2689,8 +2720,8 @@
         {
           "job": "surveillance-feed",
           "status": "OK",
-          "last_commit": "1930b94f",
-          "committed_at": "2026-12-23T13:33:40Z",
+          "last_commit": "ee10bf3a",
+          "committed_at": "2026-12-24T13:33:52Z",
           "age_days": 0.88,
           "missing_required": [],
           "missing_conditional": [],
@@ -2698,21 +2729,19 @@
         },
         {
           "job": "eod-risk-scan",
-          "status": "OK_WITH_WARN",
-          "last_commit": "ccba5af0",
-          "committed_at": "2026-12-23T14:19:40Z",
+          "status": "OK",
+          "last_commit": "2591b1fd",
+          "committed_at": "2026-12-24T14:19:05Z",
           "age_days": 0.85,
           "missing_required": [],
-          "missing_conditional": [
-            "results/daily_risk_scan.json"
-          ],
-          "n_paths_in_commit": 3
+          "missing_conditional": [],
+          "n_paths_in_commit": 4
         },
         {
           "job": "core-paper-book",
           "status": "OK",
-          "last_commit": "541076c7",
-          "committed_at": "2026-12-23T13:35:57Z",
+          "last_commit": "9e435ba1",
+          "committed_at": "2026-12-24T13:36:17Z",
           "age_days": 0.88,
           "missing_required": [],
           "missing_conditional": [],
@@ -2724,7 +2753,7 @@
           "history": {
             "adequate": true,
             "shallow": false,
-            "n_commits": 1816,
+            "n_commits": 1824,
             "oldest_commit": "2026-06-29T03:34:14+05:30",
             "reaches_back_past_cadence": false
           },
@@ -2732,14 +2761,12 @@
         }
       ],
       "breaches": [
-        "forward-wall-log: has stopped updating results/forward_wall_start.json (last written 133d ago, bound 20d)"
+        "forward-wall-log: has stopped updating results/forward_wall_start.json (last written 134d ago, bound 20d)"
       ],
       "warnings": [
-        "weekly-scanner: conditional artifact(s) not persisted: results/sentiment_forward.jsonl",
-        "forward-accumulators: conditional artifact(s) not persisted: results/ratings_forward.csv",
+        "weekly-scanner: conditional artifact(s) not persisted: results/paper_trades_10l.jsonl, results/sentiment_forward.jsonl",
         "forward-wall-log: conditional artifact(s) not persisted: results/scheduler_health.json",
-        "ca-confirm-event: conditional artifact(s) not persisted: results/forward_record/amendments.json",
-        "eod-risk-scan: conditional artifact(s) not persisted: results/daily_risk_scan.json"
+        "ca-confirm-event: conditional artifact(s) not persisted: results/forward_record/amendments.json"
       ],
       "indeterminate": [
         "research-scout"
