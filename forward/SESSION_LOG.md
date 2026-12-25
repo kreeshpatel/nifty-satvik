@@ -571,3 +571,4 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
     can also mean the audit stopped or did not finish.
   - record-audit is a daily job in the ops-health check, so a stopped audit shows there.
   - The job limit is now 25 minutes, above the two step limits combined.
+- 2026-12-25 · DOCS · RP-37 (stop floor, trade review 2026-12-25) added to `forward/owner/research-plan.md` as TODO, in the owner's words, with a change-log line. The study itself (reproduce the live numbers, the same split on the 2017-01..2024-06 backtest, an unsigned January pre-registration, sector crowding) follows after Monday's 7b report.
