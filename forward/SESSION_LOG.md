@@ -557,3 +557,9 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
   and issues: write; every step stays continue-on-error. The weekly owner brief has a "Record audit" section and the
   Desk a "Record audit" part, both reading the open issue from GitHub (the audit writes no file). 7b's job
   (cron-filings-docs) is in its trigger list.
+- 2026-12-25 · PROOF · #321 issue step, on a throwaway branch (proof/record-audit-issue, deleted after): run
+  51817248959 with one deliberately failing check opened issue #325 "Record audit failures 2026-12-25"; run
+  51817488935 with the check removed closed #325 ("every live-record check passes"). Both runs ended green, not red
+  [measured: Actions runs, issue #325]. The first run also found one REAL live-record finding: the wiring map built
+  from the frozen copy lacks fields the live files now carry (`buy_window_open`, `buy_window_until`, `as_of` on buy
+  rows). On main the audit will open its issue for that until the frozen copy is refreshed (an owner decision).
