@@ -1,7 +1,7 @@
 {
   "cash": 90322.15,
   "peak_value": 1057592.22,
-  "total_value": 928786.92,
+  "total_value": 900959.68,
   "n_positions": 5,
   "total_trades": 44,
   "positions": {
@@ -12,11 +12,11 @@
       "position_size": 40097.38,
       "atr_stop": 2615.38,
       "target": 3487.18,
-      "current_price": 4140.5,
-      "current_value": 57131.57,
-      "unrealised_pnl": 17034.19,
-      "unrealised_pnl_pct": 42.48,
-      "days_held": 90
+      "current_price": 3940.0,
+      "current_value": 54365.03,
+      "unrealised_pnl": 14267.65,
+      "unrealised_pnl_pct": 35.58,
+      "days_held": 95
     },
     "TECHM": {
       "entry_date": "2026-10-19",
@@ -25,11 +25,11 @@
       "position_size": 191106.74,
       "atr_stop": 785.51,
       "target": 1047.34,
-      "current_price": 960.8,
-      "current_value": 210379.07,
-      "unrealised_pnl": 19272.34,
-      "unrealised_pnl_pct": 10.08,
-      "days_held": 45
+      "current_price": 890.7,
+      "current_value": 195029.81,
+      "unrealised_pnl": 3923.08,
+      "unrealised_pnl_pct": 2.05,
+      "days_held": 50
     },
     "FEDERALBNK": {
       "entry_date": "2026-10-26",
@@ -38,11 +38,11 @@
       "position_size": 182127.45,
       "atr_stop": 321.35,
       "target": 380.3,
-      "current_price": 343.0,
-      "current_value": 183195.65,
-      "unrealised_pnl": 1068.2,
-      "unrealised_pnl_pct": 0.59,
-      "days_held": 40
+      "current_price": 341.1,
+      "current_value": 182180.86,
+      "unrealised_pnl": 53.41,
+      "unrealised_pnl_pct": 0.03,
+      "days_held": 45
     },
     "APOLLOHOSP": {
       "entry_date": "2026-11-23",
@@ -51,11 +51,11 @@
       "position_size": 193857.36,
       "atr_stop": 8534.5,
       "target": 10771.0,
-      "current_price": 9628.0,
-      "current_value": 201127.01,
-      "unrealised_pnl": 7269.65,
-      "unrealised_pnl_pct": 3.75,
-      "days_held": 20
+      "current_price": 9457.5,
+      "current_value": 197565.3,
+      "unrealised_pnl": 3707.94,
+      "unrealised_pnl_pct": 1.91,
+      "days_held": 25
     },
     "SOLARINDS": {
       "entry_date": "2026-11-30",
@@ -64,11 +64,11 @@
       "position_size": 181795.29,
       "atr_stop": 18050.0,
       "target": 22316.0,
-      "current_price": 19990.0,
-      "current_value": 186631.46,
-      "unrealised_pnl": 4836.17,
-      "unrealised_pnl_pct": 2.66,
-      "days_held": 15
+      "current_price": 19440.0,
+      "current_value": 181496.53,
+      "unrealised_pnl": -298.76,
+      "unrealised_pnl_pct": -0.16,
+      "days_held": 20
     }
   }
 }

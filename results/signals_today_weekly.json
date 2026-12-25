@@ -1,68 +1,14 @@
 {
-  "generated_at": "2026-12-18",
+  "generated_at": "2026-12-24",
   "model": "weekly-swing-0094-rank-P",
   "signals": [
-    {
-      "ticker": "GRANULES",
-      "entry": 872.05,
-      "stop": 820.15,
-      "stop_week_low": 820.15,
-      "target": 975.85,
-      "ext_pct_over_sma44": 12.9,
-      "ext_cap_pct": 20.0,
-      "record_would_skip_as_extended": false,
-      "entry_low": 820.15,
-      "entry_high": 904.0,
-      "buy_zone_low": 869.62,
-      "buy_zone_high": 898.21,
-      "no_chase_above": 898.21,
-      "band_width_pct": 9.6,
-      "band_is_wide": false,
-      "body_ratio": 0.555,
-      "signal_conviction": "normal",
-      "entry_week_open": null,
-      "current_price": 872.05,
-      "close": 872.05,
-      "signal_date": "2026-12-18",
-      "buy_window_until": "2026-12-25",
-      "hold_days": 65,
-      "crs_rank": 0.0269,
-      "grade": "A",
-      "tier": "signal",
-      "status": "FRESH",
-      "buy_window": "buy Mon\u2013Fri this week, at the open inside the band [low, high] \u2014 fund strongest CRS rank first",
-      "pattern": "44-week SMA pullback",
-      "exit_plan": {
-        "entry_pattern": "44-week SMA pullback",
-        "tranches": [
-          {
-            "pct": 40,
-            "type": "target",
-            "level": 975.85,
-            "do": "Sell 40% at Rs 975.85 (the +2R target) \u2014 a resting limit order."
-          },
-          {
-            "pct": 40,
-            "type": "pattern",
-            "arm": 1001.8,
-            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 1,001.80 (+2.5R). The Saturday scan flags it."
-          },
-          {
-            "pct": 20,
-            "type": "runner",
-            "level": 772.41,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 772.41)."
-          }
-        ]
-      }
-    },
     {
       "ticker": "TVSMOTOR",
       "entry": 3905.0,
       "stop": 3550.1,
       "target": 4614.8,
-      "current_price": 4350.3,
-      "close": 4350.3,
+      "current_price": 4240.0,
+      "close": 4240.0,
       "signal_date": "2026-07-27",
       "bought_date": "2026-07-27",
       "qty": 30.73,
@@ -91,8 +37,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 3903.78,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 3,903.78)."
+            "level": 3913.72,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 3,913.72)."
           }
         ]
       },
@@ -110,8 +56,8 @@
       "entry": 675.8,
       "stop": 618.6,
       "target": 790.2,
-      "current_price": 868.35,
-      "close": 868.35,
+      "current_price": 783.55,
+      "close": 783.55,
       "signal_date": "2026-07-27",
       "bought_date": "2026-07-27",
       "qty": 177.57,
@@ -140,8 +86,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 713.53,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 713.53)."
+            "level": 715.81,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 715.81)."
           }
         ]
       },
@@ -159,8 +105,8 @@
       "entry": 237.45,
       "stop": 219.46,
       "target": 273.41,
-      "current_price": 303.4,
-      "close": 303.4,
+      "current_price": 333.65,
+      "close": 333.65,
       "signal_date": "2026-08-10",
       "bought_date": "2026-08-10",
       "qty": 505.38,
@@ -189,8 +135,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 248.49,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 248.49)."
+            "level": 251.29,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 251.29)."
           }
         ]
       },
@@ -208,8 +154,8 @@
       "entry": 19299.0,
       "stop": 17776.0,
       "target": 22345.0,
-      "current_price": 26570.0,
-      "close": 26570.0,
+      "current_price": 25465.0,
+      "close": 25465.0,
       "signal_date": "2026-08-10",
       "bought_date": "2026-08-10",
       "qty": 2.07,
@@ -238,8 +184,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 19951.64,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 19,951.64)."
+            "level": 20125.66,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 20,125.66)."
           }
         ]
       },
@@ -257,8 +203,8 @@
       "entry": 2905.98,
       "stop": 2615.38,
       "target": 3487.18,
-      "current_price": 4140.5,
-      "close": 4140.5,
+      "current_price": 3940.0,
+      "close": 3940.0,
       "signal_date": "2026-08-17",
       "bought_date": "2026-08-17",
       "qty": 13.76,
@@ -287,8 +233,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 3047.55,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 3,047.55)."
+            "level": 3082.77,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 3,082.77)."
           }
         ]
       },
@@ -306,8 +252,8 @@
       "entry": 1700.0,
       "stop": 1640.4,
       "target": 1819.2,
-      "current_price": 1825.4,
-      "close": 1825.4,
+      "current_price": 1797.3,
+      "close": 1797.3,
       "signal_date": "2026-08-17",
       "bought_date": "2026-08-17",
       "qty": 23.53,
@@ -336,8 +282,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 1715.87,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,715.87)."
+            "level": 1722.51,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,722.51)."
           }
         ]
       },
@@ -355,8 +301,8 @@
       "entry": 1400.94,
       "stop": 1338.57,
       "target": 1525.69,
-      "current_price": 1545.0,
-      "close": 1545.0,
+      "current_price": 1555.9,
+      "close": 1555.9,
       "signal_date": "2026-09-15",
       "bought_date": "2026-09-15",
       "qty": 28.55,
@@ -385,8 +331,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 1432.16,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,432.16)."
+            "level": 1439.06,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,439.06)."
           }
         ]
       },
@@ -404,8 +350,8 @@
       "entry": 550.8,
       "stop": 513.0,
       "target": 626.4,
-      "current_price": 628.4,
-      "close": 628.4,
+      "current_price": 639.75,
+      "close": 639.75,
       "signal_date": "2026-09-28",
       "bought_date": "2026-09-28",
       "qty": 217.86,
@@ -434,8 +380,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 540.33,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 540.33)."
+            "level": 544.57,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 544.57)."
           }
         ]
       },
@@ -453,8 +399,8 @@
       "entry": 1709.4,
       "stop": 1605.1,
       "target": 1918.0,
-      "current_price": 1781.2,
-      "close": 1781.2,
+      "current_price": 1748.6,
+      "close": 1748.6,
       "signal_date": "2026-10-05",
       "bought_date": "2026-10-05",
       "qty": 70.2,
@@ -483,8 +429,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 1614.1,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,614.10)."
+            "level": 1624.81,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,624.81)."
           }
         ]
       },
@@ -502,8 +448,8 @@
       "entry": 330.0,
       "stop": 317.05,
       "target": 355.9,
-      "current_price": 343.0,
-      "close": 343.0,
+      "current_price": 341.1,
+      "close": 341.1,
       "signal_date": "2026-10-12",
       "bought_date": "2026-10-12",
       "qty": 121.21,
@@ -532,8 +478,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 321.06,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 321.06)."
+            "level": 322.18,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 322.18)."
           }
         ]
       },
@@ -551,8 +497,8 @@
       "entry": 872.78,
       "stop": 785.51,
       "target": 1047.34,
-      "current_price": 960.8,
-      "close": 960.8,
+      "current_price": 890.7,
+      "close": 890.7,
       "signal_date": "2026-10-19",
       "bought_date": "2026-10-19",
       "qty": 229.15,
@@ -581,8 +527,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 766.72,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 766.72)."
+            "level": 770.96,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 770.96)."
           }
         ]
       },
@@ -600,8 +546,8 @@
       "entry": 8592.17,
       "stop": 7732.95,
       "target": 10310.6,
-      "current_price": 12090.0,
-      "close": 12090.0,
+      "current_price": 12005.0,
+      "close": 12005.0,
       "signal_date": "2026-11-02",
       "bought_date": "2026-11-02",
       "qty": 13.97,
@@ -630,8 +576,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 7883.54,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 7,883.54)."
+            "level": 8008.38,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 8,008.38)."
           }
         ]
       },
@@ -649,8 +595,8 @@
       "entry": 1200.0,
       "stop": 1093.5,
       "target": 1413.0,
-      "current_price": 1339.3,
-      "close": 1339.3,
+      "current_price": 1310.2,
+      "close": 1310.2,
       "signal_date": "2026-11-05",
       "bought_date": "2026-11-05",
       "qty": 166.67,
@@ -679,8 +625,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 1079.73,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,079.73)."
+            "level": 1089.06,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,089.06)."
           }
         ]
       },
@@ -698,8 +644,8 @@
       "entry": 2132.2,
       "stop": 1918.98,
       "target": 2558.64,
-      "current_price": 2201.4,
-      "close": 2201.4,
+      "current_price": 2296.9,
+      "close": 2296.9,
       "signal_date": "2026-11-09",
       "bought_date": "2026-11-09",
       "qty": 56.28,
@@ -728,8 +674,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 1891.22,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,891.22)."
+            "level": 1904.08,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,904.08)."
           }
         ]
       },
@@ -747,8 +693,8 @@
       "entry": 1160.6,
       "stop": 1044.54,
       "target": 1392.72,
-      "current_price": 1380.9,
-      "close": 1380.9,
+      "current_price": 1323.2,
+      "close": 1323.2,
       "signal_date": "2026-11-09",
       "bought_date": "2026-11-09",
       "qty": 103.39,
@@ -777,8 +723,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 1035.22,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,035.22)."
+            "level": 1045.69,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,045.69)."
           }
         ]
       },
@@ -796,8 +742,8 @@
       "entry": 659.0,
       "stop": 593.1,
       "target": 790.8,
-      "current_price": 650.35,
-      "close": 650.35,
+      "current_price": 646.9,
+      "close": 646.9,
       "signal_date": "2026-11-11",
       "bought_date": "2026-11-11",
       "qty": 303.49,
@@ -826,8 +772,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 584.75,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 584.75)."
+            "level": 589.14,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 589.14)."
           }
         ]
       },
@@ -845,8 +791,8 @@
       "entry": 203.19,
       "stop": 186.8,
       "target": 235.97,
-      "current_price": 206.5,
-      "close": 206.5,
+      "current_price": 196.44,
+      "close": 196.44,
       "signal_date": "2026-11-16",
       "bought_date": "2026-11-16",
       "qty": 984.3,
@@ -875,8 +821,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 179.08,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 179.08)."
+            "level": 179.26,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 179.26)."
           }
         ]
       },
@@ -894,8 +840,8 @@
       "entry": 386.2,
       "stop": 374.05,
       "target": 410.5,
-      "current_price": 418.25,
-      "close": 418.25,
+      "current_price": 415.5,
+      "close": 415.5,
       "signal_date": "2026-11-16",
       "bought_date": "2026-11-16",
       "qty": 310.72,
@@ -924,8 +870,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 363.38,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 363.38)."
+            "level": 365.37,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 365.37)."
           }
         ]
       },
@@ -943,8 +889,8 @@
       "entry": 9280.0,
       "stop": 8534.5,
       "target": 10771.0,
-      "current_price": 9628.0,
-      "close": 9628.0,
+      "current_price": 9457.5,
+      "close": 9457.5,
       "signal_date": "2026-11-23",
       "bought_date": "2026-11-23",
       "qty": 21.55,
@@ -973,8 +919,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 8380.13,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 8,380.13)."
+            "level": 8422.19,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 8,422.19)."
           }
         ]
       },
@@ -992,8 +938,8 @@
       "entry": 2740.0,
       "stop": 2595.9,
       "target": 3028.2,
-      "current_price": 2799.5,
-      "close": 2799.5,
+      "current_price": 2749.3,
+      "close": 2749.3,
       "signal_date": "2026-11-23",
       "bought_date": "2026-11-23",
       "qty": 72.99,
@@ -1022,8 +968,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 2535.24,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 2,535.24)."
+            "level": 2540.17,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 2,540.17)."
           }
         ]
       },
@@ -1041,8 +987,8 @@
       "entry": 19472.0,
       "stop": 18050.0,
       "target": 22316.0,
-      "current_price": 19990.0,
-      "close": 19990.0,
+      "current_price": 19440.0,
+      "close": 19440.0,
       "signal_date": "2026-11-30",
       "bought_date": "2026-11-30",
       "qty": 10.27,
@@ -1071,8 +1017,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 17744.5,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 17,744.50)."
+            "level": 17884.32,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 17,884.32)."
           }
         ]
       },
@@ -1090,8 +1036,8 @@
       "entry": 5030.0,
       "stop": 4698.8,
       "target": 5692.4,
-      "current_price": 5264.0,
-      "close": 5264.0,
+      "current_price": 5115.0,
+      "close": 5115.0,
       "signal_date": "2026-11-30",
       "bought_date": "2026-11-30",
       "qty": 39.76,
@@ -1120,8 +1066,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 4621.24,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 4,621.24)."
+            "level": 4641.28,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 4,641.28)."
           }
         ]
       },
@@ -1139,8 +1085,8 @@
       "entry": 1804.4,
       "stop": 1670.0,
       "target": 2073.2,
-      "current_price": 1860.1,
-      "close": 1860.1,
+      "current_price": 1895.8,
+      "close": 1895.8,
       "signal_date": "2026-11-30",
       "bought_date": "2026-11-30",
       "qty": 66.5,
@@ -1169,8 +1115,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 1670.12,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,670.12)."
+            "level": 1683.17,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,683.17)."
           }
         ]
       },
@@ -1188,8 +1134,8 @@
       "entry": 15556.0,
       "stop": 14000.4,
       "target": 18667.2,
-      "current_price": 16113.0,
-      "close": 16113.0,
+      "current_price": 14960.0,
+      "close": 14960.0,
       "signal_date": "2026-12-07",
       "bought_date": "2026-12-07",
       "qty": 12.86,
@@ -1218,8 +1164,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 14194.36,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 14,194.36)."
+            "level": 14296.12,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 14,296.12)."
           }
         ]
       },
@@ -1237,8 +1183,8 @@
       "entry": 7417.0,
       "stop": 7052.0,
       "target": 8147.0,
-      "current_price": 7507.5,
-      "close": 7507.5,
+      "current_price": 7570.0,
+      "close": 7570.0,
       "signal_date": "2026-12-07",
       "bought_date": "2026-12-07",
       "qty": 26.97,
@@ -1267,8 +1213,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 6889.95,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 6,889.95)."
+            "level": 6928.06,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 6,928.06)."
           }
         ]
       },
@@ -1286,8 +1232,8 @@
       "entry": 4710.0,
       "stop": 4284.0,
       "target": 5562.0,
-      "current_price": 5095.0,
-      "close": 5095.0,
+      "current_price": 5225.6,
+      "close": 5225.6,
       "signal_date": "2026-12-14",
       "bought_date": "2026-12-14",
       "qty": 42.46,
@@ -1316,8 +1262,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 4099.64,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 4,099.64)."
+            "level": 4150.72,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 4,150.72)."
           }
         ]
       },
@@ -1335,8 +1281,8 @@
       "entry": 247.8,
       "stop": 223.02,
       "target": 297.36,
-      "current_price": 257.74,
-      "close": 257.74,
+      "current_price": 216.1,
+      "close": 216.1,
       "signal_date": "2026-12-14",
       "bought_date": "2026-12-14",
       "qty": 807.1,
@@ -1345,7 +1291,7 @@
       "grade": "A",
       "hold_days": 65,
       "tier": "signal",
-      "status": "ACTIVE",
+      "status": "HIT_STOP",
       "pattern": "44-week SMA pullback",
       "exit_plan": {
         "entry_pattern": "44-week SMA pullback",
@@ -1365,8 +1311,64 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 218.5,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 218.50)."
+            "level": 219.48,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 219.48)."
+          }
+        ]
+      },
+      "exit_stage": {
+        "target_booked": false,
+        "pattern_booked": false,
+        "runner_open": true,
+        "fraction_remaining": 1.0,
+        "fraction_sold": 0.0,
+        "pending_exit": {
+          "kind": "full",
+          "reason": "stop",
+          "fraction": 1.0,
+          "fills": "next session's open"
+        }
+      },
+      "actionability": "EXIT_REQUIRED",
+      "why": "Weekly close below the stop \u2014 SELL the remaining position at Monday's open."
+    },
+    {
+      "ticker": "GRANULES",
+      "entry": 877.6,
+      "stop": 820.15,
+      "target": 992.5,
+      "current_price": 844.6,
+      "close": 844.6,
+      "signal_date": "2026-12-21",
+      "bought_date": "2026-12-21",
+      "qty": 227.89,
+      "fill_price": 877.6,
+      "nq_position_id": "GRANULES__2026-12-21",
+      "grade": "A",
+      "hold_days": 65,
+      "tier": "signal",
+      "status": "ACTIVE",
+      "pattern": "44-week SMA pullback",
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 992.5,
+            "do": "Sell 40% at Rs 992.50 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 1021.22,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 1,021.22 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 778.02,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 778.02)."
           }
         ]
       },
@@ -1381,12 +1383,12 @@
     }
   ],
   "regime": {
-    "status": "CHOPPY",
-    "strength": 43,
+    "status": "BEAR",
+    "strength": 24,
     "vix": 0,
-    "breadth": 61
+    "breadth": -241
   },
-  "n_positions": 27,
+  "n_positions": 28,
   "cash": 90322.15,
   "note": "forward-watch, modeled fills \u2014 0094 weekly swing (0093-N50 signals, CRS-ranked fills; UNDERPOWERED DSR 0.89, not certified)"
 }

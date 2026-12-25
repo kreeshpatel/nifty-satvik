@@ -1,11 +1,11 @@
 {
-  "generated_utc": "2026-12-19T12:36:22.305986+00:00",
-  "generated_ist": "2026-12-19 18:06",
+  "generated_utc": "2026-12-25T03:40:45.367871+00:00",
+  "generated_ist": "2026-12-25 09:10",
   "book": "weekly-swing-0094-rank",
   "inception": "2026-07-04",
-  "days_live": 168,
+  "days_live": 174,
   "next_review": "2027-01-01",
-  "days_to_review": 13,
+  "days_to_review": 7,
   "next_review_verified": false,
   "holidays_covered_through": "2026-12-31",
   "review_cadence": "first trading day of Jan/Apr/Jul/Oct (forward/prereg.md \u00a78)",
@@ -13,9 +13,9 @@
     "n_closed": 44,
     "expectancy_R": -1.21,
     "win_rate_pct": 6.8,
-    "sharpe": -1.1024987711413015,
-    "maxdd_pct": -14.5,
-    "nav": 928786.92
+    "sharpe": -1.4338763970403152,
+    "maxdd_pct": -14.8,
+    "nav": 900959.68
   },
   "gates": {
     "readiness": {
@@ -32,7 +32,7 @@
     "promote": {
       "rule": "expectancy > +0.10R AND MaxDD shallower than -25% (\u00a710.2)",
       "expectancy_R": -1.21,
-      "maxdd_pct": -14.5,
+      "maxdd_pct": -14.8,
       "pass": false,
       "_units": "expectancy_R is GROSS (raw-price R); maxdd_pct and sharpe are NET (off the NAV curve). The two limbs of this gate are not in the same unit \u2014 see forward/prereg.md \u00a710.2 and DEFINITIONS_REGISTER \u00a78.",
       "convention": {
@@ -46,7 +46,7 @@
     },
     "kill": {
       "rule": "net Sharpe < 0 (\u00a710.2)",
-      "sharpe": -1.1024987711413015,
+      "sharpe": -1.4338763970403152,
       "triggered": true,
       "convention": {
         "book": "capped Rs.10L A-only paper book (the one that would hold positions)",
@@ -58,7 +58,7 @@
     },
     "halt": {
       "rule": "live MaxDD <= -50% (\u00a74, mechanical)",
-      "maxdd_pct": -14.5,
+      "maxdd_pct": -14.8,
       "triggered": false,
       "convention": {
         "book": "capped Rs.10L A-only paper book (the one that would hold positions)",
@@ -87,29 +87,29 @@
     "base_swing_closed": 9,
     "common_window": {
       "from": "2026-07-06",
-      "to": "2026-12-18"
+      "to": "2026-12-24"
     },
     "a_only": {
-      "cagr_pct": -19.577,
-      "maxdd_pct": -14.527,
-      "calmar": -1.3476,
+      "cagr_pct": -24.058,
+      "maxdd_pct": -14.81,
+      "calmar": -1.6244,
       "from": "2026-07-06",
-      "to": "2026-12-18",
-      "n_points": 115
+      "to": "2026-12-24",
+      "n_points": 119
     },
     "base_swing": {
-      "cagr_pct": -19.577,
-      "maxdd_pct": -14.527,
-      "calmar": -1.3476,
+      "cagr_pct": -24.058,
+      "maxdd_pct": -14.81,
+      "calmar": -1.6244,
       "from": "2026-07-06",
-      "to": "2026-12-18",
-      "n_points": 115
+      "to": "2026-12-24",
+      "n_points": 119
     },
     "verdict": "INSUFFICIENT EVIDENCE -> default base-swing, carry A-only",
     "reason": "9 closed trades in the thinner book, below the \u00a74 floor of 20 per book"
   },
   "status": "KILL (pre-committed)",
-  "headline": "44/40 closed, 1/4 quarters -> evaluable; 13 days to the 2027-01-01 review [UNVERIFIED DATE - calendar coverage ends 2026-12-31]",
+  "headline": "44/40 closed, 1/4 quarters -> evaluable; 7 days to the 2027-01-01 review [UNVERIFIED DATE - calendar coverage ends 2026-12-31]",
   "spec_note": "The \u00a710.2 registered proposal names practitioner Engine B + 4xATR; the live forward book is weekly-swing-0094-rank. The Oct-1 review must reconcile which spec is judged (forward/prereg.md \u00a710.2). Gates are surfaced, never applied between review dates; the only mechanical action is the \u00a74 halt. The `swing_grading` block encodes the OTHER doc \u2014 forward/prereg_swing.md \u00a74 \u2014 so both candidate specs are now computed rather than argued at the review.",
   "authority": "forward/prereg.md (the doc is the authority; this scorecard only reads it)"
 }

@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T12:37:28Z",
-  "scan_as_of": "2026-12-18",
+  "generated_at": "2026-12-25T03:42:13Z",
+  "scan_as_of": "2026-12-24",
   "status": "AMBER",
   "counts": {
     "red": 0,
-    "amber": 2,
+    "amber": 3,
     "checks_green": 12,
     "checks_total": 14
   },
@@ -16,7 +16,7 @@
       "status": "GREEN",
       "ok": true,
       "exit_code": 0,
-      "duration_s": 0.81,
+      "duration_s": 1.11,
       "note": "",
       "findings": []
     },
@@ -26,7 +26,7 @@
       "status": "GREEN",
       "ok": true,
       "exit_code": 0,
-      "duration_s": 0.23,
+      "duration_s": 0.3,
       "note": "",
       "findings": []
     },
@@ -36,7 +36,7 @@
       "status": "GREEN",
       "ok": true,
       "exit_code": 0,
-      "duration_s": 0.03,
+      "duration_s": 0.04,
       "note": "",
       "findings": []
     },
@@ -67,12 +67,17 @@
       "ok": true,
       "exit_code": 1,
       "duration_s": 0.0,
-      "note": "corporate actions (shadow): 1 would be auto-applied, 0 would be provisional, 0 held (owner), 1 vendor errors would be quarantined, 1 dividends, 1 announced and pending, 2 genuine moves released | sources: bhavcopy ok, nse_announcements ok, 188 rows, exchange_bc_file ok, 18/19 PR zips, 22 EQ rows",
+      "note": "corporate actions (shadow): 2 would be auto-applied, 0 would be provisional, 0 held (owner), 2 vendor errors would be quarantined, 2 dividends, 0 announced and pending, 7 genuine moves released | sources: bhavcopy ok, nse_announcements ok, 130 rows, exchange_bc_file ok, 19/19 PR zips, 21 EQ rows",
       "findings": [
         {
-          "key": "ca-engine:vendor_error:CHOICEIN|2026-12-04",
+          "key": "ca-engine:vendor_error:BOSCHLTD|2026-12-10",
           "severity": "AMBER",
-          "message": "CHOICEIN 2026-12-04: VENDOR_ERROR (shadow) - vendor close disagrees with the exchange by -50.0% with no bonus or split announced for this date; 10 session(s) 2026-12-04..2026-12-17"
+          "message": "BOSCHLTD 2026-12-10: VENDOR_ERROR (shadow) - vendor close disagrees with the exchange by -95.0% with no bonus or split announced for this date; 9 session(s) 2026-12-10..2026-12-22"
+        },
+        {
+          "key": "ca-engine:vendor_error:CHOICEIN|2026-12-10",
+          "severity": "AMBER",
+          "message": "CHOICEIN 2026-12-10: VENDOR_ERROR (shadow) - vendor close disagrees with the exchange by -50.0% with no bonus or split announced for this date; 6 session(s) 2026-12-10..2026-12-17"
         }
       ]
     },
@@ -92,7 +97,7 @@
       "status": "GREEN",
       "ok": true,
       "exit_code": 0,
-      "duration_s": 0.01,
+      "duration_s": 0.02,
       "note": "stop record: 0 forward trade(s) without a recorded engine stop",
       "findings": []
     },
@@ -102,13 +107,13 @@
       "status": "AMBER",
       "ok": true,
       "exit_code": 1,
-      "duration_s": 0.31,
+      "duration_s": 0.4,
       "note": "",
       "findings": [
         {
           "key": "calendar-coverage:expiring",
           "severity": "AMBER",
-          "message": "NSE holiday calendar ends 2026-12-31 (12 days). Run `python scripts/build_nse_holidays.py --emit` once the next year is published and update config.py; until then holiday-shortened weeks cannot be detected."
+          "message": "NSE holiday calendar ends 2026-12-31 (6 days). Run `python scripts/build_nse_holidays.py --emit` once the next year is published and update config.py; until then holiday-shortened weeks cannot be detected."
         }
       ]
     },
@@ -119,7 +124,7 @@
       "ok": true,
       "exit_code": 0,
       "duration_s": 0.0,
-      "note": "calendar fail-safe 2026-12-18: inside the published calendar: the list decides",
+      "note": "calendar fail-safe 2026-12-24: inside the published calendar: the list decides",
       "findings": []
     },
     {
@@ -129,7 +134,7 @@
       "ok": true,
       "exit_code": 0,
       "duration_s": 0.0,
-      "note": "benchmark TRI: last row 2026-12-18, 0 session(s) old",
+      "note": "benchmark TRI: last row 2026-12-24, 0 session(s) old",
       "findings": []
     },
     {
@@ -139,7 +144,7 @@
       "ok": true,
       "exit_code": 0,
       "duration_s": 0.0,
-      "note": "call tranches: as of 2026-12-18",
+      "note": "call tranches: as of 2026-12-24",
       "findings": []
     },
     {
@@ -149,7 +154,7 @@
       "ok": true,
       "exit_code": 0,
       "duration_s": 0.0,
-      "note": "surveillance feed: GSM/ASM lists 2026-12-19 (0 session(s) old); band lists 2026-12-18 (0 session(s) old); failed open 0",
+      "note": "surveillance feed: GSM/ASM lists 2026-12-25 (0 session(s) old); band lists 2026-12-24 (0 session(s) old); failed open 0",
       "findings": []
     },
     {
@@ -159,7 +164,7 @@
       "ok": true,
       "exit_code": 0,
       "duration_s": 0.0,
-      "note": "dividends: refreshed 2026-12-18, 1 appended",
+      "note": "dividends: refreshed 2026-12-24, 0 appended",
       "findings": []
     }
   ],
@@ -168,7 +173,12 @@
     "actions": [
       {
         "action": "create",
-        "key": "ca-engine:vendor_error:CHOICEIN|2026-12-04",
+        "key": "ca-engine:vendor_error:BOSCHLTD|2026-12-10",
+        "ok": true
+      },
+      {
+        "action": "create",
+        "key": "ca-engine:vendor_error:CHOICEIN|2026-12-10",
         "ok": true
       },
       {
@@ -179,21 +189,9 @@
       },
       {
         "action": "close",
-        "key": "ca-engine:vendor_error:TECHM|2026-11-27",
+        "key": "ca-engine:vendor_error:CHOICEIN|2026-12-04",
         "ok": true,
-        "number": 293
-      },
-      {
-        "action": "close",
-        "key": "stop-record:ABB:2026-12-04",
-        "ok": true,
-        "number": 294
-      },
-      {
-        "action": "close",
-        "key": "stop-record:APARINDS:2026-12-04",
-        "ok": true,
-        "number": 295
+        "number": 315
       }
     ]
   }
