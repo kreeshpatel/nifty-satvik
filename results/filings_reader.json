@@ -833,6 +833,29 @@
     "note": null
    },
    "feed_note": "4/4 PR zips"
+  },
+  "2026-12-25": {
+   "date": "2026-12-25",
+   "source": "nse_archive_pr_an",
+   "labels": [],
+   "counts": {
+    "RED": 0,
+    "AMBER": 0,
+    "OTHER": 0,
+    "rows_for_held_or_called": 53,
+    "new": 0,
+    "retried": 0
+   },
+   "data_missing": false,
+   "ai": {
+    "enabled": false,
+    "model": null,
+    "calls": 0,
+    "usd": 0.0,
+    "cap_hit": false,
+    "note": null
+   },
+   "feed_note": "4/5 PR zips"
   }
  }
 }
