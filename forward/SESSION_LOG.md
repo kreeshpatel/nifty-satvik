@@ -602,3 +602,5 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
   - The registry's SL-10 "KILL-06 size not cut" is corrected (0106 did cut size).
   - Blind replica matched every live number. No trial spent; the standing counts are unchanged.
 - 2026-12-25 · MERGED · #326 (an audit that did not finish reads UNFINISHED in ops health) as 8653e6ca. Lead-quant's re-review said merge; PR CI and main CI were green, checked in separate commands.
+- 2026-12-25 · MERGED · #328 (RP-37 trade review) as 76376da7 on the owner's word; main CI checked first in a separate command.
+- 2026-12-25 · DOCS · Owner closed RP-37 as DONE (no-go). 0155 parked: unsigned, off the January list unless the swing book is kept (RP-21); if revived, cap at 10%, 7 trials, sealed open only after a pass. Future sizing budgets use 1.3R per stop-out. Recorded in record.md, research-plan.md, mind-map, ROADMAP and the 0155 status note.

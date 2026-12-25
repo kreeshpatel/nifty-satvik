@@ -1,6 +1,11 @@
 # 0155: SL-10 ATR stop floor with an unchanged rupee-risk budget (DRAFT, UNSIGNED)
 
-**Status: DRAFT, UNSIGNED. Nothing has been run for this pre-registration.** Revised 2026-12-25 on lead-quant's
+**Status: DRAFT, UNSIGNED, PARKED (owner, 2026-12-25).** RP-37 closed DONE (no-go). This draft is not on the January
+signing list unless the swing book is kept at the RP-21 review. If revived, the owner's choices are fixed now: **cap**
+the stop at 10% (not skip), **count 7 trials**, and open sealed data **only if it passes**. §8 decisions 2–4 are
+answered by this.
+
+**Nothing has been run for this pre-registration.** Revised 2026-12-25 on lead-quant's
 review: the skip-or-cap rule, notional-cap risk, UNDERPOWERED versus KILL, the chosen arm, the P5/P6 units, the
 receding target and P0.
 - No counter has moved, and no sealed slice has been opened.
