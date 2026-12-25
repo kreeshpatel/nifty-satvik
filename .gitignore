@@ -126,6 +126,9 @@ results/*
 # Filings reader 7a (scripts/filings_reader.py, swing desk step 3, 2026-12-17): labels, dedupe ids, model cost log.
 !results/filings_reader.json
 !results/filings_seen.json
+# Filings reader 7b (scripts/filings_docs.py, swing desk step 7b, 2026-12-24): links and labels only, dedupe ids.
+!results/filings_docs.json
+!results/filings_docs_seen.json
 !results/filings_ai_cost.jsonl
 # Why each call was not taken, append-only (C4, 2026-12-13). Same trap.
 !results/call_decisions.jsonl
