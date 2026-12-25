@@ -121,3 +121,42 @@ def test_the_forward_wall_log_is_hard_contracted_again():
     for path in ("results/forward_wall.csv", "results/forward_wall_start.json", "results/paper_portfolio.json"):
         assert path in c["must_update"], f"{path} is the certifier's log and must be hard-contracted"
         assert path not in c["must_update_if_produced"]
+
+
+def _fetch_with(open_issues, last_run="2026-07-30T09:00:00Z"):
+    """A fake GitHub API: every workflow has a fresh successful scheduled run; `open_issues` are the open issues."""
+    def fetch(url, headers):
+        if "/issues?" in url:
+            return open_issues
+        return {"workflow_runs": [{"id": 1, "run_started_at": last_run}]}
+    return fetch
+
+
+def test_an_audit_that_did_not_finish_never_reads_as_a_healthy_run(tmp_path):
+    """Owner 2026-12-25: an audit that could not finish still ends "success" by design, so its job reads UNFINISHED
+    (not OK) while the "Record audit could not finish" issue is open, and the overall status is not OK."""
+    _write(tmp_path)
+    issue = [{"number": 9, "title": "Record audit could not finish 2026-07-30"}]
+    h = scheduler_health(tmp_path, now_utc=NOW, token="t", fetch=_fetch_with(issue))
+    by = {j["job"]: j for j in h["jobs"]}
+    assert by["record-audit"]["status"] == "UNFINISHED" and h["overall"] != "OK"
+    assert all(j["status"] == "OK" for j in h["jobs"] if j["job"] != "record-audit")
+
+
+def test_a_finished_audit_reads_ok_and_a_pr_or_other_issue_does_not_count(tmp_path):
+    _write(tmp_path)
+    other = [{"number": 1, "title": "Record audit failures 2026-07-30"},
+             {"number": 2, "title": "Record audit could not finish x", "pull_request": {}}]
+    h = scheduler_health(tmp_path, now_utc=NOW, token="t", fetch=_fetch_with(other))
+    assert {j["job"]: j for j in h["jobs"]}["record-audit"]["status"] == "OK" and h["overall"] == "OK"
+
+
+def test_an_unreachable_issue_list_keeps_the_run_log_status(tmp_path):
+    _write(tmp_path)
+
+    def fetch(url, headers):
+        if "/issues?" in url:
+            raise OSError("down")
+        return {"workflow_runs": [{"id": 1, "run_started_at": "2026-07-30T09:00:00Z"}]}
+    h = scheduler_health(tmp_path, now_utc=NOW, token="t", fetch=fetch)
+    assert {j["job"]: j for j in h["jobs"]}["record-audit"]["status"] == "OK"

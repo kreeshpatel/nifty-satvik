@@ -572,3 +572,15 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
   - record-audit is a daily job in the ops-health check, so a stopped audit shows there.
   - The job limit is now 25 minutes, above the two step limits combined.
 - 2026-12-25 · DOCS · RP-37 (stop floor, trade review 2026-12-25) added to `forward/owner/research-plan.md` as TODO, in the owner's words, with a change-log line. The study itself (reproduce the live numbers, the same split on the 2017-01..2024-06 backtest, an unsigned January pre-registration, sector crowding) follows after Monday's 7b report.
+- 2026-12-25 · MERGED · #321 record audit (56f39c65) on the owner's word, after lead-quant's "merge" and green CI;
+  main's CI (e7142aea) was checked green in a separate command first.
+- 2026-12-25 · PR · an audit that did not finish now shows in ops health (owner, 2026-12-25). It opens or updates one
+  issue "Record audit could not finish <date>", and any later finished run closes it. A workflow step also opens it
+  when the audit step crashed or hit its time limit. While it is open, ops health reads record-audit as UNFINISHED,
+  which the brief shows RED, never OK. A run with no pytest summary (e.g. pytest not installed) counts as not
+  finished. Report-only; the job still writes no file and cannot turn main red.
+- 2026-12-25 · FIX · #326 after lead-quant review ("do not merge" on 85c2a452):
+  - A crash in the audit script before it syncs its issue now exits 1, so the step (continue-on-error) reads failure
+    and the last step opens the "could not finish" issue. Before this it exited 0 and the run read healthy.
+  - MISSING is no longer softened to UNFINISHED.
+  - The job limit is 32 minutes, above its step limits.

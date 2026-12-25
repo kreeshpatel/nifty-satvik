@@ -61,7 +61,10 @@ JOBS = [
     # Record audit, report-only (owner 2026-12-25): writes no file, so the run log is its only evidence. Watched so a
     # stopped audit cannot read as an all-clear in the brief ("no open audit-failure issue" needs a running audit).
     {"job": "record-audit", "workflow": "record-audit", "cadence": "daily",
-     "proof": "", "kind": "none", "overdue_days": 2},
+     "proof": "", "kind": "none", "overdue_days": 2,
+     # an open issue with this title prefix means the last audit did not finish: the job reads UNFINISHED, never OK
+     # (a run that could not finish still ends "success", by design, so the run log alone would call it healthy)
+     "unfinished_issue": "Record audit could not finish"},
     {"job": "kite-refresh", "workflow": "cron-kite-refresh", "cadence": "weekday",
      "proof": "", "kind": "none", "overdue_days": 5},
     {"job": "scan-watchdog", "workflow": "cron-scan-watchdog", "cadence": "Sun-Fri",
@@ -169,6 +172,25 @@ def _last_fired(results_dir: Path, spec: dict) -> datetime | None:
     return None
 
 
+def _open_issue_titled(prefix: str, *, token: str, repo: str, fetch=None) -> bool | None:
+    """Whether an open issue's title starts with `prefix`. None when the API is unreachable (then the job keeps the
+    status the run log gave it). `fetch` as in _api_last_scheduled_success."""
+    url = f"https://api.github.com/repos/{repo}/issues?state=open&per_page=100"
+    headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+               "User-Agent": "nifty-satvik-scheduler-health"}
+    try:
+        if fetch is None:
+            import urllib.request
+
+            with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=20) as resp:  # noqa: S310
+                payload = json.loads(resp.read().decode("utf-8"))
+        else:
+            payload = fetch(url, headers)
+        return any(str(i.get("title", "")).startswith(prefix) and "pull_request" not in i for i in payload or [])
+    except Exception:  # noqa: BLE001 — a health probe must never raise into the monitor
+        return None
+
+
 def scheduler_health(results_dir: Path, now_utc: datetime | None = None, *,
                      token: str | None = None, repo: str | None = None, fetch=None) -> dict:
     """Reconstruct each scheduled job's last firing and flag jobs overdue for their own cadence.
@@ -210,6 +232,10 @@ def scheduler_health(results_dir: Path, now_utc: datetime | None = None, *,
             age_days = round((now - last).total_seconds() / 86400.0, 2)
             status = "OVERDUE" if age_days > spec["overdue_days"] else "OK"
 
+        if spec.get("unfinished_issue") and token and status in ("OK", "OVERDUE"):   # MISSING stays MISSING
+            if _open_issue_titled(spec["unfinished_issue"], token=token, repo=repo, fetch=fetch):
+                status = "UNFINISHED"
+
         corroborated = None
         if run_last and art_last:
             # artifact should not be far NEWER than the last successful scheduled run; if it is,
@@ -226,7 +252,7 @@ def scheduler_health(results_dir: Path, now_utc: datetime | None = None, *,
         })
         if status == "MISSING":
             worst = "MISSING"
-        elif status == "OVERDUE" and worst != "MISSING":
+        elif status in ("OVERDUE", "UNFINISHED") and worst != "MISSING":
             worst = "OVERDUE"
     return {
         "checked_utc": now.isoformat(),
