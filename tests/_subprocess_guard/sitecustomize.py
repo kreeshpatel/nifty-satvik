@@ -12,7 +12,7 @@ if _log:
     try:
         os.environ["NQ_LIVE_READ_CHILD"] = "1"
         sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-        import live_read_guard as _G       # installs nothing by itself here: only its path test is used
+        import live_read_guard as _G       # installs only the sealed-log refusal here; its path test is used below
 
         def _hook(event, args, _G=_G, _log=_log):
             if event == "open" and args and _G.is_bot_path(args[0]):

@@ -1,0 +1,58 @@
+name: record-audit
+
+# Record audit, REPORT-ONLY (owner, 2026-12-24). Since #319 the main test job reads dated frozen copies of the files the
+# scheduled bots rewrite, so a bot commit cannot turn main red. This job runs the same record-consistency tests against
+# the LIVE files after each bot workflow finishes (and once a day), and writes what it finds to the job summary.
+#
+# Report-only: read-only repository permission and no commit or push step, so it changes no file. Every step is
+# continue-on-error and the audit step has its own time limit, so a failed install, a hang or a failing check
+# shows in the job summary, not as a red run on main. scripts/record_audit.py always exits 0. It runs on GitHub's
+# standard hosted runners. (A run cancelled by a newer one shows grey "cancelled".)
+# When a check fails it opens or updates ONE issue "Record audit failures <date>" (failed test ids only), and a later
+# passing audit closes it: issues: write is its only write permission (owner, 2026-12-25).
+on:
+  workflow_run:
+    workflows: ["ca-confirm-event", "cron-bhanushali-monitor", "cron-bhanushali-scanner", "cron-eod-risk-scan",
+                "cron-filings-docs", "cron-forward-wall", "cron-intraday-scan", "cron-judge", "cron-surveillance"]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: "40 16 * * *"       # 16:40 UTC daily, after the evening bots
+  workflow_dispatch:
+
+concurrency:
+  group: record-audit
+  cancel-in-progress: true      # only the newest record matters
+
+permissions:
+  contents: read                # never writes a file
+  issues: write                 # opens / updates / closes the one "Record audit failures" issue
+
+jobs:
+  audit:
+    name: Record audit (report-only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25            # above the install (8) and audit (15) step limits combined
+    steps:
+      - uses: actions/checkout@v5
+        continue-on-error: true
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        continue-on-error: true
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install
+        continue-on-error: true
+        timeout-minutes: 8           # a pip hang ends this step, never the job
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Audit the live record (report only)
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/record_audit.py

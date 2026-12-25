@@ -7,9 +7,12 @@ these give `docs/PRODUCT_WIRING.md` the same one, and make the check survive a c
 """
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 from pathlib import Path
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 GEN = ROOT / "scripts" / "gen_wiring_map.py"
@@ -26,6 +29,9 @@ def _regenerate() -> str:
     return after
 
 
+@pytest.mark.skipif(bool(os.environ.get("NQ_RECORD_AUDIT")),
+                    reason="the map is built from the frozen copy on purpose (#319); against the live files it goes "
+                           "stale whenever a bot adds a field. The live-record question is the unread-field test below")
 def test_the_committed_map_matches_the_code_it_describes():
     committed = OUT.read_text(encoding="utf-8")
     assert committed == _regenerate(), (

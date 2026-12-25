@@ -39,6 +39,7 @@
 ## Decision log
 | Date | Decision |
 |---|---|
+| 2026-12-25 | #320 (7b) merged. #321 before merge: one "Record audit failures <date>" issue opened on a failed check and closed by a passing audit (issues: write, contents: read, cannot turn main red), shown in the weekly brief and on the Desk, 7b's job added to its triggers, proved with a deliberately failing check on a test branch. #318 merged only if record and docs only, else closed with a pointer to #311. After the first 7b run, report whether the BSE price file answered from GitHub |
 | 2026-12-24 | Step 7b approved, report-only: a new 12:30 UTC weekday job; pypdf only in that job's step, not in the engine's base install, goldens unchanged; links and labels only, no company text. Under 60 documents after 20 trading days extends the window; the marks are never loosened. #319 merged; record audit approved if report-only, in Actions, and writing no live or results file |
 | 2026-12-17 | Owner: "Remove travel plan", then "Merge 309": #309 merged 2c2ecc8 after main's CI was checked green in a separate step; main CI green on the merge. Owner: "Start follow-up PR": hook mirror moved to its own workflow so results-only PRs are checked; the live-book guard now refuses unlabelled deletions and renames out of the live paths (adds refusals only). Making the check required is an owner settings choice (organisation / deploy key / results branch, ROADMAP) |
 | 2026-12-17 | Owner mode set up (#309, open): lead-quant subagent plans every owner request and reviews every result; owner documents moved into the repo at `forward/owner/` and maintained by Claude Code from now on; CLAUDE.md "Owner mode" section. Commit hooks found never running in cloud clones (stored non-executable, `core.hooksPath` unset): fixed in #309 (executable, set by the SessionStart hook, CI mirror on every PR). Stale "Running screen count: 19" in the screen ledger corrected to 25 (rows 1-25 exist; counts unchanged) |
@@ -90,7 +91,9 @@
 ## PR ledger (merged unless stated)
 | PR | What |
 |---|---|
-| [#320](https://github.com/kreeshpatel/nifty-satvik/pull/320) | Swing desk step 7b: filings reader opens the filing PDF, report-only, links and labels only (open) |
+| [#318](https://github.com/kreeshpatel/nifty-satvik/pull/318) | BSE download check inside the window: 3 of 3 PDFs (closed, not merged: it also changed the probe script; result kept in SESSION_LOG; see #311) |
+| [#320](https://github.com/kreeshpatel/nifty-satvik/pull/320) | Swing desk step 7b: filings reader opens the filing PDF, report-only, links and labels only (merged e7142aea, 2026-12-25) |
+| [#321](https://github.com/kreeshpatel/nifty-satvik/pull/321) | Record audit: the record-consistency tests run against the live files after each bot commit; report only, writes no file, every step continue-on-error; one "Record audit failures" issue, shown in the weekly brief and on the Desk (open) |
 | [#319](https://github.com/kreeshpatel/nifty-satvik/pull/319) | Tests read dated frozen copies of bot-written files; a guard fails any test that opens a live bot-written path (merged c14853b5) |
 | [#314](https://github.com/kreeshpatel/nifty-satvik/pull/314) | Swing desk step 4: Desk page on the owner page, report-only (merged 791479ed) |
 | [#312](https://github.com/kreeshpatel/nifty-satvik/pull/312) | Swing desk step 2: exit-stage column in the daily risk scan and a call journal on every close, report-only (merged 6682b3d4) |

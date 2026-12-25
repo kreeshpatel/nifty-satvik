@@ -311,6 +311,31 @@ def ops_section(results: Path, now_utc=None, token: str | None = None, fetch=Non
     return lines, []
 
 
+def audit_section(results: Path, token: str | None = None, api=None):
+    """Open record-audit failures (owner 2026-12-25): the one "Record audit failures <date>" issue that
+    scripts/record_audit.py opens when a live-record check fails and closes when a later audit passes. Read from
+    GitHub, because the audit writes no file. Report-only."""
+    import os
+    import sys
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import record_audit as RA
+
+    if api is None:
+        token = token if token is not None else (os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or "")
+        if not token:
+            raise RuntimeError("no Actions token, so the open audit issue cannot be read")
+        def api(method, path, payload=None):
+            return RA._api(method, path, payload, token=token)
+    found = RA.open_failure_issues(api)
+    if not found:
+        # no issue is not proof of a pass: the audit may have stopped, or not finished. Its runs are in Ops health.
+        return ["No open record-audit failure issue (whether the audit is running is in the ops-health line "
+                "record-audit)"], []
+    return [f"AMBER record audit: {i['n_failed']} failing live-record check(s), issue #{i['number']} "
+            f"\"{i['title']}\" (report only; closes itself when an audit passes)" for i in found], []
+
+
 # ---------------------------------------------------------------------------------------------------- assemble
 def build(results: Path = RESULTS, as_of: str | None = None) -> dict:
     if as_of is None:
@@ -328,6 +353,7 @@ def build(results: Path = RESULTS, as_of: str | None = None) -> dict:
         _section("scorecard", "Scorecard and core vs benchmark", scorecard_section, results),
         _section("health", "Data health", health_section, results),
         _section("ops", "Ops health (scheduled jobs)", ops_section, results),
+        _section("audit", "Record audit (live-record checks)", audit_section, results),
     ]
     brief = {"schema_version": 1, "as_of": as_of, "title": f"{ISSUE_PREFIX} {as_of}", "mode": "report-only",
              "sections": sections}

@@ -30,6 +30,7 @@ generated doc diffs cleanly and a re-run is a no-op.
 from __future__ import annotations
 
 import json
+import os
 import re
 from pathlib import Path
 
@@ -43,6 +44,8 @@ OUT = ROOT / "docs" / "PRODUCT_WIRING.md"
 # snapshot: it moves only when someone refreshes the snapshot, in a reviewed PR. The cost: a field a
 # bot starts publishing shows up here at the next refresh, not on the day it appears.
 DATA_ROOT = sorted((ROOT / "tests" / "fixtures").glob("frozen_*"))[-1]
+if os.environ.get("NQ_RECORD_AUDIT"):      # the record audit asks whether the map still matches the LIVE files
+    DATA_ROOT = ROOT
 
 # Producers: the committed artifacts the live weekly book writes.
 PRODUCERS: dict[str, str] = {

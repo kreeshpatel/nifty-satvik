@@ -38,7 +38,7 @@ def bot_written_paths() -> tuple[str, ...]:
     return tuple(sorted(out))
 
 
-BOT = bot_written_paths()
+BOT = () if os.environ.get("NQ_RECORD_AUDIT") else bot_written_paths()     # the record audit reads live files on purpose
 _ROOT_S = str(ROOT) + os.sep
 _FIXTURES = str(ROOT / "tests" / "fixtures") + os.sep
 _state = {"test": "collection", "reads": {}}
@@ -74,6 +74,30 @@ def _hook(event, args):
 
 if not os.environ.get("NQ_LIVE_READ_CHILD"):
     sys.addaudithook(_hook)
+
+
+# The sealed judge log is never opened by a test, in either mode: the open is refused BEFORE it happens (a failed test,
+# not a read). Its path comes from the guard's own constant, so no test file spells it.
+def _sealed_path() -> str:
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import guard_protected_paths as GP
+    return os.path.normpath(str(ROOT / GP.JUDGE_LOG))
+
+
+_SEALED = _sealed_path()
+
+
+def _seal_hook(event, args):
+    if event == "open" and args and not isinstance(args[0], int):
+        try:
+            p = os.path.normpath(os.path.abspath(os.fsdecode(args[0])))
+        except TypeError:
+            return
+        if p == _SEALED:
+            raise PermissionError("the sealed judge log is never opened by a test (tests/live_read_guard.py)")
+
+
+sys.addaudithook(_seal_hook)          # parent and child alike
 
 
 def report_or_fail(nodeid: str) -> list[str]:

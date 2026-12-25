@@ -513,6 +513,12 @@ def get_desk(admin: User = Depends(require_admin)):
                                    for g in ent[:DESK_JOURNAL_N]]}
     else:
         out["journal"] = {"available": False, "note": NOT_YET}
+    # open record-audit failures (owner 2026-12-25): read from the one GitHub issue, since the audit writes no file
+    try:
+        from github_data import fetch_open_audit_issues
+        out["audit"] = {"available": True, "open": fetch_open_audit_issues()}
+    except Exception:  # noqa: BLE001 - one missing source never breaks the page
+        out["audit"] = {"available": False, "note": NOT_YET}
     return out
 
 

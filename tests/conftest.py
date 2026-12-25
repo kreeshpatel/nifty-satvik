@@ -119,7 +119,10 @@ def no_live_bot_file_reads(request):
 @pytest.fixture(scope="session", autouse=True)
 def frozen_copies_are_never_written():
     """The dated frozen copies under tests/fixtures are evidence for the tests: a test that writes there fails the run."""
-    from frozen import FROZEN
+    from frozen import FROZEN, RECORD_AUDIT
+    if RECORD_AUDIT:                      # FROZEN is the live tree here; the runner is read-only and throwaway
+        yield
+        return
 
     def snap():
         return {str(p): (p.stat().st_size, p.stat().st_mtime_ns) for p in FROZEN.rglob("*") if p.is_file()}

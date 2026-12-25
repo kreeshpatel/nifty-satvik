@@ -535,3 +535,39 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
   - UTF-16 feeds are refused, the child's text is capped, the counts are rebuilt on a same-day re-run, a BOM is
     accepted on the BSE bhavcopy, and the bhavcopy parsers are tested.
   - The owner decision row for 7b is in the record, and the closed 12-22 open item is removed.
+- 2026-12-24 · PR · record audit (report-only, the owner's condition): `.github/workflows/record-audit.yml` runs after
+  each bot workflow and daily. It runs the 31 test files that read the frozen copies, plus the wiring-map test, against the LIVE files
+  (`NQ_RECORD_AUDIT=1`), writes the result to the job summary, has read-only permission and no commit step, and
+  always exits 0. The sealed judge log is refused before any open in both modes. First local run: the live record
+  passes all 377 checks (2 skipped) [measured].
+- 2026-12-24 · FIX · #321 after lead-quant review ("do not merge" on the first head): a failed install, a hang or a
+  runner fault could still mark a red run on main's newest commit. Every step is now continue-on-error, the audit has
+  a 15-minute step limit and a 14-minute pytest limit, a run that cannot finish reads "COULD NOT RUN" rather than
+  AMBER, and the trigger list names only workflows that exist (7b's job joins when #320 merges).
+- 2026-12-25 · MERGED · #320 (7b, e7142aea) on the owner's word; main's CI (c14853b5) was checked green in a separate
+  command first. The first scheduled run is Monday 2026-12-28 at 12:30 UTC.
+- 2026-12-25 · CLOSED · #318, not merged: it changed `scripts/diag_feed_probe.py` and its test as well as the record,
+  and the owner's rule was to merge it only if it changed the record and docs alone. Its measured result is kept
+  here: in-window run 2026-12-22 10:36 UTC (job 157570975701), BSE announcements.xml 5,910 items, PASS (day) on marks
+  1-4; HEAD 200 application/pdf; GET 3 of 3 200 application/pdf with pdf_magic=yes [measured]. The probe itself
+  stays as merged in #311.
+- 2026-12-25 · PR · #321 record audit, the owner's additions: when a check fails it opens or updates ONE issue
+  "Record audit failures <date>" listing the failed checks by test id only (no assertion text: the repo is public),
+  and a later passing audit closes it; a run that could not finish leaves it as is. Permissions are contents: read
+  and issues: write; every step stays continue-on-error. The weekly owner brief has a "Record audit" section and the
+  Desk a "Record audit" part, both reading the open issue from GitHub (the audit writes no file). 7b's job
+  (cron-filings-docs) is in its trigger list.
+- 2026-12-25 · PROOF · #321 issue step, on a throwaway branch (proof/record-audit-issue, deleted after): run
+  51817248959 with one deliberately failing check opened issue #325 "Record audit failures 2026-12-25"; run
+  51817488935 with the check removed closed #325 ("every live-record check passes"). Both runs ended green, not red
+  [measured: Actions runs, issue #325]. The first run also failed the wiring-map staleness test against the live
+  files (fields such as `buy_window_open` are in the live files but not in the frozen-copy map).
+- 2026-12-25 · CORRECTION · the line above first called that wiring-map failure a "real live-record finding". It is an
+  artifact (lead-quant review of #321): the map is built from the frozen copy on purpose (#319), so against the live
+  files it goes stale whenever a bot adds a field. The live-record question, that no published field goes unread,
+  passed. The staleness test is now skipped in audit mode. FAULT_REGISTER row 45.
+- 2026-12-25 · FIX · #321 after lead-quant review ("do not merge"):
+  - With no open issue, the brief and the Desk now say "no open record-audit failure issue", never GREEN. No issue
+    can also mean the audit stopped or did not finish.
+  - record-audit is a daily job in the ops-health check, so a stopped audit shows there.
+  - The job limit is now 25 minutes, above the two step limits combined.

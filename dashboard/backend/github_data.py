@@ -160,3 +160,26 @@ def fetch_github_jsonl(path: str) -> list[dict] | None:
         if isinstance(obj, dict):
             rows.append(obj)
     return rows
+
+
+AUDIT_ISSUE_PREFIX = "Record audit failures"   # scripts/record_audit.py ISSUE_PREFIX
+
+
+def fetch_open_audit_issues() -> list[dict]:
+    """The open "Record audit failures <date>" issues (owner 2026-12-25), as {number, title, url, n_failed}. The
+    record audit writes no file, so its open failures live only in this one GitHub issue. Raises on failure; the
+    caller fails open."""
+    token = os.environ.get("GITHUB_TOKEN")
+    headers = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
+    if token:
+        headers["Authorization"] = f"token {token}"
+    r = requests.get("https://api.github.com/repos/kreeshpatel/nifty-satvik/issues?state=open&per_page=100",
+                     headers=headers, timeout=10)
+    r.raise_for_status()
+    out = []
+    for i in r.json() or []:
+        if "pull_request" in i or not str(i.get("title", "")).startswith(AUDIT_ISSUE_PREFIX):
+            continue
+        out.append({"number": i["number"], "title": i["title"], "url": i.get("html_url"),
+                    "n_failed": sum(1 for ln in (i.get("body") or "").splitlines() if ln.startswith("- `"))})
+    return out
