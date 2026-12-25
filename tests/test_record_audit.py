@@ -83,8 +83,12 @@ def test_the_sealed_log_is_refused_before_any_open_in_both_modes():
 
 
 def test_the_audit_never_fails_its_job():
+    """The script may exit 1 (a crash), but only inside a continue-on-error step, so the job never fails."""
     src = (ROOT / "scripts" / "record_audit.py").read_text(encoding="utf-8")
-    assert src.rstrip().endswith("sys.exit(0)") and "return 0" in src
+    assert src.rstrip().endswith("sys.exit(entry(sys.argv[1:]))")
+    wf = WF.read_text(encoding="utf-8")
+    run_steps = [st for st in re.split(r"\n      - ", wf.split("steps:", 1)[1]) if "record_audit.py" in st]
+    assert run_steps and all("continue-on-error: true" in st for st in run_steps)
 
 
 class _Api:
@@ -160,3 +164,16 @@ def test_the_workflow_marks_an_audit_step_that_did_not_succeed():
     assert "--mark-unfinished" in wf and A.UNFINISHED_PREFIX in wf
     import scheduler_health as SH
     assert any(j.get("unfinished_issue") == A.UNFINISHED_PREFIX for j in SH.JOBS)
+
+
+def test_a_crash_in_main_fails_the_step_so_the_last_step_marks_it(monkeypatch, capsys):
+    """If main() raises before it syncs the issue, the exit code is 1: the step (continue-on-error) reads
+    "failure", so the workflow's last step opens the "could not finish" issue instead of the run reading healthy."""
+    def boom():
+        raise RuntimeError("x")
+    monkeypatch.setattr(A, "main", boom)
+    assert A.entry([]) == 1 and "could not run" in capsys.readouterr().out
+    monkeypatch.setattr(A, "main", lambda: 0)
+    assert A.entry([]) == 0
+    m = re.search(r"timeout-minutes: (\d+)", WF.read_text(encoding="utf-8").split("jobs:", 1)[1])
+    assert int(m.group(1)) >= 8 + 15 + 3

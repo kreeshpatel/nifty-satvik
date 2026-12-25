@@ -32,7 +32,7 @@ jobs:
   audit:
     name: Record audit (report-only)
     runs-on: ubuntu-latest
-    timeout-minutes: 25            # above the install (8) and audit (15) step limits combined
+    timeout-minutes: 32            # above the install (8), audit (15) and mark (3) step limits, with room for setup
     steps:
       - uses: actions/checkout@v5
         continue-on-error: true

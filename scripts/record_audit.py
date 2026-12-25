@@ -219,16 +219,22 @@ def mark_unfinished(reason: str) -> int:
     return 0
 
 
-if __name__ == "__main__":
-    if sys.argv[1:2] == ["--mark-unfinished"]:
+def entry(argv: list[str]) -> int:
+    """The process exit code. 0 for a finished audit. 1 when it crashed before syncing its issue, so the
+    continue-on-error step reads "failure" and the workflow's last step opens the "could not finish" issue."""
+    if argv[:1] == ["--mark-unfinished"]:
         try:
-            mark_unfinished(" ".join(sys.argv[2:]) or "the audit step did not succeed")
+            return mark_unfinished(" ".join(argv[1:]) or "the audit step did not succeed")
         except Exception as exc:  # noqa: BLE001
             print(f"::warning::unfinished issue not synced ({type(exc).__name__})")
-            sys.exit(1)                      # lets the workflow's gh fallback run; the step is continue-on-error
-        sys.exit(0)
+            return 1                       # lets the workflow's gh fallback run; the step is continue-on-error
     try:
         main()
-    except Exception as exc:  # noqa: BLE001 - report only: the audit never fails its job
+    except Exception as exc:  # noqa: BLE001 - report only: the step is continue-on-error, so the job stays green
         print(f"::warning::record audit could not run ({type(exc).__name__})")
-    sys.exit(0)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(entry(sys.argv[1:]))

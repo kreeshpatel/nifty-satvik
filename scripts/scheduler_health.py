@@ -232,7 +232,7 @@ def scheduler_health(results_dir: Path, now_utc: datetime | None = None, *,
             age_days = round((now - last).total_seconds() / 86400.0, 2)
             status = "OVERDUE" if age_days > spec["overdue_days"] else "OK"
 
-        if spec.get("unfinished_issue") and token and status in ("OK", "OVERDUE", "MISSING"):
+        if spec.get("unfinished_issue") and token and status in ("OK", "OVERDUE"):   # MISSING stays MISSING
             if _open_issue_titled(spec["unfinished_issue"], token=token, repo=repo, fetch=fetch):
                 status = "UNFINISHED"
 
