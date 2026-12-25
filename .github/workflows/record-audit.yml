@@ -19,6 +19,8 @@ on:
   schedule:
     - cron: "40 16 * * *"       # 16:40 UTC daily, after the evening bots
   workflow_dispatch:
+  push:
+    branches: [proof/record-audit-issue]   # PROOF BRANCH ONLY: never merged
 
 concurrency:
   group: record-audit
@@ -37,7 +39,7 @@ jobs:
       - uses: actions/checkout@v5
         continue-on-error: true
         with:
-          ref: main
+          ref: proof/record-audit-issue   # PROOF BRANCH ONLY
       - uses: actions/setup-python@v6
         continue-on-error: true
         with:
