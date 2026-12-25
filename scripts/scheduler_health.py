@@ -53,6 +53,9 @@ JOBS = [
      "proof": "daily_risk_scan.json", "kind": "mtime", "overdue_days": 5},
     {"job": "core-book", "workflow": "cron-eod-risk-scan", "cadence": "weekday",
      "proof": "core_paper_book.json", "kind": "mtime", "overdue_days": 5},
+    # Filings reader 7b, report-only (swing desk step 7b, owner 2026-12-24): 12:30 UTC weekdays.
+    {"job": "filings-docs", "workflow": "cron-filings-docs", "cadence": "weekday",
+     "proof": "filings_docs.json", "kind": "mtime", "overdue_days": 5},
     {"job": "surveillance", "workflow": "cron-surveillance", "cadence": "weekday",
      "proof": "surveillance_record.json", "kind": "mtime", "overdue_days": 5},
     {"job": "kite-refresh", "workflow": "cron-kite-refresh", "cadence": "weekday",
