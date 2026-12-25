@@ -83,8 +83,12 @@ def test_the_sealed_log_is_refused_before_any_open_in_both_modes():
 
 
 def test_the_audit_never_fails_its_job():
+    """The script may exit 1 (a crash), but only inside a continue-on-error step, so the job never fails."""
     src = (ROOT / "scripts" / "record_audit.py").read_text(encoding="utf-8")
-    assert src.rstrip().endswith("sys.exit(0)") and "return 0" in src
+    assert src.rstrip().endswith("sys.exit(entry(sys.argv[1:]))")
+    wf = WF.read_text(encoding="utf-8")
+    run_steps = [st for st in re.split(r"\n      - ", wf.split("steps:", 1)[1]) if "record_audit.py" in st]
+    assert run_steps and all("continue-on-error: true" in st for st in run_steps)
 
 
 class _Api:
@@ -126,14 +130,50 @@ def test_a_passing_audit_closes_it_and_a_run_that_did_not_finish_leaves_it():
 
 
 def test_the_outcome_follows_the_pytest_result():
-    assert A.outcome("", 0, "") == ("pass", [])
-    assert A.outcome("FAILED tests/test_a.py::t - AssertionError: 12 shares\nERROR tests/test_b.py\n", 1, "") == \
-        ("fail", ["tests/test_a.py::t", "tests/test_b.py"])
-    assert A.outcome("", 0, " M x")[0] == "fail"
+    ok = "\n3 passed in 1.0s\n"
+    assert A.outcome(ok, 0, "") == ("pass", [])
+    assert A.outcome("FAILED tests/test_a.py::t - AssertionError: 12 shares\nERROR tests/test_b.py\n1 failed, 1 error"
+                     , 1, "") == ("fail", ["tests/test_a.py::t", "tests/test_b.py"])
+    assert A.outcome(ok, 0, " M x")[0] == "fail"
     assert A.outcome("", 4, "")[0] == "not_run" and A.outcome("", -1, "")[0] == "not_run"
 
 
 def test_the_issue_carries_test_ids_only_never_assertion_text():
-    st, failed = A.outcome("FAILED tests/test_a.py::t - AssertionError: 1234 shares of ACME\n", 1, "")
+    st, failed = A.outcome("FAILED tests/test_a.py::t - AssertionError: 1234 shares of ACME\n1 failed in 1s\n", 1, "")
     body = A.issue_body("2026-12-25", failed, None)
     assert "1234" not in body and "ACME" not in body and "`tests/test_a.py::t`" in body
+
+
+def test_a_run_without_a_pytest_summary_did_not_finish():
+    assert A.outcome("/usr/bin/python: No module named pytest\n", 1, "") == ("not_run", [])
+
+
+def test_an_unfinished_audit_opens_one_issue_and_a_finished_one_closes_it():
+    api = _Api([{"number": 4, "title": "Record audit failures 2026-12-24", "body": "- `t`", "state": "open"}])
+    assert A.sync_unfinished("not_run", "2026-12-25", "pytest exit code 4", api=api) == "opened #5"
+    assert api.issues[5]["title"] == "Record audit could not finish 2026-12-25"
+    assert A.sync_unfinished("not_run", "2026-12-26", "x", api=api) == "updated #5"
+    assert A.sync_unfinished("fail", "2026-12-27", api=api) == "closed 1"       # a run that FINISHED, even failing
+    assert api.issues[5]["state"] == "closed" and api.issues[4]["state"] == "open"   # the failures issue untouched
+    assert A.sync_unfinished("pass", "2026-12-28", api=api) == "none open"
+
+
+def test_the_workflow_marks_an_audit_step_that_did_not_succeed():
+    wf = WF.read_text(encoding="utf-8")
+    assert "id: audit" in wf and "if: always() && steps.audit.outcome != 'success'" in wf
+    assert "--mark-unfinished" in wf and A.UNFINISHED_PREFIX in wf
+    import scheduler_health as SH
+    assert any(j.get("unfinished_issue") == A.UNFINISHED_PREFIX for j in SH.JOBS)
+
+
+def test_a_crash_in_main_fails_the_step_so_the_last_step_marks_it(monkeypatch, capsys):
+    """If main() raises before it syncs the issue, the exit code is 1: the step (continue-on-error) reads
+    "failure", so the workflow's last step opens the "could not finish" issue instead of the run reading healthy."""
+    def boom():
+        raise RuntimeError("x")
+    monkeypatch.setattr(A, "main", boom)
+    assert A.entry([]) == 1 and "could not run" in capsys.readouterr().out
+    monkeypatch.setattr(A, "main", lambda: 0)
+    assert A.entry([]) == 0
+    m = re.search(r"timeout-minutes: (\d+)", WF.read_text(encoding="utf-8").split("jobs:", 1)[1])
+    assert int(m.group(1)) >= 8 + 15 + 3
