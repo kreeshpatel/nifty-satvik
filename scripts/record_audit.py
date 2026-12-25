@@ -31,6 +31,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 EXTRA = ("tests/test_wiring_map.py",)
 ISSUE_PREFIX = "Record audit failures"
+UNFINISHED_PREFIX = "Record audit could not finish"   # read by scripts/scheduler_health.py: job reads UNFINISHED
 REPO = os.environ.get("GITHUB_REPOSITORY") or "kreeshpatel/nifty-satvik"
 PYTEST_TIMEOUT_S = 840          # under the step's 15-minute limit: a hang is reported, never a red run
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -71,6 +72,8 @@ def summarise(stdout: str, rc: int, dirty: str, files: list[str]) -> str:
 def outcome(stdout: str, rc: int, dirty: str) -> tuple[str, list[str]]:
     """("pass" | "fail" | "not_run", failed check ids). Only a run that finished can open or close the issue."""
     failed = re.findall(r"^(?:FAILED|ERROR) (\S+)", stdout, re.M)
+    if not re.search(r"\d+ (passed|failed|error)", stdout):
+        return "not_run", []                      # no pytest summary: it never ran (e.g. pytest not installed)
     if rc == 0 and not dirty:
         return "pass", []
     if rc in (0, 1):
@@ -103,12 +106,13 @@ def _api(method: str, path: str, payload: dict | None = None, token: str | None 
     return json.loads(body) if body else None
 
 
-def open_failure_issues(api=_api, repo: str = REPO) -> list[dict]:
-    """The open "Record audit failures ..." issues (pull requests excluded), as {number, title, html_url, n_failed}."""
+def open_failure_issues(api=_api, repo: str = REPO, prefix: str = ISSUE_PREFIX) -> list[dict]:
+    """The open issues whose title starts with `prefix` (pull requests excluded), as
+    {number, title, html_url, n_failed}."""
     rows = api("GET", f"/repos/{repo}/issues?state=open&per_page=100") or []
     out = []
     for i in rows:
-        if "pull_request" in i or not str(i.get("title", "")).startswith(ISSUE_PREFIX):
+        if "pull_request" in i or not str(i.get("title", "")).startswith(prefix):
             continue
         n = len(re.findall(r"^- `", i.get("body") or "", re.M))
         out.append({"number": i["number"], "title": i["title"], "html_url": i.get("html_url"), "n_failed": n})
@@ -131,6 +135,28 @@ def sync_issue(state: str, failed: list[str], day: str, run_url: str | None = No
     for i in found:
         api("POST", f"/repos/{repo}/issues/{i['number']}/comments",
             {"body": f"Closed by the {day} record audit: every live-record check passes."})
+        api("PATCH", f"/repos/{repo}/issues/{i['number']}", {"state": "closed", "state_reason": "completed"})
+    return f"closed {len(found)}" if found else "none open"
+
+
+def sync_unfinished(state: str, day: str, reason: str = "", run_url: str | None = None, api=_api,
+                    repo: str = REPO) -> str:
+    """ONE "Record audit could not finish <date>" issue: opened or updated on "not_run", closed by any run that
+    finished ("pass" or "fail"). Ops health reads it, so an unfinished audit never shows as a healthy run."""
+    found = open_failure_issues(api, repo, UNFINISHED_PREFIX)
+    if state == "not_run":
+        title = f"{UNFINISHED_PREFIX} {day}"
+        body = (f"The record audit of {day} did not finish: {reason or 'no test summary'}. Report only: main is not "
+                "affected. Until an audit finishes, ops health shows record-audit as UNFINISHED, and this issue "
+                "closes itself when one does." + (f"\n\nRun: {run_url}\n" if run_url else "\n"))
+        if found:
+            api("PATCH", f"/repos/{repo}/issues/{found[0]['number']}", {"title": title, "body": body})
+            return f"updated #{found[0]['number']}"
+        made = api("POST", f"/repos/{repo}/issues", {"title": title, "body": body})
+        return f"opened #{(made or {}).get('number')}"
+    for i in found:
+        api("POST", f"/repos/{repo}/issues/{i['number']}/comments",
+            {"body": f"Closed by the {day} record audit: it finished."})
         api("PATCH", f"/repos/{repo}/issues/{i['number']}", {"state": "closed", "state_reason": "completed"})
     return f"closed {len(found)}" if found else "none open"
 
@@ -169,6 +195,12 @@ def main() -> int:
             report += f"\n- issue: {sync_issue(state, failed, datetime.now(timezone.utc).date().isoformat(), run_url)}\n"
         except Exception as exc:  # noqa: BLE001 - the issue is best-effort; the report stands
             report += f"\n- issue: not synced ({type(exc).__name__})\n"
+        try:
+            reason = (f"pytest stopped at the {PYTEST_TIMEOUT_S} s limit" if rc == -1 else f"pytest exit code {rc}")
+            report += (f"- unfinished issue: "
+                       f"{sync_unfinished(state, datetime.now(timezone.utc).date().isoformat(), reason, run_url)}\n")
+        except Exception as exc:  # noqa: BLE001
+            report += f"- unfinished issue: not synced ({type(exc).__name__})\n"
     print(report)
     print(out[-20000:])
     step = os.environ.get("GITHUB_STEP_SUMMARY")
@@ -178,7 +210,23 @@ def main() -> int:
     return 0
 
 
+def mark_unfinished(reason: str) -> int:
+    """Called by the workflow's last step when the audit step itself did not succeed (crashed, or stopped at its
+    time limit), so the script never reached its own issue sync."""
+    run_url = (f"{os.environ['GITHUB_SERVER_URL']}/{REPO}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
+               if os.environ.get("GITHUB_RUN_ID") and os.environ.get("GITHUB_SERVER_URL") else None)
+    print("unfinished issue:", sync_unfinished("not_run", datetime.now(timezone.utc).date().isoformat(), reason, run_url))
+    return 0
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--mark-unfinished"]:
+        try:
+            mark_unfinished(" ".join(sys.argv[2:]) or "the audit step did not succeed")
+        except Exception as exc:  # noqa: BLE001
+            print(f"::warning::unfinished issue not synced ({type(exc).__name__})")
+            sys.exit(1)                      # lets the workflow's gh fallback run; the step is continue-on-error
+        sys.exit(0)
     try:
         main()
     except Exception as exc:  # noqa: BLE001 - report only: the audit never fails its job

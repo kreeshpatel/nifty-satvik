@@ -571,3 +571,10 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
     can also mean the audit stopped or did not finish.
   - record-audit is a daily job in the ops-health check, so a stopped audit shows there.
   - The job limit is now 25 minutes, above the two step limits combined.
+- 2026-12-25 · MERGED · #321 record audit (56f39c65) on the owner's word, after lead-quant's "merge" and green CI;
+  main's CI (e7142aea) was checked green in a separate command first.
+- 2026-12-25 · PR · an audit that did not finish now shows in ops health (owner, 2026-12-25). It opens or updates one
+  issue "Record audit could not finish <date>", and any later finished run closes it. A workflow step also opens it
+  when the audit step crashed or hit its time limit. While it is open, ops health reads record-audit as UNFINISHED,
+  which the brief shows RED, never OK. A run with no pytest summary (e.g. pytest not installed) counts as not
+  finished. Report-only; the job still writes no file and cannot turn main red.

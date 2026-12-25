@@ -51,8 +51,23 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e ".[dev]"
       - name: Audit the live record (report only)
+        id: audit
         continue-on-error: true
         timeout-minutes: 15
         env:
           GH_TOKEN: ${{ github.token }}
         run: python scripts/record_audit.py
+      # The audit step crashed or hit its time limit, so it never synced its own issue: open the "could not finish"
+      # issue here, so ops health shows record-audit UNFINISHED rather than a healthy run (owner 2026-12-25). If the
+      # checkout or install failed, the script may be missing; the gh call is the fallback.
+      - name: Mark an audit that did not finish
+        if: always() && steps.audit.outcome != 'success'
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OUTCOME: ${{ steps.audit.outcome }}
+        run: |
+          python scripts/record_audit.py --mark-unfinished "audit step outcome: $OUTCOME" || \
+            gh api "repos/$GITHUB_REPOSITORY/issues" -f title="Record audit could not finish $(date -u +%F)" \
+              -f body="The record audit did not finish (audit step outcome: $OUTCOME; the script could not run). Report only."
