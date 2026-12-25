@@ -58,6 +58,10 @@ JOBS = [
      "proof": "filings_docs.json", "kind": "mtime", "overdue_days": 5},
     {"job": "surveillance", "workflow": "cron-surveillance", "cadence": "weekday",
      "proof": "surveillance_record.json", "kind": "mtime", "overdue_days": 5},
+    # Record audit, report-only (owner 2026-12-25): writes no file, so the run log is its only evidence. Watched so a
+    # stopped audit cannot read as an all-clear in the brief ("no open audit-failure issue" needs a running audit).
+    {"job": "record-audit", "workflow": "record-audit", "cadence": "daily",
+     "proof": "", "kind": "none", "overdue_days": 2},
     {"job": "kite-refresh", "workflow": "cron-kite-refresh", "cadence": "weekday",
      "proof": "", "kind": "none", "overdue_days": 5},
     {"job": "scan-watchdog", "workflow": "cron-scan-watchdog", "cadence": "Sun-Fri",

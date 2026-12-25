@@ -179,6 +179,6 @@ def test_the_audit_section_shows_open_record_audit_failures(tmp_path):
     lines, owner = WB.audit_section(tmp_path, api=lambda m, p, pl=None: rows)
     assert owner == [] and len(lines) == 1 and lines[0].startswith("AMBER record audit: 2 failing") and "#5" in lines[0]
     lines, _ = WB.audit_section(tmp_path, api=lambda m, p, pl=None: [])
-    assert lines[0].startswith("GREEN record audit")
+    assert lines[0].startswith("No open record-audit failure issue") and "GREEN" not in lines[0]
     with pytest.raises(RuntimeError):
         WB.audit_section(tmp_path, token="")

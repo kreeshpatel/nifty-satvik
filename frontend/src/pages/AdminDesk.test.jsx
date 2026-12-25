@@ -59,7 +59,7 @@ test('open record-audit failures are listed, and none reads as none open', () =>
   unmount();
   mockDesk = { data: { ...FULL, audit: { available: true, open: [] } }, isLoading: false };
   render(<DeskTab />);
-  expect(screen.getByTestId('desk-audit').textContent).toContain('No open record-audit failures');
+  expect(screen.getByTestId('desk-audit').textContent).toContain('No open record-audit failure issue');
 });
 
 test('an unreadable issue list reads "not available yet", never all-clear', () => {

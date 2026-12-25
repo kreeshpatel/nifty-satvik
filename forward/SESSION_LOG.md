@@ -560,6 +560,14 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
 - 2026-12-25 · PROOF · #321 issue step, on a throwaway branch (proof/record-audit-issue, deleted after): run
   51817248959 with one deliberately failing check opened issue #325 "Record audit failures 2026-12-25"; run
   51817488935 with the check removed closed #325 ("every live-record check passes"). Both runs ended green, not red
-  [measured: Actions runs, issue #325]. The first run also found one REAL live-record finding: the wiring map built
-  from the frozen copy lacks fields the live files now carry (`buy_window_open`, `buy_window_until`, `as_of` on buy
-  rows). On main the audit will open its issue for that until the frozen copy is refreshed (an owner decision).
+  [measured: Actions runs, issue #325]. The first run also failed the wiring-map staleness test against the live
+  files (fields such as `buy_window_open` are in the live files but not in the frozen-copy map).
+- 2026-12-25 · CORRECTION · the line above first called that wiring-map failure a "real live-record finding". It is an
+  artifact (lead-quant review of #321): the map is built from the frozen copy on purpose (#319), so against the live
+  files it goes stale whenever a bot adds a field. The live-record question, that no published field goes unread,
+  passed. The staleness test is now skipped in audit mode. FAULT_REGISTER row 45.
+- 2026-12-25 · FIX · #321 after lead-quant review ("do not merge"):
+  - With no open issue, the brief and the Desk now say "no open record-audit failure issue", never GREEN. No issue
+    can also mean the audit stopped or did not finish.
+  - record-audit is a daily job in the ops-health check, so a stopped audit shows there.
+  - The job limit is now 25 minutes, above the two step limits combined.

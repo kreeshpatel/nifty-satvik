@@ -329,7 +329,9 @@ def audit_section(results: Path, token: str | None = None, api=None):
             return RA._api(method, path, payload, token=token)
     found = RA.open_failure_issues(api)
     if not found:
-        return ["GREEN record audit: no open failures (the live record passed its last finished audit)"], []
+        # no issue is not proof of a pass: the audit may have stopped, or not finished. Its runs are in Ops health.
+        return ["No open record-audit failure issue (whether the audit is running is in the ops-health line "
+                "record-audit)"], []
     return [f"AMBER record audit: {i['n_failed']} failing live-record check(s), issue #{i['number']} "
             f"\"{i['title']}\" (report only; closes itself when an audit passes)" for i in found], []
 

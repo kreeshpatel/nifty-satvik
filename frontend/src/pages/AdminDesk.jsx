@@ -87,7 +87,7 @@ export function DeskTab() {
       </Part>
       <Part title="Record audit (live-record checks)" part={d.audit} testid="desk-audit">
         <ul className="t-ui-body" style={{ margin: 0, paddingLeft: 18 }}>
-          {(d.audit?.open || []).length === 0 && <li>No open record-audit failures.</li>}
+          {(d.audit?.open || []).length === 0 && <li>No open record-audit failure issue (whether the audit is running is in the brief&apos;s ops-health line).</li>}
           {(d.audit?.open || []).map((i) => (
             <li key={i.number} data-testid="desk-audit-open">
               <StatusChip tone={TONE.AMBER}>AMBER</StatusChip>{' '}
