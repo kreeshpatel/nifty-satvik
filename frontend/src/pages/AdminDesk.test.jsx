@@ -48,3 +48,24 @@ test('a missing announcements feed is never shown as an all-clear', () => {
   expect(t).toContain('feed missing on 2026-12-16');
   expect(t).not.toContain('No RED or AMBER filing');
 });
+
+test('open record-audit failures are listed, and none reads as none open', () => {
+  mockDesk = { data: { ...FULL, audit: { available: true, open: [
+    { number: 9, title: 'Record audit failures 2026-12-25', url: 'https://github.com/x/y/issues/9', n_failed: 2 }] } },
+  isLoading: false };
+  const { unmount } = render(<DeskTab />);
+  expect(screen.getByTestId('desk-audit-open').textContent).toContain('#9 Record audit failures 2026-12-25');
+  expect(screen.getByTestId('desk-audit').textContent).toContain('2 failing check(s)');
+  unmount();
+  mockDesk = { data: { ...FULL, audit: { available: true, open: [] } }, isLoading: false };
+  render(<DeskTab />);
+  expect(screen.getByTestId('desk-audit').textContent).toContain('No open record-audit failures');
+});
+
+test('an unreadable issue list reads "not available yet", never all-clear', () => {
+  mockDesk = { data: { ...FULL, audit: { available: false, note: 'not available yet' } }, isLoading: false };
+  render(<DeskTab />);
+  const t = screen.getByTestId('desk-audit').textContent;
+  expect(t).toContain('not available yet');
+  expect(t).not.toContain('No open');
+});

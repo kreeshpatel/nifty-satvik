@@ -69,7 +69,7 @@ def _sec(brief, key):
 
 def test_renders_every_section_from_a_fixture_state(state):
     b = WB.build(state)
-    assert b["title"] == "Weekly brief 2026-12-05" and all(s["ok"] for s in b["sections"] if s["key"] != "ops")
+    assert b["title"] == "Weekly brief 2026-12-05" and all(s["ok"] for s in b["sections"] if s["key"] not in ("ops", "audit"))
     core = " ".join(_sec(b, "core")["lines"])
     assert "SELL 300.500 units of Midcap150 Momentum 50" in core and "tax cost Rs 1,170" in core
     calls = _sec(b, "calls")
@@ -166,7 +166,19 @@ def test_issue_opens_closes_the_previous_and_reruns_idempotently(state):
 def test_main_writes_the_json_and_skips_the_issue(state):
     assert WB.main(["--results", str(state), "--no-issue"]) == 0
     doc = json.loads((state / WB.OUT_NAME).read_text(encoding="utf-8"))
-    assert doc["as_of"] == "2026-12-05" and len(doc["sections"]) == 9
+    assert doc["as_of"] == "2026-12-05" and len(doc["sections"]) == 10
     first = (state / WB.OUT_NAME).read_text(encoding="utf-8")
     WB.main(["--results", str(state), "--no-issue"])
     assert (state / WB.OUT_NAME).read_text(encoding="utf-8") == first              # idempotent re-run
+
+
+def test_the_audit_section_shows_open_record_audit_failures(tmp_path):
+    import record_audit as RA
+    rows = [{"number": 5, "title": RA.ISSUE_PREFIX + " 2026-12-25", "body": "- `a`\n- `b`", "html_url": "u"},
+            {"number": 6, "title": "Weekly brief 2026-12-19", "body": ""}]
+    lines, owner = WB.audit_section(tmp_path, api=lambda m, p, pl=None: rows)
+    assert owner == [] and len(lines) == 1 and lines[0].startswith("AMBER record audit: 2 failing") and "#5" in lines[0]
+    lines, _ = WB.audit_section(tmp_path, api=lambda m, p, pl=None: [])
+    assert lines[0].startswith("GREEN record audit")
+    with pytest.raises(RuntimeError):
+        WB.audit_section(tmp_path, token="")

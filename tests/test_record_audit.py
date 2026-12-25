@@ -15,12 +15,15 @@ import record_audit as A  # noqa: E402
 WF = ROOT / ".github" / "workflows" / "record-audit.yml"
 
 
-def test_the_job_is_read_only_and_has_no_commit_or_push():
+def test_the_job_writes_no_file_and_its_only_write_permission_is_issues():
     wf = WF.read_text(encoding="utf-8")
     perms = re.search(r"^permissions:\n((?:  .*\n)+)", wf, re.M).group(1)
-    assert perms.strip() == "contents: read"
-    for bad in ("git commit", "git push", "git add", "contents: write", "issues: write", "continue-on-error: false"):
+    got = {ln.split("#")[0].strip() for ln in perms.splitlines() if ln.split("#")[0].strip()}
+    assert got == {"contents: read", "issues: write"}
+    for bad in ("git commit", "git push", "git add", "contents: write", "continue-on-error: false"):
         assert bad not in wf
+    src = (ROOT / "scripts" / "record_audit.py").read_text(encoding="utf-8")
+    assert "write_text(" not in src and "open(step" in src            # only the job summary is written
 
 
 def test_it_follows_every_workflow_that_commits_to_main():
@@ -57,7 +60,7 @@ def test_every_step_is_continue_on_error_and_the_audit_has_a_time_limit():
     wf = WF.read_text(encoding="utf-8")
     steps = re.split(r"\n      - ", wf.split("steps:", 1)[1])[1:]
     assert steps and all("continue-on-error: true" in st for st in steps)
-    assert re.search(r"timeout-minutes: (\d+)\n\s+run: python scripts/record_audit.py", wf)
+    assert re.search(r"timeout-minutes: (\d+)\n(?:\s+env:\n(?:\s{10}.*\n)+)?\s+run: python scripts/record_audit.py", wf)
     assert A.PYTEST_TIMEOUT_S < 15 * 60
 
 
@@ -82,3 +85,55 @@ def test_the_sealed_log_is_refused_before_any_open_in_both_modes():
 def test_the_audit_never_fails_its_job():
     src = (ROOT / "scripts" / "record_audit.py").read_text(encoding="utf-8")
     assert src.rstrip().endswith("sys.exit(0)") and "return 0" in src
+
+
+class _Api:
+    """A fake GitHub REST API holding issues in memory."""
+    def __init__(self, issues=()):
+        self.issues = {i["number"]: dict(i) for i in issues}
+        self.calls = []
+
+    def __call__(self, method, path, payload=None):
+        self.calls.append((method, path, payload))
+        if method == "GET":
+            return [i for i in self.issues.values() if i.get("state", "open") == "open"]
+        if method == "POST" and path.endswith("/issues"):
+            n = max(self.issues, default=0) + 1
+            self.issues[n] = {"number": n, "state": "open", **payload}
+            return {"number": n}
+        if method == "PATCH":
+            self.issues[int(path.rsplit("/", 1)[1])].update(payload)
+        return {}
+
+
+def test_a_failing_check_opens_one_issue_then_updates_it():
+    api = _Api([{"number": 7, "title": "Unrelated", "body": "", "state": "open"},
+                {"number": 8, "title": "x", "pull_request": {}, "state": "open"}])
+    assert A.sync_issue("fail", ["tests/test_a.py::t1"], "2026-12-25", api=api) == "opened #9"
+    assert api.issues[9]["title"] == "Record audit failures 2026-12-25" and "`tests/test_a.py::t1`" in api.issues[9]["body"]
+    assert A.sync_issue("fail", ["tests/test_a.py::t1", "tests/test_b.py::t2"], "2026-12-26", api=api) == "updated #9"
+    assert api.issues[9]["title"] == "Record audit failures 2026-12-26"
+    assert len([i for i in api.issues.values() if i["title"].startswith(A.ISSUE_PREFIX)]) == 1
+    assert A.open_failure_issues(api)[0]["n_failed"] == 2
+
+
+def test_a_passing_audit_closes_it_and_a_run_that_did_not_finish_leaves_it():
+    api = _Api([{"number": 3, "title": "Record audit failures 2026-12-24", "body": "- `t`", "state": "open"}])
+    assert A.sync_issue("not_run", [], "2026-12-25", api=api).startswith("left as is") and api.calls == []
+    assert A.sync_issue("pass", [], "2026-12-25", api=api) == "closed 1"
+    assert api.issues[3]["state"] == "closed" and A.open_failure_issues(api) == []
+    assert A.sync_issue("pass", [], "2026-12-26", api=api) == "none open"
+
+
+def test_the_outcome_follows_the_pytest_result():
+    assert A.outcome("", 0, "") == ("pass", [])
+    assert A.outcome("FAILED tests/test_a.py::t - AssertionError: 12 shares\nERROR tests/test_b.py\n", 1, "") == \
+        ("fail", ["tests/test_a.py::t", "tests/test_b.py"])
+    assert A.outcome("", 0, " M x")[0] == "fail"
+    assert A.outcome("", 4, "")[0] == "not_run" and A.outcome("", -1, "")[0] == "not_run"
+
+
+def test_the_issue_carries_test_ids_only_never_assertion_text():
+    st, failed = A.outcome("FAILED tests/test_a.py::t - AssertionError: 1234 shares of ACME\n", 1, "")
+    body = A.issue_body("2026-12-25", failed, None)
+    assert "1234" not in body and "ACME" not in body and "`tests/test_a.py::t`" in body

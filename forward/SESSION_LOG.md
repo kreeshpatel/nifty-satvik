@@ -544,3 +544,16 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
   runner fault could still mark a red run on main's newest commit. Every step is now continue-on-error, the audit has
   a 15-minute step limit and a 14-minute pytest limit, a run that cannot finish reads "COULD NOT RUN" rather than
   AMBER, and the trigger list names only workflows that exist (7b's job joins when #320 merges).
+- 2026-12-25 · MERGED · #320 (7b, e7142aea) on the owner's word; main's CI (c14853b5) was checked green in a separate
+  command first. The first scheduled run is Monday 2026-12-28 at 12:30 UTC.
+- 2026-12-25 · CLOSED · #318, not merged: it changed `scripts/diag_feed_probe.py` and its test as well as the record,
+  and the owner's rule was to merge it only if it changed the record and docs alone. Its measured result is kept
+  here: in-window run 2026-12-22 10:36 UTC (job 157570975701), BSE announcements.xml 5,910 items, PASS (day) on marks
+  1-4; HEAD 200 application/pdf; GET 3 of 3 200 application/pdf with pdf_magic=yes [measured]. The probe itself
+  stays as merged in #311.
+- 2026-12-25 · PR · #321 record audit, the owner's additions: when a check fails it opens or updates ONE issue
+  "Record audit failures <date>" listing the failed checks by test id only (no assertion text: the repo is public),
+  and a later passing audit closes it; a run that could not finish leaves it as is. Permissions are contents: read
+  and issues: write; every step stays continue-on-error. The weekly owner brief has a "Record audit" section and the
+  Desk a "Record audit" part, both reading the open issue from GitHub (the audit writes no file). 7b's job
+  (cron-filings-docs) is in its trigger list.

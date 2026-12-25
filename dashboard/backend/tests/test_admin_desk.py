@@ -32,8 +32,9 @@ FILES = {"results/daily_risk_scan.json": SCAN, "results/filings_reader.json": FI
          "results/weekly_owner_brief.json": BRIEF, "results/call_journal.json": JOURNAL}
 
 
-def _serve(monkeypatch, files):
+def _serve(monkeypatch, files, audit=()):
     monkeypatch.setattr("github_data.fetch_github_json", lambda p: files.get(p))
+    monkeypatch.setattr("github_data.fetch_open_audit_issues", lambda: list(audit))      # never the network
 
 
 def test_members_are_refused_and_logged_out_is_refused(client: TestClient, make_user: Any, auth_cookies: Any,
@@ -76,3 +77,39 @@ def test_rows_without_the_new_fields_still_render(client: TestClient, make_user:
     _serve(monkeypatch, {"results/daily_risk_scan.json": old})
     b = client.get("/api/admin/desk", cookies=auth_cookies(make_user(name="O", is_admin=True))).json()
     assert b["positions"]["rows"][0]["exit_stage"] is None and b["filings"]["available"] is False
+
+
+def test_open_record_audit_failures_are_shown(client: TestClient, make_user: Any, auth_cookies: Any,
+                                             monkeypatch) -> None:
+    issue = {"number": 9, "title": "Record audit failures 2026-12-25", "url": "u", "n_failed": 2}
+    _serve(monkeypatch, FILES, audit=[issue])
+    b = client.get("/api/admin/desk", cookies=auth_cookies(make_user(name="O", is_admin=True))).json()
+    assert b["audit"] == {"available": True, "open": [issue]}
+
+
+def test_an_unreachable_issue_list_fails_open(client: TestClient, make_user: Any, auth_cookies: Any,
+                                             monkeypatch) -> None:
+    _serve(monkeypatch, FILES)
+
+    def boom():
+        raise RuntimeError("down")
+    monkeypatch.setattr("github_data.fetch_open_audit_issues", boom)
+    b = client.get("/api/admin/desk", cookies=auth_cookies(make_user(name="O", is_admin=True))).json()
+    assert b["audit"] == {"available": False, "note": "not available yet"} and b["positions"]["available"]
+
+
+def test_the_issue_list_keeps_only_audit_issues(monkeypatch) -> None:
+    import github_data as GD
+
+    class R:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return [{"number": 1, "title": "Record audit failures 2026-12-25", "body": "- `a`\n- `b`\nx",
+                     "html_url": "h"},
+                    {"number": 2, "title": "Record audit failures x", "pull_request": {}},
+                    {"number": 3, "title": "RED risk flags 2026-12-25", "body": "- `a`"}]
+    monkeypatch.setattr(GD.requests, "get", lambda *a, **k: R())
+    assert GD.fetch_open_audit_issues() == [{"number": 1, "title": "Record audit failures 2026-12-25", "url": "h",
+                                             "n_failed": 2}]

@@ -10,19 +10,28 @@ without the power to turn anything red:
 - It writes a report to the job summary and to stdout. It writes no file in the repository, checks that with
   `git status`, and says so if something did change.
 - It always exits 0. The workflow runs it with read-only repository permissions and has no commit step.
+- When a check fails it opens, or updates, ONE GitHub issue "Record audit failures <date>" listing the failed checks
+  by test id only (the repository is public: no assertion text, so no record value reaches the issue). A later audit
+  that passes closes it. A run that could not finish leaves the issue as it is. Same pattern as the RED risk issue
+  (scripts/eod_risk_scan.py sync_issue). The weekly owner brief and the Desk page read the open issue from GitHub.
 
     python scripts/record_audit.py
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 import subprocess
 import sys
+import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EXTRA = ("tests/test_wiring_map.py",)
+ISSUE_PREFIX = "Record audit failures"
+REPO = os.environ.get("GITHUB_REPOSITORY") or "kreeshpatel/nifty-satvik"
 PYTEST_TIMEOUT_S = 840          # under the step's 15-minute limit: a hang is reported, never a red run
 sys.path.insert(0, str(ROOT / "scripts"))
 import guard_protected_paths as GP  # noqa: E402
@@ -59,6 +68,73 @@ def summarise(stdout: str, rc: int, dirty: str, files: list[str]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def outcome(stdout: str, rc: int, dirty: str) -> tuple[str, list[str]]:
+    """("pass" | "fail" | "not_run", failed check ids). Only a run that finished can open or close the issue."""
+    failed = re.findall(r"^(?:FAILED|ERROR) (\S+)", stdout, re.M)
+    if rc == 0 and not dirty:
+        return "pass", []
+    if rc in (0, 1):
+        return "fail", failed + (["the audit changed files in the checkout"] if dirty else [])
+    return "not_run", []
+
+
+def issue_body(day: str, failed: list[str], run_url: str | None) -> str:
+    lines = [f"The record audit of {day} found live-record checks that fail. Report only: main is not affected, no",
+             "trade or file is changed, and this issue closes itself when a later audit passes.", "",
+             f"Failed checks ({len(failed)}):"]
+    lines += [f"- `{t}`" for t in failed]
+    lines += ["", "Each one is a question about the live record (a file the scheduled jobs write), not a broken build."]
+    if run_url:
+        lines += ["", f"Run: {run_url}"]
+    return "\n".join(lines) + "\n"
+
+
+def _api(method: str, path: str, payload: dict | None = None, token: str | None = None):
+    """GitHub REST with the job's token. Raises on any failure; the caller treats the issue as best-effort."""
+    token = token or os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if not token:
+        raise RuntimeError("no token")
+    req = urllib.request.Request(f"https://api.github.com{path}", method=method,
+                                 data=json.dumps(payload).encode() if payload is not None else None,
+                                 headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+                                          "X-GitHub-Api-Version": "2022-11-28"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        body = r.read()
+    return json.loads(body) if body else None
+
+
+def open_failure_issues(api=_api, repo: str = REPO) -> list[dict]:
+    """The open "Record audit failures ..." issues (pull requests excluded), as {number, title, html_url, n_failed}."""
+    rows = api("GET", f"/repos/{repo}/issues?state=open&per_page=100") or []
+    out = []
+    for i in rows:
+        if "pull_request" in i or not str(i.get("title", "")).startswith(ISSUE_PREFIX):
+            continue
+        n = len(re.findall(r"^- `", i.get("body") or "", re.M))
+        out.append({"number": i["number"], "title": i["title"], "html_url": i.get("html_url"), "n_failed": n})
+    return out
+
+
+def sync_issue(state: str, failed: list[str], day: str, run_url: str | None = None, api=_api,
+               repo: str = REPO) -> str:
+    """Opens or updates ONE issue on "fail"; closes every open one on "pass"; does nothing on "not_run"."""
+    if state == "not_run":
+        return "left as is (the audit did not finish)"
+    found = open_failure_issues(api, repo)
+    if state == "fail":
+        title, body = f"{ISSUE_PREFIX} {day}", issue_body(day, failed, run_url)
+        if found:
+            api("PATCH", f"/repos/{repo}/issues/{found[0]['number']}", {"title": title, "body": body})
+            return f"updated #{found[0]['number']}"
+        made = api("POST", f"/repos/{repo}/issues", {"title": title, "body": body})
+        return f"opened #{(made or {}).get('number')}"
+    for i in found:
+        api("POST", f"/repos/{repo}/issues/{i['number']}/comments",
+            {"body": f"Closed by the {day} record audit: every live-record check passes."})
+        api("PATCH", f"/repos/{repo}/issues/{i['number']}", {"state": "closed", "state_reason": "completed"})
+    return f"closed {len(found)}" if found else "none open"
+
+
 def _status() -> set[str]:
     """`git status --porcelain` lines, with each file's content hash, so a change to an already-dirty file counts."""
     out = set()
@@ -85,6 +161,14 @@ def main() -> int:
     after = _status()
     dirty = "\n".join(sorted(after - before | before - after))       # what the audit itself changed
     report = summarise(out, rc, dirty, files)
+    state, failed = outcome(out, rc, dirty)
+    run_url = (f"{os.environ['GITHUB_SERVER_URL']}/{REPO}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
+               if os.environ.get("GITHUB_RUN_ID") and os.environ.get("GITHUB_SERVER_URL") else None)
+    if os.environ.get("GITHUB_ACTIONS"):
+        try:
+            report += f"\n- issue: {sync_issue(state, failed, datetime.now(timezone.utc).date().isoformat(), run_url)}\n"
+        except Exception as exc:  # noqa: BLE001 - the issue is best-effort; the report stands
+            report += f"\n- issue: not synced ({type(exc).__name__})\n"
     print(report)
     print(out[-20000:])
     step = os.environ.get("GITHUB_STEP_SUMMARY")

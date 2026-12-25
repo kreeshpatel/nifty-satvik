@@ -8,10 +8,12 @@ name: record-audit
 # continue-on-error and the audit step has its own time limit, so a failed install, a hang or a failing check
 # shows in the job summary, not as a red run on main. scripts/record_audit.py always exits 0. It runs on GitHub's
 # standard hosted runners. (A run cancelled by a newer one shows grey "cancelled".)
+# When a check fails it opens or updates ONE issue "Record audit failures <date>" (failed test ids only), and a later
+# passing audit closes it: issues: write is its only write permission (owner, 2026-12-25).
 on:
   workflow_run:
     workflows: ["ca-confirm-event", "cron-bhanushali-monitor", "cron-bhanushali-scanner", "cron-eod-risk-scan",
-                "cron-forward-wall", "cron-intraday-scan", "cron-judge", "cron-surveillance"]
+                "cron-filings-docs", "cron-forward-wall", "cron-intraday-scan", "cron-judge", "cron-surveillance"]
     types: [completed]
     branches: [main]
   schedule:
@@ -23,7 +25,8 @@ concurrency:
   cancel-in-progress: true      # only the newest record matters
 
 permissions:
-  contents: read
+  contents: read                # never writes a file
+  issues: write                 # opens / updates / closes the one "Record audit failures" issue
 
 jobs:
   audit:
@@ -50,4 +53,6 @@ jobs:
       - name: Audit the live record (report only)
         continue-on-error: true
         timeout-minutes: 15
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python scripts/record_audit.py

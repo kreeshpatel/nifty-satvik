@@ -85,6 +85,18 @@ export function DeskTab() {
           </div>
         ))}
       </Part>
+      <Part title="Record audit (live-record checks)" part={d.audit} testid="desk-audit">
+        <ul className="t-ui-body" style={{ margin: 0, paddingLeft: 18 }}>
+          {(d.audit?.open || []).length === 0 && <li>No open record-audit failures.</li>}
+          {(d.audit?.open || []).map((i) => (
+            <li key={i.number} data-testid="desk-audit-open">
+              <StatusChip tone={TONE.AMBER}>AMBER</StatusChip>{' '}
+              <a href={i.url} target="_blank" rel="noreferrer">#{i.number} {i.title}</a>: {i.n_failed} failing check(s).
+              Closes itself when an audit passes.
+            </li>
+          ))}
+        </ul>
+      </Part>
       <Part title="Latest closed calls (journal)" part={d.journal} testid="desk-journal">
         <ul className="t-ui-body" style={{ margin: 0, paddingLeft: 18 }}>
           {(d.journal?.rows || []).map((g) => (
