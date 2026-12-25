@@ -1,0 +1,525 @@
+{
+ "method": "diagnostics/research/2026-12_rp37_stop_floor/METHOD.md",
+ "live": {
+  "n_rows": 49,
+  "pin": "f6d57fc1",
+  "closed": {
+   "n": 25,
+   "sum_R": -28.945,
+   "mean_R": -1.1578,
+   "rupees": -411158.0
+  },
+  "open": {
+   "n": 24,
+   "sum_R": 23.92,
+   "mean_R": 0.9967,
+   "rupees": 331591.0
+  },
+  "open_all_r_hybrid": {
+   "n": 24,
+   "sum_R": 20.874,
+   "mean_R": 0.8697,
+   "rupees": 331591.0
+  },
+  "atr_unavailable": [],
+  "owner_R": {
+   "tight_lt_1atr": {
+    "n": 30,
+    "sum_R": -5.074,
+    "mean_R": -0.1691,
+    "rupees": -95190.0
+   },
+   "wide_ge_1atr": {
+    "n": 19,
+    "sum_R": 0.049,
+    "mean_R": 0.0026,
+    "rupees": 15623.0
+   },
+   "diff_wide_minus_tight": 0.1717,
+   "perm_p_one_sided": 0.34935,
+   "perm_p_week_blocks": 0.49555,
+   "cluster_bootstrap_by_ticker": {
+    "p5": -0.5847244254950137,
+    "p50": 0.17294058441558444,
+    "p95": 0.9514002879473458,
+    "share_le_0": 0.3519,
+    "n": 10000
+   }
+  },
+  "all_r_hybrid": {
+   "tight_lt_1atr": {
+    "n": 30,
+    "sum_R": -7.585,
+    "mean_R": -0.2528,
+    "rupees": -95190.0
+   },
+   "wide_ge_1atr": {
+    "n": 19,
+    "sum_R": -0.486,
+    "mean_R": -0.0256,
+    "rupees": 15623.0
+   },
+   "diff_wide_minus_tight": 0.2273,
+   "perm_p_one_sided": 0.29095,
+   "perm_p_week_blocks": 0.41785,
+   "cluster_bootstrap_by_ticker": {
+    "p5": -0.4833454022988504,
+    "p50": 0.22972432292565126,
+    "p95": 0.9641129871373835,
+    "share_le_0": 0.2948,
+    "n": 10000
+   }
+  },
+  "fast_stopouts": {
+   "n": 11,
+   "sum_R": -12.596,
+   "mean_R": -1.1451,
+   "rupees": -171640.0,
+   "n_tight": 10,
+   "mean_bench_return_pct": -1.374,
+   "exit_reasons": {
+    "stop": 11
+   }
+  },
+  "sector_crowding": {
+   "per_week": [
+    {
+     "week": "2026-07-24",
+     "n_calls": 4,
+     "by_sector": {
+      "Diversified": 1,
+      "Infrastructure": 1,
+      "Finance_NBFC": 1,
+      "Auto": 1
+     },
+     "top_sector": "Diversified",
+     "top_share": 0.25
+    },
+    {
+     "week": "2026-07-31",
+     "n_calls": 1,
+     "by_sector": {
+      "Industrials": 1
+     },
+     "top_sector": "Industrials",
+     "top_share": 1.0
+    },
+    {
+     "week": "2026-08-07",
+     "n_calls": 5,
+     "by_sector": {
+      "Industrials": 2,
+      "Metals": 2,
+      "Banking": 1
+     },
+     "top_sector": "Industrials",
+     "top_share": 0.4
+    },
+    {
+     "week": "2026-08-14",
+     "n_calls": 5,
+     "by_sector": {
+      "Energy": 1,
+      "Metals": 1,
+      "FMCG": 1,
+      "Pharma": 1,
+      "Finance_NBFC": 1
+     },
+     "top_sector": "Energy",
+     "top_share": 0.2
+    },
+    {
+     "week": "2026-08-21",
+     "n_calls": 2,
+     "by_sector": {
+      "Metals": 2
+     },
+     "top_sector": "Metals",
+     "top_share": 1.0
+    },
+    {
+     "week": "2026-08-28",
+     "n_calls": 2,
+     "by_sector": {
+      "Metals": 2
+     },
+     "top_sector": "Metals",
+     "top_share": 1.0
+    },
+    {
+     "week": "2026-09-04",
+     "n_calls": 2,
+     "by_sector": {
+      "Pharma": 1,
+      "Banking": 1
+     },
+     "top_sector": "Pharma",
+     "top_share": 0.5
+    },
+    {
+     "week": "2026-09-11",
+     "n_calls": 4,
+     "by_sector": {
+      "Finance_NBFC": 2,
+      "Banking": 1,
+      "Infrastructure": 1
+     },
+     "top_sector": "Finance_NBFC",
+     "top_share": 0.5
+    },
+    {
+     "week": "2026-09-18",
+     "n_calls": 2,
+     "by_sector": {
+      "Finance_NBFC": 1,
+      "Industrials": 1
+     },
+     "top_sector": "Finance_NBFC",
+     "top_share": 0.5
+    },
+    {
+     "week": "2026-09-25",
+     "n_calls": 3,
+     "by_sector": {
+      "Finance_NBFC": 2,
+      "Infrastructure": 1
+     },
+     "top_sector": "Finance_NBFC",
+     "top_share": 0.667
+    },
+    {
+     "week": "2026-10-01",
+     "n_calls": 1,
+     "by_sector": {
+      "Finance_NBFC": 1
+     },
+     "top_sector": "Finance_NBFC",
+     "top_share": 1.0
+    },
+    {
+     "week": "2026-10-16",
+     "n_calls": 2,
+     "by_sector": {
+      "Chemicals": 1,
+      "IT": 1
+     },
+     "top_sector": "Chemicals",
+     "top_share": 0.5
+    },
+    {
+     "week": "2026-11-08",
+     "n_calls": 2,
+     "by_sector": {
+      "Infrastructure": 1,
+      "Chemicals": 1
+     },
+     "top_sector": "Infrastructure",
+     "top_share": 0.5
+    },
+    {
+     "week": "2026-11-13",
+     "n_calls": 2,
+     "by_sector": {
+      "Banking": 2
+     },
+     "top_sector": "Banking",
+     "top_share": 1.0
+    },
+    {
+     "week": "2026-11-20",
+     "n_calls": 3,
+     "by_sector": {
+      "Energy": 1,
+      "Pharma": 2
+     },
+     "top_sector": "Pharma",
+     "top_share": 0.667
+    },
+    {
+     "week": "2026-11-27",
+     "n_calls": 4,
+     "by_sector": {
+      "Banking": 1,
+      "Chemicals": 1,
+      "Pharma": 1,
+      "IT": 1
+     },
+     "top_sector": "Banking",
+     "top_share": 0.25
+    },
+    {
+     "week": "2026-12-04",
+     "n_calls": 2,
+     "by_sector": {
+      "Industrials": 2
+     },
+     "top_sector": "Industrials",
+     "top_share": 1.0
+    },
+    {
+     "week": "2026-12-11",
+     "n_calls": 2,
+     "by_sector": {
+      "Finance_NBFC": 1,
+      "Industrials": 1
+     },
+     "top_sector": "Finance_NBFC",
+     "top_share": 0.5
+    },
+    {
+     "week": "2026-12-18",
+     "n_calls": 1,
+     "by_sector": {
+      "Pharma": 1
+     },
+     "top_sector": "Pharma",
+     "top_share": 1.0
+    }
+   ],
+   "sector_totals": {
+    "Diversified": 1,
+    "Infrastructure": 4,
+    "Finance_NBFC": 9,
+    "Auto": 1,
+    "Industrials": 7,
+    "Metals": 7,
+    "Banking": 6,
+    "Energy": 2,
+    "FMCG": 1,
+    "Pharma": 6,
+    "Chemicals": 3,
+    "IT": 2
+   },
+   "crowded": {
+    "n": 0,
+    "sum_R": 0,
+    "mean_R": null,
+    "rupees": 0
+   },
+   "rest": {
+    "n": 49,
+    "sum_R": -5.025,
+    "mean_R": -0.1026,
+    "rupees": -79566.0
+   },
+   "crowded_all_r_hybrid": {
+    "n": 0,
+    "sum_R": 0,
+    "mean_R": null,
+    "rupees": 0
+   },
+   "rest_all_r_hybrid": {
+    "n": 49,
+    "sum_R": -8.071,
+    "mean_R": -0.1647,
+    "rupees": -79566.0
+   },
+   "added_after_first_look": {
+    "ge2_sector": {
+     "crowded": {
+      "n": 18,
+      "sum_R": 3.787,
+      "mean_R": 0.2104,
+      "rupees": 80188.0
+     },
+     "rest": {
+      "n": 31,
+      "sum_R": -11.858,
+      "mean_R": -0.3825,
+      "rupees": -159754.0
+     }
+    },
+    "ge3_financials_merged": {
+     "crowded": {
+      "n": 3,
+      "sum_R": -4.072,
+      "mean_R": -1.3573,
+      "rupees": -56683.0
+     },
+     "rest": {
+      "n": 46,
+      "sum_R": -3.999,
+      "mean_R": -0.0869,
+      "rupees": -22883.0
+     }
+    },
+    "ge2_financials_merged": {
+     "crowded": {
+      "n": 19,
+      "sum_R": 2.491,
+      "mean_R": 0.1311,
+      "rupees": 57731.0
+     },
+     "rest": {
+      "n": 30,
+      "sum_R": -10.562,
+      "mean_R": -0.3521,
+      "rupees": -137298.0
+     }
+    }
+   }
+  },
+  "gap_through": {
+   "-1.3": {
+    "n": 11,
+    "of_losses": 24,
+    "share": 0.458,
+    "mean_designed_r_net": -2.203,
+    "mean_hybrid_R": -1.52
+   },
+   "-1.0": {
+    "n": 20,
+    "of_losses": 24,
+    "share": 0.833,
+    "mean_designed_r_net": -1.759,
+    "mean_hybrid_R": -1.331
+   },
+   "hybrid_losses": {
+    "n": 24,
+    "lt_-1.3": 6,
+    "lt_-1.0": 14,
+    "mean_hybrid_R": -1.209,
+    "n_tight_among_designed_lt_-1.3": 10
+   },
+   "hybrid_stop_exits": {
+    "n": 21,
+    "lt_-1.3": 6,
+    "lt_-1.0": 14,
+    "mean_hybrid_R": -1.291,
+    "n_tight_among_designed_lt_-1.3": 10
+   },
+   "mean_realised_loss_designed_r_net": -1.615,
+   "mean_realised_loss_hybrid_R": -1.209
+  }
+ },
+ "backtest": {
+  "last_bar": "2024-06-28",
+  "anchor": {
+   "rp04_d4_after_tax_cagr_pct": 18.28,
+   "reproduced": 18.280925288563353,
+   "ok": true
+  },
+  "2019_2024": {
+   "matches_committed_ledger": true,
+   "n": 87,
+   "atr_unavailable": 0,
+   "median_stop_pct": 7.821,
+   "median_atr_pct": 7.618,
+   "tight_lt_1atr": {
+    "n": 53,
+    "share": 0.6092,
+    "mean_R": 5.8885,
+    "mean_hybrid_R": 0.726,
+    "median_sessions_closed": 43.0,
+    "rupees_sum": 588562.0,
+    "rupees_mean": 11105.0,
+    "n_open_at_cut": 3,
+    "share_at_10pct_cap": 0.0755,
+    "median_stop_pct": 6.503,
+    "fast_stopouts_live_le_11": 7
+   },
+   "wide_ge_1atr": {
+    "n": 34,
+    "share": 0.3908,
+    "mean_R": 1.1748,
+    "mean_hybrid_R": 1.1748,
+    "median_sessions_closed": 103.0,
+    "rupees_sum": 1153976.0,
+    "rupees_mean": 33940.0,
+    "n_open_at_cut": 7,
+    "share_at_10pct_cap": 0.2353,
+    "median_stop_pct": 9.35,
+    "fast_stopouts_live_le_11": 1
+   },
+   "closed_only": {
+    "tight": {
+     "n": 50,
+     "share": 0.5747,
+     "mean_R": 5.7627,
+     "mean_hybrid_R": 0.3735,
+     "median_sessions_closed": 43.0,
+     "rupees_sum": 134082.0,
+     "rupees_mean": 2682.0,
+     "n_open_at_cut": 0,
+     "share_at_10pct_cap": 0.08,
+     "median_stop_pct": 6.55,
+     "fast_stopouts_live_le_11": 7
+    },
+    "wide": {
+     "n": 27,
+     "share": 0.3103,
+     "mean_R": 0.4277,
+     "mean_hybrid_R": 0.4277,
+     "median_sessions_closed": 103.0,
+     "rupees_sum": 312088.0,
+     "rupees_mean": 11559.0,
+     "n_open_at_cut": 0,
+     "share_at_10pct_cap": 0.2222,
+     "median_stop_pct": 9.227,
+     "fast_stopouts_live_le_11": 1
+    }
+   }
+  },
+  "2017_2024": {
+   "matches_committed_ledger": true,
+   "n": 104,
+   "atr_unavailable": 0,
+   "median_stop_pct": 7.931,
+   "median_atr_pct": 7.68,
+   "tight_lt_1atr": {
+    "n": 59,
+    "share": 0.5673,
+    "mean_R": 5.8333,
+    "mean_hybrid_R": 0.9692,
+    "median_sessions_closed": 49.5,
+    "rupees_sum": 1147611.0,
+    "rupees_mean": 19451.0,
+    "n_open_at_cut": 3,
+    "share_at_10pct_cap": 0.0847,
+    "median_stop_pct": 5.704,
+    "fast_stopouts_live_le_11": 12
+   },
+   "wide_ge_1atr": {
+    "n": 45,
+    "share": 0.4327,
+    "mean_R": 1.9933,
+    "mean_hybrid_R": 1.9933,
+    "median_sessions_closed": 98.0,
+    "rupees_sum": 3821543.0,
+    "rupees_mean": 84923.0,
+    "n_open_at_cut": 7,
+    "share_at_10pct_cap": 0.3111,
+    "median_stop_pct": 9.658,
+    "fast_stopouts_live_le_11": 3
+   },
+   "closed_only": {
+    "tight": {
+     "n": 56,
+     "share": 0.5385,
+     "mean_R": 5.8199,
+     "mean_hybrid_R": 0.8107,
+     "median_sessions_closed": 49.5,
+     "rupees_sum": 633941.0,
+     "rupees_mean": 11320.0,
+     "n_open_at_cut": 0,
+     "share_at_10pct_cap": 0.0893,
+     "median_stop_pct": 5.726,
+     "fast_stopouts_live_le_11": 12
+    },
+    "wide": {
+     "n": 38,
+     "share": 0.3654,
+     "mean_R": 1.6132,
+     "mean_hybrid_R": 1.6132,
+     "median_sessions_closed": 98.0,
+     "rupees_sum": 1960361.0,
+     "rupees_mean": 51588.0,
+     "n_open_at_cut": 0,
+     "share_at_10pct_cap": 0.3158,
+     "median_stop_pct": 9.66,
+     "fast_stopouts_live_le_11": 3
+    }
+   }
+  }
+ }
+}

@@ -584,3 +584,21 @@ Format: `YYYY-MM-DD HH:MM IST · kind · item · detail`. Kinds: MERGE, PR, DECI
     and the last step opens the "could not finish" issue. Before this it exited 0 and the run read healthy.
   - MISSING is no longer softened to UNFINISHED.
   - The job limit is 32 minutes, above its step limits.
+- 2026-12-25 · MERGED · #327 (RP-37 research-plan row, 2b5d3339) on the owner's word; main CI checked first.
+- 2026-12-25 · MEASUREMENT · RP-37 / SL-10 stop-floor trade review. METHOD committed before compute (6e416f8f).
+  Results: `diagnostics/research/2026-12_rp37_stop_floor/RESULTS.md` [measured].
+  - Live: 30 of 49 stops inside 1 ATR. The owner's numbers reproduce under all-r_hybrid R (p 0.291). Under the
+    stated "r_now for open" rule, p is 0.35, and the week-block p is 0.42. Not proven either way.
+  - Backtest substrate, card stop: anchor 18.281%; ledgers match the committed CSVs.
+    - Historical: the tight-stop share (61% in 2019-24), the shorter holds and the clustering of fast stop-outs.
+    - Not established: that tight stops lose more R on closed trades. The gap is 0.05R, and one outlier per window
+      swings it. The medians favour wide stops.
+  - Sector crowding: the owner's ≥ 3 split is empty (19 weeks, at most 2 per sector).
+  - Gap-through: 11 of 24 closed losses are beyond −1.3 designed R, but only 6 in hybrid R. A stop-out costs about
+    1.3 hybrid R; the designed-R figure overstates it.
+  - Lead-quant's first review said fix first; its wording, units and records fixes were applied. Correction: the
+    registry's SL-10 prior (FAULT_REGISTER row 46).
+  - Draft pre-registration 0155 (UNSIGNED, January): 3 k arms + C0, n_trials 3 → 7 if signed.
+  - The registry's SL-10 "KILL-06 size not cut" is corrected (0106 did cut size).
+  - Blind replica matched every live number. No trial spent; the standing counts are unchanged.
+- 2026-12-25 · MERGED · #326 (an audit that did not finish reads UNFINISHED in ops health) as 8653e6ca. Lead-quant's re-review said merge; PR CI and main CI were green, checked in separate commands.

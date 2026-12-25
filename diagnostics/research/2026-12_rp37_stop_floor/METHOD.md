@@ -118,7 +118,7 @@ UNSIGNED. Its counter increment happens only after the owner's signature, in its
 
 ## 4. Dependence and overlap
 
-- **Live.** 49 trades over about 25 issue weeks, overlapping in time and clustered by week and sector. Hence the
+- **Live.** 49 trades over about 25 issue weeks (measured afterwards: 19), overlapping in time and clustered by week and sector. Hence the
   week-block permutation and the ticker-cluster bootstrap. No significance is claimed from the plain permutation
   alone.
 - **Backtest.** One capped path of about 100 trades, with overlapping holds. No p-value is computed on it. It is a
@@ -145,4 +145,12 @@ UNSIGNED. Its counter increment happens only after the owner's signature, in its
 
 ## Added after first look
 
-(none yet)
+- **Sector crowding variants (2026-12-25).** The owner's split (a call is crowded when ≥ 3 names share its sector
+  that issue week) is empty on the live record: no week had ≥ 3 names in one sector. Three variants were added after
+  seeing that, all on all-r_hybrid R, and they count toward multiplicity (measurement only):
+  1. ≥ 2 names in one sector;
+  2. Banking and Finance_NBFC merged into one financials group, ≥ 3 names;
+  3. the same merged group, ≥ 2 names.
+
+  Reason: the owner's concern is the 15 of 49 calls in Banking plus Finance_NBFC, which the hand-made sector map
+  splits in two.

@@ -106,7 +106,7 @@ systems:
       - {name: drawdown governor, status: designed, evidence: ["preregistry 0154"]}
       - {name: stop forensics vs winners and placebo, status: done, evidence: ["#242", ST-13], note: "null: no stop/entry flaw"}
       - {name: cluster-concentration measurement, status: done, evidence: ["#244", ST-15], note: "cluster caps parked for the 5-seat book; revisit only for the 25-name company engine"}
-      - {name: minimum stop distance in ATR, status: parked, note: "now part of hybrid R floor (IDEA-26)"}
+      - {name: minimum stop distance in ATR, status: designed, evidence: ["2026-12_rp37_stop_floor/RESULTS.md", "preregistry 0155 (unsigned)"], note: "RP-37/SL-10 2026-12-25: 30 of 49 live stops inside 1 ATR, gap inside noise (week-block p 0.42); historical tight share 61%, closed-trade R gap not established; a stop-out costs ~1.3 hybrid R. Sign or reject 0155 in January"}
       - {name: daily end-of-day position scan (risk only), status: designed, evidence: [IDEA-28]}
   - id: SYS-07
     name: Execution

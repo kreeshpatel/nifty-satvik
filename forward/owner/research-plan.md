@@ -94,7 +94,7 @@
 | RP-34 | 0153 company engine L1/L5 under the §5 kill test | TODO |
 | RP-36 | **Model weighting by market and by stock (owner idea 2026-12-02), safe version only.** (a) Sleeve weights fixed and pre-stated, rebalanced yearly; market conditions may tilt only NEW cash, within ±10pp of the fixed weight, by one pre-registered rule (no regime switching: KILL-09). (b) Per-stock model choice is NOT allowed. Measure model fit by stock GROUP (sector cluster, size, liquidity, volatility bucket) with ≥ 100 trades per cell, shrink each group's grade toward the all-stock average (partial pooling), and accept a group-specific choice only if it beats the equal-weight average of models out of sample and passes a placebo (shuffled stock labels). Default answer = equal-weight average of the surviving models | TODO |
 | RP-35 | **Hybrid investor sleeve (owner idea 2026-12-02): quality at a discount, 12-month+ hold.** Screen = quality composite (profitability, payout, low debt, low accruals, Piotroski F-score) + discount (earnings / free-cash-flow yield vs the stock's own history and sector) + improving fundamentals (L1 earnings trend, quality *increases*) + vetoes (GSM/ASM, pledge rise, hype/lottery names in hot markets). Minimum hold 12 months + 1 day (LTCG 12.5% not STCG 20%) unless the thesis breaks on information (IDEA-02). Benchmark: Nifty500 Multifactor MQVLv 50 / Alpha-Quality-Value-Low-Vol 30 / Midcap150 Quality 50 index; if an index fund already does it, prefer the fund. Kill: 24-month paper after tax must beat the best of those indices with p95 DD no worse. Not a repeat of F0007 (value/quality IC inside momentum trades at 63 days); a standalone 12-month question | TODO |
-| RP-37 | Stop floor (trade review 2026-12-25): stop = max(card stop, 1.0x weekly ATR13), size by 1% hybrid-R budget; live 30 of 49 stops inside 1 ATR, 11 fast stop-outs lost Rs 1.72L; permutation p ~0.29, not proven; check backtest, pre-register in January. | TODO |
+| RP-37 | Stop floor (trade review 2026-12-25): stop = max(card stop, 1.0x weekly ATR13), size by 1% hybrid-R budget; live 30 of 49 stops inside 1 ATR, 11 fast stop-outs lost Rs 1.72L; permutation p ~0.29, not proven; check backtest, pre-register in January. | IN PROGRESS: measured 2026-12-25 (`diagnostics/research/2026-12_rp37_stop_floor/RESULTS.md`); draft pre-reg 0155 unsigned |
 
 ### Owner actions
 | id | Action | Status |
@@ -151,6 +151,7 @@ Secondary / vendor numbers (GitHub recomputations, fund-house decks, vendor blog
 ---
 
 ## Change log
+- 2026-12-25 — RP-37 status to IN PROGRESS: trade review measured; draft pre-registration 0155 (unsigned) for January.
 - 2026-12-25 — Owner: RP-37 (stop floor, from the 2026-12-25 trade review) added as TODO, worded as the owner gave it. No other row changed.
 - 2026-12-17 — Status column brought up to date by Claude Code from `record.md`, `forward/SESSION_LOG.md` and `forward/ROADMAP.md`: RP-01, 02, 03, 04, 06, 08 DONE; RP-05 and RP-09 IN PROGRESS; RP-07 stays TODO with its evidence noted. No other column changed (this change-log line is the only other addition); January decisions (RP-20..26), P2 tasks (RP-30..36) and owner actions (RP-40, 41) unchanged.
 - 2026-12-02 — Compiled everything into `claude/system-blueprint.md`; added RP-09 (repo clean-up stage 1).
