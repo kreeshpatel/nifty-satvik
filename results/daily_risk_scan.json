@@ -20991,13 +20991,13 @@
     },
     "data_missing": {
      "bhavcopy": 30,
-     "vendor price history": 2
+     "vendor price history": 1
     },
     "flags": {
      "red": [],
      "amber": [
       "data missing: bhavcopy (30 of 30 rows)",
-      "data missing: vendor price history (2 of 30 rows)"
+      "data missing: vendor price history (1 of 30 rows)"
      ]
     },
     "level": "AMBER"
@@ -21686,7 +21686,7 @@
      "mark_source": "vendor",
      "last_date": "2026-12-24",
      "last_close": 1555.9,
-     "unit": 104.8285,
+     "unit": 104.8286,
      "pnl_inr": 22122.29,
      "pnl_pct": 11.061,
      "open_r": 1.478,
@@ -22305,10 +22305,16 @@
      "stop": 4698.8,
      "shares": 39.7614,
      "sector": "Pharma",
-     "mark_source": null,
-     "last_date": null,
-     "last_close": null,
+     "mark_source": "vendor",
+     "last_date": "2026-12-24",
+     "last_close": 5115.0,
      "unit": 331.2,
+     "pnl_inr": 3379.72,
+     "pnl_pct": 1.69,
+     "open_r": 0.257,
+     "excess_pct": 4.91,
+     "stop_dist_pct": 8.137,
+     "stop_dist_atr": 1.927,
      "surveillance_stage": {
       "base": 0,
       "base_list": "2026-12-02",
@@ -22324,20 +22330,20 @@
       "red": [],
       "amber": [],
       "info": [
+       "mark: vendor fallback (no exchange bhavcopy row for the scan date)",
        "surveillance baseline is the first list (2026-12-02), after entry",
        "pledge: no feed"
       ]
      },
      "data_missing": [
-      "bhavcopy",
-      "vendor price history"
+      "bhavcopy"
      ],
      "level": "AMBER",
      "exit_stage": {
       "stage": "1 of 3: full position",
       "next": "sell the target tranche at the +2R resting limit",
       "next_level": 5692.4,
-      "r_to_level": null,
+      "r_to_level": 1.743,
       "fraction_remaining": 1.0,
       "bought_date": "2026-11-30",
       "card_generated_at": "2026-12-24",
