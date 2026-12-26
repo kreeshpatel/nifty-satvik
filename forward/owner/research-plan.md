@@ -151,7 +151,8 @@ Secondary / vendor numbers (GitHub recomputations, fund-house decks, vendor blog
 ---
 
 ## Change log
-- 2026-12-25 — Owner: RP-37 to DONE (no-go). 0155 stays an unsigned draft, off the January signing list unless the swing book is kept (RP-21); if revived: cap at 10%, 7 trials, sealed open only after a pass. Use 1.3R per stop-out in future sizing budgets.
+- 2026-12-26 — January decision pack written (`forward/owner/january-2027-review.md`); RP rows unchanged and still JAN.
+- 2026-12-25 — Owner: RP-37 to DONE (no-go). 0155 stays an unsigned draft, off the January signing list unless the swing book is kept (RP-21); if revived: cap at 10%, 4 test runs (counter 3→7), sealed open only after a pass. Use 1.3R per stop-out in future sizing budgets.
 - 2026-12-25 — RP-37 status to IN PROGRESS: trade review measured; draft pre-registration 0155 (unsigned) for January.
 - 2026-12-25 — Owner: RP-37 (stop floor, from the 2026-12-25 trade review) added as TODO, worded as the owner gave it. No other row changed.
 - 2026-12-17 — Status column brought up to date by Claude Code from `record.md`, `forward/SESSION_LOG.md` and `forward/ROADMAP.md`: RP-01, 02, 03, 04, 06, 08 DONE; RP-05 and RP-09 IN PROGRESS; RP-07 stays TODO with its evidence noted. No other column changed (this change-log line is the only other addition); January decisions (RP-20..26), P2 tasks (RP-30..36) and owner actions (RP-40, 41) unchanged.

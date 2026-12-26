@@ -1,5 +1,7 @@
 # January 2027 review: what we know and what you need to decide
 
+> **Superseded 2026-12-26** by [`forward/owner/january-2027-review.md`](../../owner/january-2027-review.md), the decision pack to answer. This file stays as background.
+
 **For the owner. Plain English. Draft of 2026-12-03, revised the same day with RP-20..RP-26 and the hybrid R reconciliation.** Nothing in this document changes live trading, capital, a rule
 or a count. No decision here is made until you write it down, naming the item. Every number has its source next to it
 (a committed file, and the pull request (PR) that added it). There is no new analysis in this document.

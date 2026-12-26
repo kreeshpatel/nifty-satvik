@@ -11,7 +11,7 @@
 - Update protocol: change only the nodes affected, bump `updated`, and add a line to `claude/record.md`.
 
 ```yaml
-updated: 2026-12-17
+updated: 2026-12-26
 repo: kreeshpatel/nifty-satvik
 
 mission:
@@ -166,7 +166,7 @@ phases:
   - {id: P0, window: now, items: [SEBI lawyer (owner), branch protection, pre-trade refusals, laptop jobs to Actions], status: in_progress}
   - {id: P1, window: before 2027-01, items: [exchange-primary price plan, CA engine shadow weeks, sizing-gap measurement (done), cluster concentration (done), stop forensics (done #242), index-sleeve frontier (done #247), RP-04 after-tax by design (done #250), RP-06 post-trade grade (done #249), membership backfill, hybrid R reporting, sizing engine tests L1-L4, daily EOD scan (risk only)]}
   - {id: P2, window: 2027-01..03, items: [sign 0153/0154/exploration lane, choose drawdown budget and core weights (pre-registered), company engine layers, sizing engine trial, drawdown governor trial, fill-band/min-stop questions, statutory charges into engine, pre-trade grade skip-rule trial, information-triggered exits trial]}
-  - {id: P3, window: before real money, items: [broker integration, 26 weeks paper on final design, after-tax vs index core at quarterly review]}
+  - {id: P3, window: before real money, items: [broker integration, 26 weeks paper on final design (exception 2026-12-26: fund core only, index/arbitrage funds, start the month after the CA answers Q6), after-tax vs index core at quarterly review]}
 
 ideas:            # brainstorm parking lot; status parked unless promoted
   - {id: IDEA-01, name: written predictions and self-grading, note: "each call states expected R + spread; weekly calibration"}
@@ -230,5 +230,5 @@ owner_actions:
   - {id: OWN-01, what: "securities lawyer on SEBI Research Analyst registration before any paid calls", status: open}
   - {id: OWN-02, what: "CA: Q3-4 family split, Q5 loss harvesting/same-day buy-back, Q6 arbitrage fund taxation, Q9 surcharge", status: open, note: "RP-04 answers depend on Q5/Q6"}
   - {id: OWN-03, what: "add FLY_API_TOKEN GitHub secret, then give merge word for #239", status: open, unblocks: [SYS-09]}
-  - {id: OWN-04, what: "January review: sign 0153, 0154, exploration lane; drawdown budget (RP-26) and pre-registered core weights + equity leg (RP-20); swing paper-only; CA engine auto; membership adoption", status: open}
+  - {id: OWN-04, what: "January review: answer the decision pack forward/owner/january-2027-review.md (J1 drawdown cap, J2 core weights, J3 swing, J4 0155, J5 challengers, J6 0153, J7 0154, J8 vetoes, J9 CA auto, J10 membership, J11 frontend, J12 mission text, J13 exploration lane, J14 RP-09 stage 2, P PILOT step)", status: open}
 ```
