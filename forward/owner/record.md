@@ -41,6 +41,7 @@
 ## Decision log
 | Date | Decision |
 |---|---|
+| 2026-12-26 | Swing is paper only: no real money follows the swing calls (owner). The ₹10L swing book is a paper book; ADR-0020's "at PILOT, capital unchanged" is a stage label, not money. Recorded on the pack's RP-21 page (J3) |
 | 2026-12-26 | Merge #329. Fund-core PILOT: the 26-week paper exception is accepted for the fund core ONLY (index and arbitrage funds, no in-house strategy); the 26-week rule stays for every other strategy. Start date = the first month after the CA answers Q6 (arbitrage fund taxation). Amount, weights and tests still to approve in January (pack page P). #330 merges only after lead-quant re-reviews the post-fix version and CI is green |
 | 2026-12-26 | Build the January review decision pack (docs only, lead-quant planned): one page per decision with recommendation, evidence ids, yes/no and the exact reply words; PILOT step and owner-only items listed |
 | 2026-12-25 | RP-37 closed, DONE (no-go). Merge #328. 0155 stays an UNSIGNED draft and is **not** on the January signing list unless the swing book is kept at the review (RP-21). If revived: cap the stop at 10% (not skip), 4 test runs (counter 3→7), open sealed data only if it passes. Result: tight stops cause faster stop-outs but no proven extra loss (within-week p 0.42; 2017-24 closed-trade gap 0.05R); realised cost per stop-out about 1.3R hybrid, so use **1.3R** for future sizing budgets; no sector crowding above 2 names per week |
@@ -214,4 +215,5 @@
 | [#327](https://github.com/kreeshpatel/nifty-satvik/pull/327) | RP-37 stop-floor row and change-log line in the owner research plan (merged 2b5d3339, 2026-12-25) |
 | [#328](https://github.com/kreeshpatel/nifty-satvik/pull/328) | RP-37 trade review: stop-floor measurement and unsigned draft pre-registration 0155; registry SL-10 prior corrected, fault row 46 (merged 76376da7, 2026-12-25) |
 | [#329](https://github.com/kreeshpatel/nifty-satvik/pull/329) | RP-37 closed DONE (no-go): owner decision on 0155 recorded, result and the 1.3R sizing budget in the record (merged e7fa0861, 2026-12-26) |
-| [#330](https://github.com/kreeshpatel/nifty-satvik/pull/330) | January 2027 review decision pack, `forward/owner/january-2027-review.md` (open; merging needs the owner's word) |
+| [#330](https://github.com/kreeshpatel/nifty-satvik/pull/330) | January 2027 review decision pack, `forward/owner/january-2027-review.md` (merged df1380ae, 2026-12-26) |
+| (this PR) | Swing paper-only confirmation recorded in record.md and on the January pack's RP-21 page (open; merging needs the owner's word) |
