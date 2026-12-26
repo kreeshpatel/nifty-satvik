@@ -45,7 +45,7 @@ because J4 and J5 depend on it.
 | J12 | CLAUDE.md mission text | rewrite to match J1–J3 |
 | J13 | Exploration lane | sign after J1–J2 |
 | J14 | RP-09 stage 2 repo tidy-up | yes, archive before delete |
-| P | PILOT money step for the fund core | ₹2,00,000 in J2's weights, three monthly parts [proposed] |
+| P | PILOT money step for the fund core | exception and start rule DECIDED (2026-12-26); amount and tests: ₹2,00,000 in J2's weights, three monthly parts [proposed] |
 
 ---
 
@@ -317,7 +317,16 @@ no:** the mission keeps naming a blend that no longer exists.
 
 ---
 
-## P. PILOT money step for the fund core [proposed]
+## P. PILOT money step for the fund core
+
+**Owner decision, 2026-12-26 (recorded):**
+- **The 26-week paper exception is accepted for the fund core ONLY.** That means index and arbitrage funds, with no
+  in-house strategy in it.
+- **The 26-week rule stays for every other strategy,** including 0001-m, 0153 and anything from the exploration lane.
+- **Start date:** the first month after your CA answers Q6 (does the arbitrage fund keep equity tax status?).
+- **Still to approve in January:** the amount, the weights (J2) and the five tests below. They remain [proposed].
+  No money moves until those are approved and Q6 is answered.
+
 
 **Not defined anywhere in the repo yet** [measured]. ₹2,00,000 is the PILOT figure for the target system
 (ADR-0020:95). ADR-0020:113-114 leaves the rupee amount of core capital to you.
@@ -325,7 +334,7 @@ no:** the mission keeps naming a blend that no longer exists.
 **Proposal:**
 - **Amount:** ₹2,00,000 in J2's weights: ₹40,000 Momentum 50, ₹40,000 Midcap 150, ₹1,20,000 arbitrage fund.
 - **How:** bought in three equal monthly parts.
-- **Start date:** the first trading session after your January word.
+- **Start date:** decided above: the first month after the CA answers Q6. Below is the background to the exception.
   - The 26-week paper rule would put the start at 2027-06-07, because the paper book started 2026-12-07, with
     the first review on 2027-07-01.
   - An earlier start needs you to accept a **logged exception**.
@@ -342,8 +351,8 @@ no:** the mission keeps naming a blend that no longer exists.
 - **Unconfirmed:** your 2026-11-14 plan to buy a Momentum 50 fund in three monthly parts. Please say whether any of
   it was bought.
 
-**Reply to approve:** **"P: PILOT ₹2,00,000 in D1, three monthly parts from <date>, with the five tests; I accept the
-26-week exception."** (Or **"P: wait for 26 weeks; start July 2027."**)
+**Reply to approve the rest:** **"P: PILOT ₹2,00,000 in D1, three monthly parts, with the five tests."** The exception and
+the start rule are already recorded.
 
 ---
 
@@ -352,7 +361,7 @@ no:** the mission keeps naming a blend that no longer exists.
 | Item | What is needed | Source |
 |---|---|---|
 | SEBI lawyer | Advice before any paid member. The private position sizes must also move out of the public repo first (fault row 43) | `forward/ROADMAP.md:26,53`; `research-plan.md:103` (RP-41); mind-map OWN-01; `record.md:16,36` |
-| CA questions | The 10 questions, especially Q6 (arbitrage fund tax status), which governs page P | `forward/drafts/2027-01/decisions.md:22-36`; `research-plan.md:102` (RP-40); mind-map OWN-02 |
+| CA questions | The 10 questions, especially Q6 (arbitrage fund tax status), which now sets the PILOT start date (page P) | `forward/drafts/2027-01/decisions.md:22-36`; `research-plan.md:102` (RP-40); mind-map OWN-02 |
 | FLY_API_TOKEN | Set the secret so #239 and #269 can deploy and be checked | `record.md:24,29,34,36`; mind-map OWN-03 |
 | Required checks | A GitHub setting only you can switch on | `record.md:22` |
 | Filings AI spend | Approve or refuse the monthly spend | `record.md:20` |
