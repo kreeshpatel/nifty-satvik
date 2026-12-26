@@ -1,11 +1,11 @@
 {
-  "generated_utc": "2026-12-25T03:40:45.367871+00:00",
-  "generated_ist": "2026-12-25 09:10",
+  "generated_utc": "2026-12-26T12:37:00.150613+00:00",
+  "generated_ist": "2026-12-26 18:07",
   "book": "weekly-swing-0094-rank",
   "inception": "2026-07-04",
-  "days_live": 174,
+  "days_live": 175,
   "next_review": "2027-01-01",
-  "days_to_review": 7,
+  "days_to_review": 6,
   "next_review_verified": false,
   "holidays_covered_through": "2026-12-31",
   "review_cadence": "first trading day of Jan/Apr/Jul/Oct (forward/prereg.md \u00a78)",
@@ -109,7 +109,7 @@
     "reason": "9 closed trades in the thinner book, below the \u00a74 floor of 20 per book"
   },
   "status": "KILL (pre-committed)",
-  "headline": "44/40 closed, 1/4 quarters -> evaluable; 7 days to the 2027-01-01 review [UNVERIFIED DATE - calendar coverage ends 2026-12-31]",
+  "headline": "44/40 closed, 1/4 quarters -> evaluable; 6 days to the 2027-01-01 review [UNVERIFIED DATE - calendar coverage ends 2026-12-31]",
   "spec_note": "The \u00a710.2 registered proposal names practitioner Engine B + 4xATR; the live forward book is weekly-swing-0094-rank. The Oct-1 review must reconcile which spec is judged (forward/prereg.md \u00a710.2). Gates are surfaced, never applied between review dates; the only mechanical action is the \u00a74 halt. The `swing_grading` block encodes the OTHER doc \u2014 forward/prereg_swing.md \u00a74 \u2014 so both candidate specs are now computed rather than argued at the review.",
   "authority": "forward/prereg.md (the doc is the authority; this scorecard only reads it)"
 }

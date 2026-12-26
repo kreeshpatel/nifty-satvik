@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T03:42:13Z",
+  "generated_at": "2026-12-26T12:38:22Z",
   "scan_as_of": "2026-12-24",
   "status": "AMBER",
   "counts": {
@@ -16,7 +16,7 @@
       "status": "GREEN",
       "ok": true,
       "exit_code": 0,
-      "duration_s": 1.11,
+      "duration_s": 1.05,
       "note": "",
       "findings": []
     },
@@ -107,13 +107,13 @@
       "status": "AMBER",
       "ok": true,
       "exit_code": 1,
-      "duration_s": 0.4,
+      "duration_s": 0.37,
       "note": "",
       "findings": [
         {
           "key": "calendar-coverage:expiring",
           "severity": "AMBER",
-          "message": "NSE holiday calendar ends 2026-12-31 (6 days). Run `python scripts/build_nse_holidays.py --emit` once the next year is published and update config.py; until then holiday-shortened weeks cannot be detected."
+          "message": "NSE holiday calendar ends 2026-12-31 (5 days). Run `python scripts/build_nse_holidays.py --emit` once the next year is published and update config.py; until then holiday-shortened weeks cannot be detected."
         }
       ]
     },
@@ -124,7 +124,7 @@
       "ok": true,
       "exit_code": 0,
       "duration_s": 0.0,
-      "note": "calendar fail-safe 2026-12-24: inside the published calendar: the list decides",
+      "note": "calendar fail-safe 2026-12-25: inside the published calendar: the list decides",
       "findings": []
     },
     {
@@ -154,7 +154,7 @@
       "ok": true,
       "exit_code": 0,
       "duration_s": 0.0,
-      "note": "surveillance feed: GSM/ASM lists 2026-12-25 (0 session(s) old); band lists 2026-12-24 (0 session(s) old); failed open 0",
+      "note": "surveillance feed: GSM/ASM lists 2026-12-26 (0 session(s) old); band lists 2026-12-24 (0 session(s) old); failed open 0",
       "findings": []
     },
     {
@@ -172,26 +172,10 @@
     "enabled": true,
     "actions": [
       {
-        "action": "create",
-        "key": "ca-engine:vendor_error:BOSCHLTD|2026-12-10",
-        "ok": true
-      },
-      {
-        "action": "create",
-        "key": "ca-engine:vendor_error:CHOICEIN|2026-12-10",
-        "ok": true
-      },
-      {
         "action": "update",
         "key": "calendar-coverage:expiring",
         "ok": true,
         "number": 281
-      },
-      {
-        "action": "close",
-        "key": "ca-engine:vendor_error:CHOICEIN|2026-12-04",
-        "ok": true,
-        "number": 315
       }
     ]
   }
