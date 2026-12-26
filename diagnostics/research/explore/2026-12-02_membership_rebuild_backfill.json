@@ -1,0 +1,125 @@
+{
+ "method": "Pre-2019 price backfill for the rebuilt Nifty 500 universe: coverage and the 2017 crash base rate (owner 2026-12-02).\n\nData engineering and measurement only; no engine or study is switched to the rebuilt list (owner decision pending).\n\nMETHOD (stated before the results)\n- Universe: data/nifty500_membership_rebuilt.parquet (PR #237), inclusive intervals; a ticker matches a price column\n  through its `aliases` (old and new symbols).\n- Prices: the exact close panel of the published L5 panel (`pipelines/build/build_risk_features.market()`: vendor\n  ohlcv.pkl + ohlcv_backfill.pkl, cleaned, on its own sessions), plus NSE archive bhavcopy closes 2016-01..2018-12\n  (series EQ, else BE; `nq.data.bhavcopy`, legacy cm files) for every rebuilt 2016-18 member that has NO vendor close\n  at all in 2016-18. A partial vendor series is left as it is, so unadjusted exchange closes are never spliced onto an\n  adjusted vendor series. Vendor values are never overwritten.\n- Corporate actions (owner 2026-12-02): bhavcopy closes are UNADJUSTED. Every backfilled series is run through the\n  corporate-action engine's own decision rule, `nq.data.ca_engine.decide` (provisional OFF, as live): the ex-date\n  gap open / previous close from the bhavcopy, the NSE corporate-actions listing (2016-01..2018-12) and the exchange\n  bc files of the same window. Each AUTO_APPLY share-count event (bonus, split, consolidation) back-adjusts the\n  series: every close before the ex-date x the engine's price factor. HOLD decisions whose ex-date open is 20% or\n  more below the previous close (share-count sized; the engine also HOLDs ordinary >2% AGM-day gaps) are listed\n  `unresolved`.\n- Coverage: member-weeks = (member, Friday) pairs 2017-01..2018-12 (Fridays = last session of each W-FRI week,\n  `nq.data.risk_features.fridays`); covered = the panel has a close that Friday. Adjustment does not change coverage.\n- 2017 crash base rate: the L5 label (`nq.data.risk_features.crash_label`, 63-session stock-specific path\n  cumprod(1 + r - beta126 x r_EW) - 1 <= -25%) on the 52 Fridays of 2017; r_EW and beta use the same member mask.\n  Reported (a) before adjustment, (b) after adjustment, (c) after adjustment with `unresolved` names excluded.\n  The current-file run on the untouched inputs must reproduce 5.99% first (anchor).\n- Dependence: weekly labels overlap (63-session paths); no test statistic is computed from them.\n\n    python pipelines/diagnostics/membership_rebuild_backfill.py [--bhavcopy PATH]\nWrites diagnostics/research/explore/2026-12-02_membership_rebuild_backfill.json.\n",
+ "anchor_current_file_2017": {
+  "rows": 14280,
+  "positives": 855,
+  "base_rate_pct": 5.99
+ },
+ "anchor_reproduced": true,
+ "coverage_2017_2018_member_weeks": {
+  "member_weeks": 52104,
+  "covered_before": 47782,
+  "covered_after": 51980,
+  "pct_before": 91.71,
+  "pct_after": 99.76
+ },
+ "backfilled_series": 74,
+ "backfilled_sessions": 51161,
+ "still_missing_members": [],
+ "ca_sources": {
+  "nse_listing": "ok, 6143 rows",
+  "bc_files": "ok, 740/782 PR zips, 6957 EQ rows"
+ },
+ "ca_applied": [
+  {
+   "key": "DISHMAN",
+   "symbol": "DISHMAN",
+   "date": "2016-05-02",
+   "kind": "BONUS",
+   "factor": 0.5,
+   "ratio": "1:1"
+  },
+  {
+   "key": "TECHNO",
+   "symbol": "TECHNO",
+   "date": "2016-09-06",
+   "kind": "BONUS",
+   "factor": 0.5,
+   "ratio": "1:1"
+  },
+  {
+   "key": "JMTAUTOLTD",
+   "symbol": "JMTAUTOLTD",
+   "date": "2016-09-21",
+   "kind": "SPLIT",
+   "factor": 0.5,
+   "ratio": "FV 2->1"
+  },
+  {
+   "key": "KITEX",
+   "symbol": "KITEX",
+   "date": "2017-06-22",
+   "kind": "BONUS",
+   "factor": 0.7142857142857143,
+   "ratio": "2:5"
+  },
+  {
+   "key": "GRUH",
+   "symbol": "GRUH",
+   "date": "2018-06-06",
+   "kind": "BONUS",
+   "factor": 0.5,
+   "ratio": "1:1"
+  },
+  {
+   "key": "IGARASHI",
+   "symbol": "IGARASHI",
+   "date": "2018-09-27",
+   "kind": "BONUS",
+   "factor": 0.8898678414096917,
+   "ratio": "25:202"
+  }
+ ],
+ "ca_unresolved": [
+  {
+   "key": "ABIRLANUVO",
+   "symbol": "ABIRLANUVO",
+   "date": "2016-01-20",
+   "gap": 0.481228,
+   "note": "share-count-changing corporate action"
+  },
+  {
+   "key": "VEEDOL",
+   "symbol": "TIDEWATER",
+   "date": "2016-03-16",
+   "gap": 0.248809,
+   "note": "announced ratio inconsistent with the exchange gap"
+  },
+  {
+   "key": "SINTEX",
+   "symbol": "SINTEX",
+   "date": "2017-05-25",
+   "gap": 0.17195,
+   "note": "share-count-changing corporate action"
+  },
+  {
+   "key": "ARVIND",
+   "symbol": "ARVIND",
+   "date": "2018-11-28",
+   "gap": 0.351873,
+   "note": "share-count-changing corporate action"
+  }
+ ],
+ "crash_base_rate_2017": {
+  "current_file_on_backfilled_unadjusted_prices": {
+   "rows": 14280,
+   "positives": 855,
+   "base_rate_pct": 5.99
+  },
+  "rebuilt_before_adjustment": {
+   "rows": 15452,
+   "positives": 893,
+   "base_rate_pct": 5.78
+  },
+  "rebuilt_after_adjustment": {
+   "rows": 15452,
+   "positives": 892,
+   "base_rate_pct": 5.77
+  },
+  "rebuilt_after_adjustment_excl_unresolved": {
+   "rows": 15404,
+   "positives": 892,
+   "base_rate_pct": 5.79
+  }
+ }
+}
