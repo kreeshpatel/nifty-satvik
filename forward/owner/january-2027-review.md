@@ -107,7 +107,7 @@ This is design D1, already running on paper. Pre-register the rounded equity sha
 
 **If no:**
 - core money stays undecided;
-- the plain 60/40 default fails −25% on 2006–26 (p95 about 40%, 2008 replay −50.5%; mind-map ST-01).
+- the plain 60/40 default fails −25% on 2006–26 (p95 35.9% at block 8, 2008 replay −50.5%; mind-map ST-01).
 
 **Reply to approve:** **"J2: adopt D1: 40% equity, half Momentum 50 and half Midcap 150, 60% arbitrage, no quality
 fund; pre-register the 40%."**
@@ -179,7 +179,7 @@ At most two challengers at a time (`forward/owner/owner-guide.md:107`).
 
 **Evidence** (RP-22):
 - 0001's alpha t is 0.44 against a 3.57 bar.
-- 0001 trails the Momentum 50 fund by −2.6 points a year [−12.3, +5.1] (`diagnostics/research/2026-12_rp04_after_tax.md`,
+- 0001 trails the Momentum 50 fund by −2.6 points a year (−3.5 [−12.3, +5.1] on the other measure in the same row) (`diagnostics/research/2026-12_rp04_after_tax.md`,
   D3 row) [measured].
 
 **If yes:** one challenger on paper, no money, no test run. **If no:** the blend keeps a record with a missing leg,
@@ -286,7 +286,7 @@ count, and it comes back with the number.
 
 **Evidence:** `forward/owner/system-blueprint.md:80,98` [measured]. `frontend2/` has its own `vercel.json`, so it may
 have a separate deployment; we check that before the archive PR, and if one exists the PR also stops it, which needs
-your word [unverified].
+your word [assumed: unchecked].
 
 **If yes:** one PR moves `frontend2/` to the archive. **If no:** two frontends stay.
 
@@ -341,7 +341,7 @@ no:** the mission keeps naming a blend that no longer exists.
   - The case for it: this is the mission's fallback, it makes no edge claim, and ADR-0020 decision 2 already puts
     core money into index funds while strategies are on paper.
 - **Kill and review tests:**
-  1. A fund's tracking error above 1% a year: switch that fund (`forward/owner/research-plan.md:108-109`).
+  1. A fund's tracking error above 1% a year: switch that fund (`forward/owner/research-plan.md:108`).
   2. Real against paper execution differs by more than 1% in a quarter: back to paper.
   3. A weekly fall from peak worse than −25%: RED, and a review. Not an automatic sale.
   4. A fall worse than −35% (the accepted stress loss): review the cap (J1).

@@ -166,7 +166,7 @@ phases:
   - {id: P0, window: now, items: [SEBI lawyer (owner), branch protection, pre-trade refusals, laptop jobs to Actions], status: in_progress}
   - {id: P1, window: before 2027-01, items: [exchange-primary price plan, CA engine shadow weeks, sizing-gap measurement (done), cluster concentration (done), stop forensics (done #242), index-sleeve frontier (done #247), RP-04 after-tax by design (done #250), RP-06 post-trade grade (done #249), membership backfill, hybrid R reporting, sizing engine tests L1-L4, daily EOD scan (risk only)]}
   - {id: P2, window: 2027-01..03, items: [sign 0153/0154/exploration lane, choose drawdown budget and core weights (pre-registered), company engine layers, sizing engine trial, drawdown governor trial, fill-band/min-stop questions, statutory charges into engine, pre-trade grade skip-rule trial, information-triggered exits trial]}
-  - {id: P3, window: before real money, items: [broker integration, 26 weeks paper on final design, after-tax vs index core at quarterly review]}
+  - {id: P3, window: before real money, items: [broker integration, 26 weeks paper on final design (exception 2026-12-26: fund core only, index/arbitrage funds, start the month after the CA answers Q6), after-tax vs index core at quarterly review]}
 
 ideas:            # brainstorm parking lot; status parked unless promoted
   - {id: IDEA-01, name: written predictions and self-grading, note: "each call states expected R + spread; weekly calibration"}

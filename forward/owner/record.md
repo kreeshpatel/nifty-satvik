@@ -34,7 +34,7 @@
 | owner | FLY_API_TOKEN then merge word for #239 (CI green) | Kreesh |
 | when NSE publishes | 2027 holiday calendar PR | Claude Code |
 | owner | SEBI lawyer · CA questions (incl. RP-40) · FLY_API_TOKEN secret | Kreesh |
-| 2027-01 | January review: answer the pack `forward/owner/january-2027-review.md` (J1–J12, PILOT step P, owner-only items) | Kreesh |
+| 2027-01 | January review: answer the pack `forward/owner/january-2027-review.md` (J1–J14, PILOT step P, owner-only items) | Kreesh |
 
 | at the RP-21 review | RP-37 / SL-10: draft 0155 is revived only if the swing book is kept (RP-21). If revived: cap at 10%, 4 test runs (counter 3→7), sealed open only after a pass. Otherwise it stays an unsigned draft | Kreesh |
 
