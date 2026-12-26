@@ -132,9 +132,10 @@ record to week 26 (2027-01-22), then close the record in its own PR.
 - **Caveat.** The §10.2 rule was written for a different candidate than the live book; that gap was accepted
   through `prereg_swing.md` §11.
 
-**Please confirm:** ADR-0020 places live swing "at PILOT" from 2026-11-14 with "capital unchanged"
-(`docs/decisions/0020-strategy-lifecycle-operating-model.md:72,104,111`). The owner guide calls the ₹10L book paper
-(`forward/owner/owner-guide.md:33`). We assume no real money is in swing [assumed].
+**Owner confirmed 2026-12-26: no real money follows the swing calls; swing is paper only.**
+- The ₹10L book is a paper book (`forward/owner/owner-guide.md:33`).
+- ADR-0020's wording, live swing "at PILOT" with "capital unchanged"
+  (`docs/decisions/0020-strategy-lifecycle-operating-model.md:72,104,111`), means a stage label, not money.
 
 **If yes:** no swing money. The calls keep publishing until 2027-01-22. Then a separate PR stops them and closes
 the record; it needs your named go-ahead because it changes what goes out. J4 and the 70/30 blend in J5 fall away.
@@ -143,7 +144,7 @@ the record; it needs your named go-ahead because it changes what goes out. J4 an
 signing.
 
 **Reply to approve:** **"J3: drop swing as a money strategy; keep code and record; close the record after
-2027-01-22 in its own PR. No real money is in swing."** (If real money is in swing, say so instead.)
+2027-01-22 in its own PR."** (That no real money is in swing is already recorded.)
 
 ---
 
