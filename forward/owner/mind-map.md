@@ -11,7 +11,7 @@
 - Update protocol: change only the nodes affected, bump `updated`, and add a line to `claude/record.md`.
 
 ```yaml
-updated: 2026-12-17
+updated: 2026-12-26
 repo: kreeshpatel/nifty-satvik
 
 mission:
@@ -230,5 +230,5 @@ owner_actions:
   - {id: OWN-01, what: "securities lawyer on SEBI Research Analyst registration before any paid calls", status: open}
   - {id: OWN-02, what: "CA: Q3-4 family split, Q5 loss harvesting/same-day buy-back, Q6 arbitrage fund taxation, Q9 surcharge", status: open, note: "RP-04 answers depend on Q5/Q6"}
   - {id: OWN-03, what: "add FLY_API_TOKEN GitHub secret, then give merge word for #239", status: open, unblocks: [SYS-09]}
-  - {id: OWN-04, what: "January review: sign 0153, 0154, exploration lane; drawdown budget (RP-26) and pre-registered core weights + equity leg (RP-20); swing paper-only; CA engine auto; membership adoption", status: open}
+  - {id: OWN-04, what: "January review: answer the decision pack forward/owner/january-2027-review.md (J1 drawdown cap, J2 core weights, J3 swing, J4 0155, J5 challengers, J6 0153, J7 0154, J8 vetoes, J9 CA auto, J10 membership, J11 frontend, J12 mission text, J13 exploration lane, J14 RP-09 stage 2, P PILOT step)", status: open}
 ```
