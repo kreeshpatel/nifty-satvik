@@ -22,14 +22,18 @@
  },
  "capital_inr": 1000000.0,
  "start_after": "2026-12-04",
- "run_date": "2026-12-25",
+ "run_date": "2026-12-28",
  "nav_last_date": {
   "MOM50": "2026-12-24",
   "MID150": "2026-12-24",
   "ARB": "2026-12-24"
  },
- "data_missing": [],
- "status": "GREEN",
+ "data_missing": [
+  "MOM50",
+  "MID150",
+  "ARB"
+ ],
+ "status": "AMBER",
  "nav_check": {
   "primary": "api.mfapi.in",
   "cross_check": "AMFI NAV history report (portal.amfiindia.com)",
@@ -296,8 +300,7 @@
  ],
  "instructions": {
   "action": "none",
-  "text": "No action. Equity share 39.6% (band 35-45%); next rebalance at the anniversary.",
-  "equity_share": 0.3957
+  "text": "No instruction: NAV missing or stale for MOM50, MID150, ARB (data missing). Re-check after the next NAV."
  },
  "comparators": {
   "after_tax_60_40_st01": {
