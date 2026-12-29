@@ -2,8 +2,8 @@
  "_doc": "Filings reader 7b, report-only (scripts/filings_docs.py; method diagnostics/research/2026-12_filings_docs_7b_METHOD.md). Labels the filing documents of held and called names with 7a's closed list. Links and labels only: no company text. Never drives a trade, the risk scan's level or the RED issue.",
  "schema_version": 1,
  "id_map": {
-  "built": "2026-12-28",
-  "note": "nse 20261228; bse 20261228",
+  "built": "2026-12-29",
+  "note": "nse 20261229; bse 20261229",
   "map": {
    "ABB": {
     "isin": "INE117A01022",
@@ -277,6 +277,218 @@
    "feed_note": "HTTP 200",
    "id_note": "nse 20261228; bse 20261228",
    "step_elapsed_s": 4.4
+  },
+  "2026-12-29": {
+   "date": "2026-12-29",
+   "source": "bse_announcements_xml",
+   "docs": [
+    {
+     "ticker": "ACE",
+     "scripcode": "532762",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/52630d72-0db8-4f48-b192-8ff177f3c4a9.pdf",
+     "time": "29-Dec-2026 16:18:31",
+     "headline_label": "OTHER",
+     "headline_kind": "other",
+     "sha256": "a4e455f86e51317bbd4e1025542f940ec1244faf4225ad30a970e1f8552b3521",
+     "pages": 1,
+     "chars": 1597,
+     "doc_label": "OTHER",
+     "doc_kind": "other",
+     "status": "read"
+    },
+    {
+     "ticker": "CGCL",
+     "scripcode": "531595",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/521fd557-4661-41cc-89b7-415cfff36e8a.pdf",
+     "time": "29-Dec-2026 16:40:33",
+     "headline_label": "OTHER",
+     "headline_kind": "other",
+     "sha256": "cb9780306a924237044b7f9c17474c9f3ad9365d93e80edcbb5b3a3d2b9d2764",
+     "pages": 1,
+     "chars": 1842,
+     "doc_label": "OTHER",
+     "doc_kind": "other",
+     "status": "read"
+    },
+    {
+     "ticker": "FEDERALBNK",
+     "scripcode": "500469",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/25edbb8e-afe4-48f7-9fc3-268a3fa6e03a.pdf",
+     "time": "29-Dec-2026 11:14:41",
+     "headline_label": "OTHER",
+     "headline_kind": "other",
+     "sha256": "e0faaea4edfb5a44e3bacb19fe793046d5f48421e19eda9347ba1d99193df645",
+     "pages": 1,
+     "chars": 1875,
+     "doc_label": "OTHER",
+     "doc_kind": "other",
+     "status": "read"
+    },
+    {
+     "ticker": "FEDERALBNK",
+     "scripcode": "500469",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/57e091aa-915e-44dd-aa6d-70dd768cf78a.pdf",
+     "time": "29-Dec-2026 13:27:44",
+     "headline_label": "OTHER",
+     "headline_kind": "other",
+     "sha256": "b56c834c59f5c17a7f641115defbb62d1cd6bb190c93cc2bbf4c637caa7ac38f",
+     "pages": 1,
+     "chars": 1685,
+     "doc_label": "OTHER",
+     "doc_kind": "other",
+     "status": "read"
+    },
+    {
+     "ticker": "MCX",
+     "scripcode": "534091",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/edd7a46b-5289-4845-a425-b9f516362e1a.pdf",
+     "time": "29-Dec-2026 10:46:04",
+     "headline_label": "OTHER",
+     "headline_kind": "other",
+     "sha256": "694e0afdee393da353a5815ac517cca53c73b16a5b17a98875ef674d5a474528",
+     "pages": 1,
+     "chars": 1293,
+     "doc_label": "OTHER",
+     "doc_kind": "other",
+     "status": "read"
+    },
+    {
+     "ticker": "NUVAMA",
+     "scripcode": "543988",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/840b5b3a-7178-4102-92db-2fb28001d2c1.pdf",
+     "time": "29-Dec-2026 15:55:43",
+     "headline_label": "OTHER",
+     "headline_kind": "other",
+     "sha256": "cd20743c11b790024fa012cc27483e1bafa14212b60a6b5033c0b4acbf4dd078",
+     "pages": 1,
+     "chars": 1837,
+     "doc_label": "OTHER",
+     "doc_kind": "other",
+     "status": "read"
+    },
+    {
+     "ticker": "SOLARINDS",
+     "scripcode": "532725",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/11c5483c-2de2-4cb7-abb5-0c926ebbf8e4.pdf",
+     "time": "29-Dec-2026 12:18:48",
+     "headline_label": "OTHER",
+     "headline_kind": "other",
+     "sha256": "f6c0286d3143aea3a377f32b400cb89cbca513a9053d62defc9ab231cacb6410",
+     "pages": 1,
+     "chars": 1558,
+     "doc_label": "OTHER",
+     "doc_kind": "other",
+     "status": "read"
+    },
+    {
+     "ticker": "TVSMOTOR",
+     "scripcode": "532343",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/ffaf8bc2-4057-405f-ad59-37a3b8f48c60.pdf",
+     "time": "29-Dec-2026 16:42:04",
+     "headline_label": "OTHER",
+     "headline_kind": "other",
+     "sha256": "d8599e9cb6a39731777973d6e9d00132ddcbbb487af899d756ff334051847848",
+     "pages": 1,
+     "chars": 1148,
+     "doc_label": "OTHER",
+     "doc_kind": "other",
+     "status": "read"
+    },
+    {
+     "ticker": "ACE",
+     "scripcode": "532762",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/0ad8ad1b-245c-4d7a-984a-3e6145781eee.pdf",
+     "time": "29-Dec-2026 16:07:41",
+     "headline_label": "OTHER",
+     "headline_kind": "other",
+     "sha256": "37b0a29e81509dc307b64840c381e8c2b865bf7bec7965371a2fa67dc5eaeada",
+     "pages": 1,
+     "chars": 1650,
+     "doc_label": null,
+     "doc_kind": null,
+     "status": "read"
+    },
+    {
+     "ticker": "GESHIP",
+     "scripcode": "500620",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/b88c02e8-49c2-4ced-a2f9-c3558a56d81c.pdf",
+     "time": "29-Dec-2026 16:47:32",
+     "headline_label": null,
+     "headline_kind": null,
+     "sha256": "58121feb98d2808278907286b7faca4ed6844f86fd62c71ed7cd8c6c6fcaca5c",
+     "pages": 2,
+     "chars": 2873,
+     "doc_label": null,
+     "doc_kind": null,
+     "status": "read"
+    },
+    {
+     "ticker": "RBLBANK",
+     "scripcode": "540065",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/4167e854-e94f-468a-9a75-9911ba8752ce.pdf",
+     "time": "29-Dec-2026 15:54:57",
+     "headline_label": null,
+     "headline_kind": null,
+     "sha256": "180d3a0c3706345df6e43ab64802680e9de373d14a8f7e4e05079346c83d8784",
+     "pages": 1,
+     "chars": 1824,
+     "doc_label": null,
+     "doc_kind": null,
+     "status": "read"
+    },
+    {
+     "ticker": "SOLARINDS",
+     "scripcode": "532725",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/57e3bcd7-c966-4856-bf8a-fbf52b7d2d58.pdf",
+     "time": "29-Dec-2026 14:33:53",
+     "headline_label": null,
+     "headline_kind": null,
+     "sha256": "7d8a7c88f6880b2067990bb409c0b514a6b2444ad2eaa1565db39713c4549d5e",
+     "pages": 2,
+     "chars": 2135,
+     "doc_label": null,
+     "doc_kind": null,
+     "status": "read"
+    }
+   ],
+   "data_missing": [
+    "HEG: no BSE id"
+   ],
+   "counts": {
+    "feed_items": 12130,
+    "matched": 12,
+    "read": 12,
+    "unread": 0,
+    "skipped_seen": 0,
+    "skipped_link": 0,
+    "left_at_cap": 0,
+    "RED": 0,
+    "AMBER": 0,
+    "OTHER": 8,
+    "OPEN": 4
+   },
+   "cross": {
+    "raised": 0,
+    "lowered": 1,
+    "unchanged": 11,
+    "unread": 0
+   },
+   "caps_hit": {
+    "docs": false,
+    "budget": false
+   },
+   "not_read_ids": {
+    "left_at_cap": [],
+    "skipped_link": []
+   },
+   "names": {
+    "watched": 26,
+    "with_bse_id": 25
+   },
+   "elapsed_s": 6.2,
+   "feed_note": "HTTP 200",
+   "id_note": "nse 20261229; bse 20261229",
+   "step_elapsed_s": 6.2
   }
  }
 }
