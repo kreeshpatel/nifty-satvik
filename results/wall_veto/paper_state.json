@@ -1,7 +1,11 @@
 {
-  "cash": 103.88131683941174,
+  "cash": 103251.02756557788,
   "peak": 1026655.7556091606,
-  "pending": [],
+  "pending": [
+    "LAURUSLABS",
+    "HONASA",
+    "SAREGAMA"
+  ],
   "positions": {
     "GRANULES": {
       "ticker": "GRANULES",
@@ -13,22 +17,8 @@
       "peak": 872.0499877929688,
       "atr_pct": 3.040402578645517,
       "adv": 1306881966.3125,
-      "days_held": 60,
-      "last_mark": 856.2999877929688,
-      "absent_run": 0
-    },
-    "BHEL": {
-      "ticker": "BHEL",
-      "entry_date": "2026-10-16 00:00:00",
-      "entry": 436.1679872131347,
-      "qty": 2,
-      "stop": 384.8643914734972,
-      "target": 534.3930179335327,
-      "peak": 455.70001220703125,
-      "atr_pct": 3.204999406252899,
-      "adv": 5156073568.151816,
-      "days_held": 48,
-      "last_mark": 454.0,
+      "days_held": 61,
+      "last_mark": 802.4500122070312,
       "absent_run": 0
     },
     "APARINDS": {
@@ -41,22 +31,8 @@
       "peak": 16113.0,
       "atr_pct": 4.5328872850792905,
       "adv": 1928474141.1499999,
-      "days_held": 47,
-      "last_mark": 14725.0,
-      "absent_run": 0
-    },
-    "JINDALSAW": {
-      "ticker": "JINDALSAW",
-      "entry_date": "2026-10-22 00:00:00",
-      "entry": 266.98607388305663,
-      "qty": 313,
-      "stop": 218.8973657690743,
-      "target": 327.111337721521,
-      "peak": 266.98607388305663,
-      "atr_pct": 4.907817861516225,
-      "adv": 446021582.74664915,
-      "days_held": 45,
-      "last_mark": 227.9600067138672,
+      "days_held": 48,
+      "last_mark": 13947.0,
       "absent_run": 0
     },
     "KIRLOSENG": {
@@ -69,8 +45,8 @@
       "peak": 1911.300048828125,
       "atr_pct": 5.438070617750554,
       "adv": 1220773940.7654905,
-      "days_held": 44,
-      "last_mark": 1651.800048828125,
+      "days_held": 45,
+      "last_mark": 1581.300048828125,
       "absent_run": 0
     },
     "SONACOMS": {
@@ -80,25 +56,11 @@
       "qty": 33,
       "stop": 793.4317502671921,
       "target": 1084.844151,
-      "peak": 1010.0,
+      "peak": 1034.0,
       "atr_pct": 2.8314711540859094,
       "adv": 2122084534.375,
-      "days_held": 22,
-      "last_mark": 1010.0,
-      "absent_run": 0
-    },
-    "LAURUSLABS": {
-      "ticker": "LAURUSLABS",
-      "entry_date": "2026-12-08 00:00:00",
-      "entry": 2736.3675,
-      "qty": 13,
-      "stop": 2465.1776805558357,
-      "target": 3352.597461,
-      "peak": 2916.0,
-      "atr_pct": 2.7004298133292344,
-      "adv": 7586115487.500001,
-      "days_held": 14,
-      "last_mark": 2871.699951171875,
+      "days_held": 23,
+      "last_mark": 1034.0,
       "absent_run": 0
     },
     "CHENNPETRO": {
@@ -111,8 +73,8 @@
       "peak": 1241.420448852539,
       "atr_pct": 4.98867295860096,
       "adv": 1054256537.85,
-      "days_held": 14,
-      "last_mark": 1124.699951171875,
+      "days_held": 15,
+      "last_mark": 1157.0,
       "absent_run": 0
     },
     "AEGISLOG": {
@@ -122,11 +84,11 @@
       "qty": 77,
       "stop": 1149.443553867854,
       "target": 1699.5891699000001,
-      "peak": 1574.0999755859375,
+      "peak": 1618.5999755859375,
       "atr_pct": 4.6700006326439,
       "adv": 1127427211.5800414,
-      "days_held": 12,
-      "last_mark": 1560.5999755859375,
+      "days_held": 13,
+      "last_mark": 1618.5999755859375,
       "absent_run": 0
     },
     "WELCORP": {
@@ -136,11 +98,11 @@
       "qty": 50,
       "stop": 1815.517190662101,
       "target": 2730.3748655317386,
-      "peak": 2362.39990234375,
+      "peak": 2379.800048828125,
       "atr_pct": 5.049692408109739,
       "adv": 1509506618.1840332,
-      "days_held": 10,
-      "last_mark": 2353.0,
+      "days_held": 11,
+      "last_mark": 2379.800048828125,
       "absent_run": 0
     },
     "GLAND": {
@@ -150,11 +112,11 @@
       "qty": 14,
       "stop": 3009.576321551032,
       "target": 4126.575416931739,
-      "peak": 3368.083102294922,
+      "peak": 3370.89990234375,
       "atr_pct": 2.9003373240197217,
       "adv": 837809810.2118164,
-      "days_held": 10,
-      "last_mark": 3325.10009765625,
+      "days_held": 11,
+      "last_mark": 3370.89990234375,
       "absent_run": 0
     },
     "SYRMA": {
@@ -164,11 +126,11 @@
       "qty": 56,
       "stop": 1365.9042226245153,
       "target": 1955.171097,
-      "peak": 1708.5,
+      "peak": 1709.0,
       "atr_pct": 3.9253865226208258,
       "adv": 1992802896.0,
-      "days_held": 7,
-      "last_mark": 1622.0,
+      "days_held": 8,
+      "last_mark": 1709.0,
       "absent_run": 0
     },
     "HFCL": {
@@ -181,8 +143,8 @@
       "peak": 178.089,
       "atr_pct": 5.826170427271558,
       "adv": 2133947571.4979935,
-      "days_held": 6,
-      "last_mark": 175.77000427246094,
+      "days_held": 7,
+      "last_mark": 166.99000549316406,
       "absent_run": 0
     },
     "SAILIFE": {
@@ -195,8 +157,8 @@
       "peak": 2250.60009765625,
       "atr_pct": 3.0603222150079974,
       "adv": 1611184744.6042967,
-      "days_held": 6,
-      "last_mark": 2240.0,
+      "days_held": 7,
+      "last_mark": 2230.0,
       "absent_run": 0
     },
     "WELSPUNLIV": {
@@ -209,8 +171,8 @@
       "peak": 272.6862627868652,
       "atr_pct": 4.325258291018903,
       "adv": 1174861708.6464813,
-      "days_held": 4,
-      "last_mark": 267.45001220703125,
+      "days_held": 5,
+      "last_mark": 269.6000061035156,
       "absent_run": 0
     }
   },
@@ -934,6 +896,42 @@
       "reason": "trailing",
       "return_pct": 9.16,
       "pnl": 8176.29
+    },
+    {
+      "ticker": "BHEL",
+      "entry_date": "2026-10-16",
+      "exit_date": "2026-12-30",
+      "entry": 436.17,
+      "exit": 425.79,
+      "qty": 2,
+      "days_held": 49,
+      "reason": "trailing",
+      "return_pct": -2.38,
+      "pnl": -23.0
+    },
+    {
+      "ticker": "JINDALSAW",
+      "entry_date": "2026-10-22",
+      "exit_date": "2026-12-30",
+      "entry": 266.99,
+      "exit": 218.02,
+      "qty": 313,
+      "days_held": 46,
+      "reason": "stop",
+      "return_pct": -18.34,
+      "pnl": -15523.95
+    },
+    {
+      "ticker": "LAURUSLABS",
+      "entry_date": "2026-12-08",
+      "exit_date": "2026-12-30",
+      "entry": 2736.37,
+      "exit": 2629.98,
+      "qty": 13,
+      "days_held": 15,
+      "reason": "trailing",
+      "return_pct": -3.89,
+      "pnl": -1473.67
     }
   ],
   "equity_curve": [
@@ -1686,6 +1684,12 @@
       "equity": 1014982.75,
       "cash": 103.88,
       "n_positions": 15
+    },
+    {
+      "date": "2026-12-30",
+      "equity": 1003572.05,
+      "cash": 103251.03,
+      "n_positions": 12
     }
   ],
   "config": {

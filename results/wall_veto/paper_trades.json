@@ -898,5 +898,50 @@
     "net_pct": 9.16,
     "net_pnl": 8176.29,
     "hold_days": 20
+  },
+  {
+    "ticker": "BHEL",
+    "entry_date": "2026-10-16",
+    "exit_date": "2026-12-30",
+    "entry": 436.17,
+    "exit": 425.79,
+    "qty": 2,
+    "days_held": 49,
+    "reason": "trailing",
+    "return_pct": -2.38,
+    "pnl": -23.0,
+    "net_pct": -2.38,
+    "net_pnl": -23.0,
+    "hold_days": 49
+  },
+  {
+    "ticker": "JINDALSAW",
+    "entry_date": "2026-10-22",
+    "exit_date": "2026-12-30",
+    "entry": 266.99,
+    "exit": 218.02,
+    "qty": 313,
+    "days_held": 46,
+    "reason": "stop",
+    "return_pct": -18.34,
+    "pnl": -15523.95,
+    "net_pct": -18.34,
+    "net_pnl": -15523.95,
+    "hold_days": 46
+  },
+  {
+    "ticker": "LAURUSLABS",
+    "entry_date": "2026-12-08",
+    "exit_date": "2026-12-30",
+    "entry": 2736.37,
+    "exit": 2629.98,
+    "qty": 13,
+    "days_held": 15,
+    "reason": "trailing",
+    "return_pct": -3.89,
+    "pnl": -1473.67,
+    "net_pct": -3.89,
+    "net_pnl": -1473.67,
+    "hold_days": 15
   }
 ]
