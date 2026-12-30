@@ -2,8 +2,8 @@
  "_doc": "Filings reader 7b, report-only (scripts/filings_docs.py; method diagnostics/research/2026-12_filings_docs_7b_METHOD.md). Labels the filing documents of held and called names with 7a's closed list. Links and labels only: no company text. Never drives a trade, the risk scan's level or the RED issue.",
  "schema_version": 1,
  "id_map": {
-  "built": "2026-12-29",
-  "note": "nse 20261229; bse 20261229",
+  "built": "2026-12-30",
+  "note": "nse 20261230; bse 20261230",
   "map": {
    "ABB": {
     "isin": "INE117A01022",
@@ -489,6 +489,78 @@
    "feed_note": "HTTP 200",
    "id_note": "nse 20261229; bse 20261229",
    "step_elapsed_s": 6.2
+  },
+  "2026-12-30": {
+   "date": "2026-12-30",
+   "source": "bse_announcements_xml",
+   "docs": [
+    {
+     "ticker": "APARINDS",
+     "scripcode": "532259",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/45f2364e-2d74-4a59-834d-43a0dff21214.pdf",
+     "time": "30-Dec-2026 16:30:49",
+     "headline_label": "OTHER",
+     "headline_kind": "other",
+     "sha256": "8fcefb79cbd9496697b1e975dd7c99f457a1a504541212fecf95463700566e5e",
+     "pages": 1,
+     "chars": 1896,
+     "doc_label": "OTHER",
+     "doc_kind": "other",
+     "status": "read"
+    },
+    {
+     "ticker": "RBLBANK",
+     "scripcode": "540065",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/eb4eada8-3667-482a-8df2-ecdfed8778cc.pdf",
+     "time": "30-Dec-2026 17:04:45",
+     "headline_label": null,
+     "headline_kind": null,
+     "sha256": "049dbc498ce24f0a27ec1b8352ee33a77fe176a91d7492f25a78f4d7442ca2fb",
+     "pages": 1,
+     "chars": 1826,
+     "doc_label": null,
+     "doc_kind": null,
+     "status": "read"
+    }
+   ],
+   "data_missing": [
+    "HEG: no BSE id"
+   ],
+   "counts": {
+    "feed_items": 12424,
+    "matched": 2,
+    "read": 2,
+    "unread": 0,
+    "skipped_seen": 0,
+    "skipped_link": 0,
+    "left_at_cap": 0,
+    "RED": 0,
+    "AMBER": 0,
+    "OTHER": 1,
+    "OPEN": 1
+   },
+   "cross": {
+    "raised": 0,
+    "lowered": 0,
+    "unchanged": 2,
+    "unread": 0
+   },
+   "caps_hit": {
+    "docs": false,
+    "budget": false
+   },
+   "not_read_ids": {
+    "left_at_cap": [],
+    "skipped_link": []
+   },
+   "names": {
+    "watched": 26,
+    "with_bse_id": 25
+   },
+   "elapsed_s": 1.9,
+   "feed_note": "HTTP 200",
+   "id_note": "nse 20261230; bse 20261230",
+   "step_elapsed_s": 1.9
   }
  }
 }
