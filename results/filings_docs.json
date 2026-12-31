@@ -2,8 +2,8 @@
  "_doc": "Filings reader 7b, report-only (scripts/filings_docs.py; method diagnostics/research/2026-12_filings_docs_7b_METHOD.md). Labels the filing documents of held and called names with 7a's closed list. Links and labels only: no company text. Never drives a trade, the risk scan's level or the RED issue.",
  "schema_version": 1,
  "id_map": {
-  "built": "2026-12-30",
-  "note": "nse 20261230; bse 20261230",
+  "built": "2026-12-31",
+  "note": "nse 20261231; bse 20261231",
   "map": {
    "ABB": {
     "isin": "INE117A01022",
@@ -561,6 +561,232 @@
    "feed_note": "HTTP 200",
    "id_note": "nse 20261230; bse 20261230",
    "step_elapsed_s": 1.9
+  },
+  "2026-12-31": {
+   "date": "2026-12-31",
+   "source": "bse_announcements_xml",
+   "docs": [
+    {
+     "ticker": "DATAPATTNS",
+     "scripcode": "543428",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/61ff0d60-26f2-4fca-9cda-7a6fb976ba9d.pdf",
+     "time": "31-Dec-2026 13:10:19",
+     "headline_label": null,
+     "headline_kind": null,
+     "sha256": "76e2e3d04c942bbac828f58cd8a3253089be6663a0499b7d81654786d652a3ac",
+     "pages": 2,
+     "chars": 2907,
+     "doc_label": "RED",
+     "doc_kind": "regulator_order",
+     "status": "read"
+    },
+    {
+     "ticker": "TORNTPHARM",
+     "scripcode": "500420",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/d03d9d94-26dd-46fe-8d31-e19913bd1474.pdf",
+     "time": "31-Dec-2026 18:05:44",
+     "headline_label": "OTHER",
+     "headline_kind": "other",
+     "sha256": null,
+     "pages": null,
+     "chars": null,
+     "doc_label": "AMBER",
+     "doc_kind": "document_unread",
+     "status": "unread_too_large"
+    },
+    {
+     "ticker": "DATAPATTNS",
+     "scripcode": "543428",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/e19de05d-8468-47ba-9bef-8df868b3e068.pdf",
+     "time": "31-Dec-2026 17:58:34",
+     "headline_label": "OTHER",
+     "headline_kind": "other",
+     "sha256": "b1da6627fe23d1ccb4e925a576ad119011c9a79215fe3c458b0636d2242b902f",
+     "pages": 1,
+     "chars": 1608,
+     "doc_label": "OTHER",
+     "doc_kind": "other",
+     "status": "read"
+    },
+    {
+     "ticker": "GESHIP",
+     "scripcode": "500620",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/ecd2144f-c4fd-4184-8668-d1e3ed77c509.pdf",
+     "time": "31-Dec-2026 11:06:28",
+     "headline_label": "OTHER",
+     "headline_kind": "other",
+     "sha256": "650737cb4d396e0b86c9bdc2d62b1879d3dbbbe0456adaea6ae4fa341dc6d75d",
+     "pages": 1,
+     "chars": 1212,
+     "doc_label": "OTHER",
+     "doc_kind": "other",
+     "status": "read"
+    },
+    {
+     "ticker": "PTCIL",
+     "scripcode": "539006",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/929a3140-cbf1-487e-a334-9ffd649e9f88.pdf",
+     "time": "31-Dec-2026 16:10:22",
+     "headline_label": null,
+     "headline_kind": null,
+     "sha256": "c70b1406da1526fe84d5533aabd647714d30b6c3337231165a62e543b71f13cb",
+     "pages": 1,
+     "chars": 1838,
+     "doc_label": "OTHER",
+     "doc_kind": "other",
+     "status": "read"
+    },
+    {
+     "ticker": "TECHM",
+     "scripcode": "532755",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/18322b4d-a5b9-4296-adfe-4b419c94c8b3.pdf",
+     "time": "31-Dec-2026 11:32:48",
+     "headline_label": null,
+     "headline_kind": null,
+     "sha256": "cf578e4eca24819dcb9b67b0fd10a3d80a75a6dd2cdd4aee4baeed1ffdb41afe",
+     "pages": 3,
+     "chars": 3747,
+     "doc_label": "OTHER",
+     "doc_kind": "other",
+     "status": "read"
+    },
+    {
+     "ticker": "TECHM",
+     "scripcode": "532755",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/2174193f-8a45-4ae1-9a24-6811c57289a6.pdf",
+     "time": "31-Dec-2026 13:27:27",
+     "headline_label": "OTHER",
+     "headline_kind": "other",
+     "sha256": "045e7ed6b0dc714769f7d76ff685012bb58a97d649d13492d37b7cffa3ecc33c",
+     "pages": 3,
+     "chars": 1783,
+     "doc_label": "OTHER",
+     "doc_kind": "other",
+     "status": "read"
+    },
+    {
+     "ticker": "TECHM",
+     "scripcode": "532755",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/2bd92754-f535-4b85-82dc-d9e7aa033e02.pdf",
+     "time": "31-Dec-2026 13:52:28",
+     "headline_label": null,
+     "headline_kind": null,
+     "sha256": "1fcf594bfa7da1a54f788a9080f6b78f00456e5af9fd2f98ca513cf67bf7bcdd",
+     "pages": 1,
+     "chars": 2096,
+     "doc_label": "OTHER",
+     "doc_kind": "other",
+     "status": "read"
+    },
+    {
+     "ticker": "TECHM",
+     "scripcode": "532755",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/e9730ffc-5f3c-48d0-99ea-6b10221e293f.pdf",
+     "time": "31-Dec-2026 13:54:46",
+     "headline_label": "OTHER",
+     "headline_kind": "other",
+     "sha256": "1fcf594bfa7da1a54f788a9080f6b78f00456e5af9fd2f98ca513cf67bf7bcdd",
+     "pages": 1,
+     "chars": 2096,
+     "doc_label": "OTHER",
+     "doc_kind": "other",
+     "status": "read"
+    },
+    {
+     "ticker": "ACE",
+     "scripcode": "532762",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/7dff3a0d-df31-45d3-ac34-346b6f1190c7.pdf",
+     "time": "31-Dec-2026 17:31:46",
+     "headline_label": null,
+     "headline_kind": null,
+     "sha256": "7eaad0a91d435939e66f25b9d2edaf3ca69e41349ceac7c46165e99c685e0ad7",
+     "pages": 16,
+     "chars": 13894,
+     "doc_label": null,
+     "doc_kind": null,
+     "status": "read"
+    },
+    {
+     "ticker": "ENGINERSIN",
+     "scripcode": "532178",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/48896390-88f7-4728-908a-4e27db4f234d.pdf",
+     "time": "31-Dec-2026 14:19:31",
+     "headline_label": null,
+     "headline_kind": null,
+     "sha256": "194aa01d1acd7843254ae756cefa891149aa815b6e1344f56eb88902e5bbf325",
+     "pages": 2,
+     "chars": 2695,
+     "doc_label": null,
+     "doc_kind": null,
+     "status": "read"
+    },
+    {
+     "ticker": "GESHIP",
+     "scripcode": "500620",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/3035a032-b98b-4c88-8b74-1e7ed9bc1fdd.pdf",
+     "time": "31-Dec-2026 11:51:02",
+     "headline_label": null,
+     "headline_kind": null,
+     "sha256": "8ac823c277d4f33059c4a46ddc93ff7a04d2eaeca2a0d0809298a69394d2bc47",
+     "pages": 2,
+     "chars": 2781,
+     "doc_label": null,
+     "doc_kind": null,
+     "status": "read"
+    },
+    {
+     "ticker": "GLAXO",
+     "scripcode": "500660",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/2e8d0ddd-f2a5-474d-9593-ea28b9a3c20e.pdf",
+     "time": "31-Dec-2026 16:06:54",
+     "headline_label": null,
+     "headline_kind": null,
+     "sha256": "721a9ecc7cfd7df3f21104f46372715a169d7f6d7bea5b0ebbf7d3aa82eeb213",
+     "pages": 2,
+     "chars": 2635,
+     "doc_label": null,
+     "doc_kind": null,
+     "status": "read"
+    }
+   ],
+   "data_missing": [
+    "HEG: no BSE id"
+   ],
+   "counts": {
+    "feed_items": 11858,
+    "matched": 13,
+    "read": 12,
+    "unread": 1,
+    "skipped_seen": 0,
+    "skipped_link": 0,
+    "left_at_cap": 0,
+    "RED": 1,
+    "AMBER": 1,
+    "OTHER": 7,
+    "OPEN": 4
+   },
+   "cross": {
+    "raised": 4,
+    "lowered": 0,
+    "unchanged": 8,
+    "unread": 1
+   },
+   "caps_hit": {
+    "docs": false,
+    "budget": false
+   },
+   "not_read_ids": {
+    "left_at_cap": [],
+    "skipped_link": []
+   },
+   "names": {
+    "watched": 26,
+    "with_bse_id": 25
+   },
+   "elapsed_s": 6.4,
+   "feed_note": "HTTP 200",
+   "id_note": "nse 20261231; bse 20261231",
+   "step_elapsed_s": 6.4
   }
  }
 }
