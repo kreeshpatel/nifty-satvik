@@ -1,53 +1,18 @@
 {
-  "generated_at": "2026-12-30",
-  "signals": [
-    {
-      "ticker": "LAURUSLABS",
-      "entry": 2632.62,
-      "stop": 2324.71,
-      "target": 3225.49,
-      "target_pct": 22.52,
-      "current_price": 2631.3,
-      "close": 2631.3,
-      "signal_date": "2026-12-30",
-      "hold_days": 63,
-      "grade": "B",
-      "tier": "signal",
-      "status": "FRESH",
-      "buy_window": "T+1..T+3 at open",
-      "indicative_close": 2631.3,
-      "indicative_entry": 2632.62
-    },
-    {
-      "ticker": "HONASA",
-      "entry": 573.24,
-      "stop": 503.91,
-      "target": 702.33,
-      "target_pct": 22.52,
-      "current_price": 572.95,
-      "close": 572.95,
-      "signal_date": "2026-12-28",
-      "hold_days": 63,
-      "grade": "B",
-      "tier": "signal",
-      "status": "ACTIVE",
-      "buy_window": "T+1..T+3 at open",
-      "indicative_close": 572.95,
-      "indicative_entry": 573.24
-    }
-  ],
+  "generated_at": "2026-12-31",
+  "signals": [],
   "regime": {
     "status": "UNKNOWN",
     "strength": 0,
     "vix": 0,
     "breadth": 0
   },
-  "n_positions": 13,
-  "cash": 94990.43,
+  "n_positions": 15,
+  "cash": 304.24,
   "kill_state": {
     "wr_last20": 65.0,
     "wr_breach": false,
-    "sharpe_30d": 2.348,
+    "sharpe_30d": 2.23,
     "sharpe_30d_breach": false,
     "mode": "observe"
   }
