@@ -22,11 +22,11 @@
  },
  "capital_inr": 1000000.0,
  "start_after": "2026-12-04",
- "run_date": "2026-12-31",
+ "run_date": "2027-01-01",
  "nav_last_date": {
-  "MOM50": "2026-12-30",
-  "MID150": "2026-12-30",
-  "ARB": "2026-12-30"
+  "MOM50": "2026-12-31",
+  "MID150": "2026-12-31",
+  "ARB": "2026-12-31"
  },
  "data_missing": [],
  "status": "GREEN",
@@ -41,25 +41,25 @@
  },
  "state": "RUNNING",
  "start": "2026-12-07",
- "as_of": "2026-12-30",
+ "as_of": "2026-12-31",
  "holdings": {
   "MOM50": {
    "units": 10578.6269,
-   "nav": 18.082,
-   "value": 191282.73,
-   "weight": 0.1937
+   "nav": 18.1721,
+   "value": 192235.87,
+   "weight": 0.194
   },
   "MID150": {
    "units": 4824.7794,
-   "nav": 40.2189,
-   "value": 194047.32,
-   "weight": 0.1965
+   "nav": 40.5131,
+   "value": 195466.77,
+   "weight": 0.1973
   },
   "ARB": {
    "units": 13661.9189,
-   "nav": 44.0652,
-   "value": 602015.19,
-   "weight": 0.6097
+   "nav": 44.1537,
+   "value": 603224.27,
+   "weight": 0.6087
   }
  },
  "cash": 0.0,
@@ -69,9 +69,9 @@
    "buy_date": "2026-12-07",
    "units": 10578.6269,
    "cost_per_unit": 18.906,
-   "nav": 18.082,
-   "value": 191282.73,
-   "unrealised_gain": -8719.18,
+   "nav": 18.1721,
+   "value": 192235.87,
+   "unrealised_gain": -7766.06,
    "term_if_sold_today": "short"
   },
   {
@@ -79,9 +79,9 @@
    "buy_date": "2026-12-07",
    "units": 4824.7794,
    "cost_per_unit": 41.4527,
-   "nav": 40.2189,
-   "value": 194047.32,
-   "unrealised_gain": -5954.62,
+   "nav": 40.5131,
+   "value": 195466.77,
+   "unrealised_gain": -4535.19,
    "term_if_sold_today": "short"
   },
   {
@@ -89,9 +89,9 @@
    "buy_date": "2026-12-07",
    "units": 13661.9189,
    "cost_per_unit": 43.9177,
-   "nav": 44.0652,
-   "value": 602015.19,
-   "unrealised_gain": 2009.17,
+   "nav": 44.1537,
+   "value": 603224.27,
+   "unrealised_gain": 3218.24,
    "term_if_sold_today": "short"
   }
  ],
@@ -128,15 +128,15 @@
  "tax_paid": [],
  "realised_by_fy": {},
  "mark": {
-  "date": "2026-12-30",
-  "value": 987345.24,
-  "equity_share": 0.3903,
-  "unrealised_gain": -12664.63,
+  "date": "2026-12-31",
+  "value": 990926.9,
+  "equity_share": 0.3913,
+  "unrealised_gain": -9083.0,
   "realised_gain_this_fy": 0.0,
   "tax_if_sold_today": 0.0,
-  "tax_if_sold_today_debt_branch": 626.86,
-  "after_tax_value": 987345.24,
-  "after_tax_value_debt_branch": 986718.38,
+  "tax_if_sold_today_debt_branch": 1004.09,
+  "after_tax_value": 990926.9,
+  "after_tax_value_debt_branch": 989922.81,
   "nav_flags": [
    {
     "fund": "MOM50",
@@ -381,12 +381,37 @@
      "flag": "AMFI only (mfapi missing); AMFI used"
     }
    ]
+  },
+  {
+   "date": "2026-12-31",
+   "value": 990926.9,
+   "equity_share": 0.3913,
+   "unrealised_gain": -9083.0,
+   "realised_gain_this_fy": 0.0,
+   "tax_if_sold_today": 0.0,
+   "tax_if_sold_today_debt_branch": 1004.09,
+   "after_tax_value": 990926.9,
+   "after_tax_value_debt_branch": 989922.81,
+   "nav_flags": [
+    {
+     "fund": "MOM50",
+     "flag": "AMFI only (mfapi missing); AMFI used"
+    },
+    {
+     "fund": "MID150",
+     "flag": "AMFI only (mfapi missing); AMFI used"
+    },
+    {
+     "fund": "ARB",
+     "flag": "AMFI only (mfapi missing); AMFI used"
+    }
+   ]
   }
  ],
  "instructions": {
   "action": "none",
-  "text": "No action. Equity share 39.0% (band 35-45%); next rebalance at the anniversary.",
-  "equity_share": 0.3903
+  "text": "No action. Equity share 39.1% (band 35-45%); next rebalance at the anniversary.",
+  "equity_share": 0.3913
  },
  "comparators": {
   "after_tax_60_40_st01": {
@@ -458,6 +483,10 @@
     },
     {
      "date": "2026-12-30",
+     "index": 100.307
+    },
+    {
+     "date": "2026-12-31",
      "index": 100.307
     }
    ]
@@ -532,6 +561,10 @@
     {
      "date": "2026-12-30",
      "index": 99.326
+    },
+    {
+     "date": "2026-12-31",
+     "index": 99.326
     }
    ]
   },
@@ -605,6 +638,10 @@
     {
      "date": "2026-12-30",
      "index": 98.739
+    },
+    {
+     "date": "2026-12-31",
+     "index": 99.098
     }
    ]
   }
