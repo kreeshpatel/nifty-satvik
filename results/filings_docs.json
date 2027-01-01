@@ -2,8 +2,8 @@
  "_doc": "Filings reader 7b, report-only (scripts/filings_docs.py; method diagnostics/research/2026-12_filings_docs_7b_METHOD.md). Labels the filing documents of held and called names with 7a's closed list. Links and labels only: no company text. Never drives a trade, the risk scan's level or the RED issue.",
  "schema_version": 1,
  "id_map": {
-  "built": "2026-12-31",
-  "note": "nse 20261231; bse 20261231",
+  "built": "2027-01-01",
+  "note": "nse 20270101; bse 20270101",
   "map": {
    "ABB": {
     "isin": "INE117A01022",
@@ -787,6 +787,120 @@
    "feed_note": "HTTP 200",
    "id_note": "nse 20261231; bse 20261231",
    "step_elapsed_s": 6.4
+  },
+  "2027-01-01": {
+   "date": "2027-01-01",
+   "source": "bse_announcements_xml",
+   "docs": [
+    {
+     "ticker": "ABB",
+     "scripcode": "500002",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/b1741c5a-f501-423a-9a57-da7d74fa5d19.pdf",
+     "time": "01-Jan-2027 10:10:50",
+     "headline_label": null,
+     "headline_kind": null,
+     "sha256": "8fff9e45528d914265f8a7f974868af6c2f8e6d0284687c9235ce44192aae1de",
+     "pages": 3,
+     "chars": 4080,
+     "doc_label": null,
+     "doc_kind": null,
+     "status": "read"
+    },
+    {
+     "ticker": "CGCL",
+     "scripcode": "531595",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/C224414B_D0EC_4291_9D0C_CD92B0863A47_130527.pdf",
+     "time": "01-Jan-2027 13:05:31",
+     "headline_label": null,
+     "headline_kind": null,
+     "sha256": "6cae2570348d35f1b278406dab6c2e47ee61f6bb4fdfdbd97088a1a249ad1e19",
+     "pages": 3,
+     "chars": 4094,
+     "doc_label": null,
+     "doc_kind": null,
+     "status": "read"
+    },
+    {
+     "ticker": "ENGINERSIN",
+     "scripcode": "532178",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/36dfd605-5a39-4172-9ae7-0b22a35ee349.pdf",
+     "time": "01-Jan-2027 14:32:24",
+     "headline_label": null,
+     "headline_kind": null,
+     "sha256": "8739ad4b6606dd007ff5198ebb997a36d5c627fb4bbb60cefe6e38890d635e1a",
+     "pages": 1,
+     "chars": 1319,
+     "doc_label": null,
+     "doc_kind": null,
+     "status": "read"
+    },
+    {
+     "ticker": "GLAXO",
+     "scripcode": "500660",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/35e6bb99-3b04-4e91-b49b-6ab7e19ca970.pdf",
+     "time": "01-Jan-2027 11:31:24",
+     "headline_label": null,
+     "headline_kind": null,
+     "sha256": "c8cbcb26428ed1ee4df20980c43913fcf733415efc626de9a0fd3abbe7855440",
+     "pages": 1,
+     "chars": 2268,
+     "doc_label": null,
+     "doc_kind": null,
+     "status": "read"
+    },
+    {
+     "ticker": "TVSMOTOR",
+     "scripcode": "532343",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/c61c6e19-0f27-46fe-b9a9-2e8e7c3579d7.pdf",
+     "time": "01-Jan-2027 17:35:01",
+     "headline_label": null,
+     "headline_kind": null,
+     "sha256": "ca13d7f67c6d5afb3670cfd85c5e0ffc3d40f1a599c059810135e889e1300d0b",
+     "pages": 3,
+     "chars": 3985,
+     "doc_label": null,
+     "doc_kind": null,
+     "status": "read"
+    }
+   ],
+   "data_missing": [
+    "HEG: no BSE id"
+   ],
+   "counts": {
+    "feed_items": 11146,
+    "matched": 5,
+    "read": 5,
+    "unread": 0,
+    "skipped_seen": 0,
+    "skipped_link": 0,
+    "left_at_cap": 0,
+    "RED": 0,
+    "AMBER": 0,
+    "OTHER": 0,
+    "OPEN": 5
+   },
+   "cross": {
+    "raised": 0,
+    "lowered": 0,
+    "unchanged": 5,
+    "unread": 0
+   },
+   "caps_hit": {
+    "docs": false,
+    "budget": false
+   },
+   "not_read_ids": {
+    "left_at_cap": [],
+    "skipped_link": []
+   },
+   "names": {
+    "watched": 26,
+    "with_bse_id": 25
+   },
+   "elapsed_s": 3.3,
+   "feed_note": "HTTP 200",
+   "id_note": "nse 20270101; bse 20270101",
+   "step_elapsed_s": 3.3
   }
  }
 }
