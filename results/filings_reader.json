@@ -1792,6 +1792,130 @@
     "note": null
    },
    "feed_note": "4/4 PR zips"
+  },
+  "2027-01-01": {
+   "date": "2027-01-01",
+   "source": "nse_archive_pr_an",
+   "labels": [
+    {
+     "id": "72f3d92c9368a3fa",
+     "symbol": "ABB",
+     "file_date": "2027-01-01",
+     "category": "Press Release",
+     "text": "ABB India Limited has informed the Exchange regarding a press release dated January 01, 2027, titled TK Sridhar assumes office as Country Managing Director of ABB India Limited \".",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "944d21804860fc05",
+     "symbol": "ACE",
+     "file_date": "2027-01-01",
+     "category": "General Updates Intimation of ESG rating pursuant to Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 ( SEBI Listing Regulations )Intimation of ESG rating pursuant to Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 ( SEBI Listing Regulations )",
+     "text": "",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "045640256385ddcd",
+     "symbol": "ENGINERSIN",
+     "file_date": "2027-01-01",
+     "category": "Change in Directors/ Key Managerial Personnel/ Auditor/ Compliance Officer/ Share Transfer Agent ENGINEERS INDIA LIMITED has informed the Exchange about Change in Directors/KMP/SMP/Auditor/RTA",
+     "text": "",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "1fe8e69be5bb1df4",
+     "symbol": "ENGINERSIN",
+     "file_date": "2027-01-01",
+     "category": "Retirement",
+     "text": "Engineers India Limited has informed the Exchange about Retirement",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "3cc10d6e26afe030",
+     "symbol": "GLAXO",
+     "file_date": "2027-01-01",
+     "category": "Actions initiated/taken or orders passed-XBRL GLAXOSMITHKLINE PHARMACEUTICALS LIMITED has informed the Exchange about Action(s) taken or orders passed (sub-para 20)",
+     "text": "",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "9444f84c56d7f2fe",
+     "symbol": "GLAXO",
+     "file_date": "2027-01-01",
+     "category": "Action(s) taken or orders passed",
+     "text": "GlaxoSmithKline Pharmaceuticals Limited has informed the Exchange about Action(s) taken or orders passed",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "803d650a2d7d66ac",
+     "symbol": "ZENTEC",
+     "file_date": "2027-01-01",
+     "category": "General Updates",
+     "text": "Zen Technologies Limited has informed the Exchange about General Updates",
+     "label": "AMBER",
+     "kind": "not_classified",
+     "by": "none"
+    },
+    {
+     "id": "f409a190a287982d",
+     "symbol": "DATAPATTNS",
+     "file_date": "2027-01-01",
+     "category": "Trading Window",
+     "text": "Data Patterns (India) Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    },
+    {
+     "id": "e19f32f634d362b1",
+     "symbol": "DATAPATTNS",
+     "file_date": "2027-01-01",
+     "category": "Trading Window-XBRL Data Patterns (India) Limited has informed the Exchange about Closure of Trading Window",
+     "text": "",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    },
+    {
+     "id": "c9830d92e744d971",
+     "symbol": "TORNTPHARM",
+     "file_date": "2027-01-01",
+     "category": "Copy of Newspaper Publication",
+     "text": "Torrent Pharmaceuticals Limited has informed the Exchange about Copy of Newspaper Publication",
+     "label": "OTHER",
+     "kind": "other",
+     "by": "keywords"
+    }
+   ],
+   "counts": {
+    "RED": 0,
+    "AMBER": 7,
+    "OTHER": 3,
+    "rows_for_held_or_called": 94,
+    "new": 10,
+    "retried": 0
+   },
+   "data_missing": false,
+   "ai": {
+    "enabled": false,
+    "model": null,
+    "calls": 0,
+    "usd": 0.0,
+    "cap_hit": false,
+    "note": "model call off (FILINGS_AI not on, or no key): open rows read AMBER not classified"
+   },
+   "feed_note": "5/5 PR zips"
   }
  }
 }
