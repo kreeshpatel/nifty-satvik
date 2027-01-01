@@ -1,18 +1,36 @@
 {
-  "generated_at": "2026-12-31",
-  "signals": [],
+  "generated_at": "2027-01-01",
+  "signals": [
+    {
+      "ticker": "SYRMA",
+      "entry": 1616.01,
+      "stop": 1367.89,
+      "target": 1979.94,
+      "target_pct": 22.52,
+      "current_price": 1615.2,
+      "close": 1615.2,
+      "signal_date": "2027-01-01",
+      "hold_days": 63,
+      "grade": "B",
+      "tier": "signal",
+      "status": "FRESH",
+      "buy_window": "T+1..T+3 at open",
+      "indicative_close": 1615.2,
+      "indicative_entry": 1616.01
+    }
+  ],
   "regime": {
     "status": "UNKNOWN",
     "strength": 0,
     "vix": 0,
     "breadth": 0
   },
-  "n_positions": 15,
-  "cash": 304.24,
+  "n_positions": 14,
+  "cash": 85847.3,
   "kill_state": {
-    "wr_last20": 65.0,
+    "wr_last20": 60.0,
     "wr_breach": false,
-    "sharpe_30d": 2.23,
+    "sharpe_30d": 3.189,
     "sharpe_30d_breach": false,
     "mode": "observe"
   }

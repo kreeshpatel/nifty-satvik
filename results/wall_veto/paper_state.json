@@ -1,24 +1,12 @@
 {
-  "cash": 498.3384963778957,
+  "cash": 190421.48451265425,
   "peak": 1026655.7556091606,
   "pending": [
+    "SYRMA",
+    "DIVISLAB",
     "SAREGAMA"
   ],
   "positions": {
-    "GRANULES": {
-      "ticker": "GRANULES",
-      "entry_date": "2026-09-29 00:00:00",
-      "entry": 850.425,
-      "qty": 122,
-      "stop": 755.5322188799325,
-      "target": 1041.94071,
-      "peak": 872.0499877929688,
-      "atr_pct": 3.040402578645517,
-      "adv": 1306881966.3125,
-      "days_held": 62,
-      "last_mark": 811.9000244140625,
-      "absent_run": 0
-    },
     "APARINDS": {
       "ticker": "APARINDS",
       "entry_date": "2026-10-19 00:00:00",
@@ -29,8 +17,8 @@
       "peak": 16113.0,
       "atr_pct": 4.5328872850792905,
       "adv": 1928474141.1499999,
-      "days_held": 49,
-      "last_mark": 14449.0,
+      "days_held": 50,
+      "last_mark": 14470.0,
       "absent_run": 0
     },
     "KIRLOSENG": {
@@ -43,8 +31,8 @@
       "peak": 1911.300048828125,
       "atr_pct": 5.438070617750554,
       "adv": 1220773940.7654905,
-      "days_held": 46,
-      "last_mark": 1571.199951171875,
+      "days_held": 47,
+      "last_mark": 1570.199951171875,
       "absent_run": 0
     },
     "SONACOMS": {
@@ -57,8 +45,8 @@
       "peak": 1034.0,
       "atr_pct": 2.8314711540859094,
       "adv": 2122084534.375,
-      "days_held": 24,
-      "last_mark": 1034.0,
+      "days_held": 25,
+      "last_mark": 1025.300048828125,
       "absent_run": 0
     },
     "CHENNPETRO": {
@@ -71,8 +59,8 @@
       "peak": 1241.420448852539,
       "atr_pct": 4.98867295860096,
       "adv": 1054256537.85,
-      "days_held": 16,
-      "last_mark": 1141.0999755859375,
+      "days_held": 17,
+      "last_mark": 1145.699951171875,
       "absent_run": 0
     },
     "AEGISLOG": {
@@ -82,11 +70,11 @@
       "qty": 77,
       "stop": 1149.443553867854,
       "target": 1699.5891699000001,
-      "peak": 1660.5999755859375,
+      "peak": 1670.300048828125,
       "atr_pct": 4.6700006326439,
       "adv": 1127427211.5800414,
-      "days_held": 14,
-      "last_mark": 1660.5999755859375,
+      "days_held": 15,
+      "last_mark": 1670.300048828125,
       "absent_run": 0
     },
     "WELCORP": {
@@ -99,8 +87,8 @@
       "peak": 2379.800048828125,
       "atr_pct": 5.049692408109739,
       "adv": 1509506618.1840332,
-      "days_held": 12,
-      "last_mark": 2345.0,
+      "days_held": 13,
+      "last_mark": 2320.39990234375,
       "absent_run": 0
     },
     "GLAND": {
@@ -110,25 +98,11 @@
       "qty": 14,
       "stop": 3009.576321551032,
       "target": 4126.575416931739,
-      "peak": 3377.0,
+      "peak": 3378.300048828125,
       "atr_pct": 2.9003373240197217,
       "adv": 837809810.2118164,
-      "days_held": 12,
-      "last_mark": 3377.0,
-      "absent_run": 0
-    },
-    "SYRMA": {
-      "ticker": "SYRMA",
-      "entry_date": "2026-12-17 00:00:00",
-      "entry": 1595.7975,
-      "qty": 56,
-      "stop": 1365.9042226245153,
-      "target": 1955.171097,
-      "peak": 1709.0,
-      "atr_pct": 3.9253865226208258,
-      "adv": 1992802896.0,
-      "days_held": 9,
-      "last_mark": 1651.5,
+      "days_held": 13,
+      "last_mark": 3378.300048828125,
       "absent_run": 0
     },
     "HFCL": {
@@ -141,8 +115,8 @@
       "peak": 178.089,
       "atr_pct": 5.826170427271558,
       "adv": 2133947571.4979935,
-      "days_held": 8,
-      "last_mark": 164.08999633789062,
+      "days_held": 9,
+      "last_mark": 163.6999969482422,
       "absent_run": 0
     },
     "SAILIFE": {
@@ -155,8 +129,8 @@
       "peak": 2250.60009765625,
       "atr_pct": 3.0603222150079974,
       "adv": 1611184744.6042967,
-      "days_held": 8,
-      "last_mark": 2186.300048828125,
+      "days_held": 9,
+      "last_mark": 2116.800048828125,
       "absent_run": 0
     },
     "WELSPUNLIV": {
@@ -169,8 +143,8 @@
       "peak": 272.6862627868652,
       "atr_pct": 4.325258291018903,
       "adv": 1174861708.6464813,
-      "days_held": 6,
-      "last_mark": 271.6499938964844,
+      "days_held": 7,
+      "last_mark": 266.29998779296875,
       "absent_run": 0
     },
     "LAURUSLABS": {
@@ -180,11 +154,11 @@
       "qty": 38,
       "stop": 2377.2017011698144,
       "target": 3290.0810183999997,
-      "peak": 2685.3419999999996,
+      "peak": 2701.89990234375,
       "atr_pct": 3.1266756445232677,
       "adv": 6852390624.400001,
-      "days_held": 0,
-      "last_mark": 2685.3419999999996,
+      "days_held": 1,
+      "last_mark": 2701.89990234375,
       "absent_run": 0
     },
     "HONASA": {
@@ -194,11 +168,11 @@
       "qty": 1,
       "stop": 506.87463015574974,
       "target": 706.0680576000001,
-      "peak": 576.288,
+      "peak": 604.7999877929688,
       "atr_pct": 3.281991773766192,
       "adv": 1375486257.9,
-      "days_held": 0,
-      "last_mark": 576.288,
+      "days_held": 1,
+      "last_mark": 604.7999877929688,
       "absent_run": 0
     }
   },
@@ -958,6 +932,30 @@
       "reason": "trailing",
       "return_pct": -3.89,
       "pnl": -1473.67
+    },
+    {
+      "ticker": "GRANULES",
+      "entry_date": "2026-09-29",
+      "exit_date": "2027-01-01",
+      "entry": 850.42,
+      "exit": 817.74,
+      "qty": 122,
+      "days_held": 63,
+      "reason": "time",
+      "return_pct": -3.84,
+      "pnl": -4252.03
+    },
+    {
+      "ticker": "SYRMA",
+      "entry_date": "2026-12-17",
+      "exit_date": "2027-01-01",
+      "entry": 1595.8,
+      "exit": 1614.39,
+      "qty": 56,
+      "days_held": 10,
+      "reason": "trailing",
+      "return_pct": 1.17,
+      "pnl": 807.61
     }
   ],
   "equity_curve": [
@@ -1722,6 +1720,12 @@
       "equity": 1002918.7,
       "cash": 498.34,
       "n_positions": 14
+    },
+    {
+      "date": "2027-01-01",
+      "equity": 996923.88,
+      "cash": 190421.48,
+      "n_positions": 12
     }
   ],
   "config": {
