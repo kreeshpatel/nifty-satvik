@@ -1,5 +1,125 @@
 [
   {
+    "id": "ABCAPITAL__2027-01-01",
+    "ticker": "ABCAPITAL",
+    "date": "2027-01-01",
+    "setup": {
+      "direction": "LONG",
+      "pattern": "44-week SMA pullback",
+      "trend_alignment": "BEAR",
+      "timeframe": "weekly (44w SMA)"
+    },
+    "strength": {
+      "confidence": "****.",
+      "grade": "A",
+      "crs_rank": 0.0223
+    },
+    "risk": {
+      "rating": "MODERATE",
+      "stop_width_pct": 4.4,
+      "rr_ratio": 2.0,
+      "max_loss_within_plan": true
+    },
+    "plan": {
+      "entry_band": [
+        403.73,
+        415.9
+      ],
+      "signal_week_range": [
+        394.6,
+        415.9
+      ],
+      "entry_ref": 411.85,
+      "stop": 394.6,
+      "target": 446.35,
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 446.35,
+            "do": "Sell 40% at Rs 446.35 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 454.98,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 454.98 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 377.97,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 377.97)."
+          }
+        ]
+      }
+    },
+    "status": "APPROVED",
+    "do": "Execute \u2014 buy in the band [403.73, 415.9]; fund strongest CRS rank first."
+  },
+  {
+    "id": "RADICO__2027-01-01",
+    "ticker": "RADICO",
+    "date": "2027-01-01",
+    "setup": {
+      "direction": "LONG",
+      "pattern": "44-week SMA pullback",
+      "trend_alignment": "BEAR",
+      "timeframe": "weekly (44w SMA)"
+    },
+    "strength": {
+      "confidence": "****.",
+      "grade": "A",
+      "crs_rank": 0.0116
+    },
+    "risk": {
+      "rating": "MODERATE",
+      "stop_width_pct": 3.0,
+      "rr_ratio": 2.0,
+      "max_loss_within_plan": true
+    },
+    "plan": {
+      "entry_band": [
+        4215.82,
+        4359.0
+      ],
+      "signal_week_range": [
+        4185.2,
+        4359.0
+      ],
+      "entry_ref": 4310.0,
+      "stop": 4185.2,
+      "target": 4559.6,
+      "exit_plan": {
+        "entry_pattern": "44-week SMA pullback",
+        "tranches": [
+          {
+            "pct": 40,
+            "type": "target",
+            "level": 4559.6,
+            "do": "Sell 40% at Rs 4,559.60 (the +2R target) \u2014 a resting limit order."
+          },
+          {
+            "pct": 40,
+            "type": "pattern",
+            "arm": 4622.0,
+            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 4,622.00 (+2.5R). The Saturday scan flags it."
+          },
+          {
+            "pct": 20,
+            "type": "runner",
+            "level": 3942.41,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 3,942.41)."
+          }
+        ]
+      }
+    },
+    "status": "APPROVED",
+    "do": "Execute \u2014 buy in the band [4215.82, 4359.0]; fund strongest CRS rank first."
+  },
+  {
     "id": "TVSMOTOR__2026-07-27",
     "ticker": "TVSMOTOR",
     "date": "2026-07-27",
@@ -50,8 +170,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 3913.72,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 3,913.72)."
+            "level": 3926.05,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 3,926.05)."
           }
         ]
       }
@@ -110,8 +230,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 715.81,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 715.81)."
+            "level": 717.14,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 717.14)."
           }
         ]
       }
@@ -170,8 +290,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 251.29,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 251.29)."
+            "level": 254.11,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 254.11)."
           }
         ]
       }
@@ -230,8 +350,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 20125.66,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 20,125.66)."
+            "level": 20290.98,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 20,290.98)."
           }
         ]
       }
@@ -290,8 +410,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 3082.77,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 3,082.77)."
+            "level": 3118.81,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 3,118.81)."
           }
         ]
       }
@@ -350,8 +470,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 1722.51,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,722.51)."
+            "level": 1729.4,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,729.40)."
           }
         ]
       }
@@ -410,8 +530,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 1439.06,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,439.06)."
+            "level": 1443.31,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,443.31)."
           }
         ]
       }
@@ -470,8 +590,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 544.57,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 544.57)."
+            "level": 548.77,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 548.77)."
           }
         ]
       }
@@ -530,8 +650,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 1624.81,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,624.81)."
+            "level": 1637.57,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,637.57)."
           }
         ]
       }
@@ -590,8 +710,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 322.18,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 322.18)."
+            "level": 323.15,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 323.15)."
           }
         ]
       }
@@ -650,8 +770,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 770.96,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 770.96)."
+            "level": 776.83,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 776.83)."
           }
         ]
       }
@@ -710,8 +830,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 8008.38,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 8,008.38)."
+            "level": 8120.78,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 8,120.78)."
           }
         ]
       }
@@ -770,8 +890,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 1089.06,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,089.06)."
+            "level": 1097.74,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,097.74)."
           }
         ]
       }
@@ -830,8 +950,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 1904.08,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,904.08)."
+            "level": 1920.8,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,920.80)."
           }
         ]
       }
@@ -890,8 +1010,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 1045.69,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,045.69)."
+            "level": 1055.96,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,055.96)."
           }
         ]
       }
@@ -950,8 +1070,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 589.14,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 589.14)."
+            "level": 594.01,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 594.01)."
           }
         ]
       }
@@ -1010,8 +1130,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 179.26,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 179.26)."
+            "level": 179.23,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 179.23)."
           }
         ]
       }
@@ -1070,8 +1190,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 365.37,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 365.37)."
+            "level": 367.45,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 367.45)."
           }
         ]
       }
@@ -1130,8 +1250,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 8422.19,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 8,422.19)."
+            "level": 8463.46,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 8,463.46)."
           }
         ]
       }
@@ -1190,8 +1310,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 2540.17,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 2,540.17)."
+            "level": 2548.54,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 2,548.54)."
           }
         ]
       }
@@ -1250,8 +1370,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 17884.32,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 17,884.32)."
+            "level": 18041.23,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 18,041.23)."
           }
         ]
       }
@@ -1310,8 +1430,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 4641.28,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 4,641.28)."
+            "level": 4659.58,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 4,659.58)."
           }
         ]
       }
@@ -1370,8 +1490,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 1683.17,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,683.17)."
+            "level": 1693.81,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 1,693.81)."
           }
         ]
       }
@@ -1430,8 +1550,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 14296.12,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 14,296.12)."
+            "level": 14371.76,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 14,371.76)."
           }
         ]
       }
@@ -1490,8 +1610,8 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 6928.06,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 6,928.06)."
+            "level": 6962.77,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 6,962.77)."
           }
         ]
       }
@@ -1550,74 +1670,14 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 4150.72,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 4,150.72)."
+            "level": 4193.04,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 4,193.04)."
           }
         ]
       }
     },
     "status": "APPROVED",
     "do": "Execute \u2014 buy in the band [4710.0, None]; fund strongest CRS rank first."
-  },
-  {
-    "id": "CGCL__2026-12-14",
-    "ticker": "CGCL",
-    "date": "2026-12-14",
-    "setup": {
-      "direction": "LONG",
-      "pattern": "44-week SMA pullback",
-      "trend_alignment": "BEAR",
-      "timeframe": "weekly (44w SMA)"
-    },
-    "strength": {
-      "confidence": "****.",
-      "grade": "A",
-      "crs_rank": null
-    },
-    "risk": {
-      "rating": "MODERATE-HIGH",
-      "stop_width_pct": 11.1,
-      "rr_ratio": 2.0,
-      "max_loss_within_plan": true
-    },
-    "plan": {
-      "entry_band": [
-        247.8,
-        null
-      ],
-      "signal_week_range": [
-        null,
-        null
-      ],
-      "entry_ref": 247.8,
-      "stop": 223.02,
-      "target": 297.36,
-      "exit_plan": {
-        "entry_pattern": "44-week SMA pullback",
-        "tranches": [
-          {
-            "pct": 40,
-            "type": "target",
-            "level": 297.36,
-            "do": "Sell 40% at Rs 297.36 (the +2R target) \u2014 a resting limit order."
-          },
-          {
-            "pct": 40,
-            "type": "pattern",
-            "arm": 309.75,
-            "do": "Sell 40% on a blow-off/exhaustion week (a new high that CLOSES in the lower third of its range) once price has reached Rs 309.75 (+2.5R). The Saturday scan flags it."
-          },
-          {
-            "pct": 20,
-            "type": "runner",
-            "level": 219.48,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 219.48)."
-          }
-        ]
-      }
-    },
-    "status": "WATCHLIST",
-    "do": "Monitor \u2014 below the A-grade / actionable bar; do not fund yet."
   },
   {
     "id": "GRANULES__2026-12-21",
@@ -1670,13 +1730,13 @@
           {
             "pct": 20,
             "type": "runner",
-            "level": 778.02,
-            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 778.02)."
+            "level": 783.41,
+            "do": "Hold the last 20% as a runner. Exit only on a weekly CLOSE below the 44-week SMA (now ~Rs 783.41)."
           }
         ]
       }
     },
-    "status": "APPROVED",
-    "do": "Execute \u2014 buy in the band [877.6, None]; fund strongest CRS rank first."
+    "status": "WATCHLIST",
+    "do": "Monitor \u2014 below the A-grade / actionable bar; do not fund yet."
   }
 ]

@@ -3,26 +3,26 @@
   "status": "SHADOW \u2014 computed beside the live book, never traded, never shown on a card",
   "authority": "diagnostics/research/explore/2026-11-03_giveback_solution_map.md; decided at a review, not here",
   "effective": "2026-11-09",
-  "as_of": "2026-12-24",
+  "as_of": "2027-01-01",
   "forward": {
     "n_trades": 17,
-    "live_sum_R": 3.01,
-    "shadow_sum_R": 3.07,
-    "shadow_minus_live_R": 0.06
+    "live_sum_R": 3.69,
+    "shadow_sum_R": 3.22,
+    "shadow_minus_live_R": -0.47
   },
   "reconstructed_before_effective": {
     "n_trades": 55,
-    "live_sum_R": -23.11,
-    "shadow_sum_R": -16.06,
-    "shadow_minus_live_R": 7.05
+    "live_sum_R": -22.79,
+    "shadow_sum_R": -16.01,
+    "shadow_minus_live_R": 6.78
   },
   "paper_book": {
     "live": {
-      "equity": 900959.68,
+      "equity": 919904.6,
       "maxdd_pct": -14.81
     },
     "shadow": {
-      "equity": 1062199.58,
+      "equity": 1061874.51,
       "maxdd_pct": -10.263
     }
   },
@@ -272,11 +272,11 @@
       "entry_date": "2026-07-27",
       "forward": false,
       "live": {
-        "R": 1.93,
+        "R": 1.776,
         "status": "open"
       },
       "shadow": {
-        "R": 1.93,
+        "R": 1.776,
         "status": "open"
       }
     },
@@ -300,7 +300,7 @@
       "entry_date": "2026-07-27",
       "forward": false,
       "live": {
-        "R": 1.366,
+        "R": 1.635,
         "status": "open"
       },
       "shadow": {
@@ -329,11 +329,11 @@
       "entry_date": "2026-08-10",
       "forward": false,
       "live": {
-        "R": 4.01,
+        "R": 4.264,
         "status": "open"
       },
       "shadow": {
-        "R": 4.01,
+        "R": 4.264,
         "status": "open"
       }
     },
@@ -342,11 +342,11 @@
       "entry_date": "2026-08-10",
       "forward": false,
       "live": {
-        "R": 3.023,
+        "R": 2.989,
         "status": "open"
       },
       "shadow": {
-        "R": 3.023,
+        "R": 2.989,
         "status": "open"
       }
     },
@@ -385,11 +385,11 @@
       "entry_date": "2026-08-17",
       "forward": false,
       "live": {
-        "R": 2.504,
+        "R": 2.573,
         "status": "open"
       },
       "shadow": {
-        "R": 2.504,
+        "R": 2.573,
         "status": "open"
       }
     },
@@ -428,11 +428,11 @@
       "entry_date": "2026-08-17",
       "forward": false,
       "live": {
-        "R": 2.377,
+        "R": 2.435,
         "status": "open"
       },
       "shadow": {
-        "R": 2.377,
+        "R": 2.435,
         "status": "open"
       }
     },
@@ -617,11 +617,11 @@
       "entry_date": "2026-09-15",
       "forward": false,
       "live": {
-        "R": 2.599,
+        "R": 2.386,
         "status": "open"
       },
       "shadow": {
-        "R": 2.599,
+        "R": 2.386,
         "status": "open"
       }
     },
@@ -701,11 +701,11 @@
       "entry_date": "2026-09-28",
       "forward": false,
       "live": {
-        "R": 2.212,
+        "R": 2.382,
         "status": "open"
       },
       "shadow": {
-        "R": 2.212,
+        "R": 2.382,
         "status": "open"
       }
     },
@@ -714,11 +714,11 @@
       "entry_date": "2026-10-05",
       "forward": false,
       "live": {
-        "R": 1.026,
+        "R": 1.291,
         "status": "open"
       },
       "shadow": {
-        "R": 1.026,
+        "R": 1.291,
         "status": "open"
       }
     },
@@ -727,11 +727,11 @@
       "entry_date": "2026-10-12",
       "forward": false,
       "live": {
-        "R": 2.039,
+        "R": 2.04,
         "status": "open"
       },
       "shadow": {
-        "R": 2.039,
+        "R": 2.04,
         "status": "open"
       }
     },
@@ -785,11 +785,11 @@
       "entry_date": "2026-10-19",
       "forward": false,
       "live": {
-        "R": 0.205,
+        "R": 0.478,
         "status": "open"
       },
       "shadow": {
-        "R": 0.205,
+        "R": 0.478,
         "status": "open"
       }
     },
@@ -799,7 +799,7 @@
       "forward": false,
       "live": null,
       "shadow": {
-        "R": 0.535,
+        "R": 1.117,
         "status": "open"
       }
     },
@@ -838,11 +838,11 @@
       "entry_date": "2026-11-02",
       "forward": false,
       "live": {
-        "R": 3.183,
+        "R": 2.613,
         "status": "open"
       },
       "shadow": {
-        "R": 3.183,
+        "R": 2.613,
         "status": "open"
       }
     },
@@ -851,11 +851,11 @@
       "entry_date": "2026-11-05",
       "forward": false,
       "live": {
-        "R": 1.035,
+        "R": 0.967,
         "status": "open"
       },
       "shadow": {
-        "R": 1.035,
+        "R": 0.967,
         "status": "open"
       }
     },
@@ -864,11 +864,11 @@
       "entry_date": "2026-11-09",
       "forward": true,
       "live": {
-        "R": 1.641,
+        "R": 1.702,
         "status": "open"
       },
       "shadow": {
-        "R": 1.641,
+        "R": 1.702,
         "status": "open"
       }
     },
@@ -877,11 +877,11 @@
       "entry_date": "2026-11-09",
       "forward": true,
       "live": {
-        "R": 1.263,
+        "R": 1.531,
         "status": "open"
       },
       "shadow": {
-        "R": 1.263,
+        "R": 1.531,
         "status": "open"
       }
     },
@@ -890,7 +890,7 @@
       "entry_date": "2026-11-11",
       "forward": true,
       "live": {
-        "R": -0.184,
+        "R": 0.347,
         "status": "open"
       },
       "shadow": {
@@ -915,11 +915,11 @@
       "entry_date": "2026-11-16",
       "forward": true,
       "live": {
-        "R": 2.247,
+        "R": 1.995,
         "status": "open"
       },
       "shadow": {
-        "R": 2.247,
+        "R": 1.995,
         "status": "open"
       }
     },
@@ -928,11 +928,11 @@
       "entry_date": "2026-11-16",
       "forward": true,
       "live": {
-        "R": -0.412,
+        "R": -0.487,
         "status": "open"
       },
       "shadow": {
-        "R": -0.412,
+        "R": -0.487,
         "status": "open"
       }
     },
@@ -956,11 +956,11 @@
       "entry_date": "2026-11-23",
       "forward": true,
       "live": {
-        "R": 0.238,
+        "R": 0.467,
         "status": "open"
       },
       "shadow": {
-        "R": 0.238,
+        "R": 0.467,
         "status": "open"
       }
     },
@@ -969,11 +969,11 @@
       "entry_date": "2026-11-23",
       "forward": true,
       "live": {
-        "R": 0.065,
+        "R": 0.945,
         "status": "open"
       },
       "shadow": {
-        "R": 0.065,
+        "R": 0.945,
         "status": "open"
       }
     },
@@ -982,11 +982,11 @@
       "entry_date": "2026-11-30",
       "forward": true,
       "live": {
-        "R": -0.023,
+        "R": 0.653,
         "status": "open"
       },
       "shadow": {
-        "R": -0.023,
+        "R": 0.653,
         "status": "open"
       }
     },
@@ -995,11 +995,11 @@
       "entry_date": "2026-11-30",
       "forward": true,
       "live": {
-        "R": 0.257,
+        "R": 0.302,
         "status": "open"
       },
       "shadow": {
-        "R": 0.257,
+        "R": 0.302,
         "status": "open"
       }
     },
@@ -1008,11 +1008,11 @@
       "entry_date": "2026-11-30",
       "forward": true,
       "live": {
-        "R": 1.208,
+        "R": 0.904,
         "status": "open"
       },
       "shadow": {
-        "R": 1.208,
+        "R": 0.904,
         "status": "open"
       }
     },
@@ -1036,11 +1036,11 @@
       "entry_date": "2026-12-07",
       "forward": true,
       "live": {
-        "R": 0.419,
+        "R": 0.241,
         "status": "open"
       },
       "shadow": {
-        "R": 0.419,
+        "R": 0.241,
         "status": "open"
       }
     },
@@ -1049,11 +1049,11 @@
       "entry_date": "2026-12-07",
       "forward": true,
       "live": {
-        "R": -0.383,
+        "R": -0.698,
         "status": "open"
       },
       "shadow": {
-        "R": -0.383,
+        "R": -0.698,
         "status": "open"
       }
     },
@@ -1062,12 +1062,14 @@
       "entry_date": "2026-12-14",
       "forward": true,
       "live": {
-        "R": -1.279,
-        "status": "open"
+        "R": -1.327,
+        "status": "closed",
+        "exit_reason": "stop"
       },
       "shadow": {
-        "R": -1.279,
-        "status": "open"
+        "R": -1.327,
+        "status": "closed",
+        "exit_reason": "stop"
       }
     },
     {
@@ -1075,11 +1077,11 @@
       "entry_date": "2026-12-14",
       "forward": true,
       "live": {
-        "R": 1.21,
+        "R": 0.833,
         "status": "open"
       },
       "shadow": {
-        "R": 1.21,
+        "R": 0.833,
         "status": "open"
       }
     },
@@ -1088,11 +1090,11 @@
       "entry_date": "2026-12-21",
       "forward": true,
       "live": {
-        "R": -0.574,
+        "R": -1.035,
         "status": "open"
       },
       "shadow": {
-        "R": -0.574,
+        "R": -1.035,
         "status": "open"
       }
     }

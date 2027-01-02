@@ -1,0 +1,74 @@
+{
+  "cash": 90322.15,
+  "peak_value": 1057592.22,
+  "total_value": 919904.6,
+  "n_positions": 5,
+  "total_trades": 45,
+  "positions": {
+    "MCX": {
+      "entry_date": "2026-08-17",
+      "entry_price": 2905.98,
+      "shares": 13.8,
+      "position_size": 40097.38,
+      "atr_stop": 2615.38,
+      "target": 3487.18,
+      "current_price": 4023.0,
+      "current_value": 55510.28,
+      "unrealised_pnl": 15412.9,
+      "unrealised_pnl_pct": 38.44,
+      "days_held": 100
+    },
+    "TECHM": {
+      "entry_date": "2026-10-19",
+      "entry_price": 872.78,
+      "shares": 218.96,
+      "position_size": 191106.74,
+      "atr_stop": 785.51,
+      "target": 1047.34,
+      "current_price": 914.5,
+      "current_value": 200241.12,
+      "unrealised_pnl": 9134.38,
+      "unrealised_pnl_pct": 4.78,
+      "days_held": 55
+    },
+    "FEDERALBNK": {
+      "entry_date": "2026-10-26",
+      "entry_price": 341.0,
+      "shares": 534.1,
+      "position_size": 182127.45,
+      "atr_stop": 321.35,
+      "target": 380.3,
+      "current_price": 341.2,
+      "current_value": 182234.28,
+      "unrealised_pnl": 106.83,
+      "unrealised_pnl_pct": 0.06,
+      "days_held": 50
+    },
+    "APOLLOHOSP": {
+      "entry_date": "2026-11-23",
+      "entry_price": 9280.0,
+      "shares": 20.89,
+      "position_size": 193857.36,
+      "atr_stop": 8534.5,
+      "target": 10771.0,
+      "current_price": 9628.5,
+      "current_value": 201137.46,
+      "unrealised_pnl": 7280.1,
+      "unrealised_pnl_pct": 3.76,
+      "days_held": 30
+    },
+    "SOLARINDS": {
+      "entry_date": "2026-11-30",
+      "entry_price": 19472.0,
+      "shares": 9.34,
+      "position_size": 181795.29,
+      "atr_stop": 18050.0,
+      "target": 22316.0,
+      "current_price": 20400.0,
+      "current_value": 190459.32,
+      "unrealised_pnl": 8664.03,
+      "unrealised_pnl_pct": 4.77,
+      "days_held": 25
+    }
+  }
+}

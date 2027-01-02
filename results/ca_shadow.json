@@ -1,113 +1,36 @@
 {
  "mode": "shadow",
- "scan_as_of": "2026-12-24",
+ "scan_as_of": "2027-01-01",
  "reachability": {
   "bhavcopy": "ok",
-  "nse_announcements": "ok, 130 rows",
-  "exchange_bc_file": "ok, 19/19 PR zips, 21 EQ rows"
+  "nse_announcements": "ok, 67 rows",
+  "exchange_bc_file": "ok, 18/19 PR zips, 27 EQ rows"
  },
  "decisions": [
   {
    "symbol": "BOSCHLTD",
-   "date": "2026-12-10",
+   "date": "2026-12-18",
    "classification": "VENDOR_ERROR",
    "rule": "VENDOR_ERROR",
-   "factor": 1.0,
+   "factor": 1.003451251078516,
    "ratio": null,
    "cash": null,
    "sources": {
-    "exchange_gap": 1.0,
+    "exchange_gap": 1.003451,
     "announcement": null,
     "announcement_2": null,
     "announcement_reachable": true,
-    "vendor_close": 2841.0,
-    "exchange_close": 56820.0,
-    "vendor_move": -0.001406,
+    "vendor_close": 2955.0,
+    "exchange_close": 59100.0,
+    "vendor_move": 0.019845,
     "sessions": [
-     "2026-12-10",
-     "2026-12-11",
-     "2026-12-14",
-     "2026-12-15",
-     "2026-12-16",
-     "2026-12-17",
      "2026-12-18",
      "2026-12-21",
      "2026-12-22"
     ],
     "held": false
    },
-   "note": "vendor close disagrees with the exchange by -95.0% with no bonus or split announced for this date; 9 session(s) 2026-12-10..2026-12-22",
-   "owner_question": null
-  },
-  {
-   "symbol": "CHOICEIN",
-   "date": "2026-12-10",
-   "classification": "VENDOR_ERROR",
-   "rule": "VENDOR_ERROR",
-   "factor": 1.0028111924686194,
-   "ratio": null,
-   "cash": null,
-   "sources": {
-    "exchange_gap": 1.002811,
-    "announcement": null,
-    "announcement_2": null,
-    "announcement_reachable": true,
-    "vendor_close": 383.125,
-    "exchange_close": 766.25,
-    "vendor_move": 0.001896,
-    "sessions": [
-     "2026-12-10",
-     "2026-12-11",
-     "2026-12-14",
-     "2026-12-15",
-     "2026-12-16",
-     "2026-12-17"
-    ],
-    "held": false
-   },
-   "note": "vendor close disagrees with the exchange by -50.0% with no bonus or split announced for this date; 6 session(s) 2026-12-10..2026-12-17",
-   "owner_question": null
-  },
-  {
-   "symbol": "PATANJALI",
-   "date": "2026-12-11",
-   "classification": "DIVIDEND",
-   "rule": "DIVIDEND",
-   "factor": 0.9996198200481561,
-   "ratio": null,
-   "cash": 1.25,
-   "sources": {
-    "exchange_gap": 0.99962,
-    "announcement": "Interim Dividend - Rs 1.25 Per Share",
-    "announcement_2": "INT DIV - RS 1.25 PER SH",
-    "announcement_reachable": true,
-    "vendor_close": 333.5,
-    "exchange_close": 333.5,
-    "vendor_move": -0.152047,
-    "held": false
-   },
-   "note": "cash dividend: credit per share, no price adjustment",
-   "owner_question": null
-  },
-  {
-   "symbol": "PIIND",
-   "date": "2026-12-11",
-   "classification": "GENUINE_MOVE",
-   "rule": "GENUINE_MOVE",
-   "factor": 0.988686360779384,
-   "ratio": null,
-   "cash": null,
-   "sources": {
-    "exchange_gap": 0.988686,
-    "announcement": null,
-    "announcement_2": null,
-    "announcement_reachable": true,
-    "vendor_close": 1348.0999755859375,
-    "exchange_close": 1348.1,
-    "vendor_move": -0.152671,
-    "held": false
-   },
-   "note": "vendor moved -15.3% with the exchange (closes agree within 1%) and no share-count-changing event within 10 sessions: hold released",
+   "note": "vendor close disagrees with the exchange by -95.0% with no bonus or split announced for this date; 3 session(s) 2026-12-18..2026-12-22",
    "owner_question": null
   },
   {
@@ -260,14 +183,14 @@
   {
    "symbol": "BOSCHLTD",
    "date": "2026-12-23",
-   "classification": "BONUS",
+   "classification": "SPLIT",
    "rule": "AUTO_APPLY",
    "factor": 0.05,
-   "ratio": "3:1 + FV 10->2",
+   "ratio": "FV 10->2 + 3:1",
    "cash": null,
    "sources": {
     "exchange_gap": 0.05143,
-    "announcement": "Bonus 3:1 + Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share",
+    "announcement": "Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share + Bonus 3:1",
     "announcement_2": "FVSPLT FRM RS 10 TO RS 2 + BONUS 3:1",
     "announcement_reachable": true,
     "vendor_close": 3270.0,
@@ -298,9 +221,135 @@
    },
    "note": "vendor moved +20.0% with the exchange (closes agree within 1%) and no share-count-changing event within 10 sessions: hold released",
    "owner_question": null
+  },
+  {
+   "symbol": "CANFINHOME",
+   "date": "2026-12-29",
+   "classification": "DIVIDEND",
+   "rule": "DIVIDEND",
+   "factor": 0.9877020153241904,
+   "ratio": null,
+   "cash": 8.5,
+   "sources": {
+    "exchange_gap": 0.987702,
+    "announcement": "Interim Dividend - Rs 8.50 Per Share",
+    "announcement_2": "INT DIV - RS 8.50 PER SH",
+    "announcement_reachable": true,
+    "vendor_close": 747.5999755859375,
+    "exchange_close": 747.6,
+    "vendor_move": -0.026626,
+    "held": false
+   },
+   "note": "cash dividend: credit per share, no price adjustment",
+   "owner_question": null
+  },
+  {
+   "symbol": "IOC",
+   "date": "2026-12-30",
+   "classification": "DIVIDEND",
+   "rule": "DIVIDEND",
+   "factor": 0.9802721088435373,
+   "ratio": null,
+   "cash": 3.0,
+   "sources": {
+    "exchange_gap": 0.980272,
+    "announcement": "Interim Dividend - Rs 3 Per Share",
+    "announcement_2": "INT DIV - RS 3 PER SH",
+    "announcement_reachable": true,
+    "vendor_close": 146.57000732421875,
+    "exchange_close": 146.57,
+    "vendor_move": 0.017847,
+    "held": false
+   },
+   "note": "cash dividend: credit per share, no price adjustment",
+   "owner_question": null
+  },
+  {
+   "symbol": "PATANJALI",
+   "date": "2026-12-30",
+   "classification": "GENUINE_MOVE",
+   "rule": "GENUINE_MOVE",
+   "factor": 0.9932659932659933,
+   "ratio": null,
+   "cash": null,
+   "sources": {
+    "exchange_gap": 0.993266,
+    "announcement": null,
+    "announcement_2": null,
+    "announcement_reachable": true,
+    "vendor_close": 228.4499969482422,
+    "exchange_close": 228.45,
+    "vendor_move": -0.230808,
+    "held": false
+   },
+   "note": "vendor moved -23.1% with the exchange (closes agree within 1%) and no share-count-changing event within 10 sessions: hold released",
+   "owner_question": null
+  },
+  {
+   "symbol": "IRCON",
+   "date": "2026-12-31",
+   "classification": "DIVIDEND",
+   "rule": "DIVIDEND",
+   "factor": 0.9936970651959819,
+   "ratio": null,
+   "cash": 2.0,
+   "sources": {
+    "exchange_gap": 0.993697,
+    "announcement": "Interim Dividend - Rs 2 Per Share",
+    "announcement_2": "INT DIV - RS 2 PER SH",
+    "announcement_reachable": true,
+    "vendor_close": 101.45999908447266,
+    "exchange_close": 101.46,
+    "vendor_move": 0.019289,
+    "held": false
+   },
+   "note": "cash dividend: credit per share, no price adjustment",
+   "owner_question": null
+  },
+  {
+   "symbol": "RVNL",
+   "date": "2026-12-31",
+   "classification": "DIVIDEND",
+   "rule": "DIVIDEND",
+   "factor": 1.0,
+   "ratio": null,
+   "cash": 1.0,
+   "sources": {
+    "exchange_gap": 1.0,
+    "announcement": "Interim Dividend - Re 1 Per Share",
+    "announcement_2": "INT DIV - RE 1 PER SH",
+    "announcement_reachable": true,
+    "vendor_close": 173.89999389648438,
+    "exchange_close": 173.9,
+    "vendor_move": 0.012518,
+    "held": false
+   },
+   "note": "cash dividend: credit per share, no price adjustment",
+   "owner_question": null
+  },
+  {
+   "symbol": "IRCTC",
+   "date": "2027-01-01",
+   "classification": "DIVIDEND",
+   "rule": "DIVIDEND",
+   "factor": 0.9888837424733673,
+   "ratio": null,
+   "cash": 6.0,
+   "sources": {
+    "exchange_gap": 0.988884,
+    "announcement": "Interim Dividend - Rs 6/- Per Share",
+    "announcement_2": "INT DIV - RS 6 PER SHARE",
+    "announcement_reachable": true,
+    "vendor_close": 426.95001220703125,
+    "exchange_close": 426.95,
+    "vendor_move": 0.002701,
+    "held": false
+   },
+   "note": "cash dividend: credit per share, no price adjustment",
+   "owner_question": null
   }
  ],
  "owner_questions": [],
- "summary": "corporate actions (shadow): 2 would be auto-applied, 0 would be provisional, 0 held (owner), 2 vendor errors would be quarantined, 2 dividends, 0 announced and pending, 7 genuine moves released",
+ "summary": "corporate actions (shadow): 2 would be auto-applied, 0 would be provisional, 0 held (owner), 1 vendor errors would be quarantined, 6 dividends, 0 announced and pending, 7 genuine moves released",
  "error": null
 }

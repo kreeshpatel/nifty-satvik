@@ -1,27 +1,27 @@
 {
-  "generated_utc": "2026-12-26T12:37:00.150613+00:00",
-  "generated_ist": "2026-12-26 18:07",
+  "generated_utc": "2027-01-02T12:36:33.653009+00:00",
+  "generated_ist": "2027-01-02 18:06",
   "book": "weekly-swing-0094-rank",
   "inception": "2026-07-04",
-  "days_live": 175,
-  "next_review": "2027-01-01",
-  "days_to_review": 6,
+  "days_live": 182,
+  "next_review": "2027-04-01",
+  "days_to_review": 89,
   "next_review_verified": false,
   "holidays_covered_through": "2026-12-31",
   "review_cadence": "first trading day of Jan/Apr/Jul/Oct (forward/prereg.md \u00a78)",
   "forward": {
-    "n_closed": 44,
+    "n_closed": 45,
     "expectancy_R": -1.21,
-    "win_rate_pct": 6.8,
-    "sharpe": -1.4338763970403152,
+    "win_rate_pct": 6.7,
+    "sharpe": -1.154948129964217,
     "maxdd_pct": -14.8,
-    "nav": 900959.68
+    "nav": 919904.6
   },
   "gates": {
     "readiness": {
       "rule": ">=40 closed OR 4 quarters (\u00a710.2)",
-      "n_closed": 44,
-      "quarters_elapsed": 1,
+      "n_closed": 45,
+      "quarters_elapsed": 2,
       "ready": true,
       "convention": {
         "book": "uncapped A-only signal tracker (cash never runs out)",
@@ -40,13 +40,13 @@
         "maxdd_book": "capped Rs.10L A-only paper book (the one that would hold positions)",
         "maxdd_grid": "daily",
         "cagr_years": "calendar",
-        "expectancy_informative": ">=30 closed (now 44)",
+        "expectancy_informative": ">=30 closed (now 45)",
         "authority": "prereg_swing.md \u00a711.2, \u00a711.3, \u00a711.4, \u00a711.5"
       }
     },
     "kill": {
       "rule": "net Sharpe < 0 (\u00a710.2)",
-      "sharpe": -1.4338763970403152,
+      "sharpe": -1.154948129964217,
       "triggered": true,
       "convention": {
         "book": "capped Rs.10L A-only paper book (the one that would hold positions)",
@@ -72,7 +72,7 @@
     "rule": "keep A-only if forward MaxDD shallower AND Calmar >= base - 0.05; revert if MaxDD not shallower OR Calmar > 0.10 below base; < 20 closed per book -> insufficient evidence, DEFAULT TO BASE-SWING and carry A-only (forward/prereg_swing.md \u00a74)",
     "authority": "forward/prereg_swing.md \u00a74 (frozen 2026-07-13, tighten-only)",
     "decided_at": "2027-07-01 primary; 2026-10-01 is a first read only",
-    "a_only_closed": 44,
+    "a_only_closed": 45,
     "floor_per_book": 20,
     "convention": {
       "a_only_closed_book": "uncapped A-only signal tracker (cash never runs out)",
@@ -87,29 +87,29 @@
     "base_swing_closed": 9,
     "common_window": {
       "from": "2026-07-06",
-      "to": "2026-12-24"
+      "to": "2027-01-01"
     },
     "a_only": {
-      "cagr_pct": -24.058,
+      "cagr_pct": -19.784,
       "maxdd_pct": -14.81,
-      "calmar": -1.6244,
+      "calmar": -1.3358,
       "from": "2026-07-06",
-      "to": "2026-12-24",
-      "n_points": 119
+      "to": "2027-01-01",
+      "n_points": 124
     },
     "base_swing": {
-      "cagr_pct": -24.058,
+      "cagr_pct": -19.784,
       "maxdd_pct": -14.81,
-      "calmar": -1.6244,
+      "calmar": -1.3358,
       "from": "2026-07-06",
-      "to": "2026-12-24",
-      "n_points": 119
+      "to": "2027-01-01",
+      "n_points": 124
     },
     "verdict": "INSUFFICIENT EVIDENCE -> default base-swing, carry A-only",
     "reason": "9 closed trades in the thinner book, below the \u00a74 floor of 20 per book"
   },
   "status": "KILL (pre-committed)",
-  "headline": "44/40 closed, 1/4 quarters -> evaluable; 6 days to the 2027-01-01 review [UNVERIFIED DATE - calendar coverage ends 2026-12-31]",
+  "headline": "45/40 closed, 2/4 quarters -> evaluable; 89 days to the 2027-04-01 review [UNVERIFIED DATE - calendar coverage ends 2026-12-31]",
   "spec_note": "The \u00a710.2 registered proposal names practitioner Engine B + 4xATR; the live forward book is weekly-swing-0094-rank. The Oct-1 review must reconcile which spec is judged (forward/prereg.md \u00a710.2). Gates are surfaced, never applied between review dates; the only mechanical action is the \u00a74 halt. The `swing_grading` block encodes the OTHER doc \u2014 forward/prereg_swing.md \u00a74 \u2014 so both candidate specs are now computed rather than argued at the review.",
   "authority": "forward/prereg.md (the doc is the authority; this scorecard only reads it)"
 }

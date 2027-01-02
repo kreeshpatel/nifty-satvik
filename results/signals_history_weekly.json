@@ -18,8 +18,8 @@
     "ticker": "CANFINHOME",
     "signal_date": "2026-07-13",
     "status": "HIT_STOP",
-    "entry": 920.25,
-    "close_price": 818.7,
+    "entry": 910.18,
+    "close_price": 809.74,
     "close_date": "2026-07-27",
     "return_pct": -11.04,
     "pnl_pct": -11.04,
@@ -99,7 +99,7 @@
     "return_pct": -10.97,
     "pnl_pct": -10.97,
     "r_multiple": -1.97,
-    "net_pnl": -22616.02,
+    "net_pnl": -22615.98,
     "days_since": 25,
     "hold_days": 25,
     "exit_reason": "stop"
@@ -660,18 +660,33 @@
     "exit_reason": "stop"
   },
   {
+    "ticker": "CGCL",
+    "signal_date": "2026-12-14",
+    "status": "HIT_STOP",
+    "entry": 247.8,
+    "close_price": 214.92,
+    "close_date": "2026-12-28",
+    "return_pct": -13.27,
+    "pnl_pct": -13.27,
+    "r_multiple": -1.33,
+    "net_pnl": -27209.77,
+    "days_since": 10,
+    "hold_days": 10,
+    "exit_reason": "stop"
+  },
+  {
     "ticker": "TVSMOTOR",
     "signal_date": "2026-07-27",
     "status": "ACTIVE",
     "entry": 3905.0,
     "stop": 3550.1,
     "target": 4614.8,
-    "current_price": 4240.0,
-    "close_price": 4240.0,
-    "pnl_pct": 8.58,
-    "return_pct": 8.58,
-    "days_since": 110,
-    "hold_days": 110
+    "current_price": 4399.0,
+    "close_price": 4399.0,
+    "pnl_pct": 12.65,
+    "return_pct": 12.65,
+    "days_since": 115,
+    "hold_days": 115
   },
   {
     "ticker": "GRAPHITE",
@@ -680,12 +695,12 @@
     "entry": 675.8,
     "stop": 618.6,
     "target": 790.2,
-    "current_price": 783.55,
-    "close_price": 783.55,
-    "pnl_pct": 15.94,
-    "return_pct": 15.94,
-    "days_since": 110,
-    "hold_days": 110
+    "current_price": 768.85,
+    "close_price": 768.85,
+    "pnl_pct": 13.77,
+    "return_pct": 13.77,
+    "days_since": 115,
+    "hold_days": 115
   },
   {
     "ticker": "ENGINERSIN",
@@ -694,12 +709,12 @@
     "entry": 237.45,
     "stop": 219.46,
     "target": 273.41,
-    "current_price": 333.65,
-    "close_price": 333.65,
-    "pnl_pct": 40.52,
-    "return_pct": 40.52,
-    "days_since": 100,
-    "hold_days": 100
+    "current_price": 341.25,
+    "close_price": 341.25,
+    "pnl_pct": 43.72,
+    "return_pct": 43.72,
+    "days_since": 105,
+    "hold_days": 105
   },
   {
     "ticker": "PTCIL",
@@ -708,12 +723,12 @@
     "entry": 19299.0,
     "stop": 17776.0,
     "target": 22345.0,
-    "current_price": 25465.0,
-    "close_price": 25465.0,
-    "pnl_pct": 31.95,
-    "return_pct": 31.95,
-    "days_since": 100,
-    "hold_days": 100
+    "current_price": 25210.0,
+    "close_price": 25210.0,
+    "pnl_pct": 30.63,
+    "return_pct": 30.63,
+    "days_since": 105,
+    "hold_days": 105
   },
   {
     "ticker": "MCX",
@@ -722,12 +737,12 @@
     "entry": 2905.98,
     "stop": 2615.38,
     "target": 3487.18,
-    "current_price": 3940.0,
-    "close_price": 3940.0,
-    "pnl_pct": 35.58,
-    "return_pct": 35.58,
-    "days_since": 95,
-    "hold_days": 95
+    "current_price": 4023.0,
+    "close_price": 4023.0,
+    "pnl_pct": 38.44,
+    "return_pct": 38.44,
+    "days_since": 100,
+    "hold_days": 100
   },
   {
     "ticker": "ADANIPORTS",
@@ -736,12 +751,12 @@
     "entry": 1700.0,
     "stop": 1640.4,
     "target": 1819.2,
-    "current_price": 1797.3,
-    "close_price": 1797.3,
-    "pnl_pct": 5.72,
-    "return_pct": 5.72,
-    "days_since": 95,
-    "hold_days": 95
+    "current_price": 1817.9,
+    "close_price": 1817.9,
+    "pnl_pct": 6.94,
+    "return_pct": 6.94,
+    "days_since": 100,
+    "hold_days": 100
   },
   {
     "ticker": "GESHIP",
@@ -750,12 +765,12 @@
     "entry": 1400.94,
     "stop": 1338.57,
     "target": 1525.69,
-    "current_price": 1555.9,
-    "close_price": 1555.9,
-    "pnl_pct": 11.06,
-    "return_pct": 11.06,
-    "days_since": 75,
-    "hold_days": 75
+    "current_price": 1489.4,
+    "close_price": 1489.4,
+    "pnl_pct": 6.31,
+    "return_pct": 6.31,
+    "days_since": 80,
+    "hold_days": 80
   },
   {
     "ticker": "STARHEALTH",
@@ -764,12 +779,12 @@
     "entry": 550.8,
     "stop": 513.0,
     "target": 626.4,
-    "current_price": 639.75,
-    "close_price": 639.75,
-    "pnl_pct": 16.15,
-    "return_pct": 16.15,
-    "days_since": 65,
-    "hold_days": 65
+    "current_price": 650.45,
+    "close_price": 650.45,
+    "pnl_pct": 18.09,
+    "return_pct": 18.09,
+    "days_since": 70,
+    "hold_days": 70
   },
   {
     "ticker": "NUVAMA",
@@ -778,12 +793,12 @@
     "entry": 1709.4,
     "stop": 1605.1,
     "target": 1918.0,
-    "current_price": 1748.6,
-    "close_price": 1748.6,
-    "pnl_pct": 2.29,
-    "return_pct": 2.29,
-    "days_since": 60,
-    "hold_days": 60
+    "current_price": 1794.8,
+    "close_price": 1794.8,
+    "pnl_pct": 5.0,
+    "return_pct": 5.0,
+    "days_since": 65,
+    "hold_days": 65
   },
   {
     "ticker": "FEDERALBNK",
@@ -792,12 +807,12 @@
     "entry": 330.0,
     "stop": 317.05,
     "target": 355.9,
-    "current_price": 341.1,
-    "close_price": 341.1,
-    "pnl_pct": 3.36,
-    "return_pct": 3.36,
-    "days_since": 55,
-    "hold_days": 55
+    "current_price": 341.2,
+    "close_price": 341.2,
+    "pnl_pct": 3.39,
+    "return_pct": 3.39,
+    "days_since": 60,
+    "hold_days": 60
   },
   {
     "ticker": "TECHM",
@@ -806,12 +821,12 @@
     "entry": 872.78,
     "stop": 785.51,
     "target": 1047.34,
-    "current_price": 890.7,
-    "close_price": 890.7,
-    "pnl_pct": 2.05,
-    "return_pct": 2.05,
-    "days_since": 50,
-    "hold_days": 50
+    "current_price": 914.5,
+    "close_price": 914.5,
+    "pnl_pct": 4.78,
+    "return_pct": 4.78,
+    "days_since": 55,
+    "hold_days": 55
   },
   {
     "ticker": "NAVINFLUOR",
@@ -820,12 +835,12 @@
     "entry": 8592.17,
     "stop": 7732.95,
     "target": 10310.6,
-    "current_price": 12005.0,
-    "close_price": 12005.0,
-    "pnl_pct": 39.72,
-    "return_pct": 39.72,
-    "days_since": 40,
-    "hold_days": 40
+    "current_price": 11189.0,
+    "close_price": 11189.0,
+    "pnl_pct": 30.22,
+    "return_pct": 30.22,
+    "days_since": 45,
+    "hold_days": 45
   },
   {
     "ticker": "ZYDUSLIFE",
@@ -834,12 +849,12 @@
     "entry": 1200.0,
     "stop": 1093.5,
     "target": 1413.0,
-    "current_price": 1310.2,
-    "close_price": 1310.2,
-    "pnl_pct": 9.18,
-    "return_pct": 9.18,
-    "days_since": 40,
-    "hold_days": 40
+    "current_price": 1303.0,
+    "close_price": 1303.0,
+    "pnl_pct": 8.58,
+    "return_pct": 8.58,
+    "days_since": 45,
+    "hold_days": 45
   },
   {
     "ticker": "PHOENIXLTD",
@@ -848,12 +863,12 @@
     "entry": 2132.2,
     "stop": 1918.98,
     "target": 2558.64,
-    "current_price": 2296.9,
-    "close_price": 2296.9,
-    "pnl_pct": 7.72,
-    "return_pct": 7.72,
-    "days_since": 35,
-    "hold_days": 35
+    "current_price": 2392.0,
+    "close_price": 2392.0,
+    "pnl_pct": 12.18,
+    "return_pct": 12.18,
+    "days_since": 40,
+    "hold_days": 40
   },
   {
     "ticker": "ACE",
@@ -862,12 +877,12 @@
     "entry": 1160.6,
     "stop": 1044.54,
     "target": 1392.72,
-    "current_price": 1323.2,
-    "close_price": 1323.2,
-    "pnl_pct": 14.01,
-    "return_pct": 14.01,
-    "days_since": 35,
-    "hold_days": 35
+    "current_price": 1335.1,
+    "close_price": 1335.1,
+    "pnl_pct": 15.04,
+    "return_pct": 15.04,
+    "days_since": 40,
+    "hold_days": 40
   },
   {
     "ticker": "BALRAMCHIN",
@@ -876,12 +891,12 @@
     "entry": 659.0,
     "stop": 593.1,
     "target": 790.8,
-    "current_price": 646.9,
-    "close_price": 646.9,
-    "pnl_pct": -1.84,
-    "return_pct": -1.84,
-    "days_since": 35,
-    "hold_days": 35
+    "current_price": 681.9,
+    "close_price": 681.9,
+    "pnl_pct": 3.47,
+    "return_pct": 3.47,
+    "days_since": 40,
+    "hold_days": 40
   },
   {
     "ticker": "UNIONBANK",
@@ -890,12 +905,12 @@
     "entry": 203.19,
     "stop": 186.8,
     "target": 235.97,
-    "current_price": 196.44,
-    "close_price": 196.44,
-    "pnl_pct": -3.32,
-    "return_pct": -3.32,
-    "days_since": 30,
-    "hold_days": 30
+    "current_price": 195.2,
+    "close_price": 195.2,
+    "pnl_pct": -3.93,
+    "return_pct": -3.93,
+    "days_since": 35,
+    "hold_days": 35
   },
   {
     "ticker": "RBLBANK",
@@ -904,12 +919,12 @@
     "entry": 386.2,
     "stop": 374.05,
     "target": 410.5,
-    "current_price": 415.5,
-    "close_price": 415.5,
-    "pnl_pct": 7.59,
-    "return_pct": 7.59,
-    "days_since": 30,
-    "hold_days": 30
+    "current_price": 410.4,
+    "close_price": 410.4,
+    "pnl_pct": 6.27,
+    "return_pct": 6.27,
+    "days_since": 35,
+    "hold_days": 35
   },
   {
     "ticker": "APOLLOHOSP",
@@ -918,12 +933,12 @@
     "entry": 9280.0,
     "stop": 8534.5,
     "target": 10771.0,
-    "current_price": 9457.5,
-    "close_price": 9457.5,
-    "pnl_pct": 1.91,
-    "return_pct": 1.91,
-    "days_since": 25,
-    "hold_days": 25
+    "current_price": 9628.5,
+    "close_price": 9628.5,
+    "pnl_pct": 3.76,
+    "return_pct": 3.76,
+    "days_since": 30,
+    "hold_days": 30
   },
   {
     "ticker": "GLAXO",
@@ -932,12 +947,12 @@
     "entry": 2740.0,
     "stop": 2595.9,
     "target": 3028.2,
-    "current_price": 2749.3,
-    "close_price": 2749.3,
-    "pnl_pct": 0.34,
-    "return_pct": 0.34,
-    "days_since": 25,
-    "hold_days": 25
+    "current_price": 2876.2,
+    "close_price": 2876.2,
+    "pnl_pct": 4.97,
+    "return_pct": 4.97,
+    "days_since": 30,
+    "hold_days": 30
   },
   {
     "ticker": "SOLARINDS",
@@ -946,12 +961,12 @@
     "entry": 19472.0,
     "stop": 18050.0,
     "target": 22316.0,
-    "current_price": 19440.0,
-    "close_price": 19440.0,
-    "pnl_pct": -0.16,
-    "return_pct": -0.16,
-    "days_since": 20,
-    "hold_days": 20
+    "current_price": 20400.0,
+    "close_price": 20400.0,
+    "pnl_pct": 4.77,
+    "return_pct": 4.77,
+    "days_since": 25,
+    "hold_days": 25
   },
   {
     "ticker": "TORNTPHARM",
@@ -960,12 +975,12 @@
     "entry": 5030.0,
     "stop": 4698.8,
     "target": 5692.4,
-    "current_price": 5115.0,
-    "close_price": 5115.0,
-    "pnl_pct": 1.69,
-    "return_pct": 1.69,
-    "days_since": 20,
-    "hold_days": 20
+    "current_price": 5130.0,
+    "close_price": 5130.0,
+    "pnl_pct": 1.99,
+    "return_pct": 1.99,
+    "days_since": 25,
+    "hold_days": 25
   },
   {
     "ticker": "ZENTEC",
@@ -974,12 +989,12 @@
     "entry": 1804.4,
     "stop": 1670.0,
     "target": 2073.2,
-    "current_price": 1895.8,
-    "close_price": 1895.8,
-    "pnl_pct": 5.07,
-    "return_pct": 5.07,
-    "days_since": 20,
-    "hold_days": 20
+    "current_price": 1827.6,
+    "close_price": 1827.6,
+    "pnl_pct": 1.29,
+    "return_pct": 1.29,
+    "days_since": 25,
+    "hold_days": 25
   },
   {
     "ticker": "APARINDS",
@@ -988,12 +1003,12 @@
     "entry": 15556.0,
     "stop": 14000.4,
     "target": 18667.2,
-    "current_price": 14960.0,
-    "close_price": 14960.0,
-    "pnl_pct": -3.83,
-    "return_pct": -3.83,
-    "days_since": 15,
-    "hold_days": 15
+    "current_price": 14470.0,
+    "close_price": 14470.0,
+    "pnl_pct": -6.98,
+    "return_pct": -6.98,
+    "days_since": 20,
+    "hold_days": 20
   },
   {
     "ticker": "ABB",
@@ -1002,12 +1017,12 @@
     "entry": 7417.0,
     "stop": 7052.0,
     "target": 8147.0,
-    "current_price": 7570.0,
-    "close_price": 7570.0,
-    "pnl_pct": 2.06,
-    "return_pct": 2.06,
-    "days_since": 15,
-    "hold_days": 15
+    "current_price": 7505.0,
+    "close_price": 7505.0,
+    "pnl_pct": 1.19,
+    "return_pct": 1.19,
+    "days_since": 20,
+    "hold_days": 20
   },
   {
     "ticker": "DATAPATTNS",
@@ -1016,26 +1031,12 @@
     "entry": 4710.0,
     "stop": 4284.0,
     "target": 5562.0,
-    "current_price": 5225.6,
-    "close_price": 5225.6,
-    "pnl_pct": 10.95,
-    "return_pct": 10.95,
-    "days_since": 10,
-    "hold_days": 10
-  },
-  {
-    "ticker": "CGCL",
-    "signal_date": "2026-12-14",
-    "status": "ACTIVE",
-    "entry": 247.8,
-    "stop": 223.02,
-    "target": 297.36,
-    "current_price": 216.1,
-    "close_price": 216.1,
-    "pnl_pct": -12.79,
-    "return_pct": -12.79,
-    "days_since": 10,
-    "hold_days": 10
+    "current_price": 5065.0,
+    "close_price": 5065.0,
+    "pnl_pct": 7.54,
+    "return_pct": 7.54,
+    "days_since": 15,
+    "hold_days": 15
   },
   {
     "ticker": "GRANULES",
@@ -1044,11 +1045,11 @@
     "entry": 877.6,
     "stop": 820.15,
     "target": 992.5,
-    "current_price": 844.6,
-    "close_price": 844.6,
-    "pnl_pct": -3.76,
-    "return_pct": -3.76,
-    "days_since": 5,
-    "hold_days": 5
+    "current_price": 818.15,
+    "close_price": 818.15,
+    "pnl_pct": -6.77,
+    "return_pct": -6.77,
+    "days_since": 10,
+    "hold_days": 10
   }
 ]

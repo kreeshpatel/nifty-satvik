@@ -1,4 +1,18 @@
-# Weekly Decision Memos — 2026-12-24 | regime BEAR | 28 signals
+# Weekly Decision Memos — 2027-01-01 | regime BEAR | 29 signals
+
+### DECISION MEMO — ABCAPITAL  (ABCAPITAL__2027-01-01)
+1. **Setup** — LONG · 44-week SMA pullback · trend BEAR · weekly (44w SMA)
+2. **Signal strength** — ****.  (grade A, CRS rank 0.0223)
+3. **Risk** — MODERATE · stop width 4.4% · R:R 1:2.0 · max-loss-in-plan YES
+4. **Trade plan** — entry 411.85 (band [403.73, 415.9]) · SL 394.6 · TP 446.35
+5. **Status** — [OK] **APPROVED** — Execute — buy in the band [403.73, 415.9]; fund strongest CRS rank first.
+
+### DECISION MEMO — RADICO  (RADICO__2027-01-01)
+1. **Setup** — LONG · 44-week SMA pullback · trend BEAR · weekly (44w SMA)
+2. **Signal strength** — ****.  (grade A, CRS rank 0.0116)
+3. **Risk** — MODERATE · stop width 3.0% · R:R 1:2.0 · max-loss-in-plan YES
+4. **Trade plan** — entry 4310.0 (band [4215.82, 4359.0]) · SL 4185.2 · TP 4559.6
+5. **Status** — [OK] **APPROVED** — Execute — buy in the band [4215.82, 4359.0]; fund strongest CRS rank first.
 
 ### DECISION MEMO — TVSMOTOR  (TVSMOTOR__2026-07-27)
 1. **Setup** — LONG · 44-week SMA pullback · trend BEAR · weekly (44w SMA)
@@ -182,16 +196,9 @@
 4. **Trade plan** — entry 4710.0 (band [4710.0, None]) · SL 4284.0 · TP 5562.0
 5. **Status** — [OK] **APPROVED** — Execute — buy in the band [4710.0, None]; fund strongest CRS rank first.
 
-### DECISION MEMO — CGCL  (CGCL__2026-12-14)
-1. **Setup** — LONG · 44-week SMA pullback · trend BEAR · weekly (44w SMA)
-2. **Signal strength** — ****.  (grade A, CRS rank None)
-3. **Risk** — MODERATE-HIGH · stop width 11.1% · R:R 1:2.0 · max-loss-in-plan YES
-4. **Trade plan** — entry 247.8 (band [247.8, None]) · SL 223.02 · TP 297.36
-5. **Status** — [WATCH] **WATCHLIST** — Monitor — below the A-grade / actionable bar; do not fund yet.
-
 ### DECISION MEMO — GRANULES  (GRANULES__2026-12-21)
 1. **Setup** — LONG · 44-week SMA pullback · trend BEAR · weekly (44w SMA)
 2. **Signal strength** — ****.  (grade A, CRS rank None)
 3. **Risk** — MODERATE · stop width 7.0% · R:R 1:2.0 · max-loss-in-plan YES
 4. **Trade plan** — entry 877.6 (band [877.6, None]) · SL 820.15 · TP 992.5
-5. **Status** — [OK] **APPROVED** — Execute — buy in the band [877.6, None]; fund strongest CRS rank first.
+5. **Status** — [WATCH] **WATCHLIST** — Monitor — below the A-grade / actionable bar; do not fund yet.

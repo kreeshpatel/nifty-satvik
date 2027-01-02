@@ -1,0 +1,48 @@
+{
+  "prev_snapshot": "2026-12-24__rerun-20261226T123700Z",
+  "cur_snapshot": "2027-01-01",
+  "closed_prev": 44,
+  "closed_cur": 45,
+  "closed_delta": 1,
+  "nav_prev": 900959.68,
+  "nav_cur": 919904.6,
+  "nav_delta": 18944.92,
+  "n_restated": 1,
+  "restated": [
+    {
+      "trade": "CANFINHOME|2026-07-13",
+      "changed": {
+        "entry": [
+          920.25,
+          910.18
+        ],
+        "close_price": [
+          818.7,
+          809.74
+        ]
+      }
+    }
+  ],
+  "n_vanished": 0,
+  "vanished": [],
+  "n_appeared": 1,
+  "appeared": [
+    "CGCL|2026-12-14"
+  ],
+  "n_vanished_open": 0,
+  "vanished_open": [],
+  "inputs_changed": [
+    "nifty50_csv_sha256",
+    "ohlcv_cache_sha256",
+    "ohlcv_last_bar",
+    "ohlcv_n_names",
+    "ohlcv_n_rows"
+  ],
+  "clean": false,
+  "as_of": "2027-01-01",
+  "prev_as_of": "2026-12-24",
+  "gap_days": 8,
+  "backfilled": false,
+  "logged_utc": "2027-01-02T12:36:34.443453+00:00",
+  "is_baseline": false
+}
